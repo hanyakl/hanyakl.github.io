@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0b">
+<title>سيرا للسجاد</title>
+<style>
+:root{--gold:#e8b83f;--gold2:#ffd978;--bg:#0b0b0b;--panel:#171717;--muted:#bcbcbc}
+*{box-sizing:border-box}body{margin:0;background:#0b0b0b;color:#fff;font-family:Tahoma,Arial,sans-serif}
+header{padding:24px 18px 20px;background:linear-gradient(145deg,#050505,#242019);border-bottom:1px solid #70551c}
+.brand{text-align:center;color:var(--gold);font-size:32px;font-weight:900;letter-spacing:1px}
+.brand small{display:block;font-size:14px;color:#fff;margin-top:4px;font-weight:500}
+.hero{margin:16px;border:1px solid #80621f;border-radius:22px;padding:24px 18px;background:radial-gradient(ellipse at 50% 110%,#80612a 0,#292116 38%,#111 75%);text-align:center}
+.hero h1{font-size:25px;color:var(--gold2);margin:5px 0 10px}.hero p{line-height:1.8;color:#eee;margin:0 0 16px}
+.btn{border:0;border-radius:13px;padding:12px 18px;font-weight:bold;font-size:15px;cursor:pointer;background:linear-gradient(90deg,#d99e20,#ffe18a);color:#17110a}
+.section{padding:8px 16px 18px}.section h2{font-size:19px;color:var(--gold2);margin:8px 0 14px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.cat{background:#191919;border:1px solid #5b471e;border-radius:13px;padding:14px 6px;text-align:center;color:#f5d27b;font-size:13px;cursor:pointer}
+.filters{display:flex;gap:8px;overflow:auto;padding:2px 0 12px}
+.filter{white-space:nowrap;background:#222;border:1px solid #555;color:#fff;border-radius:20px;padding:8px 14px;cursor:pointer}
+.filter.active{background:var(--gold);color:#16110a;border-color:var(--gold)}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product{background:#f5f1e8;color:#191919;border-radius:15px;overflow:hidden}
+.rug{height:128px;display:grid;place-items:center;background:linear-gradient(135deg,#d4c5a5,#8c887b);position:relative;overflow:hidden}
+.rug:before{content:"";width:76%;height:75%;border:8px double rgba(50,43,35,.55);background:repeating-linear-gradient(45deg,rgba(39,47,53,.23) 0 5px,transparent 5px 11px),linear-gradient(135deg,#b8b2a0,#d8d0bd);box-shadow:0 5px 14px #3338;transform:rotate(-5deg)}
+.rug.blue:before{background:repeating-linear-gradient(45deg,#263e55 0 5px,#b6b2a4 5px 10px);border-color:#e1d7c2}
+.rug.red:before{background:repeating-linear-gradient(45deg,#70443a 0 5px,#d4bda0 5px 10px);border-color:#e6d6ba}
+.details{padding:11px}.details strong{display:block;font-size:14px}.details span{font-size:12px;color:#555;display:block;margin:6px 0}.price{font-weight:bold;color:#8b6412;font-size:15px}
+.details button{width:100%;margin-top:9px;padding:9px;border:0;border-radius:9px;background:#171717;color:#f8d77e;font-weight:bold}
+.info{background:#171717;border:1px solid #55431d;border-radius:15px;padding:15px;line-height:1.9;color:#eee}
+footer{text-align:center;padding:18px;color:#999;font-size:12px;border-top:1px solid #333}
+nav{position:sticky;bottom:0;background:#111;border-top:1px solid #57451d;display:flex;justify-content:space-around;padding:10px 4px}
+nav button{background:none;border:0;color:#e8c66f;font-size:12px;cursor:pointer}
+a{color:inherit;text-decoration:none}
+#toast{position:fixed;bottom:72px;left:50%;transform:translateX(-50%);background:#f2d17a;color:#111;padding:10px 16px;border-radius:20px;display:none;font-size:13px}
+@media(min-width:650px){main{max-width:650px;margin:auto}.hero{padding:38px}.products{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="brand">سِيـرا <small>للسجاد • خيارك الأمثل</small></div></header>
+<main>
+<section class="hero">
+  <h1>بيتك يستحق الأجمل</h1>
+  <p>اكتشف تشكيلتنا من السجاد العصري والكلاسيك، واختر المقاس الذي يناسب بيتك.</p>
+  <button class="btn" onclick="document.getElementById('collection').scrollIntoView({behavior:'smooth'})">تصفح التشكيلة</button>
+</section>
+<section class="section">
+<h2>تسوق حسب القسم</h2>
+<div class="categories">
+ <div class="cat" onclick="filterProducts('الكل')">✦<br>كل السجاد</div>
+ <div class="cat" onclick="filterProducts('عصري')">◇<br>سجاد عصري</div>
+ <div class="cat" onclick="filterProducts('كلاسيك')">❖<br>سجاد كلاسيك</div>
+</div>
+</section>
+<section class="section" id="collection">
+<h2>وصل حديثًا 🔥</h2>
+<div class="filters">
+ <button class="filter active" onclick="filterProducts('الكل',this)">الكل</button>
+ <button class="filter" onclick="filterProducts('عصري',this)">عصري</button>
+ <button class="filter" onclick="filterProducts('كلاسيك',this)">كلاسيك</button>
+ <button class="filter" onclick="filterProducts('ثقيل',this)">أوزان ثقيلة</button>
+</div>
+<div class="products" id="products">
+ <article class="product" data-kind="عصري ثقيل"><div class="rug blue"></div><div class="details"><strong>سجاد سيرا مودرن</strong><span>المقاس: 3 × 4 م • وزن ثقيل</span><div class="price">السعر عند التواصل</div><button onclick="order('سجاد سيرا مودرن 3×4')">اطلب عبر واتساب</button></div></article>
+ <article class="product" data-kind="كلاسيك"><div class="rug"></div><div class="details"><strong>سجاد كلاسيك أنيق</strong><span>مقاسات متعددة</span><div class="price">السعر عند التواصل</div><button onclick="order('سجاد كلاسيك أنيق')">اطلب عبر واتساب</button></div></article>
+ <article class="product" data-kind="عصري"><div class="rug red"></div><div class="details"><strong>سجاد بتصميم مميز</strong><span>مناسب للصالونات</span><div class="price">السعر عند التواصل</div><button onclick="order('سجاد بتصميم مميز')">اطلب عبر واتساب</button></div></article>
+</div>
+</section>
+<section class="section">
+<h2>زورونا في معرضنا</h2>
+<div class="info"><b style="color:#f4d27b">معرض سيرا للسجاد</b><br>الرمثا – الأردن<br>العنوان التفصيلي ورابط الخريطة يضافان عند تأكيدهما.<br><br><button class="btn" onclick="toast('سيتم إضافة رابط الموقع الصحيح هنا')">موقع المعرض</button></div>
+</section>
+<section class="section">
+<h2>تواصل معنا</h2>
+<div class="info">للاستفسار عن المقاسات والأسعار والتوصيل، تواصل معنا مباشرة.<br><br><button class="btn" onclick="toast('أرسل لنا رقم واتساب المعرض لنفعّل الزر')">واتساب المعرض</button></div>
+</section>
+</main>
+<footer>© سيرا للسجاد — نموذج تجريبي أولي</footer>
+<nav>
+<button onclick="window.scrollTo({top:0,behavior:'smooth'})">⌂<br>الرئيسية</button>
+<button onclick="document.getElementById('collection').scrollIntoView({behavior:'smooth'})">▦<br>التشكيلة</button>
+<button onclick="document.querySelector('.info').scrollIntoView({behavior:'smooth'})">☎<br>تواصل معنا</button>
+</nav>
+<div id="toast"></div>
+<script>
+function filterProducts(kind,el){
+ document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));
+ if(el)el.classList.add('active');
+ document.querySelectorAll('.product').forEach(p=>p.style.display=(kind==='الكل'||p.dataset.kind.includes(kind))?'block':'none');
+}
+function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+function order(item){toast('سيتم تفعيل الطلب الحقيقي بعد إضافة رقم واتساب المعرض: '+item)}
+</script>
+</body></html>
