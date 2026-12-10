@@ -25,6 +25,22 @@ create table public.user_roles (
   granted_by uuid references auth.users(id)
 );
 
+-- SECURITY DEFINER helper avoids recursive RLS checks on user_roles.
+create or replace function public.has_role(allowed_roles text[])
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $
+  select exists (
+    select 1
+    from public.user_roles r
+    where r.user_id = (select auth.uid())
+      and r.role = any(allowed_roles)
+  );
+$;
+
 create table public.content_entries (
   id uuid primary key default gen_random_uuid(),
   slug text not null unique,
@@ -160,12 +176,10 @@ create policy "users read own role" on public.user_roles for select to authentic
 
 -- Public visitors see only published content. Editors/admins manage editorial records.
 create policy "public read published content" on public.content_entries for select to anon, authenticated using (
-  status = 'published' or exists (
-    select 1 from public.user_roles r where r.user_id = auth.uid() and r.role in ('admin','editor')
-  )
+  status = 'published' or public.has_role(array['admin','editor'])
 );
 create policy "editors manage content" on public.content_entries for all to authenticated using (
-  exists (select 1 from public.user_roles r where r.user_id = auth.uid() and r.role in ('admin','editor'))
+  public.has_role(array['admin','editor'])
 ) with check (
   exists (select 1 from public.user_roles r where r.user_id = auth.uid() and r.role in ('admin','editor'))
 );
@@ -224,7 +238,7 @@ create policy "users manage own favorites" on public.user_favorites for all to a
 -- Contact submissions must pass through a server endpoint with validation and rate limiting.
 -- No anonymous direct INSERT policy is granted on this table.
 create policy "admins manage contact messages" on public.contact_messages for all to authenticated using (
-  exists (select 1 from public.user_roles r where r.user_id = auth.uid() and r.role = 'admin')
+  public.has_role(array['admin'])
 ) with check (
   exists (select 1 from public.user_roles r where r.user_id = auth.uid() and r.role = 'admin')
 );
