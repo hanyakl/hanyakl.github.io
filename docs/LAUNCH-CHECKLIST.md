@@ -4,46 +4,54 @@ This checklist is the source of truth for release readiness. An unchecked item i
 
 ## A. Repository and application
 - [x] Dedicated development branch exists: `platform-foundation`.
-- [x] Existing production branch is protected by project instruction: do not modify `main` without explicit approval.
+- [x] Keep `main` unchanged unless the owner explicitly approves release.
 - [x] Product direction and proposed architecture documented.
-- [x] Next.js application scaffold committed and production build verified by GitHub Actions.
-- [x] CI typecheck, editorial validation, and production build pass.\n- [ ] Add linting, automated tests, and end-to-end coverage.
-- [ ] Preview deployment reviewed on Android and desktop.
+- [x] Next.js application scaffold and CI production build.
+- [x] CI validates editorial content, TypeScript, and production build.
+- [x] Arabic and English public home, about, library, and radio pages.
+- [x] English privacy and terms information pages added as preliminary drafts.
+- [x] Language switching added to the main content pages.
+- [x] English homepage section list aligned with the Arabic platform structure.
+- [x] Sitemap includes the English privacy and terms routes.
+- [ ] Add linting, unit tests, and end-to-end coverage.
+- [ ] Owner-authorized preview deployment reviewed on Android and desktop.
 - [ ] Production rollback procedure tested.
 
 ## B. Content and rights
 - [x] Editorial policy and starter content references documented.
 - [x] Structured starter content dataset created.
 - [x] Content taxonomy and review workflow documented.
-- [ ] Import exact licensed Tanzil dataset and preserve its complete notice.
-- [ ] Verify each Quran reference against the imported canonical dataset.
+- [ ] Import the exact licensed Tanzil dataset and preserve its complete notice.
+- [ ] Verify every Quran reference against the imported canonical dataset.
 - [ ] Recheck each hadith text, narrator, identifier, and grade before public publication.
 - [ ] Obtain rights clearance for every recitation, recording, image, video, and font asset.
-- [ ] Complete Arabic copy review and reviewed English localization.
+- [ ] Complete final Arabic copy review and reviewed English localization.
+- [ ] Approve each radio stream and media embed for its exact URL and usage terms.
 
 ## C. Backend and accounts
-- [ ] Owner creates/authorizes Supabase project.
-- [ ] Configure development and production environments separately.
+- [ ] Owner creates and authorizes a Supabase project.
+- [ ] Configure separate development and production environments.
 - [ ] Apply database migrations and verify RLS with automated tests.
 - [ ] Configure Auth providers, redirect URLs, email delivery, and account recovery.
 - [ ] Configure storage buckets and access policies.
-- [ ] Implement admin role assignment and audit logging.
-- [ ] Test export/deletion and retention procedures.
+- [ ] Implement server-side admin role assignment and audit logging.
+- [ ] Test export, deletion, and retention procedures.
 
 ## D. Services and integrations
-- [ ] Owner authorizes Vercel project and GitHub deployment integration.
+- [ ] Owner authorizes a Vercel project and GitHub deployment integration.
 - [ ] Configure domain and DNS only after release approval.
-- [ ] Add AI provider account, budget limits, and server-side secret.
-- [ ] Approve and configure official audio/video sources.
-- [ ] Verify contact channel and anti-spam protections.
+- [ ] Add an AI provider account, budget limits, and server-side secret.
+- [ ] Implement and test Hany AI server-side; do not expose provider keys.
+- [ ] Verify the contact channel and anti-spam protections.
 - [ ] Do not enable donations until legal, beneficiary, and payment verification is complete.
 
 ## E. Security, accessibility, and operations
-- [ ] Privacy policy and terms approved for operating jurisdiction.
+- [ ] Privacy policy and terms approved for the operating jurisdiction.
 - [ ] Secrets scan, dependency audit, and security review pass.
-- [ ] Accessibility review: keyboard, focus, contrast, labels, RTL, screen readers.
+- [ ] Accessibility review: keyboard, focus, contrast, labels, RTL, and screen readers.
 - [ ] Performance and mobile network tests pass.
-- [ ] SEO metadata, sitemap, robots, and social preview images verified in deployed preview.\n- [x] Initial metadata, sitemap, robots, and web app manifest implemented.
+- [ ] SEO metadata, sitemap, robots, and social preview images verified in a deployed preview.
+- [x] Initial metadata, sitemap, robots, and web app manifest implemented.
 - [ ] Backups, restore test, monitoring, and incident contact in place.
 - [ ] Final owner acceptance recorded.
 
@@ -61,4 +69,4 @@ These cannot be safely fabricated or completed without the account holder:
 
 ## Release rule
 
-A green preview is not a production launch. Do not change the live branch, production domain, or public payment flow without explicit owner approval.
+A green CI run or preview is not a production launch. Do not change the live branch, production domain, or public payment flow without explicit owner approval.
