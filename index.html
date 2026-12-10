@@ -16,7 +16,13 @@
     a{display:inline-block;margin-top:14px;padding:12px 24px;border-radius:30px;background:#d8b66b;color:#17130b;text-decoration:none;font-weight:700}
     small{display:block;margin-top:18px;color:#948b7b}
   </style>
-  <script>window.location.replace("https://resalet-khair-production.vercel.app/");</script>
+  <script>
+    (function () {
+      var destination = "https://resalet-khair-production.vercel.app";
+      var currentPath = window.location.pathname === "/" ? "" : window.location.pathname;
+      window.location.replace(destination + currentPath + window.location.search + window.location.hash);
+    })();
+  </script>
 </head>
 <body>
   <main>
