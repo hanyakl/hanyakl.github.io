@@ -1,5 +1,6 @@
 import library from "../../../content/library.seed.json";
 import hadith from "../../../content/hadith.seed.json";
+import LibrarySearch from "../../library/library-search";
 
 export const metadata = { title: "Quran & Remembrance Library" };
 
@@ -12,38 +13,45 @@ const themes: Record<string, string> = {
 };
 
 export default function EnglishLibraryPage() {
+  const entries = [
+    ...library.quran_references.map((item) => ({
+      id: item.id, category: "quran" as const, title: item.title_en,
+      meta: `Quran · Surah ${item.reference.surah} · Verse ${item.reference.ayah_start}-${item.reference.ayah_end}`,
+      description: themes[item.id] ?? "A Quranic reference awaiting editorial review.",
+      sourceUrl: item.source_url,
+    })),
+    ...library.prophetic_adhkar.map((item) => ({
+      id: item.id, category: "adhkar" as const, title: item.title_en,
+      meta: `${item.collection} · ${item.reference} · ${item.grading}`,
+      description: "Prophetic remembrance. Arabic original is shown; no unreviewed translation is supplied.",
+      text: "arabic_text" in item ? item.arabic_text : item.arabic_morning,
+      sourceUrl: item.source_url,
+    })),
+    ...hadith.hadith_records.map((item) => ({
+      id: item.id, category: "hadith" as const, title: item.title_en,
+      meta: `${item.collection} · ${item.exact_reference}`,
+      description: "Arabic original shown. English translation awaits editorial review and rights verification.",
+      text: item.arabic_matn, sourceUrl: item.source_url,
+    })),
+    ...library.general_supplications.map((item) => ({
+      id: item.id, category: "dua" as const, title: item.title_en,
+      meta: "Original general supplication — not a Prophetic hadith",
+      description: "An editorially written supplication, not a transmitted hadith.",
+      text: item.arabic_text,
+    })),
+  ];
+
   return <main className="content-shell english-page" lang="en" dir="ltr">
     <a className="back-link" href="/en">← Home</a>
     <span className="language"><a href="/library">العربية</a> · English</span>
     <p className="eyebrow">THE KNOWLEDGE LIBRARY</p>
     <h1>Quran & Remembrance Library</h1>
-    <p className="lead">A carefully organized collection of references. Quranic text will only be displayed after the licensed source has been imported and verified. Editorial review is required before publication.</p>
-    <section className="content-section"><h2>Quranic References</h2><div className="content-list">
-      {library.quran_references.map((item) => <article className="content-item" key={item.id}>
-        <span className="eyebrow">{item.id} · Surah {item.reference.surah} · Verse {item.reference.ayah_start}{item.reference.ayah_end !== item.reference.ayah_start ? "–" + item.reference.ayah_end : ""}</span>
-        <h3>{item.title_en}</h3><p>{themes[item.id] ?? "A Quranic reference awaiting editorial review."}</p>
-        <a href={item.source_url} target="_blank" rel="noreferrer">Review source →</a>
-      </article>)}
-    </div><p className="source-note">Proposed canonical Quran text source: <a href="https://tanzil.net/docs/Text_License" target="_blank" rel="noreferrer">Tanzil Project — Text License</a>. Verse text will not be displayed until the licensed dataset has been imported and checked.</p></section>
-    <section className="content-section"><h2>Prophetic Remembrance</h2><div className="content-list">
-      {library.prophetic_adhkar.map((item) => <article className="content-item" key={item.id}>
-        <span className="eyebrow">{item.collection} · {item.reference}</span><h3>{item.title_en}</h3>
-        <p className="arabic-text" lang="ar" dir="rtl">{ "arabic_text" in item ? item.arabic_text : item.arabic_morning }</p>
-        {"arabic_evening" in item ? <p className="arabic-text" lang="ar" dir="rtl">Evening wording: {item.arabic_evening}</p> : null}
-        <p>Grading: {item.grading}</p><a href={item.source_url} target="_blank" rel="noreferrer">Source and reference →</a>
-      </article>)}
-    </div></section>
-    <section className="content-section"><h2>Selected Hadith</h2><div className="content-list">
-      {hadith.hadith_records.map((item) => <article className="content-item" key={item.id}>
-        <span className="eyebrow">{item.collection} · {item.exact_reference}</span><h3>{item.title_en}</h3>
-        <p className="arabic-text" lang="ar" dir="rtl">{item.arabic_matn}</p>
-        <p className="source-note">Arabic original shown. An English translation will be added only after editorial review and rights verification.</p>
-        <a href={item.source_url} target="_blank" rel="noreferrer">Original source →</a>
-      </article>)}
-    </div></section>
-    <section className="content-section" id="supplications"><h2>General Supplications</h2><p className="source-note">These are editorially written supplications, not Prophetic hadith.</p><div className="content-list">
-      {library.general_supplications.map((item) => <article className="content-item" key={item.id}><h3>{item.title_en}</h3><p className="arabic-text" lang="ar" dir="rtl">{item.arabic_text}</p><small>Original general supplication — not a Prophetic hadith.</small></article>)}
-    </div></section>
+    <p className="lead">Search and filter the available references and Arabic texts. Quranic verse text is not reproduced until the licensed canonical dataset is imported and verified.</p>
+    <section className="content-section">
+      <h2>Browse the library</h2>
+      <LibrarySearch entries={entries} language="en" />
+      <p className="source-note">Proposed canonical Quran text source: <a href="https://tanzil.net/docs/Text_License" target="_blank" rel="noreferrer">Tanzil Project — Text License</a>.</p>
+    </section>
     <footer className="footer"><a href="/en">Hany Akl</a><a href="/library">العربية</a><span>A Message of Goodness</span></footer>
   </main>;
 }
