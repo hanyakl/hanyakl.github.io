@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "language": ["ar", "en"],
+  "notice": "Editorial starter data. Quran text is intentionally not duplicated here; resolve exact verse text from the licensed Tanzil dataset without modification. Re-verify all records before publication.",
+  "quran_references": [
+    {
+      "id": "QD-001",
+      "type": "quran_reference",
+      "title_ar": "ربنا آتنا في الدنيا حسنة",
+      "title_en": "Good in this world and the Hereafter",
+      "reference": { "surah": 2, "ayah_start": 201, "ayah_end": 201 },
+      "theme_ar": "طلب الخير في الدنيا والآخرة والوقاية من عذاب النار",
+      "source_url": "https://quran.com/ar/al-baqarah/201",
+      "canonical_text_source": "Tanzil Project, Uthmani 1.1",
+      "canonical_text_url": "https://tanzil.net/docs/Text_License",
+      "rights_status": "Use exact licensed Tanzil text unchanged; attribution required"
+    },
+    {
+      "id": "QD-002",
+      "type": "quran_reference",
+      "title_ar": "ربنا لا تزغ قلوبنا",
+      "title_en": "Steadfastness of the heart",
+      "reference": { "surah": 3, "ayah_start": 8, "ayah_end": 8 },
+      "theme_ar": "الثبات على الهداية وطلب الرحمة",
+      "source_url": "https://quran.com/3:8",
+      "canonical_text_source": "Tanzil Project, Uthmani 1.1",
+      "rights_status": "Use exact licensed Tanzil text unchanged; attribution required"
+    },
+    {
+      "id": "QD-003",
+      "type": "quran_reference",
+      "title_ar": "دعاء ذي النون",
+      "title_en": "The supplication of Yunus",
+      "reference": { "surah": 21, "ayah_start": 87, "ayah_end": 87 },
+      "theme_ar": "التوحيد والتسبيح والاعتراف بالتقصير",
+      "source_url": "https://quran.com/al-anbiya/87",
+      "canonical_text_source": "Tanzil Project, Uthmani 1.1",
+      "rights_status": "Use exact licensed Tanzil text unchanged; attribution required"
+    },
+    {
+      "id": "QD-004",
+      "type": "quran_reference",
+      "title_ar": "قرة أعين",
+      "title_en": "Righteous family",
+      "reference": { "surah": 25, "ayah_start": 74, "ayah_end": 74 },
+      "theme_ar": "صلاح الأهل والذرية والقدوة في الخير",
+      "source_url": "https://quran.com/25:74",
+      "canonical_text_source": "Tanzil Project, Uthmani 1.1",
+      "rights_status": "Use exact licensed Tanzil text unchanged; attribution required"
+    },
+    {
+      "id": "QD-005",
+      "type": "quran_reference",
+      "title_ar": "دعاء إبراهيم عليه السلام",
+      "title_en": "Prayer for oneself, parents and believers",
+      "reference": { "surah": 14, "ayah_start": 40, "ayah_end": 41 },
+      "theme_ar": "إقامة الصلاة وطلب المغفرة للوالدين والمؤمنين",
+      "source_url": "https://quran.com/14:40-41",
+      "canonical_text_source": "Tanzil Project, Uthmani 1.1",
+      "rights_status": "Use exact licensed Tanzil text unchanged; attribution required"
+    }
+  ],
+  "prophetic_adhkar": [
+    {
+      "id": "ADH-001",
+      "type": "prophetic_dhikr",
+      "title_ar": "ذكر الصباح والمساء",
+      "title_en": "Morning and evening remembrance",
+      "narrator_ar": "أبو هريرة رضي الله عنه",
+      "collection": "Sunan Abi Dawud",
+      "reference": "5068",
+      "arabic_morning": "اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ",
+      "arabic_evening": "اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ",
+      "grading": "Sahih",
+      "grader": "Al-Albani",
+      "source_url": "https://sunnah.com/abudawud:5068",
+      "repeat_count": null,
+      "rights_status": "Individual hadith selection; link and collection attribution; no bulk collection reproduction"
+    },
+    {
+      "id": "ADH-002",
+      "type": "prophetic_dhikr",
+      "title_ar": "سؤال العفو والعافية",
+      "title_en": "Asking for pardon and well-being",
+      "narrator_ar": "عبد الله بن عمر رضي الله عنهما",
+      "collection": "Sunan Abi Dawud",
+      "reference": "5074",
+      "arabic_text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَتِي، وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي",
+      "variant_note": "Sunan Abi Dawud records a wording variant: عورتي / عوراتي. Preserve the exact selected source wording and retain the variant note.",
+      "grading": "Sahih",
+      "grader": "Al-Albani",
+      "source_url": "https://sunnah.com/abudawud/43/302",
+      "repeat_count": null,
+      "rights_status": "Individual hadith selection; link and collection attribution; no bulk collection reproduction"
+    },
+    {
+      "id": "ADH-003",
+      "type": "prophetic_dhikr",
+      "title_ar": "سيد الاستغفار",
+      "title_en": "The chief supplication for forgiveness",
+      "narrator_ar": "شداد بن أوس رضي الله عنه",
+      "collection": "Sahih al-Bukhari",
+      "reference": "6306",
+      "arabic_text": "اللَّهُمَّ أَنْتَ رَبِّي، لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+      "grading": "Sahih by inclusion in Sahih al-Bukhari",
+      "source_url": "https://sunnah.com/bukhari:6306",
+      "virtue_note": "The narration specifies recitation with firm certainty during day or night and dying before the corresponding evening or morning. Do not shorten or alter this condition.",
+      "repeat_count": null,
+      "rights_status": "Individual hadith selection; link and collection attribution; no bulk collection reproduction"
+    }
+  ],
+  "general_supplications": [
+    {
+      "id": "GEN-001",
+      "type": "original_general_dua",
+      "title_ar": "دعاء العلم النافع",
+      "title_en": "Supplication for beneficial knowledge",
+      "arabic_text": "اللهم ارزقنا علمًا نافعًا، وقلبًا خاشعًا، وعملًا صالحًا، ولسانًا صادقًا، واجعل ما نتعلمه حجةً لنا لا علينا.",
+      "attribution_label_ar": "دعاء عام بصياغة تحريرية — ليس حديثًا نبويًا",
+      "rights_status": "Original editorial text"
+    },
+    {
+      "id": "GEN-002",
+      "type": "original_general_dua",
+      "title_ar": "دعاء للأهل والأحبة",
+      "title_en": "Supplication for family and loved ones",
+      "arabic_text": "اللهم احفظ أهلنا وأحبتنا، وأصلح قلوبنا وبيوتنا، واجمعنا على المودة والرحمة، واهدنا لما تحب وترضى.",
+      "attribution_label_ar": "دعاء عام بصياغة تحريرية — ليس حديثًا نبويًا",
+      "rights_status": "Original editorial text"
+    },
+    {
+      "id": "GEN-003",
+      "type": "original_general_dua",
+      "title_ar": "دعاء التيسير والفرج",
+      "title_en": "Supplication for ease and relief",
+      "arabic_text": "اللهم يسّر لنا الخير حيث كان، واصرف عنا ما يضرنا، وافتح لنا أبواب رحمتك، وارزقنا الرضا وحسن التوكل عليك.",
+      "attribution_label_ar": "دعاء عام بصياغة تحريرية — ليس حديثًا نبويًا",
+      "rights_status": "Original editorial text"
+    }
+  ],
+  "attribution": {
+    "quran": "Quran text: Tanzil Project, Uthmani 1.1 — https://tanzil.net",
+    "hadith": "Hadith references linked individually to Sunnah.com. No complete collection is reproduced.",
+    "license_policy_url": "https://sunnah.com/about",
+    "quran_license_url": "https://tanzil.net/docs/Text_License"
+  }
+}
