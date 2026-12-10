@@ -14,6 +14,7 @@ This checklist is the source of truth for release readiness. An unchecked item i
 - [x] English homepage section list aligned with the Arabic platform structure.
 - [x] Sitemap includes the English privacy and terms routes.
 - [ ] Add linting, unit tests, and end-to-end coverage.
+- [x] Safe Vercel preview deployment runbook documented (`docs/VERCEL-PREVIEW-SETUP.md`).
 - [ ] Owner-authorized preview deployment reviewed on Android and desktop.
 - [ ] Production rollback procedure tested.
 
