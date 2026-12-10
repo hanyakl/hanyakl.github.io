@@ -32,14 +32,14 @@ language sql
 stable
 security definer
 set search_path = ''
-as $
+as $$
   select exists (
     select 1
     from public.user_roles r
     where r.user_id = (select auth.uid())
       and r.role = any(allowed_roles)
   );
-$;
+$$;
 
 create table public.content_entries (
   id uuid primary key default gen_random_uuid(),
