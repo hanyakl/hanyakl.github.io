@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://hanyakl.github.io"),
   title: {
     default: "Hany Akl | هاني عقل — رسالة خير",
     template: "%s | Hany Akl"
