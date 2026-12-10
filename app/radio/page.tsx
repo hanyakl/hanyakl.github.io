@@ -1,4 +1,6 @@
-export const metadata = { title: "إذاعة رسالة خير | القرآن والتفسير" };
+"use client";
+
+import { useMemo, useState } from "react";
 
 const stations = [
   {
@@ -7,7 +9,8 @@ const stations = [
     description: "البث الإذاعي الرسمي من المملكة العربية السعودية.",
     action: "استمع من المصدر الرسمي",
     href: "https://radioplus.sba.sa/live/4",
-    state: "المصدر الرسمي"
+    state: "المصدر الرسمي",
+    category: "إذاعات صوتية"
   },
   {
     number: "02",
@@ -15,7 +18,8 @@ const stations = [
     description: "مشاهدة البث المباشر لقناة القرآن الكريم من المسجد الحرام.",
     action: "شاهد البث المباشر",
     href: "https://www.aloula.sa/live/quranradio",
-    state: "بث مرئي مباشر"
+    state: "بث مرئي مباشر",
+    category: "قنوات مرئية"
   },
   {
     number: "03",
@@ -23,7 +27,8 @@ const stations = [
     description: "مجموعة إذاعات قرآنية متنوعة، مع خيارات للقرّاء والتلاوات.",
     action: "تصفح الإذاعات",
     href: "https://quranradio.cc/ar/",
-    state: "محطات متعددة"
+    state: "محطات متعددة",
+    category: "إذاعات صوتية"
   },
   {
     number: "04",
@@ -31,7 +36,8 @@ const stations = [
     description: "محطات من دول مختلفة وتلاوات لكبار القرّاء.",
     action: "اختر إذاعتك",
     href: "https://quranhayat.com/ar/application-listen-to-the-radio",
-    state: "منصة استماع"
+    state: "منصة استماع",
+    category: "إذاعات صوتية"
   },
   {
     number: "05",
@@ -39,7 +45,8 @@ const stations = [
     description: "إذاعات قرآنية وقنوات من الحرمين الشريفين.",
     action: "افتح الإذاعات",
     href: "https://mihrabmedia.com/ar/radios",
-    state: "محطات قرآنية"
+    state: "محطات قرآنية",
+    category: "إذاعات صوتية"
   },
   {
     number: "06",
@@ -47,7 +54,8 @@ const stations = [
     description: "التلاوات والبرامج التراثية من الإذاعة المصرية العريقة.",
     action: "استمع للبث",
     href: "https://www.holyquranradio.com",
-    state: "إذاعة القاهرة"
+    state: "إذاعة القاهرة",
+    category: "إذاعات صوتية"
   },
   {
     number: "07",
@@ -55,7 +63,8 @@ const stations = [
     description: "البث الرسمي لقناة القرآن الكريم التابعة لهيئة الإذاعة والتلفزيون السعودية.",
     action: "شاهد القناة الرسمية",
     href: "https://www.youtube.com/@QuranTVSA/live",
-    state: "قناة رسمية"
+    state: "قناة رسمية",
+    category: "قنوات مرئية"
   },
   {
     number: "08",
@@ -63,11 +72,21 @@ const stations = [
     description: "خواطر وتفسير الشيخ محمد متولي الشعراوي عبر قناته على يوتيوب.",
     action: "استمع إلى الحلقات",
     href: "https://www.youtube.com/results?search_query=تفسير+الشعراوي",
-    state: "تفسير وخواطر"
+    state: "تفسير وخواطر",
+    category: "تفسير ودروس"
   }
 ];
 
 export default function QuranRadioPage() {
+  const [query, setQuery] = useState("");
+  const [activeCategory, setActiveCategory] = useState("الكل");
+  const categories = ["الكل", "إذاعات صوتية", "قنوات مرئية", "تفسير ودروس"];
+  const filteredStations = useMemo(() => stations.filter((station) => {
+    const matchesCategory = activeCategory === "الكل" || station.category === activeCategory;
+    const text = `${station.title} ${station.description} ${station.state}`;
+    return matchesCategory && text.includes(query.trim());
+  }), [activeCategory, query]);
+
   return (
     <main className="content-shell radio-page">
       <a className="back-link" href="/">← الرئيسية</a>
@@ -94,10 +113,17 @@ export default function QuranRadioPage() {
       <section className="content-section">
         <div className="radio-section-heading">
           <div><span className="eyebrow">YOUR AUDIO SANCTUARY</span><h2>اختر ما تستمع إليه</h2></div>
-          <span className="radio-count">08 مصادر للاستماع</span>
+          <span className="radio-count">{filteredStations.length} من {stations.length} مصادر</span>
+        </div>
+        <div className="library-controls" style={{ marginBottom: 22 }}>
+          <label className="library-search-label" htmlFor="radio-search">ابحث عن إذاعة أو قارئ</label>
+          <input id="radio-search" className="library-search-input" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="مثال: إذاعة القاهرة، الحرم، الشعراوي" />
+          <div className="library-filters" aria-label="تصفية مصادر الاستماع">
+            {categories.map((category) => <button key={category} type="button" className={`library-filter${activeCategory === category ? " active" : ""}`} aria-pressed={activeCategory === category} onClick={() => setActiveCategory(category)}>{category}</button>)}
+          </div>
         </div>
         <div className="section-grid radio-grid">
-          {stations.map((station) => (
+          {filteredStations.map((station) => (
             <article className="section-card radio-card" key={station.number}>
               <span className="card-number">{station.number}</span>
               <h3>{station.title}</h3>
@@ -107,6 +133,7 @@ export default function QuranRadioPage() {
             </article>
           ))}
         </div>
+        {filteredStations.length === 0 && <p className="library-empty">لا توجد نتائج مطابقة. جرّب كلمة أخرى أو اختر «الكل».</p>}
       </section>
 
       <p className="radio-note">تنويه: البث يُقدَّم من مصادره الأصلية. قد يختلف التوفر حسب البلد أو المتصفح، ولا يبدأ أي صوت تلقائيًا.</p>
