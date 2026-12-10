@@ -20,7 +20,7 @@ export default function HomePage() {
           <a href="/library">المكتبة</a>
           <a href="https://www.facebook.com/share/1AE34i5yzC/" target="_blank" rel="noreferrer">تواصل</a>
         </nav>
-        <span className="language">العربية · English لاحقًا</span>
+        <span className="language"><a href="/en">English</a> · العربية</span>
       </header>
       <section className="hero shell">
         <div className="feather" aria-hidden="true">✧</div>
