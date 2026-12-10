@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 const tiles = [
   { id:"quran", title:"القرآن الكريم", en:"THE HOLY QURAN", text:"تلاوة وتدبّر في رحاب القرآن", href:"/library/quran", image:"https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=1000&q=85", kind:"قراءة" },
@@ -12,6 +12,18 @@ const tiles = [
 export default function HomeExperience() {
   const [query,setQuery]=useState("");
   const [count,setCount]=useState(0);
+  const [countLoaded,setCountLoaded]=useState(false);
+  useEffect(()=>{
+    try {
+      const saved=window.localStorage.getItem("resalet-khair-tasbeeh-count");
+      if(saved!==null){const value=Number(saved);if(Number.isSafeInteger(value)&&value>=0)setCount(value);}
+    } catch {}
+    setCountLoaded(true);
+  },[]);
+  useEffect(()=>{
+    if(!countLoaded)return;
+    try { window.localStorage.setItem("resalet-khair-tasbeeh-count",String(count)); } catch {}
+  },[count,countLoaded]);
   const [active,setActive]=useState("الكل");
   const filtered=useMemo(()=>tiles.filter(t=>(active==="الكل"||t.kind===active)&&(!query|| (t.title+" "+t.text).includes(query))),[active,query]);
   return <main className="ha-home" dir="rtl">
@@ -33,7 +45,7 @@ export default function HomeExperience() {
     </section>
     <section className="ha-welcome">
       <div><span className="ha-kicker">YOUR DAILY MOMENT</span><h2>لحظة خير في يومك</h2><p>ابدأ بخطوة صغيرة، واجعل للروح نصيبًا من السكينة.</p></div>
-      <div className="ha-counter"><div><small>ذِكر اليوم</small><strong>سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</strong><span>اضغط للتسبيح</span></div><button onClick={()=>setCount(v=>v+1)} aria-label="زيادة عداد التسبيح">＋</button><b className="ha-count">{count}</b><button className="ha-reset" onClick={()=>setCount(0)}>إعادة</button></div>
+      <div className="ha-counter"><div><small>ذِكر اليوم</small><strong>سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</strong><span>اضغط للتسبيح</span></div><button type="button" onClick={()=>setCount(v=>v+1)} aria-label="زيادة عداد التسبيح">＋</button><b className="ha-count" aria-live="polite" aria-atomic="true">{count}</b><button type="button" className="ha-reset" onClick={()=>setCount(0)}>إعادة</button></div>
     </section>
     <section className="ha-discover">
       <div className="ha-section-title"><div><span className="ha-kicker">EXPLORE · اكتشف</span><h2>أبوابٌ تفتح لك النور</h2></div><a href="/library">كل الأقسام ←</a></div>
