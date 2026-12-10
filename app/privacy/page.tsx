@@ -4,6 +4,7 @@ export default function PrivacyPage() {
   return (
     <main className="content-shell">
       <a className="back-link" href="/">← الرئيسية</a>
+      <span className="language"><a href="/en/privacy">English</a> · العربية</span>
       <p className="eyebrow">PRIVACY & DATA</p>
       <h1>الخصوصية وحماية البيانات</h1>
       <p className="lead">نحترم خصوصيتك، ونعمل على تصميم خدمات تجمع أقل قدر ممكن من البيانات وتحمي ما يلزم منها.</p>
