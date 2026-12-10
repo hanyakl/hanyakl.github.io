@@ -1,0 +1,17 @@
+import type { MetadataRoute } from "next";
+
+const baseUrl = "https://hanyakl.github.io";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const routes = [
+    { path: "", priority: 1, changeFrequency: "weekly" as const },
+    { path: "/about", priority: 0.7, changeFrequency: "monthly" as const },
+    { path: "/library", priority: 0.9, changeFrequency: "weekly" as const }
+  ];
+
+  return routes.map((route) => ({
+    url: `${baseUrl}${route.path}`,
+    changeFrequency: route.changeFrequency,
+    priority: route.priority
+  }));
+}
