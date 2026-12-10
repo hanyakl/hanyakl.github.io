@@ -4,6 +4,7 @@ export default function TermsPage() {
   return (
     <main className="content-shell">
       <a className="back-link" href="/">← الرئيسية</a>
+      <span className="language"><a href="/en/terms">English</a> · العربية</span>
       <p className="eyebrow">TERMS OF USE</p>
       <h1>شروط الاستخدام</h1>
       <p className="lead">استخدامك للصفحات المتاحة يعني احترام الغرض المعرفي والإيماني للمنصة والضوابط التالية.</p>
