@@ -8,7 +8,7 @@ This checklist is the source of truth for release readiness. An unchecked item i
 - [x] Product direction and proposed architecture documented.
 - [x] Next.js application scaffold and CI production build.
 - [x] CI validates editorial content, TypeScript, and production build.
-- [x] Latest recorded development commit `bfc125594511db8ca3c9856b2747c50fd598d0bc` passed GitHub Actions push run #59 and pull-request run #60 (2026-12-10).
+- [x] Development head `b4a99c94e8fbaef26e5b03ce0b0b2d935125b844` passed GitHub Actions push run #93 and pull-request run #94 (2026-12-10); editorial validation, TypeScript, and production build succeeded.
 - [x] Arabic and English public home, about, library, and radio pages.
 - [x] English privacy and terms information pages added as preliminary drafts.
 - [x] Language switching added to the main content pages.
@@ -16,8 +16,8 @@ This checklist is the source of truth for release readiness. An unchecked item i
 - [x] Sitemap includes the English privacy and terms routes.
 - [ ] Add linting, unit tests, and end-to-end coverage.
 - [x] Safe Vercel preview deployment runbook documented (`docs/VERCEL-PREVIEW-SETUP.md`).
-- [ ] Owner-authorized preview deployment reviewed on Android and desktop.
-- [ ] Production rollback procedure tested.
+- [x] Preview deployment built successfully for `platform-foundation`: `dpl_3qwYgZyv2Gnwvj8mkQakp6GCz18w` (2026-12-10).\n- [ ] Owner review of the latest preview on Android and desktop (preview is SSO-protected).
+- [ ] Production rollback procedure tested.\n- [ ] Reconcile the four commits currently on `main` but not in `platform-foundation` before any merge; review their English privacy/terms removals. Development is 98 commits ahead and 4 behind `main`.
 
 ## B. Content and rights
 - [x] Editorial policy and starter content references documented.
