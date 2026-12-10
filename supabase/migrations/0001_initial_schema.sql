@@ -240,10 +240,10 @@ create policy "users manage own favorites" on public.user_favorites for all to a
 create policy "admins manage contact messages" on public.contact_messages for all to authenticated using (
   public.has_role(array['admin'])
 ) with check (
-  exists (select 1 from public.user_roles r where r.user_id = auth.uid() and r.role = 'admin')
+  public.has_role(array['admin'])
 );
 create policy "admins read audit log" on public.admin_audit_log for select to authenticated using (
-  exists (select 1 from public.user_roles r where r.user_id = auth.uid() and r.role = 'admin')
+  public.has_role(array['admin'])
 );
 
 -- Deliberately no client write policy for user_roles or admin_audit_log.
