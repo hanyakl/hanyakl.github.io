@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap');
+
+:root{--bg:#11100e;--panel:#191714;--gold:#c9a45d;--gold-soft:#e2c98f;--cream:#f4efe4;--muted:#aaa397;--line:#393329}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:"Cairo",Tahoma,Arial,sans-serif;line-height:1.85}
+a{color:inherit;text-decoration:none}
+.shell{width:min(1100px,90%);margin-inline:auto}
+.topbar{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:22px;border-bottom:1px solid var(--line)}
+.wordmark{font-family:Arial,sans-serif;font-weight:800;letter-spacing:2px;direction:ltr;color:var(--gold-soft);white-space:nowrap}
+.wordmark span{font-size:12px;margin-left:7px}
+.topbar nav{display:flex;gap:28px;color:#d4cec2;font-size:14px}
+.topbar nav a:hover,.footer-links a:hover{color:var(--gold-soft)}
+.language{font-size:12px;color:var(--muted)}
+.hero{text-align:center;min-height:590px;padding:92px 0 80px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:550px;height:550px;border-radius:50%;background:radial-gradient(circle,rgba(201,164,93,.12),transparent 68%);top:-210px;left:calc(50% - 275px);pointer-events:none}
+.feather{font-size:42px;color:var(--gold);opacity:.8}
+.eyebrow{color:var(--gold);letter-spacing:3px;font:600 11px Arial,sans-serif}
+.hero h1{font:700 clamp(46px,8vw,82px)/1.1 Arial,sans-serif;letter-spacing:3px;margin:18px 0 0;direction:ltr}
+.arabic-name{font-size:clamp(30px,5vw,42px);font-weight:700;color:var(--gold-soft);margin:8px 0}
+.gold-rule{width:62px;height:1px;background:var(--gold);margin:25px auto}
+.hero h2{font-size:clamp(22px,4vw,30px);margin:0 0 10px}
+.hero-copy,.intro>p:last-child,.promise>p:last-child{max-width:650px;margin:0 auto;color:#c1baad}
+.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+.button{border:1px solid var(--gold);border-radius:30px;padding:10px 24px;font-weight:700;font-size:14px;transition:background .2s}
+.button-gold{background:var(--gold);color:#17130b}
+.button-gold:hover{background:var(--gold-soft)}
+.button-outline:hover{background:#252017}
+.english-copy{font:12px Arial,sans-serif;color:var(--muted);letter-spacing:2px;margin-top:34px}
+.intro,.promise{text-align:center;padding:65px 20px;border-top:1px solid var(--line)}
+.intro h2,.promise h2,.section-heading h2{font-size:clamp(24px,4vw,34px);margin:8px 0 14px}
+.sections{padding:70px 0}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:26px}
+.section-heading>p{max-width:350px;color:var(--muted);font-size:14px;margin:0 0 10px}
+.section-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.section-card{background:linear-gradient(145deg,#1d1a15,#171512);border:1px solid var(--line);border-radius:14px;padding:24px;min-height:220px;display:flex;flex-direction:column;align-items:flex-start}
+.card-number{font:12px Arial,sans-serif;letter-spacing:2px;color:var(--gold)}
+.section-card h3{font-size:20px;margin:12px 0 4px;color:var(--gold-soft)}
+.section-card p{font-size:13px;color:#c2bbaf;margin:0 0 18px}
+.status{margin-top:auto;border:1px solid #4b4232;border-radius:20px;padding:3px 10px;font-size:11px;color:var(--muted)}
+.promise{margin-bottom:45px;background:linear-gradient(180deg,rgba(201,164,93,.045),transparent);border-bottom:1px solid var(--line)}
+.footer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:25px 0 35px;color:var(--muted);font-size:12px}
+.footer p{margin:3px 0}
+.footer-links{display:flex;gap:18px}
+.footer small{direction:ltr}
+:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
+@media(max-width:760px){.topbar{flex-wrap:wrap;padding:16px 0}.topbar nav{order:3;width:100%;justify-content:center;gap:22px}.language{font-size:11px}.hero{min-height:0;padding:70px 0 58px}.section-heading{display:block}.section-heading>p{margin-top:8px}.section-grid{grid-template-columns:repeat(2,1fr)}.footer{flex-wrap:wrap}.footer small{width:100%}}
+@media(max-width:480px){.shell{width:88%}.section-grid{grid-template-columns:1fr}.section-card{min-height:190px}.hero-copy{font-size:14px}.topbar nav{font-size:12px}.footer{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
