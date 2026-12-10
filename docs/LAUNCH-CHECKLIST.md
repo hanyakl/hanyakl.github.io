@@ -6,8 +6,8 @@ This checklist is the source of truth for release readiness. An unchecked item i
 - [x] Dedicated development branch exists: `platform-foundation`.
 - [x] Existing production branch is protected by project instruction: do not modify `main` without explicit approval.
 - [x] Product direction and proposed architecture documented.
-- [ ] Next.js application scaffold committed and build verified.
-- [ ] CI checks (typecheck, lint, tests, production build) pass.
+- [x] Next.js application scaffold committed and production build verified by GitHub Actions.
+- [x] CI typecheck, editorial validation, and production build pass.\n- [ ] Add linting, automated tests, and end-to-end coverage.
 - [ ] Preview deployment reviewed on Android and desktop.
 - [ ] Production rollback procedure tested.
 
@@ -43,7 +43,7 @@ This checklist is the source of truth for release readiness. An unchecked item i
 - [ ] Secrets scan, dependency audit, and security review pass.
 - [ ] Accessibility review: keyboard, focus, contrast, labels, RTL, screen readers.
 - [ ] Performance and mobile network tests pass.
-- [ ] SEO metadata, sitemap, robots, and social preview images verified.
+- [ ] SEO metadata, sitemap, robots, and social preview images verified in deployed preview.\n- [x] Initial metadata, sitemap, robots, and web app manifest implemented.
 - [ ] Backups, restore test, monitoring, and incident contact in place.
 - [ ] Final owner acceptance recorded.
 
