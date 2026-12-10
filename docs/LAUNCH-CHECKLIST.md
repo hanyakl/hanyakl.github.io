@@ -8,7 +8,7 @@ This checklist is the source of truth for release readiness. An unchecked item i
 - [x] Product direction and proposed architecture documented.
 - [x] Next.js application scaffold and CI production build.
 - [x] CI validates editorial content, TypeScript, and production build.
-- [x] Development head `b4a99c94e8fbaef26e5b03ce0b0b2d935125b844` passed GitHub Actions push run #93 and pull-request run #94 (2026-12-10); editorial validation, TypeScript, and production build succeeded.
+- [x] Latest development head `0ad00033fcfba5d5928f61269c37a07844a51280` passed GitHub Actions push run #98 (2026-12-10); editorial validation, TypeScript, and production build succeeded. The immediately preceding app commit also passed push run #93 and PR run #94.
 - [x] Arabic and English public home, about, library, and radio pages.
 - [x] English privacy and terms information pages added as preliminary drafts.
 - [x] Language switching added to the main content pages.
@@ -16,7 +16,7 @@ This checklist is the source of truth for release readiness. An unchecked item i
 - [x] Sitemap includes the English privacy and terms routes.
 - [ ] Add linting, unit tests, and end-to-end coverage.
 - [x] Safe Vercel preview deployment runbook documented (`docs/VERCEL-PREVIEW-SETUP.md`).
-- [x] Preview deployment built successfully for `platform-foundation`: `dpl_3qwYgZyv2Gnwvj8mkQakp6GCz18w` (2026-12-10).\n- [ ] Owner review of the latest preview on Android and desktop (preview is SSO-protected).
+- [x] Latest preview deployment built successfully for `platform-foundation`: `dpl_QGJKZEcDRwqWD5Xnwqc9Pt8f1FL4` (2026-12-10), URL `https://hanyakl-preview-exik070bj-hanyakl.vercel.app`.\n- [ ] Owner review of the latest preview on Android and desktop (preview is SSO-protected).
 - [ ] Production rollback procedure tested.\n- [ ] Reconcile the four commits currently on `main` but not in `platform-foundation` before any merge; review their English privacy/terms removals. Development is 98 commits ahead and 4 behind `main`.
 
 ## B. Content and rights
