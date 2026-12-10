@@ -4,24 +4,24 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://hanyakl.github.io"),
   title: {
-    default: "Hany Akl | هاني عقل — رسالة خير",
-    template: "%s | Hany Akl"
+    default: "رسالة خير | نورٌ يُهدى وأثرٌ يبقى",
+    template: "%s | رسالة خير"
   },
   description:
-    "رسالة خير… وأثر يبقى. مساحة إيمانية وإنسانية للكلمة الطيبة والمعرفة النافعة.",
-  applicationName: "Hany Akl",
+    "رسالة خير… وأثر يبقى. منصة إيمانية وإنسانية تجمع القرآن والذكر والمعرفة النافعة والكلمة الطيبة.",
+  applicationName: "رسالة خير",
   category: "education",
   openGraph: {
     type: "website",
     locale: "ar_JO",
-    siteName: "Hany Akl | هاني عقل",
-    title: "Hany Akl | هاني عقل — رسالة خير",
-    description: "رسالة خير… وأثر يبقى | A Message of Goodness"
+    siteName: "رسالة خير",
+    title: "رسالة خير | نورٌ يُهدى وأثرٌ يبقى",
+    description: "منصة إيمانية وإنسانية للكلمة الطيبة والمعرفة النافعة."
   },
   twitter: {
     card: "summary",
-    title: "Hany Akl | هاني عقل — رسالة خير",
-    description: "مساحة إيمانية وإنسانية للكلمة الطيبة والمعرفة النافعة."
+    title: "رسالة خير | نورٌ يُهدى وأثرٌ يبقى",
+    description: "منصة إيمانية وإنسانية للكلمة الطيبة والمعرفة النافعة."
   },
   robots: {
     index: true,
