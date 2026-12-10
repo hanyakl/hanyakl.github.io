@@ -47,3 +47,22 @@ a{color:inherit;text-decoration:none}
 @media(max-width:760px){.topbar{flex-wrap:wrap;padding:16px 0}.topbar nav{order:3;width:100%;justify-content:center;gap:22px}.language{font-size:11px}.hero{min-height:0;padding:70px 0 58px}.section-heading{display:block}.section-heading>p{margin-top:8px}.section-grid{grid-template-columns:repeat(2,1fr)}.footer{flex-wrap:wrap}.footer small{width:100%}}
 @media(max-width:480px){.shell{width:88%}.section-grid{grid-template-columns:1fr}.section-card{min-height:190px}.hero-copy{font-size:14px}.topbar nav{font-size:12px}.footer{align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+.card-link{display:inline-block;margin-top:12px;color:var(--gold-soft);font-size:13px;border-bottom:1px solid var(--gold);padding-bottom:2px}
+.content-shell{width:min(900px,90%);margin:0 auto;padding:35px 0 60px;min-height:80vh}
+.back-link{display:inline-block;color:var(--gold-soft);margin-bottom:38px;font-size:13px}
+.content-shell h1{font-size:clamp(32px,6vw,52px);margin:8px 0 10px}
+.lead{max-width:720px;color:#c1baad;font-size:16px}
+.content-section{padding:35px 0;border-top:1px solid var(--line);margin-top:28px}
+.content-section h2{color:var(--gold-soft);font-size:25px;margin:0 0 20px}
+.content-list{display:grid;gap:14px}
+.content-item{border:1px solid var(--line);background:var(--panel);border-radius:13px;padding:22px}
+.content-item h3{color:var(--cream);font-size:19px;margin:8px 0}
+.content-item p{color:#c1baad;margin:8px 0}
+.content-item a,.source-note a{color:var(--gold-soft);font-size:13px;border-bottom:1px solid var(--gold)}
+.content-item small,.source-note{color:var(--muted)}
+.arabic-text{font-family:"Amiri","Cairo",serif;font-size:22px;line-height:2.1;color:var(--gold-soft)!important}
+.promise-list{padding-inline-start:22px;color:#d1cabe}
+.promise-list li{margin:10px 0}
+.not-found{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+@media(max-width:600px){.content-shell{width:88%;padding-top:24px}.content-item{padding:17px}.arabic-text{font-size:20px}}
