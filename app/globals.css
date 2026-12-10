@@ -244,3 +244,35 @@ a{color:inherit;text-decoration:none}
 .library-reading-card p{font-size:13px;line-height:2;color:#c5bcad;margin:0 0 18px}
 .library-reading-card small{font-size:11px;line-height:1.8;color:#928879;margin-top:auto;padding-top:12px;border-top:1px solid rgba(205,169,100,.16);width:100%}
 @media(max-width:760px){.library-reading-grid{grid-template-columns:1fr}.library-reading-card{min-height:0}.library-reading .library-section-head{padding-top:26px}}
+
+/* Quran reader */
+.quran-reader-page{min-height:100vh;background:radial-gradient(ellipse at 50% 0%,rgba(201,164,93,.1),transparent 42%),#11100e;color:#f4efe4;padding:0 0 60px}
+.quran-reader-wrap{width:min(1000px,92%);margin:auto}
+.quran-reader-top{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(205,169,100,.2);font-size:13px;color:#c9a45d}
+.quran-reader-top a{color:#d8c18d}
+.quran-reader-intro{text-align:center;padding:58px 12px 35px}
+.quran-reader-intro h1{font-size:clamp(32px,6vw,52px);color:#e4c783;margin:10px 0}
+.quran-reader-intro>p:last-child{font-size:13px;color:#aaa293;max-width:600px;margin:0 auto;line-height:2}
+.quran-reader-tools{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:20px;background:#191714;border:1px solid rgba(205,169,100,.22);margin-bottom:24px}
+.quran-reader-tools label{display:block;color:#c9a45d;font-size:12px;margin-bottom:7px}
+.quran-reader-tools input,.quran-reader-tools select{width:100%;background:#100f0d;color:#f4efe4;border:1px solid #51452f;border-radius:5px;padding:12px;font:inherit;font-size:14px;outline:none}
+.quran-reader-tools input:focus,.quran-reader-tools select:focus{border-color:#d8b66e}
+.quran-error,.quran-loading{padding:15px;text-align:center;color:#d9c18c;background:#1a1711;border:1px solid rgba(205,169,100,.2);margin:18px 0}
+.quran-surah-heading{text-align:center;padding:30px 12px;margin:22px 0;background:linear-gradient(135deg,#211c13,#14120f);border:1px solid rgba(205,169,100,.3)}
+.quran-surah-heading span{font-size:12px;color:#b7a98d}
+.quran-surah-heading h2{font-family:"Amiri",serif;font-size:38px;color:#e4c783;margin:6px 0}
+.quran-surah-heading p{font-size:12px;color:#aaa293;margin:0}
+.quran-verses{border:1px solid rgba(205,169,100,.18);background:#15130f}
+.quran-verse{padding:23px 25px;border-bottom:1px solid rgba(205,169,100,.15)}
+.quran-verse:last-child{border-bottom:0}
+.quran-verse>p{font-family:"Amiri",serif;font-size:clamp(23px,3.2vw,31px);line-height:2.15;text-align:justify;color:#f1e8d6;margin:0 0 15px}
+.quran-verse-number{display:inline-flex;align-items:center;justify-content:center;width:29px;height:29px;border:1px solid #a9874b;border-radius:50%;color:#d9b96f;font-size:12px;margin-bottom:12px}
+.quran-verse-meta{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.quran-verse-meta small{font-size:11px;color:#938a7a}
+.quran-verse-meta button,.quran-surah-nav button{border:1px solid rgba(205,169,100,.55);background:#201b12;color:#e5cb91;border-radius:4px;padding:7px 13px;font:inherit;font-size:12px;cursor:pointer}
+.quran-verse-meta button:disabled,.quran-surah-nav button:disabled{opacity:.4;cursor:not-allowed}
+.quran-audio{display:block;width:100%;height:42px;margin-top:14px;filter:sepia(.2)}
+.quran-surah-nav{display:flex;justify-content:space-between;gap:12px;margin:22px 0}
+.quran-reader-source{border-top:1px solid rgba(205,169,100,.2);margin-top:42px;padding-top:18px;color:#8e8576;font-size:11px;line-height:2}
+.quran-reader-source a{color:#d5b66f;text-decoration:underline;margin-inline-start:5px}
+@media(max-width:600px){.quran-reader-tools{grid-template-columns:1fr;padding:14px}.quran-reader-intro{padding-top:40px}.quran-verse{padding:19px 15px}.quran-reader-top{height:64px;font-size:11px}}
