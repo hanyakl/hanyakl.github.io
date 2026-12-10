@@ -67,6 +67,8 @@ export default function HomePage() {
         <div className="footer-links">
           <a href="https://www.facebook.com/share/1AE34i5yzC/" target="_blank" rel="noreferrer">Facebook</a>
           <a href="https://www.instagram.com/hani_aqel/" target="_blank" rel="noreferrer">Instagram</a>
+          <a href="/privacy">الخصوصية</a>
+          <a href="/terms">الشروط</a>
         </div>
         <small>© {new Date().getFullYear()} Hany Akl</small>
       </footer>
