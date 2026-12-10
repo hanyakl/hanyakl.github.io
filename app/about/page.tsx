@@ -4,6 +4,7 @@ export default function AboutPage() {
   return (
     <main className="content-shell">
       <a className="back-link" href="/">← الرئيسية</a>
+      <span className="language"><a href="/en/about">English</a> · العربية</span>
       <p className="eyebrow">ABOUT HANY AKL</p>
       <h1>عن هاني عقل</h1>
       <p className="lead">رسالة خير… وأثر يبقى</p>
