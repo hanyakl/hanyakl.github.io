@@ -3,6 +3,7 @@ name: Platform CI
 on:
   push:
     branches: ["platform-foundation"]
+  workflow_dispatch:
   pull_request:
     branches: ["main", "platform-foundation"]
 
@@ -21,6 +22,8 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Validate editorial content
+        run: npm run validate
       - name: Type check
         run: npm run typecheck
       - name: Production build
