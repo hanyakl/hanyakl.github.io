@@ -18,7 +18,9 @@ export default function QuranReader(){
  const [query,setQuery]=useState("");
  const [audioUrl,setAudioUrl]=useState("");
  const [audioVerse,setAudioVerse]=useState<number|null>(null);
- const [audioLoading,setAudioLoading]=useState<number|null>(null);\n const [savedPosition,setSavedPosition]=useState<{surah:number;ayah:number}|null>(null);\n const [notice,setNotice]=useState("");
+ const [audioLoading,setAudioLoading]=useState<number|null>(null);
+ const [savedPosition,setSavedPosition]=useState<{surah:number;ayah:number}|null>(null);
+ const [notice,setNotice]=useState("");
 
  useEffect(()=>{
   let active=true;
@@ -39,7 +41,11 @@ export default function QuranReader(){
   return ()=>{active=false};
  },[surahNumber]);
 
- const visibleSurahs=useMemo(()=>surahs.filter(s=>s.name.includes(query)||s.englishName.toLowerCase().includes(query.toLowerCase())||String(s.number)===query.trim()),[surahs,query]);\n\n function savePosition(ayah:number){const position={surah:surahNumber,ayah};setSavedPosition(position);try{localStorage.setItem("resalet-khair-quran-position",JSON.stringify(position));setNotice("تم حفظ موضع القراءة على هذا الجهاز.")}catch{setNotice("تعذر حفظ الموضع في هذا المتصفح.")}}\n function continueReading(){if(!savedPosition)return;setQuery("");setSurahNumber(savedPosition.surah);window.setTimeout(()=>document.getElementById("ayah-"+savedPosition.ayah)?.scrollIntoView({behavior:"smooth",block:"center"}),250)}\n async function copyAyah(text:string){try{await navigator.clipboard.writeText(text);setNotice("تم نسخ الآية.")}catch{setNotice("تعذر النسخ؛ يمكنك تحديد نص الآية ونسخه يدويًا.")}}
+ const visibleSurahs=useMemo(()=>surahs.filter(s=>s.name.includes(query)||s.englishName.toLowerCase().includes(query.toLowerCase())||String(s.number)===query.trim()),[surahs,query]);
+
+ function savePosition(ayah:number){const position={surah:surahNumber,ayah};setSavedPosition(position);try{localStorage.setItem("resalet-khair-quran-position",JSON.stringify(position));setNotice("تم حفظ موضع القراءة على هذا الجهاز.")}catch{setNotice("تعذر حفظ الموضع في هذا المتصفح.")}}
+ function continueReading(){if(!savedPosition)return;setQuery("");setSurahNumber(savedPosition.surah);window.setTimeout(()=>document.getElementById("ayah-"+savedPosition.ayah)?.scrollIntoView({behavior:"smooth",block:"center"}),250)}
+ async function copyAyah(text:string){try{await navigator.clipboard.writeText(text);setNotice("تم نسخ الآية.")}catch{setNotice("تعذر النسخ؛ يمكنك تحديد نص الآية ونسخه يدويًا.")}}
 
  async function playAyah(ayahNumber:number){
   setAudioLoading(ayahNumber);setAudioUrl("");setAudioVerse(null);
@@ -59,9 +65,12 @@ export default function QuranReader(){
    <section className="quran-reader-intro"><p className="library-kicker">THE HOLY QURAN</p><h1>اقرأ كتاب الله</h1><p>نص المصحف بالرسم العثماني من خدمة القرآن الكريم السحابية، مع فهرس السور والاستماع للآيات.</p></section>
    <section className="quran-reader-tools" aria-label="أدوات المصحف">
     <div className="quran-surah-search"><label htmlFor="quran-surah-search">ابحث عن سورة</label><input id="quran-surah-search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="اسم السورة أو رقمها"/></div>
-    <div className="quran-surah-select"><label htmlFor="quran-surah-select">اختر السورة</label><select id="quran-surah-select" value={surahNumber} onChange={e=>setSurahNumber(Number(e.target.value))}>{(query?visibleSurahs:surahs).map(s=><option key={s.number} value={s.number}>{s.number}. {s.name}</option>)}</select></div>\n    {savedPosition&&<button type="button" className="quran-continue-button" onClick={continueReading}>تابع من حيث توقفت · سورة {savedPosition.surah}، آية {savedPosition.ayah}</button>}
+    <div className="quran-surah-select"><label htmlFor="quran-surah-select">اختر السورة</label><select id="quran-surah-select" value={surahNumber} onChange={e=>setSurahNumber(Number(e.target.value))}>{(query?visibleSurahs:surahs).map(s=><option key={s.number} value={s.number}>{s.number}. {s.name}</option>)}</select></div>
+    {savedPosition&&<button type="button" className="quran-continue-button" onClick={continueReading}>تابع من حيث توقفت · سورة {savedPosition.surah}، آية {savedPosition.ayah}</button>}
    </section>
-   {query&&visibleSurahs.length===0&&<p className="quran-error" role="status">لا توجد سورة مطابقة لبحثك.</p>}\n   {notice&&<p className="quran-notice" role="status">{notice}</p>}\n   {error&&<p className="quran-error" role="alert">{error}</p>}
+   {query&&visibleSurahs.length===0&&<p className="quran-error" role="status">لا توجد سورة مطابقة لبحثك.</p>}
+   {notice&&<p className="quran-notice" role="status">{notice}</p>}
+   {error&&<p className="quran-error" role="alert">{error}</p>}
    {loading?<div className="quran-loading">جارٍ تحميل آيات السورة…</div>:surah&&<><section className="quran-surah-heading"><span>سورة {surah.name}</span><h2>{surah.name}</h2><p>{surah.revelationType==="Meccan"?"مكية":"مدنية"} · {surah.numberOfAyahs} آية</p></section>
     <section className="quran-verses" aria-label={"آيات سورة "+surah.name}>{surah.ayahs.map(ayah=><article className="quran-verse" id={"ayah-"+ayah.numberInSurah} key={ayah.number}><span className="quran-verse-number">{ayah.numberInSurah}</span><p>{ayah.text}</p><div className="quran-verse-meta"><small>الجزء {ayah.juz} · الصفحة {ayah.page}</small><div className="quran-verse-actions"><button type="button" onClick={()=>savePosition(ayah.numberInSurah)}>احفظ موضعك</button><button type="button" onClick={()=>copyAyah(ayah.text)}>انسخ الآية</button><button type="button" onClick={()=>playAyah(ayah.number)} disabled={audioLoading===ayah.number}>{audioLoading===ayah.number?"جارٍ التحميل…":"استمع"}</button></div></div>{audioVerse===ayah.number&&audioUrl&&<audio className="quran-audio" controls autoPlay src={audioUrl}>المتصفح لا يدعم تشغيل الصوت.</audio>}</article>)}</section>
     <div className="quran-surah-nav"><button type="button" disabled={surahNumber===1} onClick={()=>setSurahNumber(n=>Math.max(1,n-1))}>السورة السابقة</button><button type="button" disabled={surahNumber===114} onClick={()=>setSurahNumber(n=>Math.min(114,n+1))}>السورة التالية</button></div>
