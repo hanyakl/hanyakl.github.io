@@ -8,6 +8,7 @@ type Ayah={number:number;numberInSurah:number;text:string;juz:number;page:number
 type SurahData={number:number;name:string;englishName:string;numberOfAyahs:number;revelationType:string;ayahs:Ayah[]};
 
 const API="https://api.alquran.cloud/v1";
+const POSITION_KEY="resalet-khair-quran-position";
 
 export default function QuranReader(){
  const [surahs,setSurahs]=useState<Surah[]>([]);
@@ -21,6 +22,18 @@ export default function QuranReader(){
  const [audioLoading,setAudioLoading]=useState<number|null>(null);
  const [savedPosition,setSavedPosition]=useState<{surah:number;ayah:number}|null>(null);
  const [notice,setNotice]=useState("");
+
+ useEffect(()=>{
+  try{
+   const raw=localStorage.getItem(POSITION_KEY);
+   if(raw){
+    const parsed=JSON.parse(raw);
+    if(Number.isInteger(parsed?.surah)&&parsed.surah>=1&&parsed.surah<=114&&Number.isInteger(parsed?.ayah)&&parsed.ayah>=1){
+     setSavedPosition({surah:parsed.surah,ayah:parsed.ayah});
+    }
+   }
+  }catch{ /* Ignore invalid or unavailable local storage. */ }
+ },[]);
 
  useEffect(()=>{
   let active=true;
@@ -41,22 +54,45 @@ export default function QuranReader(){
   return ()=>{active=false};
  },[surahNumber]);
 
- const visibleSurahs=useMemo(()=>surahs.filter(s=>s.name.includes(query)||s.englishName.toLowerCase().includes(query.toLowerCase())||String(s.number)===query.trim()),[surahs,query]);
+ const visibleSurahs=useMemo(()=>surahs.filter(s=>s.name.includes(query.trim())||s.englishName.toLowerCase().includes(query.trim().toLowerCase())||String(s.number)===query.trim()),[surahs,query]);
 
- function savePosition(ayah:number){const position={surah:surahNumber,ayah};setSavedPosition(position);try{localStorage.setItem("resalet-khair-quran-position",JSON.stringify(position));setNotice("تم حفظ موضع القراءة على هذا الجهاز.")}catch{setNotice("تعذر حفظ الموضع في هذا المتصفح.")}}
- function continueReading(){if(!savedPosition)return;setQuery("");setSurahNumber(savedPosition.surah);window.setTimeout(()=>document.getElementById("ayah-"+savedPosition.ayah)?.scrollIntoView({behavior:"smooth",block:"center"}),250)}
- async function copyAyah(text:string){try{await navigator.clipboard.writeText(text);setNotice("تم نسخ الآية.")}catch{setNotice("تعذر النسخ؛ يمكنك تحديد نص الآية ونسخه يدويًا.")}}
-
+ function savePosition(ayah:number){
+  const position={surah:surahNumber,ayah};
+  setSavedPosition(position);
+  try{localStorage.setItem(POSITION_KEY,JSON.stringify(position));setNotice("تم حفظ موضع القراءة على هذا الجهاز.");}
+  catch{setNotice("تعذر حفظ الموضع في هذا المتصفح.");}
+ }
+ function continueReading(){
+  if(!savedPosition)return;
+  setQuery("");
+  if(savedPosition.surah!==surahNumber)setSurahNumber(savedPosition.surah);
+  window.setTimeout(()=>document.getElementById("ayah-"+savedPosition.ayah)?.scrollIntoView({behavior:"smooth",block:"center"}),savedPosition.surah===surahNumber?50:450);
+ }
+ async function copyAyah(text:string){
+  try{await navigator.clipboard.writeText(text);setNotice("تم نسخ الآية.");}
+  catch{setNotice("تعذر النسخ التلقائي؛ يمكنك تحديد نص الآية ونسخه يدويًا.");}
+ }
+ async function shareAyah(ayah:number){
+  const url=window.location.origin+"/library/quran#ayah-"+ayah;
+  try{
+   if(navigator.share){await navigator.share({title:"رسالة خير – القرآن الكريم",text:"آية من سورة "+(surah?.name||""),url});setNotice("تم فتح خيارات المشاركة.");}
+   else{await navigator.clipboard.writeText(url);setNotice("تم نسخ رابط الآية للمشاركة.");}
+  }catch(error){
+   if(error instanceof Error&&error.name==="AbortError")return;
+   setNotice("تعذرت المشاركة من هذا المتصفح.");
+  }
+ }
  async function playAyah(ayahNumber:number){
-  setAudioLoading(ayahNumber);setAudioUrl("");setAudioVerse(null);
+  savePosition(ayahNumber);
+  setAudioLoading(ayahNumber);setAudioUrl("");setAudioVerse(null);setError("");
   try{
    const response=await fetch(API+"/ayah/"+ayahNumber+"/ar.alafasy");
    if(!response.ok)throw new Error("audio");
    const json=await response.json();
-   if(json.code===200&&json.data?.audio){setAudioUrl(json.data.audio);setAudioVerse(ayahNumber)}
+   if(json.code===200&&json.data?.audio){setAudioUrl(json.data.audio);setAudioVerse(ayahNumber);}
    else throw new Error("audio");
-  }catch{setError("تعذر جلب التلاوة الصوتية لهذه الآية الآن.")}
-  finally{setAudioLoading(null)}
+  }catch{setError("تعذر جلب التلاوة الصوتية لهذه الآية الآن.");}
+  finally{setAudioLoading(null);}
  }
 
  return <main className="quran-reader-page" dir="rtl">
@@ -72,7 +108,7 @@ export default function QuranReader(){
    {notice&&<p className="quran-notice" role="status">{notice}</p>}
    {error&&<p className="quran-error" role="alert">{error}</p>}
    {loading?<div className="quran-loading">جارٍ تحميل آيات السورة…</div>:surah&&<><section className="quran-surah-heading"><span>سورة {surah.name}</span><h2>{surah.name}</h2><p>{surah.revelationType==="Meccan"?"مكية":"مدنية"} · {surah.numberOfAyahs} آية</p></section>
-    <section className="quran-verses" aria-label={"آيات سورة "+surah.name}>{surah.ayahs.map(ayah=><article className="quran-verse" id={"ayah-"+ayah.numberInSurah} key={ayah.number}><span className="quran-verse-number">{ayah.numberInSurah}</span><p>{ayah.text}</p><div className="quran-verse-meta"><small>الجزء {ayah.juz} · الصفحة {ayah.page}</small><div className="quran-verse-actions"><button type="button" onClick={()=>savePosition(ayah.numberInSurah)}>احفظ موضعك</button><button type="button" onClick={()=>copyAyah(ayah.text)}>انسخ الآية</button><button type="button" onClick={()=>playAyah(ayah.number)} disabled={audioLoading===ayah.number}>{audioLoading===ayah.number?"جارٍ التحميل…":"استمع"}</button></div></div>{audioVerse===ayah.number&&audioUrl&&<audio className="quran-audio" controls autoPlay src={audioUrl}>المتصفح لا يدعم تشغيل الصوت.</audio>}</article>)}</section>
+    <section className="quran-verses" aria-label={"آيات سورة "+surah.name}>{surah.ayahs.map(ayah=><article className="quran-verse" id={"ayah-"+ayah.numberInSurah} key={ayah.number}><span className="quran-verse-number">{ayah.numberInSurah}</span><p>{ayah.text}</p><div className="quran-verse-meta"><small>الجزء {ayah.juz} · الصفحة {ayah.page}</small><div className="quran-verse-actions"><button type="button" onClick={()=>savePosition(ayah.numberInSurah)}>احفظ موضعك</button><button type="button" onClick={()=>copyAyah(ayah.text)}>انسخ الآية</button><button type="button" onClick={()=>shareAyah(ayah.numberInSurah)}>شارك</button><button type="button" onClick={()=>playAyah(ayah.number)} disabled={audioLoading===ayah.number}>{audioLoading===ayah.number?"جارٍ التحميل…":"استمع"}</button></div></div>{audioVerse===ayah.number&&audioUrl&&<audio className="quran-audio" controls autoPlay src={audioUrl}>المتصفح لا يدعم تشغيل الصوت.</audio>}</article>)}</section>
     <div className="quran-surah-nav"><button type="button" disabled={surahNumber===1} onClick={()=>setSurahNumber(n=>Math.max(1,n-1))}>السورة السابقة</button><button type="button" disabled={surahNumber===114} onClick={()=>setSurahNumber(n=>Math.min(114,n+1))}>السورة التالية</button></div>
    </>}
    <footer className="quran-reader-source">مصدر النص والتلاوة: AlQuran Cloud API · النص العربي: quran-uthmani · التلاوة: مشاري العفاسي (ar.alafasy). <a href="https://alquran.cloud/api" target="_blank" rel="noreferrer">توثيق المصدر</a></footer>
