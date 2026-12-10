@@ -27,6 +27,7 @@ export default function AdminDashboard() {
   const supabase = getSupabaseBrowserClient();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [recoveryBusy, setRecoveryBusy] = useState(false);
   const [userId, setUserId] = useState<string | null>(null);
   const [role, setRole] = useState<string | null>(null);
   const [entries, setEntries] = useState<Entry[]>([]);
@@ -92,6 +93,19 @@ export default function AdminDashboard() {
     setBusy(false);
   }
 
+  async function sendPasswordReset() {
+    if (!supabase) { setMessage("إعدادات قاعدة البيانات غير موجودة."); return; }
+    if (!email.trim()) { setMessage("اكتب بريد الحساب أولًا ثم اضغط نسيت كلمة المرور."); return; }
+    setRecoveryBusy(true); setMessage("");
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+      redirectTo: `${window.location.origin}/admin/update-password`
+    });
+    setMessage(error
+      ? "تعذر إرسال رابط الاستعادة: " + error.message
+      : "إذا كان البريد مسجلًا، فسيصلك رابط استعادة كلمة المرور. افحص الوارد والرسائل غير المرغوب فيها.");
+    setRecoveryBusy(false);
+  }
+
   function startNew() {
     setEditingId(null); setTitle(""); setSlug(""); setSummary(""); setBody(""); setStatus("draft");
     setMessage("");
@@ -147,6 +161,7 @@ export default function AdminDashboard() {
           <label>البريد الإلكتروني<input type="email" autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} required /></label>
           <label>كلمة المرور<input type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} required /></label>
           <button disabled={busy}>{busy ? "جارٍ التحقق…" : "تسجيل الدخول"}</button>
+          <button type="button" className="ha-admin-ghost" onClick={sendPasswordReset} disabled={recoveryBusy}>{recoveryBusy ? "جارٍ إرسال الرابط…" : "نسيت كلمة المرور؟ أرسل رابط استعادة"}</button>
         </form>
       ) : (
         <section className="ha-admin-workspace">
