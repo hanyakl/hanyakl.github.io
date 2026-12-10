@@ -17,7 +17,7 @@ This checklist is the source of truth for release readiness. An unchecked item i
 - [ ] Add linting, unit tests, and end-to-end coverage.
 - [x] Safe Vercel preview deployment runbook documented (`docs/VERCEL-PREVIEW-SETUP.md`).
 - [x] Latest preview deployment built successfully for `platform-foundation`: `dpl_QGJKZEcDRwqWD5Xnwqc9Pt8f1FL4` (2026-12-10), URL `https://hanyakl-preview-exik070bj-hanyakl.vercel.app`.\n- [ ] Owner review of the latest preview on Android and desktop (preview is SSO-protected).
-- [ ] Production rollback procedure tested.\n- [ ] Reconcile the four commits currently on `main` but not in `platform-foundation` before any merge; review their English privacy/terms removals. Development is 98 commits ahead and 4 behind `main`.
+- [ ] Production rollback procedure tested.\n- [ ] Reconcile the four commits currently on `main` but not in `platform-foundation` before any merge; review their English privacy/terms removals. Development is substantially ahead of `main` and 4 commits behind; refresh the comparison immediately before any merge.
 
 ## B. Content and rights
 - [x] Editorial policy and starter content references documented.
