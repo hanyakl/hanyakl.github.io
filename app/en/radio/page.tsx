@@ -3,30 +3,46 @@ export const metadata = { title: "Quran & Tafsir Radio | Hany Akl" };
 const stations = [
   {
     number: "01",
-    title: "Saudi Quran Radio",
-    description: "The Saudi Quran Radio broadcast through its verified YouTube channel.",
-    action: "Listen to the broadcast",
-    href: "https://www.youtube.com/watch?v=L5zjr8cY7us",
-    state: "Verified channel"
+    title: "Saudi Quran Radio – Official Live Stream",
+    description: "Audio and video broadcast through the Saudi Radio platform, operated by the Saudi Broadcasting Authority.",
+    action: "Listen to the official stream",
+    href: "https://radioplus.sba.sa/live/4",
+    state: "Official source"
   },
   {
     number: "02",
-    title: "Quran Radio Stations Worldwide",
-    description: "A directory featuring Quran radio stations from Egypt, Saudi Arabia, Sharjah, Kuwait, and other countries, plus reciter channels.",
-    action: "Choose a station",
-    href: "https://quranhayat.com/ar/application-listen-to-the-radio",
-    state: "Radio directory"
+    title: "Holy Quran Channel from Makkah",
+    description: "Live coverage from the Grand Mosque, alongside the Sunnah Channel from the Prophet's Mosque.",
+    action: "Watch the live broadcast",
+    href: "https://quran.tv/radio/",
+    state: "Live broadcast"
   },
   {
     number: "03",
-    title: "Makkah Quran Channel & Reciter Radios",
-    description: "Live Quran channel coverage and a large collection of continuous recitations by renowned reciters.",
-    action: "Open live stations",
+    title: "Quran Radio Stations & Reciters",
+    description: "Multiple Quran radio streams with options to search for and select a reciter.",
+    action: "Browse radio stations",
     href: "https://quranradio.cc/ar/",
-    state: "Independent platform"
+    state: "Multiple stations"
   },
   {
     number: "04",
+    title: "Cairo and Makkah Quran Radios",
+    description: "A listening platform featuring Quran radio stations, live coverage of the Two Holy Mosques, and more.",
+    action: "Choose a station",
+    href: "https://quranhayat.com/ar/mobile-main",
+    state: "Listening platform"
+  },
+  {
+    number: "05",
+    title: "Mihrab Quran Radios",
+    description: "Continuous Quran radio streams and Quran and Sunnah channels from the Two Holy Mosques.",
+    action: "Open radio stations",
+    href: "https://mihrabmedia.com/ar/radios",
+    state: "Quran stations"
+  },
+  {
+    number: "06",
     title: "Sheikh Al-Shaarawi's Tafsir",
     description: "Selected reflections and lessons by Sheikh Muhammad Metwally Al-Shaarawi from his verified YouTube channel.",
     action: "Listen to a lesson",
@@ -34,9 +50,9 @@ const stations = [
     state: "Verified channel"
   },
   {
-    number: "05",
+    number: "07",
     title: "Al-Shaarawi Archive",
-    description: "An index of audio, video, and reading materials. Reuse rights must be reviewed before embedding or republishing.",
+    description: "An index of audio, video, and reading materials. Reuse rights must be reviewed before embedding.",
     action: "Browse the archive",
     href: "https://elsharawy.com/",
     state: "Reference for review"
@@ -50,9 +66,9 @@ export default function EnglishQuranRadioPage() {
       <span className="language"><a href="/radio">العربية</a> · English</span>
       <p className="eyebrow">QURAN & TAFSIR RADIO</p>
       <h1>Quran & Tafsir Radio</h1>
-      <p className="lead">Choose a station for Quran recitation, tafsir, and alternative listening links.</p>
+      <p className="lead">Choose from multiple Quran listening sources, live broadcasts from the Two Holy Mosques, and Sheikh Al-Shaarawi's tafsir.</p>
       <section className="content-section">
-        <h2>Stations & alternative links</h2>
+        <h2>Stations & listening links</h2>
         <div className="section-grid">
           {stations.map((station) => (
             <article className="section-card" key={station.number}>
