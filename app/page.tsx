@@ -1,78 +1,62 @@
 const sections = [
-  { number: "01", title: "رسالة خير", description: "الكلمة الطيبة والمعاني الإيمانية والمبادرات الإنسانية.", state: "تعرف علينا", href: "/about" },
-  { number: "02", title: "القرآن والأذكار", description: "مراجع قرآنية وأذكار وأحاديث مختارة مع مصادرها.", state: "افتح المكتبة", href: "/library" },
-  { number: "03", title: "الأدعية", description: "أدعية قرآنية ونبوية وأدعية عامة مع تمييز واضح.", state: "افتح المكتبة", href: "/library#adhkar" },
-  { number: "04", title: "إذاعة القرآن", description: "انتقل إلى البث الرسمي، ومشغّل المنصة قيد الاعتماد.", state: "افتح صفحة الإذاعة", href: "/radio" },
-  { number: "05", title: "مكتبة الفيديو", description: "مواد مرئية منتقاة مع حفظ حقوق أصحابها.", state: "قيد التجهيز" },
-  { number: "06", title: "المقالات والخواطر", description: "مساحة للمعرفة والتأمل والكلمة النافعة.", state: "قيد التجهيز" },
-  { number: "07", title: "باب الخير", description: "مبادرات موثقة بعد التحقق من الجهات والإجراءات.", state: "بانتظار التحقق" },
-  { number: "08", title: "Hany AI", description: "مساعد رقمي عربي مع حماية المفاتيح ومراجعة المحتوى.", state: "مرحلة لاحقة" },
-  { number: "09", title: "مكتبتي", description: "المفضلة والعناصر المحفوظة بعد تفعيل الحسابات.", state: "تتطلب حسابات" }
+  { number: "01", title: "القرآن الكريم", description: "مراجع قرآنية موثقة، مع الالتزام بالنص والرواية والمصدر.", state: "استكشف المكتبة", href: "/library" },
+  { number: "02", title: "الأذكار والأدعية", description: "مختارات نافعة، مع تمييز النصوص المأثورة عن الأدعية العامة.", state: "اقرأ واذكر", href: "/library#adhkar" },
+  { number: "03", title: "الحديث الشريف", description: "أحاديث مختارة لا تُنشر إلا مع بيانات المصدر والتخريج.", state: "تصفّح المكتبة", href: "/library#hadith" },
+  { number: "04", title: "إذاعة القرآن", description: "مساحة للاستماع إلى التلاوات عبر مصادر يجري التحقق منها.", state: "افتح الإذاعة", href: "/radio" },
+  { number: "05", title: "المعرفة والخواطر", description: "مقالات وتأملات تثري الفكر وتقرّب المعنى إلى الحياة.", state: "قريبًا" },
+  { number: "06", title: "مكتبة مرئية", description: "محتوى مرئي هادف مع احترام حقوق النشر وأصحاب الأعمال.", state: "قريبًا" },
+  { number: "07", title: "رسالة خير", description: "مبادرات إنسانية تُعرض بعد التحقق من الجهات وآليات المساعدة.", state: "قيد التحقق" },
+  { number: "08", title: "Hany AI", description: "مساعد معرفي عربي قيد التطوير، بإجابات مسؤولة ومصادر واضحة.", state: "مرحلة لاحقة" },
+  { number: "09", title: "مساحتي", description: "حفظ المفضلة والعودة إلى ما تحب بعد تفعيل الحسابات الآمنة.", state: "مرحلة لاحقة" }
+];
+
+const highlights = [
+  ["أمانة المحتوى", "نميّز بين القرآن والحديث والدعاء العام، ونوضح المصدر."],
+  ["للجميع", "تجربة عربية وإنجليزية تراعي اختلاف الأجهزة واتجاهات القراءة."],
+  ["خير قابل للمشاركة", "محتوى هادف يمكن الرجوع إليه ومشاركته بسهولة."]
 ];
 
 export default function HomePage() {
   return (
-    <main>
+    <main className="home-page">
       <header className="topbar shell">
         <a className="wordmark" href="/" aria-label="Hany Akl home">HANY AKL<span>✦</span></a>
         <nav aria-label="التنقل الرئيسي">
-          <a href="/about">عن المنصة</a>
-          <a href="/library">المكتبة</a>
-          <a href="/radio">إذاعة القرآن</a>
-          <a href="https://www.facebook.com/share/1AE34i5yzC/" target="_blank" rel="noreferrer">تواصل</a>
+          <a href="/about">عن المنصة</a><a href="/library">المكتبة</a><a href="/radio">إذاعة القرآن</a><a href="/terms">ميثاقنا</a>
         </nav>
-        <span className="language"><a href="/en">English</a> · العربية</span>
+        <a className="language" href="/en">English ↗</a>
       </header>
-      <section className="hero shell">
-        <div className="feather" aria-hidden="true">✧</div>
-        <p className="eyebrow">A MESSAGE OF GOODNESS</p>
-        <h1>Hany Akl</h1>
-        <p className="arabic-name">هاني عقل</p>
-        <div className="gold-rule" />
-        <h2>رسالة خير… وأثر يبقى</h2>
-        <p className="hero-copy">منصة تجمع الإيمان والمعرفة والإنسانية، وتمنح الكلمة الطيبة مساحة تصل منها إلى القلوب.</p>
-        <div className="hero-actions">
-          <a className="button button-gold" href="/library">اكتشف المكتبة</a>
-          <a className="button button-outline" href="/radio">استمع إلى إذاعة القرآن</a>
+
+      <section className="hero hero-premium shell">
+        <div className="hero-copy-block">
+          <p className="eyebrow">A MESSAGE OF GOODNESS · رسالة خير</p>
+          <h1>المعرفة نور…<br/><span>والخير أثر.</span></h1>
+          <p className="hero-description">منصة عربية إسلامية مفتوحة للمعرفة النافعة، والذكر، والتأمل، والعمل الإنساني. نقرّب المحتوى الموثوق إلى الناس، ونؤمن أن الخير حين يُشارك يتّسع أثره.</p>
+          <div className="hero-actions">
+            <a className="button button-gold" href="/library">ابدأ من المكتبة <span aria-hidden="true">←</span></a>
+            <a className="button button-outline" href="/radio">استمع للقرآن <span aria-hidden="true">♫</span></a>
+          </div>
+          <p className="hero-note">بالعربية والإنجليزية · من أجل أثر طيب يدوم</p>
         </div>
-        <p className="english-copy">Faith · Humanity · Useful Knowledge</p>
+        <div className="hero-art" aria-label="Hany Akl — A Message of Goodness">
+          <div className="art-orbit orbit-one"></div><div className="art-orbit orbit-two"></div>
+          <div className="art-core"><span className="art-star">✦</span><span className="art-brand">HANY<br/>AKL</span><span className="art-arabic">رسالة خير</span><span className="art-line"></span><span className="art-caption">FAITH · KNOWLEDGE · HUMANITY</span></div>
+          <span className="art-spark spark-one">✧</span><span className="art-spark spark-two">✦</span>
+        </div>
       </section>
-      <section className="intro shell">
-        <p className="eyebrow">THE PURPOSE</p>
-        <h2>خيرٌ يُقال… وأثرٌ يمتد</h2>
-        <p>مساحة هادئة للمحتوى الإيماني والإنساني الموثوق؛ نحترم النص، وننسب المعرفة إلى مصادرها، ونحفظ حقوق أصحاب الأعمال.</p>
+
+      <section className="trust-strip shell" aria-label="مبادئ المنصة">
+        {highlights.map((item, i) => <article className="trust-item" key={item[0]}><span className="trust-index">0{i + 1}</span><div><h2>{item[0]}</h2><p>{item[1]}</p></div></article>)}
       </section>
+
       <section className="sections shell">
-        <div className="section-heading">
-          <div><p className="eyebrow">EXPLORE</p><h2>أقسام المنصة</h2></div>
-          <p>الأقسام المتاحة تفتح محتواها، وما يزال قيد التجهيز موضحًا بصراحة.</p>
-        </div>
-        <div className="section-grid">
-          {sections.map((item) => (
-            <article className="section-card" key={item.number}>
-              <span className="card-number">{item.number}</span>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-              {item.href ? <a className="card-link" href={item.href}>{item.state} ←</a> : <span className="status">{item.state}</span>}
-            </article>
-          ))}
-        </div>
+        <div className="section-heading"><div><p className="eyebrow">DISCOVER · اكتشف</p><h2>مساحات للخير والمعرفة</h2></div><p>ابدأ بما تحتاجه اليوم، واكتشف أقسامًا صُممت لتكون قريبة وواضحة وسهلة الاستخدام.</p></div>
+        <div className="section-grid">{sections.map((item) => <article className="section-card premium-card" key={item.number}><span className="card-number">{item.number}</span><h3>{item.title}</h3><p>{item.description}</p>{item.href ? <a className="card-link" href={item.href}>{item.state} <span aria-hidden="true">←</span></a> : <span className="status">{item.state}</span>}</article>)}</div>
       </section>
-      <section className="promise shell">
-        <p className="eyebrow">OUR PROMISE</p>
-        <h2>المصداقية قبل الانتشار</h2>
-        <p>لا ننسب حديثًا بلا مصدر، ولا نغيّر نصًا قرآنيًا، ولا نعيد نشر مادة لا نملك حق استخدامها. الخير يحتاج إلى أمانة كما يحتاج إلى نية.</p>
-      </section>
-      <footer className="footer shell">
-        <div><a className="wordmark" href="/">HANY AKL<span>✦</span></a><p>رسالة خير… وأثر يبقى</p></div>
-        <div className="footer-links">
-          <a href="https://www.facebook.com/share/1AE34i5yzC/" target="_blank" rel="noreferrer">Facebook</a>
-          <a href="https://www.instagram.com/hani_aqel/" target="_blank" rel="noreferrer">Instagram</a>
-          <a href="/privacy">الخصوصية</a>
-          <a href="/terms">الشروط</a>
-        </div>
-        <small>© {new Date().getFullYear()} Hany Akl</small>
-      </footer>
+
+      <section className="manifesto shell"><div className="manifesto-mark">“</div><p className="eyebrow">OUR PRINCIPLE · مبدأنا</p><h2>الأمانة قبل الانتشار.<br/><span>والنفع قبل الظهور.</span></h2><p>لا ننسب قولًا إلى الدين بلا تثبّت، ولا نخلط بين النص المأثور والكلمة العامة، ولا نستخدم عملًا دون احترام حق صاحبه. نريد منصة يطمئن إليها الزائر، وينتفع بها، ويعود إليها.</p><a className="text-link" href="/about">تعرّف على رسالتنا ←</a></section>
+
+      <footer className="footer shell"><div><a className="wordmark" href="/">HANY AKL<span>✦</span></a><p>رسالة خير · A Message of Goodness</p></div><div className="footer-links"><a href="/about">عن المنصة</a><a href="/privacy">الخصوصية</a><a href="/terms">الشروط</a><a href="https://www.facebook.com/share/1AE34i5yzC/" target="_blank" rel="noreferrer">Facebook</a><a href="https://www.instagram.com/hani_aqel/" target="_blank" rel="noreferrer">Instagram</a></div><small>© {new Date().getFullYear()} Hany Akl</small></footer>
     </main>
   );
 }
