@@ -2,7 +2,7 @@ const sections = [
   { number: "01", title: "رسالة خير", description: "الكلمة الطيبة والمعاني الإيمانية والمبادرات الإنسانية.", state: "تعرف علينا", href: "/about" },
   { number: "02", title: "القرآن والأذكار", description: "مراجع قرآنية وأذكار وأحاديث مختارة مع مصادرها.", state: "افتح المكتبة", href: "/library" },
   { number: "03", title: "الأدعية", description: "أدعية قرآنية ونبوية وأدعية عامة مع تمييز واضح.", state: "افتح المكتبة", href: "/library#adhkar" },
-  { number: "04", title: "إذاعة القرآن", description: "مشغل اختياري بعد اعتماد مصدر بث مرخّص.", state: "بانتظار اعتماد المصدر" },
+  { number: "04", title: "إذاعة القرآن", description: "انتقل إلى البث الرسمي، ومشغّل المنصة قيد الاعتماد.", state: "افتح صفحة الإذاعة", href: "/radio" },
   { number: "05", title: "مكتبة الفيديو", description: "مواد مرئية منتقاة مع حفظ حقوق أصحابها.", state: "قيد التجهيز" },
   { number: "06", title: "المقالات والخواطر", description: "مساحة للمعرفة والتأمل والكلمة النافعة.", state: "قيد التجهيز" },
   { number: "07", title: "باب الخير", description: "مبادرات موثقة بعد التحقق من الجهات والإجراءات.", state: "بانتظار التحقق" },
@@ -18,6 +18,7 @@ export default function HomePage() {
         <nav aria-label="التنقل الرئيسي">
           <a href="/about">عن المنصة</a>
           <a href="/library">المكتبة</a>
+          <a href="/radio">إذاعة القرآن</a>
           <a href="https://www.facebook.com/share/1AE34i5yzC/" target="_blank" rel="noreferrer">تواصل</a>
         </nav>
         <span className="language"><a href="/en">English</a> · العربية</span>
@@ -32,7 +33,7 @@ export default function HomePage() {
         <p className="hero-copy">منصة تجمع الإيمان والمعرفة والإنسانية، وتمنح الكلمة الطيبة مساحة تصل منها إلى القلوب.</p>
         <div className="hero-actions">
           <a className="button button-gold" href="/library">اكتشف المكتبة</a>
-          <a className="button button-outline" href="https://www.facebook.com/share/1AE34i5yzC/" target="_blank" rel="noreferrer">تابع رسالة خير</a>
+          <a className="button button-outline" href="/radio">استمع إلى إذاعة القرآن</a>
         </div>
         <p className="english-copy">Faith · Humanity · Useful Knowledge</p>
       </section>
