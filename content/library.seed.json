@@ -1,6 +1,9 @@
 {
   "schema_version": "1.0",
-  "language": ["ar", "en"],
+  "language": [
+    "ar",
+    "en"
+  ],
   "notice": "Editorial starter data. Quran text is intentionally not duplicated here; resolve exact verse text from the licensed Tanzil dataset without modification. Re-verify all records before publication.",
   "quran_references": [
     {
@@ -8,7 +11,11 @@
       "type": "quran_reference",
       "title_ar": "ربنا آتنا في الدنيا حسنة",
       "title_en": "Good in this world and the Hereafter",
-      "reference": { "surah": 2, "ayah_start": 201, "ayah_end": 201 },
+      "reference": {
+        "surah": 2,
+        "ayah_start": 201,
+        "ayah_end": 201
+      },
       "theme_ar": "طلب الخير في الدنيا والآخرة والوقاية من عذاب النار",
       "source_url": "https://quran.com/ar/al-baqarah/201",
       "canonical_text_source": "Tanzil Project, Uthmani 1.1",
@@ -20,7 +27,11 @@
       "type": "quran_reference",
       "title_ar": "ربنا لا تزغ قلوبنا",
       "title_en": "Steadfastness of the heart",
-      "reference": { "surah": 3, "ayah_start": 8, "ayah_end": 8 },
+      "reference": {
+        "surah": 3,
+        "ayah_start": 8,
+        "ayah_end": 8
+      },
       "theme_ar": "الثبات على الهداية وطلب الرحمة",
       "source_url": "https://quran.com/3:8",
       "canonical_text_source": "Tanzil Project, Uthmani 1.1",
@@ -32,33 +43,48 @@
       "type": "quran_reference",
       "title_ar": "دعاء ذي النون",
       "title_en": "The supplication of Yunus",
-      "reference": { "surah": 21, "ayah_start": 87, "ayah_end": 87 },
+      "reference": {
+        "surah": 21,
+        "ayah_start": 87,
+        "ayah_end": 87
+      },
       "theme_ar": "التوحيد والتسبيح والاعتراف بالتقصير",
       "source_url": "https://quran.com/al-anbiya/87",
       "canonical_text_source": "Tanzil Project, Uthmani 1.1",
-      "rights_status": "Use exact licensed Tanzil text unchanged; attribution required"
+      "rights_status": "Use exact licensed Tanzil text unchanged; attribution required",
+      "canonical_text_url": "https://tanzil.net/docs/Text_License"
     },
     {
       "id": "QD-004",
       "type": "quran_reference",
       "title_ar": "قرة أعين",
       "title_en": "Righteous family",
-      "reference": { "surah": 25, "ayah_start": 74, "ayah_end": 74 },
+      "reference": {
+        "surah": 25,
+        "ayah_start": 74,
+        "ayah_end": 74
+      },
       "theme_ar": "صلاح الأهل والذرية والقدوة في الخير",
       "source_url": "https://quran.com/25:74",
       "canonical_text_source": "Tanzil Project, Uthmani 1.1",
-      "rights_status": "Use exact licensed Tanzil text unchanged; attribution required"
+      "rights_status": "Use exact licensed Tanzil text unchanged; attribution required",
+      "canonical_text_url": "https://tanzil.net/docs/Text_License"
     },
     {
       "id": "QD-005",
       "type": "quran_reference",
       "title_ar": "دعاء إبراهيم عليه السلام",
       "title_en": "Prayer for oneself, parents and believers",
-      "reference": { "surah": 14, "ayah_start": 40, "ayah_end": 41 },
+      "reference": {
+        "surah": 14,
+        "ayah_start": 40,
+        "ayah_end": 41
+      },
       "theme_ar": "إقامة الصلاة وطلب المغفرة للوالدين والمؤمنين",
       "source_url": "https://quran.com/14:40-41",
       "canonical_text_source": "Tanzil Project, Uthmani 1.1",
-      "rights_status": "Use exact licensed Tanzil text unchanged; attribution required"
+      "rights_status": "Use exact licensed Tanzil text unchanged; attribution required",
+      "canonical_text_url": "https://tanzil.net/docs/Text_License"
     }
   ],
   "prophetic_adhkar": [
