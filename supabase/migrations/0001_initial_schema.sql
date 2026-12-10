@@ -221,7 +221,8 @@ create policy "editors manage media" on public.media_assets for all to authentic
 );
 
 create policy "users manage own favorites" on public.user_favorites for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
-create policy "public submit contact messages" on public.contact_messages for insert to anon, authenticated with check (true);
+-- Contact submissions must pass through a server endpoint with validation and rate limiting.
+-- No anonymous direct INSERT policy is granted on this table.
 create policy "admins manage contact messages" on public.contact_messages for all to authenticated using (
   exists (select 1 from public.user_roles r where r.user_id = auth.uid() and r.role = 'admin')
 ) with check (
