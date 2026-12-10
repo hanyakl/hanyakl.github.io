@@ -8,6 +8,7 @@ This checklist is the source of truth for release readiness. An unchecked item i
 - [x] Product direction and proposed architecture documented.
 - [x] Next.js application scaffold and CI production build.
 - [x] CI validates editorial content, TypeScript, and production build.
+- [x] Latest recorded development commit `bfc125594511db8ca3c9856b2747c50fd598d0bc` passed GitHub Actions push run #59 and pull-request run #60 (2026-12-10).
 - [x] Arabic and English public home, about, library, and radio pages.
 - [x] English privacy and terms information pages added as preliminary drafts.
 - [x] Language switching added to the main content pages.
