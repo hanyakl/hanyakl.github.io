@@ -7,6 +7,7 @@ export default function LibraryPage() {
   return (
     <main className="content-shell">
       <a className="back-link" href="/">← الرئيسية</a>
+      <span className="language"><a href="/en/library">English</a> · العربية</span>
       <p className="eyebrow">THE KNOWLEDGE LIBRARY</p>
       <h1>مكتبة القرآن والأذكار</h1>
       <p className="lead">مراجع موثقة ومحتوى مصنّف. نصوص القرآن تُحمّل من المصدر المعتمد دون تعديل، وكل مادة هنا تحتاج مراجعة تحريرية قبل اعتماد النشر.</p>
