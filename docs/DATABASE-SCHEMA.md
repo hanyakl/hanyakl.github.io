@@ -1,58 +1,52 @@
-# Database schema — رسالة خير
+# قاعدة بيانات منصة رسالة خير
 
-> Status: design and migration files only. This schema has **not** been applied to a Supabase project. No credentials or database connection were available when this file was prepared.
+> الحالة: ملفات التصميم والترحيل موجودة على فرع التطوير فقط. لم تُطبّق على مشروع Supabase، ولم يتم إنشاء قاعدة بيانات أو إعداد تسجيل دخول بعد.
 
-## Goals
+## ما الذي يقدمه المخطط الحالي؟
 
-- Keep the public site read-only for anonymous visitors.
-- Store editorial content with an explicit draft/review/published lifecycle.
-- Keep user data private and scoped to its owner.
-- Give administrators access through Supabase Auth plus a server-managed profile role.
-- Never expose the Supabase service-role key in browser code.
+المخطط الموجود في `supabase/migrations/0001_initial_schema.sql` مصمم لمنصة محتوى ديني وإنساني متعددة اللغات، ويشمل:
 
-## Data model
+| الجدول | الغرض |
+|---|---|
+| `profiles` | الاسم واللغة المفضلة للمستخدم |
+| `user_roles` | فصل صلاحيات admin/editor/member عن بيانات الملف الشخصي |
+| `content_entries` | المقالات والصفحات والمواد القرآنية والحديثية والأدعية والوسائط والمبادرات |
+| `content_sources` | توثيق مصادر المحتوى وإصداراتها وحقوق استخدامها |
+| `quran_references` | مرجع السورة والآيات ومصدر النص وإصداره |
+| `hadith_records` | متن الحديث والراوي والمصدر والتخريج والحكم |
+| `dua_records` | نوع الدعاء ونصه ونسبته ومصدره |
+| `media_assets` | الصور والصوت والفيديو والملفات والخطوط وحالة الحقوق |
+| `user_favorites` | مفضلة المستخدم الخاصة |
+| `contact_messages` | رسائل التواصل الواردة |
+| `admin_audit_log` | سجل تدقيق إجراءات الإدارة |
 
-| Table | Purpose | Public access |
-|---|---|---|
-| `profiles` | User profile and role (`member` / `admin`) | Own row only |
-| `categories` | Bilingual editorial categories | Active rows |
-| `articles` | Bilingual articles and editorial workflow | Published rows only |
-| `favorites` | User-saved articles | Owner only |
-| `radio_stations` | Curated radio station metadata and stream URLs | Active rows |
-| `content_sources` | References and provenance for published religious/editorial material | Published-linked sources only |
+## دورة حياة المحتوى
 
-## Editorial workflow
+حالات المحتوى معرفة بوضوح: `draft`, `in_review`, `approved`, `scheduled`, `published`, `archived`.
 
-1. New article starts as `draft`.
-2. Editor may move it to `review`.
-3. An administrator publishes it by setting `status = 'published'` and `published_at`.
-4. Public queries must filter to `status = 'published'`; RLS enforces the same boundary.
-5. Unpublishing returns it to `draft` or `archived`.
+لا يظهر المحتوى للزائر إلا عندما تكون حالته `published`. ويتضمن المخطط حقول المراجعة والمراجع ووقت المراجعة والنشر المجدول، بحيث يمكن بناء مسار تحرير ومراجعة قبل النشر.
 
-## Security notes
+## الأمان والخصوصية
 
-- RLS is enabled on every application table.
-- Admin status is read from `profiles.role`; clients cannot promote themselves because profile writes are owner-limited and the role column is not client-updatable through the policies.
-- Initial admin promotion must be performed by a trusted operator in the Supabase SQL editor after the first authenticated account exists.
-- Service-role credentials belong only in server-side deployment secrets.
-- Radio stream URLs are editorial data, not proof that a stream is online or licensed.
-- Quran, hadith, tafsir and adhkar content must include verified source/provenance before publication. This schema does not supply or certify religious texts.
+- تفعيل Row Level Security على جميع الجداول.
+- الأدوار محفوظة في `user_roles` وليس في بيانات يستطيع المستخدم تعديلها بنفسه.
+- لا توجد سياسة كتابة مباشرة للزائر على رسائل التواصل؛ يجب أن تمر عبر endpoint خادمي يتحقق من المدخلات ويطبق تحديد المعدل.
+- لا توجد صلاحية كتابة للعميل على جدول الأدوار أو سجل التدقيق.
+- المفضلة مقيدة بحساب صاحبها.
+- لا يوضع مفتاح Supabase Service Role في الواجهة أو في ملفات GitHub؛ يحفظ في أسرار الخادم فقط.
+- حالة الحقوق للوسائط تبدأ `pending` ولا يسمح بعرض الوسائط العامة إلا وفق سياسة الحقوق والموافقة المحددة.
+- وجود حقول للمصادر لا يعني أن النص القرآني أو الحديثي قد تم التحقق منه؛ يلزم توثيق ومراجعة علمية قبل النشر.
 
-## Apply plan
+## خطوات التفعيل لاحقًا
 
-1. Create a Supabase project owned by the platform owner.
-2. Configure `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in the deployment environment.
-3. Apply the migration in `supabase/migrations/0001_initial_schema.sql` using Supabase CLI or SQL editor.
-4. Enable and configure Auth providers and redirect URLs.
-5. Create the first account, then promote it to admin using the SQL editor:
-   ```sql
-   update public.profiles
-   set role = 'admin'
-   where id = '<AUTH_USER_UUID>';
-   ```
-6. Add server-side session validation before enabling any admin UI or write endpoints.
-7. Run RLS tests for anonymous, member, and admin roles before connecting the CMS.
+1. إنشاء مشروع Supabase مملوك لصاحب المنصة.
+2. إضافة رابط المشروع ومفتاح anon العام إلى متغيرات البيئة المناسبة.
+3. تطبيق ملف الترحيل `supabase/migrations/0001_initial_schema.sql` عبر Supabase CLI أو SQL Editor.
+4. إعداد Supabase Auth وروابط العودة وسياسات التسجيل.
+5. إنشاء أول حساب إداري ومنحه الدور من إجراء موثوق بصلاحيات المالك؛ لا تمنح المستخدم صلاحية ترقية نفسه.
+6. اختبار سياسات RLS بحساب زائر وعضو ومحرر ومدير.
+7. بعد ذلك فقط، ربط لوحة الإدارة بواجهات خادمية تتحقق من الجلسة والصلاحيات.
 
-## Not included yet
+## ما لم يتم تنفيذه بعد
 
-This is the initial content/data foundation, not a completed CMS. It does not create a Supabase project, apply migrations, configure authentication, seed production data, or enable article editing in the website.
+هذا المخطط لا يعني أن قاعدة البيانات قد أُنشئت أو أن الترحيل طُبق. كما أنه لا ينشئ لوحة CMS عاملة أو تسجيل دخول أو صلاحيات في الموقع تلقائيًا. هذه الخطوات تتطلب مشروع Supabase فعليًا وإعدادات يملكها صاحب المنصة، ثم تنفيذ الربط واختباره.
