@@ -16,7 +16,7 @@ export default function HomeExperience() {
   const filtered=useMemo(()=>tiles.filter(t=>(active==="الكل"||t.kind===active)&&(!query|| (t.title+" "+t.text).includes(query))),[active,query]);
   return <main className="ha-home" dir="rtl">
     <header className="ha-header">
-      <a className="ha-brand" href="/"><span className="ha-feather" aria-label="Hany Akl feather"><svg viewBox="0 0 64 64" role="img" aria-hidden="true"><path d="M52 7C31 9 14 19 11 37c-2 11 5 18 14 16C43 49 50 29 52 7Z" fill="none" stroke="currentColor" strokeWidth="2.2"/><path d="M10 56C21 40 33 27 49 13M19 45l-1-13m8 5 1-13m6 7 5-12m-2 25 12-7" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg></span><span><b>رسالة خير</b><small>Hany Akl · هاني عقل</small></span></a>
+      <a className="ha-brand" href="/"><span className="ha-feather" aria-label="Golden feather"><img src="/feather-gold.svg" alt="الريشة الذهبية" /></span><span><b>رسالة خير</b><small>Hany Akl · هاني عقل</small></span></a>
       <nav><a href="/library">المكتبة</a><a href="/articles">مقالات بقلمي</a><a href="/radio">إذاعة القرآن</a><a href="/about">عن المنصة</a></nav>
       <a className="ha-lang" href="/en">EN ↗</a>
     </header>
@@ -50,6 +50,6 @@ export default function HomeExperience() {
       </div>
     </section>
     <section className="ha-principle"><span>✦</span><div><small>OUR PROMISE · عهدنا</small><h2>الأمانة في الكلمة،<br/>والرحمة في الأثر.</h2><p>نحرص على توثيق المحتوى الديني، واحترام حقوق أصحابه، وتقديم تجربة نافعة لكل زائر.</p></div><a href="/about">اعرف رسالتنا ←</a></section>
-    <footer className="ha-footer"><a className="ha-brand" href="/"><span className="ha-feather" aria-label="Hany Akl feather"><svg viewBox="0 0 64 64" role="img" aria-hidden="true"><path d="M52 7C31 9 14 19 11 37c-2 11 5 18 14 16C43 49 50 29 52 7Z" fill="none" stroke="currentColor" strokeWidth="2.2"/><path d="M10 56C21 40 33 27 49 13M19 45l-1-13m8 5 1-13m6 7 5-12m-2 25 12-7" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg></span><span><b>رسالة خير</b><small>Hany Akl · A Message of Goodness</small></span></a><div><a href="/privacy">الخصوصية</a><a href="/terms">ميثاقنا</a><a href="/en">English</a></div><small>© {new Date().getFullYear()} Hany Akl</small></footer>
+    <footer className="ha-footer"><a className="ha-brand" href="/"><span className="ha-feather" aria-label="Golden feather"><img src="/feather-gold.svg" alt="الريشة الذهبية" /></span><span><b>رسالة خير</b><small>Hany Akl · A Message of Goodness</small></span></a><div><a href="/privacy">الخصوصية</a><a href="/terms">ميثاقنا</a><a href="/en">English</a></div><small>© {new Date().getFullYear()} Hany Akl</small></footer>
   </main>;
 }
