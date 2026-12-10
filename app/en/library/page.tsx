@@ -14,6 +14,7 @@ const themes: Record<string, string> = {
 export default function EnglishLibraryPage() {
   return <main className="content-shell english-page" lang="en" dir="ltr">
     <a className="back-link" href="/en">← Home</a>
+    <span className="language"><a href="/library">العربية</a> · English</span>
     <p className="eyebrow">THE KNOWLEDGE LIBRARY</p>
     <h1>Quran & Remembrance Library</h1>
     <p className="lead">A carefully organized collection of references. Quranic text will only be displayed after the licensed source has been imported and verified. Editorial review is required before publication.</p>
