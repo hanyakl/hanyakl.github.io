@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 const tiles = [
   { id:"quran", title:"القرآن الكريم", en:"THE HOLY QURAN", text:"تلاوة وتدبّر في رحاب القرآن", href:"/library/quran", image:"https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=1000&q=85", kind:"قراءة" },
   { id:"seerah", title:"السيرة النبوية", en:"PROPHETIC BIOGRAPHY", text:"محطات من السيرة العطرة", href:"/library/seerah", image:"https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1000&q=85", kind:"معرفة" },
-  { id:"adhkar", title:"الأذكار والأدعية", en:"DAILY ADHKAR", text:"اجعل لسانك عامرًا بذكر الله", href:"/library#adhkar", image:"https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=1000&q=85", kind:"ذكر" },
+  { id:"adhkar", title:"الأذكار والأدعية", en:"DAILY ADHKAR", text:"اجعل لسانك عامرًا بذكر الله", href:"/library/adhkar", image:"https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=1000&q=85", kind:"ذكر" },
   { id:"stories", title:"قصص الأنبياء", en:"STORIES OF PROPHETS", text:"عبرٌ تهدي القلب", href:"/library/prophets", image:"https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=1000&q=85", kind:"معرفة" }
 ];
 
