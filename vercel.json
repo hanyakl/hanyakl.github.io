@@ -3,22 +3,15 @@
   "schedules": {
     "daily-editorial-morning": {
       "schedule": "0 0 * * *",
-      "function": "api/daily-editorial.ts",
+      "path": "/api/cron/daily-editorial?edition=morning",
+      "requestMethod": "GET",
       "timezone": "Asia/Amman"
     },
     "daily-editorial-evening": {
       "schedule": "0 12 * * *",
-      "function": "api/daily-editorial.ts",
+      "path": "/api/cron/daily-editorial?edition=evening",
+      "requestMethod": "GET",
       "timezone": "Asia/Amman"
-    }
-  },
-  "functions": {
-    "api/daily-editorial.ts": {
-      "experimentalTriggers": [
-        {
-          "type": "schedule/v1beta"
-        }
-      ]
     }
   }
 }
