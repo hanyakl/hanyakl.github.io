@@ -14,7 +14,8 @@ const quickLinks = [
   { title:"إذاعة رسالة خير", desc:"إذاعات قرآنية متنوعة", href:"/radio", icon:"♫" },
   { title:"أدعية وأذكار", desc:"زاد يومي للقلب والروح", href:"/library/adhkar", icon:"۩" },
   { title:"مقالات اليوم", desc:"إصداران صباحي ومسائي", href:"/daily-articles", icon:"✎" },
-  { title:"شخصيات إسلامية", desc:"سير ومواقف ملهمة", href:"/library/companions", icon:"✧" }
+  { title:"شخصيات إسلامية", desc:"سير ومواقف ملهمة", href:"/library/companions", icon:"✧" },
+  { title:"رحلتي مع رسالة خير", desc:"تابع وردك وتقدمك اليومي", href:"/journey", icon:"☼" }
 ];
 
 export default function HomeExperience() {
@@ -37,7 +38,7 @@ export default function HomeExperience() {
         <span><b>رسالة خير</b><small>منصة إسلامية شاملة</small></span>
       </a>
       <nav className="rk-nav" aria-label="القائمة الرئيسية">
-        <a className="active" href="/">الرئيسية</a><a href="/library/quran">القرآن الكريم</a><a href="/library/tafsir">التفسير</a><a href="/library/seerah">السيرة النبوية</a><a href="/library/prophets">قصص الأنبياء</a><a href="/library">المكتبة</a><a href="/radio">الراديو</a><a href="/daily-articles">مقالات اليوم</a>
+        <a className="active" href="/">الرئيسية</a><a href="/library/quran">القرآن الكريم</a><a href="/library/tafsir">التفسير</a><a href="/library/seerah">السيرة النبوية</a><a href="/library/prophets">قصص الأنبياء</a><a href="/library">المكتبة</a><a href="/radio">الراديو</a><a href="/daily-articles">مقالات اليوم</a><a href="/journey">رحلتي</a>
       </nav>
       <a className="rk-language" href="/en">AR <span>⌄</span></a>
     </header>
