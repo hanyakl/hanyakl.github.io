@@ -13,6 +13,7 @@ type Entry = {
   body_ar: string | null;
   updated_at: string;
   published_at: string | null;
+  scheduled_at: string | null;
 };
 
 const statusLabels: Record<string, string> = {
@@ -47,7 +48,7 @@ export default function AdminDashboard() {
   const loadEntries = useCallback(async () => {
     if (!supabase) return;
     const { data, error } = await supabase.from("content_entries")
-      .select("id,slug,kind,status,title_ar,summary_ar,body_ar,updated_at,published_at")
+      .select("id,slug,kind,status,title_ar,summary_ar,body_ar,updated_at,published_at,scheduled_at")
       .order("updated_at", { ascending: false });
     if (error) setMessage("تعذر تحميل المحتوى: " + error.message);
     else setEntries((data ?? []) as Entry[]);
@@ -116,7 +117,7 @@ export default function AdminDashboard() {
 
   function startEdit(entry: Entry) {
     setEditingId(entry.id); setTitle(entry.title_ar); setSlug(entry.slug);
-    setSummary(entry.summary_ar ?? ""); setBody(entry.body_ar ?? ""); setStatus(entry.status); setEditingPublishedAt(entry.published_at); setScheduledAt(entry.status === "scheduled" && entry.updated_at ? new Date(entry.updated_at).toISOString().slice(0,16) : "");
+    setSummary(entry.summary_ar ?? ""); setBody(entry.body_ar ?? ""); setStatus(entry.status); setEditingPublishedAt(entry.published_at); setScheduledAt(entry.status === "scheduled" && entry.scheduled_at ? new Date(entry.scheduled_at).toISOString().slice(0,16) : "");
     setMessage("");
   }
 
