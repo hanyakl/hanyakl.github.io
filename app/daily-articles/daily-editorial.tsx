@@ -54,11 +54,13 @@ export default function DailyEditorial(){
  const [clock,setClock]=useState({date:"2026-01-01",hour:8,time:"08:00"});
  const [manual,setManual]=useState<Edition|null>(null);
  const [message,setMessage]=useState("");
+ const [remote,setRemote]=useState<Entry[]>([]);
  useEffect(()=>{const update=()=>setClock(getJordanClock());update();const id=window.setInterval(update,30000);return()=>window.clearInterval(id);},[]);
+ useEffect(()=>{let active=true;fetch("/api/daily-articles?edition="+edition+"&date="+clock.date,{cache:"no-store"}).then(r=>r.json()).then(data=>{if(active)setRemote((data.articles??[]).map((a: {id:string;category:string;title:string;body:string;image_url:string})=>({id:a.id,category:a.category,title:a.title,text:a.body,image:a.image_url})));}).catch(()=>{if(active)setRemote([]);});return()=>{active=false;};},[edition,clock.date]);
  const automatic:Edition=clock.hour<12?"morning":"evening";const edition=manual??automatic;
  const list=edition==="morning"?morning:evening;
  const offset=((dayNumber(clock.date)%list.length)+list.length)%list.length;
- const articles=useMemo(()=>Array.from({length:4},(_,i)=>list[(offset+i)%list.length]),[edition,offset]);
+ const articles=useMemo(()=>remote.length?remote.slice(0,4):Array.from({length:4},(_,i)=>list[(offset+i)%list.length]),[remote,edition,offset]);
  const labelDate=new Intl.DateTimeFormat("ar-JO",{timeZone:"Asia/Amman",dateStyle:"full"}).format(new Date(clock.date+"T12:00:00+03:00"));
  const shareText=(a:Entry)=>a.title+"\n\n"+a.text+"\n\nهاني عقل | رسالة خير";
  const download=async(a:Entry)=>{const blob=await makeCard(a,edition,clock.date);const url=URL.createObjectURL(blob);const anchor=document.createElement("a");anchor.href=url;anchor.download="رسالة-خير-"+a.id+".png";anchor.click();URL.revokeObjectURL(url);};
@@ -76,6 +78,7 @@ export default function DailyEditorial(){
     <div className="daily-share"><button onClick={()=>whatsapp(a)}>واتساب</button><button onClick={()=>facebook(a)}>فيسبوك</button><button onClick={()=>void instagram(a)}>إنستغرام</button></div>
    </div>
   </article>)}</section>
+  {!remote.length&&<p className="daily-message" role="status">تُعرض مواد تمهيدية حاليًا. سيظهر الإصدار المولّد تلقائيًا بعد تفعيل مفاتيح الخدمة وربط قاعدة البيانات.</p>}
   {message&&<p className="daily-message" role="status">{message}</p>}
   <footer className="daily-footer">رسالة خير <span>✦</span> هاني عقل · الكلمة الطيبة أثرٌ يبقى</footer>
  </main>;
