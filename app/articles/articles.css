@@ -18,3 +18,5 @@
 .ha-articles-page .article-detail footer strong{color:#d9bb78;margin-right:8px}
 .ha-articles-page .article-detail .note{margin:24px 0;color:#a99b7d}
 @media(max-width:700px){.ha-articles-page .article-tools>div{gap:6px}.ha-articles-page .article-detail{margin:38px auto;padding:22px}.ha-articles-page .article-detail .body p{font-size:15px}}
+
+.ha-articles-page .article-header-links{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.ha-articles-page .article-header-links a:first-child{color:#e0bd70;font-size:12px}.ha-articles-page .article-header-links a:last-child{color:#b9ad98;font-size:12px}@media(max-width:600px){.ha-articles-page>header{height:auto;min-height:82px;padding:14px 0;gap:12px;flex-wrap:wrap}.ha-articles-page .article-header-links{gap:12px}}
