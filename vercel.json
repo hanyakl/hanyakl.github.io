@@ -1,12 +1,24 @@
 {
-  "crons": [
-    {
-      "path": "/api/cron/daily-editorial?edition=morning",
-      "schedule": "0 21 * * *"
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "daily-editorial-morning": {
+      "schedule": "0 0 * * *",
+      "function": "api/daily-editorial.ts",
+      "timezone": "Asia/Amman"
     },
-    {
-      "path": "/api/cron/daily-editorial?edition=evening",
-      "schedule": "0 9 * * *"
+    "daily-editorial-evening": {
+      "schedule": "0 12 * * *",
+      "function": "api/daily-editorial.ts",
+      "timezone": "Asia/Amman"
     }
-  ]
+  },
+  "functions": {
+    "api/daily-editorial.ts": {
+      "experimentalTriggers": [
+        {
+          "type": "schedule/v1beta"
+        }
+      ]
+    }
+  }
 }
