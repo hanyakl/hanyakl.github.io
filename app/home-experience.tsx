@@ -56,9 +56,9 @@ export default function HomeExperience() {
     <section className="ha-articles">
       <div className="ha-section-title"><div><span className="ha-kicker">FROM MY PEN · من قلمي</span><h2>مقالات يومية… تلامس الحياة</h2><p>خواطر وتأملات في الإيمان والإنسان والحياة والمجتمع.</p></div><a href="/articles">كل المقالات ←</a></div>
       <div className="ha-article-grid">
-        <a className="ha-article-card" href="/articles"><span>تأملات إنسانية</span><h3>ليس كل هدوءٍ ضعفًا</h3><p>أحيانًا يكون الصمت نضجًا، وتكون الحكمة في أن نختار معاركنا بعناية.</p><small>بقلمي · هاني عقل</small></a>
-        <a className="ha-article-card" href="/articles"><span>الإيمان والحياة</span><h3>حين تضيق بنا الأسباب</h3><p>تبقى الثقة بالله بابًا للأمل، وخطوةً نبدأ منها من جديد.</p><small>بقلمي · هاني عقل</small></a>
-        <a className="ha-article-card" href="/articles"><span>وعي ومجتمع</span><h3>الكلمة الطيبة لا تكلف شيئًا</h3><p>لكن أثرها قد يبقى في قلب إنسان وقتًا أطول مما نتخيل.</p><small>بقلمي · هاني عقل</small></a>
+        <a className="ha-article-card" href="/articles/not-every-silence-is-weakness"><span>تأملات إنسانية</span><h3>ليس كل هدوءٍ ضعفًا</h3><p>أحيانًا يكون الصمت نضجًا، وتكون الحكمة في أن نختار معاركنا بعناية.</p><small>بقلمي · هاني عقل</small></a>
+        <a className="ha-article-card" href="/articles/when-ways-seem-narrow"><span>الإيمان والحياة</span><h3>حين تضيق بنا الأسباب</h3><p>تبقى الثقة بالله بابًا للأمل، وخطوةً نبدأ منها من جديد.</p><small>بقلمي · هاني عقل</small></a>
+        <a className="ha-article-card" href="/articles/kind-word-costs-nothing"><span>وعي ومجتمع</span><h3>الكلمة الطيبة لا تكلف شيئًا</h3><p>لكن أثرها قد يبقى في قلب إنسان وقتًا أطول مما نتخيل.</p><small>بقلمي · هاني عقل</small></a>
       </div>
     </section>
     <section className="ha-principle"><span>✦</span><div><small>OUR PROMISE · عهدنا</small><h2>الأمانة في الكلمة،<br/>والرحمة في الأثر.</h2><p>نحرص على توثيق المحتوى الديني، واحترام حقوق أصحابه، وتقديم تجربة نافعة لكل زائر.</p></div><a href="/about">اعرف رسالتنا ←</a></section>
