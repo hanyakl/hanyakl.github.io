@@ -284,3 +284,14 @@ a{color:inherit;text-decoration:none}
 .quran-verse-actions button{font-size:11px;padding:7px 10px}
 .quran-verse:target{background:rgba(201,164,93,.08);outline:1px solid rgba(201,164,93,.45);outline-offset:-1px}
 @media(max-width:520px){.quran-verse-meta{align-items:flex-start;flex-direction:column}.quran-verse-actions{width:100%}.quran-verse-actions button{flex:1}.quran-continue-button{width:100%;text-align:center}}
+
+
+/* Expandable, source-first reading cards */
+.reading-expand{width:100%;margin-top:auto;border-top:1px solid rgba(205,169,100,.16);padding-top:12px}
+.reading-expand summary{display:flex;justify-content:space-between;align-items:center;gap:12px;list-style:none;cursor:pointer;color:#e0bd73;font-size:12px}
+.reading-expand summary::-webkit-details-marker{display:none}
+.reading-expand summary b{font-size:17px;font-weight:400;transition:transform .2s}
+.reading-expand[open] summary b{transform:rotate(45deg)}
+.reading-expand p{margin:12px 0 10px!important}
+.reading-expand small{display:block;margin-top:8px;padding-top:10px;border-top:1px solid rgba(205,169,100,.13)}
+.reading-expand summary:focus-visible{outline:2px solid #e2c98f;outline-offset:4px}
