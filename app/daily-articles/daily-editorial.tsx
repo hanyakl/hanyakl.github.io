@@ -55,9 +55,9 @@ export default function DailyEditorial(){
  const [manual,setManual]=useState<Edition|null>(null);
  const [message,setMessage]=useState("");
  const [remote,setRemote]=useState<Entry[]>([]);
+ const automatic:Edition=clock.hour<12?"morning":"evening";const edition=manual??automatic;
  useEffect(()=>{const update=()=>setClock(getJordanClock());update();const id=window.setInterval(update,30000);return()=>window.clearInterval(id);},[]);
  useEffect(()=>{let active=true;fetch("/api/daily-articles?edition="+edition+"&date="+clock.date,{cache:"no-store"}).then(r=>r.json()).then(data=>{if(active)setRemote((data.articles??[]).map((a: {id:string;category:string;title:string;body:string;image_url:string})=>({id:a.id,category:a.category,title:a.title,text:a.body,image:a.image_url})));}).catch(()=>{if(active)setRemote([]);});return()=>{active=false;};},[edition,clock.date]);
- const automatic:Edition=clock.hour<12?"morning":"evening";const edition=manual??automatic;
  const list=edition==="morning"?morning:evening;
  const offset=((dayNumber(clock.date)%list.length)+list.length)%list.length;
  const articles=useMemo(()=>remote.length?remote.slice(0,4):Array.from({length:4},(_,i)=>list[(offset+i)%list.length]),[remote,edition,offset]);
