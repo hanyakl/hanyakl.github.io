@@ -1,3 +1,3 @@
-import LibrarySection from "../library-section";
-export const metadata={title:"السيرة النبوية | رسالة خير"};
-export default function Page(){return <LibrarySection kind="seerah"/>;}
+import SeerahReader from "./seerah-reader";
+export const metadata={title:"السيرة النبوية كاملة | رسالة خير",description:"سرد تاريخي لحياة رسول الله ﷺ في فصول زمنية موثقة."};
+export default function Page(){return <SeerahReader/>;}
