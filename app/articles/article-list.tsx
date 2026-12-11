@@ -38,7 +38,6 @@ export default function ArticleList() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("الكل");
   const [articles, setArticles] = useState<PublishedArticle[]>(editorialArticles);
-  const [loading, setLoading] = useState(true);
   const [connectionMessage, setConnectionMessage] = useState("");
 
   useEffect(() => {
@@ -46,10 +45,7 @@ export default function ArticleList() {
     async function loadPublishedArticles() {
       const supabase = getSupabaseBrowserClient();
       if (!supabase) {
-        if (active) {
-          setConnectionMessage("نعرض الآن المواد الافتتاحية المتاحة. ربط النشر الدائم بقاعدة البيانات ما زال قيد الإعداد.");
-          setLoading(false);
-        }
+        if (active) setConnectionMessage("هذه مواد افتتاحية للقراءة والمراجعة. سيظهر المحتوى المنشور من لوحة الإدارة بعد تفعيل قاعدة البيانات.");
         return;
       }
       const { data, error } = await supabase
@@ -60,13 +56,12 @@ export default function ArticleList() {
         .order("published_at", { ascending: false });
       if (!active) return;
       if (error) {
-        setConnectionMessage("تعذر الاتصال بالمقالات المنشورة؛ نعرض المواد الافتتاحية المتاحة بدل ترك الصفحة فارغة.");
+        setConnectionMessage("تعذر جلب المقالات المنشورة حاليًا؛ أبقينا المواد الافتتاحية ظاهرة بدل إخفاء الصفحة.");
       } else if (data?.length) {
         setArticles(data as PublishedArticle[]);
       } else {
-        setConnectionMessage("لم تُنشر مقالات من لوحة الإدارة بعد؛ هذه مواد افتتاحية للقراءة.");
+        setConnectionMessage("لا توجد مقالات منشورة من لوحة الإدارة بعد؛ المعروض أدناه مواد افتتاحية قابلة للمراجعة.");
       }
-      setLoading(false);
     }
     void loadPublishedArticles();
     return () => { active = false; };
@@ -83,7 +78,6 @@ export default function ArticleList() {
     return matchesCategory && matchesQuery;
   }), [articles, category, query]);
 
-  if (loading) return <p className="note" role="status">جارٍ تحميل المقالات…</p>;
   return (
     <>
       <div className="article-tools">
@@ -95,10 +89,10 @@ export default function ArticleList() {
         <div className="article-list">
           {visible.map((article) => (
             <article key={article.slug}>
-              <div className="meta">{article.editorial ? "مادة افتتاحية" : kindLabels[article.kind] ?? article.kind} <i>•</i> {article.editorial ? "للقراءة والمراجعة" : article.published_at ? new Date(article.published_at).toLocaleDateString("ar") : "منشور"}</div>
+              <div className="meta">{article.editorial ? "مادة افتتاحية للمراجعة" : kindLabels[article.kind] ?? article.kind} <i>•</i> {article.editorial ? "قراءة أولية" : article.published_at ? new Date(article.published_at).toLocaleDateString("ar") : "منشور"}</div>
               <h2>{article.title_ar}</h2>
               <p className="excerpt">{article.summary_ar ?? ""}</p>
-              <footer><span>بقلمي · Hany Akl</span><Link href={"/articles/" + encodeURIComponent(article.slug)}>اقرأ المادة ←</Link></footer>
+              <footer><span>رسالة خير</span><Link href={"/articles/" + encodeURIComponent(article.slug)}>اقرأ المقال ←</Link></footer>
             </article>
           ))}
         </div>
