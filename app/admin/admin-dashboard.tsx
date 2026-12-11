@@ -12,6 +12,7 @@ type Entry = {
   summary_ar: string | null;
   body_ar: string | null;
   updated_at: string;
+  published_at: string | null;
 };
 
 const statusLabels: Record<string, string> = {
@@ -40,11 +41,12 @@ export default function AdminDashboard() {
   const [summary, setSummary] = useState("");
   const [body, setBody] = useState("");
   const [status, setStatus] = useState("draft");
+  const [editingPublishedAt, setEditingPublishedAt] = useState<string | null>(null);
 
   const loadEntries = useCallback(async () => {
     if (!supabase) return;
     const { data, error } = await supabase.from("content_entries")
-      .select("id,slug,kind,status,title_ar,summary_ar,body_ar,updated_at")
+      .select("id,slug,kind,status,title_ar,summary_ar,body_ar,updated_at,published_at")
       .order("updated_at", { ascending: false });
     if (error) setMessage("تعذر تحميل المحتوى: " + error.message);
     else setEntries((data ?? []) as Entry[]);
@@ -107,13 +109,13 @@ export default function AdminDashboard() {
   }
 
   function startNew() {
-    setEditingId(null); setTitle(""); setSlug(""); setSummary(""); setBody(""); setStatus("draft");
+    setEditingId(null); setTitle(""); setSlug(""); setSummary(""); setBody(""); setStatus("draft"); setEditingPublishedAt(null);
     setMessage("");
   }
 
   function startEdit(entry: Entry) {
     setEditingId(entry.id); setTitle(entry.title_ar); setSlug(entry.slug);
-    setSummary(entry.summary_ar ?? ""); setBody(entry.body_ar ?? ""); setStatus(entry.status);
+    setSummary(entry.summary_ar ?? ""); setBody(entry.body_ar ?? ""); setStatus(entry.status); setEditingPublishedAt(entry.published_at);
     setMessage("");
   }
 
@@ -129,7 +131,7 @@ export default function AdminDashboard() {
       body_ar: body.trim(),
       status,
       author_id: userId,
-      published_at: status === "published" ? new Date().toISOString() : null,
+      published_at: status === "published" ? (editingPublishedAt ?? new Date().toISOString()) : null,
       updated_at: new Date().toISOString()
     };
     const result = editingId
