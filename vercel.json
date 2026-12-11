@@ -1,0 +1,12 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/daily-editorial?edition=morning",
+      "schedule": "0 21 * * *"
+    },
+    {
+      "path": "/api/cron/daily-editorial?edition=evening",
+      "schedule": "0 9 * * *"
+    }
+  ]
+}
