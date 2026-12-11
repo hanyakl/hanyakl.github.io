@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "daily-editorial-morning": {
+      "schedule": "0 0 * * *",
+      "path": "/api/cron/daily-editorial?edition=morning",
+      "requestMethod": "GET",
+      "timezone": "Asia/Amman"
+    },
+    "daily-editorial-evening": {
+      "schedule": "0 12 * * *",
+      "path": "/api/cron/daily-editorial?edition=evening",
+      "requestMethod": "GET",
+      "timezone": "Asia/Amman"
+    }
+  }
+}
