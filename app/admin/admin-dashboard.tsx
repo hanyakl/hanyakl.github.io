@@ -42,6 +42,7 @@ export default function AdminDashboard() {
   const [body, setBody] = useState("");
   const [status, setStatus] = useState("draft");
   const [editingPublishedAt, setEditingPublishedAt] = useState<string | null>(null);
+  const [scheduledAt, setScheduledAt] = useState("");
 
   const loadEntries = useCallback(async () => {
     if (!supabase) return;
@@ -109,13 +110,13 @@ export default function AdminDashboard() {
   }
 
   function startNew() {
-    setEditingId(null); setTitle(""); setSlug(""); setSummary(""); setBody(""); setStatus("draft"); setEditingPublishedAt(null);
+    setEditingId(null); setTitle(""); setSlug(""); setSummary(""); setBody(""); setStatus("draft"); setEditingPublishedAt(null); setScheduledAt("");
     setMessage("");
   }
 
   function startEdit(entry: Entry) {
     setEditingId(entry.id); setTitle(entry.title_ar); setSlug(entry.slug);
-    setSummary(entry.summary_ar ?? ""); setBody(entry.body_ar ?? ""); setStatus(entry.status); setEditingPublishedAt(entry.published_at);
+    setSummary(entry.summary_ar ?? ""); setBody(entry.body_ar ?? ""); setStatus(entry.status); setEditingPublishedAt(entry.published_at); setScheduledAt(entry.status === "scheduled" && entry.updated_at ? new Date(entry.updated_at).toISOString().slice(0,16) : "");
     setMessage("");
   }
 
@@ -131,6 +132,7 @@ export default function AdminDashboard() {
       body_ar: body.trim(),
       status,
       author_id: userId,
+      scheduled_at: status === "scheduled" && scheduledAt ? new Date(scheduledAt).toISOString() : null,
       published_at: status === "published" ? (editingPublishedAt ?? new Date().toISOString()) : null,
       updated_at: new Date().toISOString()
     };
@@ -174,7 +176,7 @@ export default function AdminDashboard() {
             <label>الرابط المختصر (slug)<input value={slug} onChange={e => setSlug(e.target.value)} required pattern="[a-z0-9-]+" title="استخدم أحرفًا إنجليزية صغيرة وأرقامًا وشرطة فقط" /></label>
             <label>ملخص المقال<textarea value={summary} onChange={e => setSummary(e.target.value)} rows={2} /></label>
             <label>نص المقال<textarea value={body} onChange={e => setBody(e.target.value)} rows={9} required /></label>
-            <label>حالة المقال<select value={status} onChange={e => setStatus(e.target.value)}><option value="draft">مسودة</option><option value="in_review">قيد المراجعة</option><option value="approved">معتمد</option><option value="published">نشر</option><option value="archived">أرشفة</option></select></label>
+            <label>حالة المقال<select value={status} onChange={e => setStatus(e.target.value)}><option value="draft">مسودة</option><option value="in_review">قيد المراجعة</option><option value="approved">معتمد</option><option value="scheduled">مجدول</option><option value="published">نشر الآن</option><option value="archived">أرشفة</option></select></label>{status === "scheduled" && <label>موعد النشر<input type="datetime-local" value={scheduledAt} onChange={e => setScheduledAt(e.target.value)} required /></label>}
             <div className="ha-admin-actions"><button disabled={busy}>{busy ? "جارٍ الحفظ…" : "حفظ المقال"}</button><button type="button" className="ha-admin-ghost" onClick={startNew}>إلغاء</button></div>
           </form>
           <div className="ha-admin-list"><h3>المقالات الحالية ({entries.length})</h3>{entries.map(entry => <article key={entry.id}><div><strong>{entry.title_ar}</strong><p>/{entry.slug} · {statusLabels[entry.status] ?? entry.status}</p></div><button onClick={() => startEdit(entry)}>تعديل</button></article>)}{entries.length === 0 && <p>لا توجد مقالات في قاعدة البيانات بعد.</p>}</div>
