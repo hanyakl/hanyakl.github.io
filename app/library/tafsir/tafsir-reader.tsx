@@ -1,5 +1,7 @@
 "use client";
 
+import "./tafsir-reader.css";
+
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { LibraryHeader, LibraryFooter } from "../library-brand";
