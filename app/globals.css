@@ -295,3 +295,15 @@ a{color:inherit;text-decoration:none}
 .reading-expand p{margin:12px 0 10px!important}
 .reading-expand small{display:block;margin-top:8px;padding-top:10px;border-top:1px solid rgba(205,169,100,.13)}
 .reading-expand summary:focus-visible{outline:2px solid #e2c98f;outline-offset:4px}
+
+
+/* Expandable, source-labelled library topic cards */
+.detail-item-expand{display:block;min-height:0;padding:0}
+.detail-item-expand summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:18px;min-height:76px}
+.detail-item-expand summary::-webkit-details-marker{display:none}
+.detail-item-expand summary b{flex:1}
+.detail-item-expand summary i{font-size:18px;transition:transform .2s}
+.detail-item-expand[open] summary{border-bottom:1px solid rgba(205,169,100,.18)}
+.detail-item-expand[open] summary i{transform:rotate(45deg)}
+.detail-item-expand>p{margin:0;padding:16px 18px 8px;color:#c5bcad;font-size:13px;line-height:2}
+.detail-item-expand>small{display:block;padding:0 18px 18px;color:#9a8e7b;font-size:11px;line-height:1.9}
