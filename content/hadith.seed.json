@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "notice": "Individually selected hadith records. Exact Arabic wording and source identifiers were checked against the linked Sunnah.com records on 2026-12-10. Editorial approval is still required before publication. Do not bulk-copy the collection or copy modern English translations.",
+  "hadith_records": [
+    {
+      "id": "HD-001",
+      "type": "hadith",
+      "title_ar": "إنما الأعمال بالنيات",
+      "title_en": "Actions are judged by intentions",
+      "arabic_matn": "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى، فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى دُنْيَا يُصِيبُهَا أَوْ إِلَى امْرَأَةٍ يَنْكِحُهَا فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ",
+      "narrator_ar": "عمر بن الخطاب رضي الله عنه",
+      "collection": "Sahih al-Bukhari",
+      "exact_reference": "1",
+      "source_url": "https://sunnah.com/bukhari:1",
+      "grading": "Sahih by inclusion in Sahih al-Bukhari",
+      "grader": null,
+      "theme_ar": "الإخلاص وتصحيح النية",
+      "rights_status": "Individual hadith selection; attribution and source link required; no bulk collection reproduction",
+      "last_verified": "2026-12-10",
+      "editorial_status": "review_required"
+    },
+    {
+      "id": "HD-002",
+      "type": "hadith",
+      "title_ar": "حب الخير للآخرين",
+      "title_en": "Wishing good for others",
+      "arabic_matn": "لاَ يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ - أَوْ قَالَ لِجَارِهِ - مَا يُحِبُّ لِنَفْسِهِ",
+      "narrator_ar": "أنس بن مالك رضي الله عنه",
+      "collection": "Sahih Muslim",
+      "exact_reference": "45a",
+      "in_book_reference": "Book 1, Hadith 77",
+      "source_url": "https://sunnah.com/muslim:45a",
+      "grading": "Sahih by inclusion in Sahih Muslim",
+      "grader": null,
+      "wording_variant_note": "The source preserves the narrator's uncertainty: لأخيه أو قال لجاره. Do not remove this variant when quoting.",
+      "theme_ar": "الإيثار وحسن المعاملة",
+      "rights_status": "Individual hadith selection; attribution and source link required; no bulk collection reproduction",
+      "last_verified": "2026-12-10",
+      "editorial_status": "review_required"
+    }
+  ],
+  "attribution": {
+    "source_policy": "https://sunnah.com/about",
+    "note_ar": "تُعرض الأحاديث المختارة منفردة مع عزوها إلى مصدرها. لا تُنسخ مجموعات الحديث كاملة، ولا تُستخدم ترجمة إنجليزية منشورة دون التحقق من حقوقها."
+  }
+}

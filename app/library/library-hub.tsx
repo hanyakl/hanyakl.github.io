@@ -1,0 +1,24 @@
+"use client";
+
+import Link from "next/link";
+import {useMemo,useState} from "react";
+import {LibraryHeader,LibraryFooter} from "./library-brand";
+
+const sections=[
+ {n:"01",title:"المصحف الشريف",en:"THE HOLY QURAN",desc:"اقرأ القرآن الكريم، وتصفّح السور والآيات في تجربة قراءة هادئة ومريحة.",href:"/library/quran",image:"https://images.pexels.com/photos/4991138/pexels-photo-4991138.jpeg",tag:"القراءة والتدبّر"},
+ {n:"02",title:"الأذكار والأدعية",en:"DAILY ADHKAR & DUAS",desc:"أذكار الصباح والمساء وأدعية قرآنية ونبوية مع مصادرها.",href:"/library/adhkar",image:"https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=1200&q=85",tag:"الذكر والدعاء"},
+ {n:"03",title:"كتب التفسير",en:"QURAN TAFSIR",desc:"تعرّف على معاني الآيات من كتب التفسير المعتمدة، مع توثيق الكتاب والمؤلف.",href:"/library/tafsir",image:"https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=1200&q=85",tag:"فهم المعاني"},
+ {n:"04",title:"السيرة النبوية",en:"PROPHETIC BIOGRAPHY",desc:"محطات من حياة النبي ﷺ مرتبة زمنيًا، ومتصلة بمصادرها.",href:"/library/seerah",image:"https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1200&q=85",tag:"نور الهدى"},
+ {n:"05",title:"قصص الأنبياء",en:"STORIES OF THE PROPHETS",desc:"قصص الأنبياء كما وردت في القرآن والسنة، مع التمييز بين الثابت وما يحتاج إلى بيان.",href:"/library/prophets",image:"https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=1200&q=85",tag:"عبر وهداية"},
+ {n:"06",title:"قصص الصحابة",en:"THE COMPANIONS",desc:"سير الصحابة والصحابيات ومواقف من حياتهم، مع عزو الروايات إلى مصادرها.",href:"/library/companions",image:"https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=1200&q=85",tag:"قدوات وأثر"}
+];
+export default function LibraryHub(){
+ const [query,setQuery]=useState("");
+ const [activeTag,setActiveTag]=useState("الكل");
+ const tags=["الكل","القراءة والتدبّر","الذكر والدعاء","فهم المعاني","نور الهدي","عبر وهداية","قدوات وأثر"];
+ const filteredSections=useMemo(()=>sections.filter((s)=>{
+  const matchesTag=activeTag==="الكل"||s.tag===activeTag;
+  const haystack=`${s.title} ${s.en} ${s.desc} ${s.tag}`;
+  return matchesTag&&haystack.includes(query.trim());
+ }),[activeTag,query]);
+ return <main className="library-experience"><div className="library-wrap"><LibraryHeader/><section className="library-hero"><div className="library-hero-copy"><p className="library-kicker">THE KNOWLEDGE LIBRARY · مكتبة رسالة خير</p><h1>اقرأ… <em>وتدبّر</em><br/>واقترب من النور.</h1><p>مساحة تجمع القرآن الكريم، والتفسير، والسيرة، وقصص الأنبياء والصحابة؛ في صفحات مستقلة وتجربة قراءة صُممت لتكون هادئة وواضحة.</p><a className="gold-cta" href="/library/quran">ابدأ بقراءة القرآن <span>←</span></a></div><div className="library-hero-photo"><div className="hero-photo-caption"><span>01 / 06</span><b>نورٌ يُقرأ… وأثرٌ يبقى</b></div></div><div className="library-hero-seal"><span>✦</span><small>HANY AKL<br/>LIBRARY</small></div></section><section className="library-section-head"><div><p className="library-kicker">EXPLORE THE COLLECTION</p><h2>أبواب المعرفة</h2></div><p>اختر الباب الذي تريد زيارته، وستجد له صفحة مستقلة ومحتوى مرتبًا.</p></section><section className="library-controls library-hub-controls" aria-label="البحث في أبواب المكتبة"><label className="library-search-label" htmlFor="library-hub-search">ابحث في أقسام المكتبة</label><input id="library-hub-search" className="library-search-input" type="search" value={query} onChange={(event)=>setQuery(event.target.value)} placeholder="مثال: القرآن، التفسير، السيرة، الصحابة"/><div className="library-filters" aria-label="تصفية أبواب المكتبة">{tags.map((tag)=><button key={tag} type="button" className={`library-filter${activeTag===tag?" active":""}`} aria-pressed={activeTag===tag} onClick={()=>setActiveTag(tag)}>{tag}</button>)}</div><p className="library-result-count" aria-live="polite">عرض {filteredSections.length} من {sections.length} أبواب</p></section><section className="library-feature-grid">{filteredSections.map((s,i)=><Link className={"library-feature-card feature-"+(i+1)} href={s.href} key={s.n}><div className="feature-image" style={{backgroundImage:"linear-gradient(180deg,rgba(10,9,7,.02),rgba(10,9,7,.88)),url("+s.image+")"}}/><div className="feature-content"><span className="feature-number">{s.n} / 06</span><span className="feature-tag">{s.tag}</span><p className="feature-en">{s.en}</p><h3>{s.title}</h3><p className="feature-desc">{s.desc}</p><span className="feature-open">افتح الصفحة <b>←</b></span></div></Link>)}</section>{filteredSections.length===0&&<p className="library-empty">لا توجد نتائج مطابقة. جرّب كلمة أخرى أو اختر «الكل».</p>}<section className="library-note"><span>✧</span><div><b>الأمانة قبل الانتشار</b><p>نحرص على إظهار مصادر النصوص والكتب، واحترام حقوق النشر، وعدم نسبة رواية إلى الدين دون تثبّت.</p></div></section><LibraryFooter/></div></main>}
