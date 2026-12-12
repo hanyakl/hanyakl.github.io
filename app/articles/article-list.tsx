@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import ShareActions from "../library/share-actions";
 import { getSupabaseBrowserClient } from "../../lib/supabase/browser";
 import { articles as localArticles } from "../../content/articles";
 
@@ -92,7 +93,7 @@ export default function ArticleList() {
               <div className="meta">{article.editorial ? "مادة افتتاحية للمراجعة" : kindLabels[article.kind] ?? article.kind} <i>•</i> {article.editorial ? "قراءة أولية" : article.published_at ? new Date(article.published_at).toLocaleDateString("ar") : "منشور"}</div>
               <h2>{article.title_ar}</h2>
               <p className="excerpt">{article.summary_ar ?? ""}</p>
-              <footer><span>رسالة خير</span><Link href={"/articles/" + encodeURIComponent(article.slug)}>اقرأ المقال ←</Link></footer>
+              <footer><span>رسالة خير</span><Link href={"/articles/" + encodeURIComponent(article.slug)}>اقرأ المقال ←</Link></footer><ShareActions title={article.title_ar} text={article.summary_ar ?? article.title_ar} url={"/articles/" + encodeURIComponent(article.slug)} compact />
             </article>
           ))}
         </div>
