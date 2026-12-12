@@ -3,72 +3,77 @@ import { NextResponse } from "next/server";
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
-const MODEL = "gemini-2.5-flash-image";
+const MODEL = "@cf/black-forest-labs/flux-1-schnell";
+const CLOUDFLARE_ENDPOINT = "https://api.cloudflare.com/client/v4/accounts";
 
 export async function POST(request: Request) {
   try {
-    const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey) {
-      return NextResponse.json({ error: "مولّد الصور غير مفعّل: مفتاح Gemini غير مضبوط على الخادم." }, { status: 503 });
+    const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
+    const apiToken = process.env.CLOUDFLARE_API_TOKEN;
+    if (!accountId || !apiToken) {
+      return NextResponse.json({
+        error: "مولّد الصور الجديد يحتاج إعداد CLOUDFLARE_ACCOUNT_ID وCLOUDFLARE_API_TOKEN في Vercel Preview."
+      }, { status: 503 });
     }
 
     const body = await request.json();
     const prompt = typeof body.prompt === "string" ? body.prompt.trim() : "";
     const aspectRatio = typeof body.aspectRatio === "string" ? body.aspectRatio : "1:1";
-    if (!prompt || prompt.length < 4) {
+    if (prompt.length < 4) {
       return NextResponse.json({ error: "اكتب وصفًا أوضح للصورة." }, { status: 400 });
     }
     if (prompt.length > 1800) {
       return NextResponse.json({ error: "الوصف طويل جدًا؛ اختصره إلى 1800 حرف." }, { status: 400 });
     }
 
-    const allowedRatios = ["1:1", "9:16", "16:9", "4:5", "3:2"];
-    const ratio = allowedRatios.includes(aspectRatio) ? aspectRatio : "1:1";
+    const ratioGuidance: Record<string, string> = {
+      "1:1": "square 1:1 composition",
+      "9:16": "vertical portrait 9:16 composition, subject centered with generous space above and below",
+      "16:9": "wide landscape 16:9 composition",
+      "4:5": "portrait 4:5 composition",
+      "3:2": "landscape 3:2 composition"
+    };
+    const ratio = ratioGuidance[aspectRatio] || ratioGuidance["1:1"];
     const finalPrompt = [
       "Create one premium, photorealistic, cinematic social-media image.",
+      "Composition: " + ratio + ".",
       "No text, no letters, no typography, no watermark, no logo, no signature.",
-      "Elegant restrained composition, natural realistic lighting, refined details.",
+      "Elegant restrained composition, realistic natural lighting, refined photographic detail.",
       "Leave clean negative space suitable for an Arabic editorial overlay.",
       "Image description: " + prompt
-    ].join("\n");
+    ].join(" ");
 
-    const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + MODEL + ":generateContent", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-      body: JSON.stringify({
-        contents: [{ role: "user", parts: [{ text: finalPrompt }] }],
-        generationConfig: {
-          responseModalities: ["TEXT", "IMAGE"],
-          imageConfig: { aspectRatio: ratio }
-        }
-      }),
-      signal: AbortSignal.timeout(55000)
-    });
+    const response = await fetch(
+      CLOUDFLARE_ENDPOINT + "/" + encodeURIComponent(accountId) + "/ai/run/" + encodeURIComponent(MODEL),
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + apiToken
+        },
+        body: JSON.stringify({ prompt: finalPrompt, steps: 4 }),
+        signal: AbortSignal.timeout(55000)
+      }
+    );
 
     const result = await response.json();
-    if (!response.ok) {
-      const message = result?.error?.message || "تعذر الاتصال بمولّد الصور.";
-      return NextResponse.json({ error: message }, { status: response.status === 429 ? 429 : 502 });
+    if (!response.ok || result?.success === false) {
+      const providerMessage = result?.errors?.map((item: { message?: string }) => item.message).filter(Boolean).join("؛ ");
+      const message = providerMessage || result?.error?.message || "تعذر الاتصال بخدمة توليد الصور.";
+      const status = response.status === 429 ? 429 : response.status === 403 ? 403 : 502;
+      return NextResponse.json({ error: message }, { status });
     }
 
-    const parts = result?.candidates?.[0]?.content?.parts || [];
-    const imagePart = parts.find((part: { inlineData?: { data?: string; mimeType?: string }; thought?: boolean }) =>
-      part.inlineData?.data && !part.thought
-    );
-    if (!imagePart?.inlineData?.data) {
-      return NextResponse.json({ error: "لم يُرجع المولّد صورة. جرّب وصفًا مختلفًا." }, { status: 502 });
+    const imageData = result?.result?.image;
+    if (typeof imageData !== "string" || !imageData.length) {
+      return NextResponse.json({ error: "الخدمة لم تُرجع ملف صورة صالحًا. حاول مرة أخرى." }, { status: 502 });
     }
 
-    const mimeType = imagePart.inlineData.mimeType || "image/png";
-    if (!["image/png", "image/jpeg", "image/webp"].includes(mimeType)) {
-      return NextResponse.json({ error: "صيغة الصورة الناتجة غير مدعومة." }, { status: 502 });
-    }
-
-    return NextResponse.json({ image: "data:" + mimeType + ";base64," + imagePart.inlineData.data });
+    return NextResponse.json({ image: "data:image/jpeg;base64," + imageData });
   } catch (error) {
     const message = error instanceof Error && error.name === "TimeoutError"
       ? "استغرق التوليد وقتًا أطول من المتوقع. حاول مرة أخرى."
-      : "حدث خطأ أثناء توليد الصورة.";
+      : "حدث خطأ أثناء الاتصال بخدمة توليد الصور.";
     return NextResponse.json({ error: message }, { status: 500 });
   }
 }
