@@ -27,6 +27,7 @@ export default async function ArticleDetail({ params }: { params: Promise<{ slug
           <div className="meta">مادة افتتاحية <i>•</i> {editorial.category}</div>
           <h1>{editorial.title}</h1>
           <p className="detail-excerpt">{editorial.excerpt}</p>
+          {editorial.image && <img className="article-detail-cover" src={editorial.image} alt={editorial.title} /> }
           <div className="body">{editorial.body.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
           <footer>مادة تحريرية افتتاحية <strong>Hany Akl | هاني عقل</strong></footer>
           <Link className="back-articles" href="/articles">← العودة إلى المقالات</Link>
