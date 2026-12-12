@@ -307,3 +307,11 @@ a{color:inherit;text-decoration:none}
 .detail-item-expand[open] summary i{transform:rotate(45deg)}
 .detail-item-expand>p{margin:0;padding:16px 18px 8px;color:#c5bcad;font-size:13px;line-height:2}
 .detail-item-expand>small{display:block;padding:0 18px 18px;color:#9a8e7b;font-size:11px;line-height:1.9}
+
+
+/* Branded sharing controls */
+.share-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0;padding-top:12px;border-top:1px solid rgba(201,164,93,.22)}
+.share-actions button,.share-actions a{display:inline-flex;align-items:center;justify-content:center;border:1px solid #78623a;background:#15130f;color:#e8d8b5;border-radius:24px;padding:8px 13px;font:inherit;font-size:12px;text-decoration:none;cursor:pointer}
+.share-actions button:focus-visible,.share-actions a:focus-visible{outline:2px solid #d5b36e;outline-offset:3px}
+.share-actions small{flex-basis:100%;color:#d5b36e;font-size:12px}
+.share-actions.compact{margin-top:12px}
