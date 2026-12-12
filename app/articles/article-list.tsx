@@ -13,6 +13,7 @@ type PublishedArticle = {
   summary_ar: string | null;
   published_at: string | null;
   editorial?: boolean;
+  image?: string;
 };
 
 const kindLabels: Record<string, string> = {
@@ -31,6 +32,7 @@ const editorialArticles: PublishedArticle[] = localArticles.map((article) => ({
   kind: "article",
   title_ar: article.title,
   summary_ar: article.excerpt,
+  image: article.image,
   published_at: null,
   editorial: true
 }));
@@ -90,6 +92,7 @@ export default function ArticleList() {
         <div className="article-list">
           {visible.map((article) => (
             <article key={article.slug}>
+              {article.image && <Link className="article-cover" href={"/articles/" + encodeURIComponent(article.slug)}><img src={article.image} alt={article.title_ar} loading="lazy" /></Link>}
               <div className="meta">{article.editorial ? "مادة افتتاحية للمراجعة" : kindLabels[article.kind] ?? article.kind} <i>•</i> {article.editorial ? "قراءة أولية" : article.published_at ? new Date(article.published_at).toLocaleDateString("ar") : "منشور"}</div>
               <h2>{article.title_ar}</h2>
               <p className="excerpt">{article.summary_ar ?? ""}</p>
