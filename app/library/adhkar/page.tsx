@@ -14,10 +14,10 @@ const quranDuas = seed.quran_references as unknown as {id:string;title_ar:string
 function sourceLabel(item:Item){return [item.collection,item.reference ? "رقم "+item.reference : ""].filter(Boolean).join(" · ");}
 
 export default function AdhkarPage(){
- const [tab,setTab]=useState<"morning"|"evening"|"duas"|"quran">("morning");
+ const [tab,setTab]=useState<"morning"|"evening"|"other"|"duas"|"quran">("morning");
  const [copied,setCopied]=useState("");
  const [counts,setCounts]=useState<Record<string,number>>({});
- const visible=useMemo(()=>tab==="duas"?duas:tab==="quran"?quranDuas:adhkar,[tab]);
+ const visible=useMemo(()=>tab==="duas"?duas:tab==="quran"?quranDuas:tab==="other"?adhkar.filter(item=>item.id>="ADH-004"):adhkar.filter(item=>item.id<="ADH-003"),[tab]);
  async function copy(id:string,text:string){
   try{await navigator.clipboard.writeText(text);setCopied(id);window.setTimeout(()=>setCopied(""),1800);}
   catch{setCopied("failed");}
@@ -30,11 +30,12 @@ export default function AdhkarPage(){
   <nav className="adhkar-tabs" aria-label="تصنيفات الأذكار">
    <button className={tab==="morning"?"active":""} onClick={()=>setTab("morning")}>أذكار الصباح</button>
    <button className={tab==="evening"?"active":""} onClick={()=>setTab("evening")}>أذكار المساء</button>
+   <button className={tab==="other"?"active":""} onClick={()=>setTab("other")}>أذكار متنوعة</button>
    <button className={tab==="duas"?"active":""} onClick={()=>setTab("duas")}>أدعية عامة</button>
    <button className={tab==="quran"?"active":""} onClick={()=>setTab("quran")}>أدعية قرآنية</button>
   </nav>
   {tab==="quran"?<section className="adhkar-grid">{quranDuas.map(item=><article className="adhkar-card" key={item.id}><span className="adhkar-label">دعاء من القرآن الكريم</span><h2>{item.title_ar}</h2><p>{item.theme_ar}</p><div className="adhkar-reference">سورة رقم {item.reference.surah} · الآيات {item.reference.ayah_start}{item.reference.ayah_end!==item.reference.ayah_start?"–"+item.reference.ayah_end:""}</div><a className="adhkar-source" href={item.source_url} target="_blank" rel="noreferrer">اقرأ الآية من مصدرها ↗</a></article>)}</section>
-  :<section className="adhkar-grid">{visible.map((item:any)=>{const text=tab==="morning"?(item.arabic_morning||item.arabic_text):(tab==="evening"?(item.arabic_evening||item.arabic_text):item.arabic_text);return <article className="adhkar-card" key={item.id}><span className="adhkar-label">{tab==="duas"?"دعاء عام بصياغة تحريرية — ليس حديثًا نبويًا":"ذكر مأثور"}</span><h2>{item.title_ar}</h2><p className="adhkar-arabic">{text}</p>{item.narrator_ar&&<p className="adhkar-meta">الراوي: {item.narrator_ar}</p>}{item.collection&&<p className="adhkar-meta">{sourceLabel(item)} · {item.grading||""}{item.grader?" · "+item.grader:""}</p>}{item.variant_note&&<p className="adhkar-note">تنبيه على اختلاف اللفظ: {item.variant_note}</p>}{item.virtue_note&&<p className="adhkar-note">{item.virtue_note}</p>}<div className="adhkar-actions"><button onClick={()=>copy(item.id,text)}> {copied===item.id?"تم النسخ ✓":copied==="failed"?"تعذر النسخ":"نسخ الدعاء"} </button><button onClick={()=>increment(item.id)}>تكرار الذكر · {counts[item.id]||0}</button>{item.source_url&&<a href={item.source_url} target="_blank" rel="noreferrer">المصدر ↗</a>}</div><ShareActions title={item.title_ar} text={text||item.title_ar} compact /></article>})}</section>}
+  :<section className="adhkar-grid">{visible.map((item:any)=>{const text=tab==="morning"?(item.arabic_morning||item.arabic_text):(tab==="evening"?(item.arabic_evening||item.arabic_text):item.arabic_text);return <article className="adhkar-card" key={item.id}><span className="adhkar-label">{tab==="duas"?"دعاء عام بصياغة تحريرية — ليس حديثًا نبويًا":tab==="other"?"ذكر ودعاء لمناسبة يومية":"ذكر مأثور"}</span><h2>{item.title_ar}</h2><p className="adhkar-arabic">{text}</p>{item.narrator_ar&&<p className="adhkar-meta">الراوي: {item.narrator_ar}</p>}{item.collection&&<p className="adhkar-meta">{sourceLabel(item)} · {item.grading||""}{item.grader?" · "+item.grader:""}</p>}{item.variant_note&&<p className="adhkar-note">تنبيه على اختلاف اللفظ: {item.variant_note}</p>}{item.virtue_note&&<p className="adhkar-note">{item.virtue_note}</p>}<div className="adhkar-actions"><button onClick={()=>copy(item.id,text)}> {copied===item.id?"تم النسخ ✓":copied==="failed"?"تعذر النسخ":"نسخ الدعاء"} </button><button onClick={()=>increment(item.id)}>تكرار الذكر · {counts[item.id]||0}</button>{item.source_url&&<a href={item.source_url} target="_blank" rel="noreferrer">المصدر ↗</a>}</div><ShareActions title={item.title_ar} text={text||item.title_ar} compact /></article>})}</section>}
   <section className="adhkar-guidance"><b>تنبيه مهم</b><p>لا نضع عدد تكرار إلا إذا ورد في المصدر. الأدعية العامة هنا صياغات تحريرية وليست أحاديث نبوية. أما الأدعية القرآنية فنحيلك إلى نص الآية من مصدرها حتى لا ننقل نص القرآن من نسخة غير معتمدة.</p></section>
   <LibraryFooter/>
  </div></main>
