@@ -31,23 +31,27 @@ export default function SocialStudioPage(){
  const [isGenerating,setIsGenerating]=useState(false);
  const canvasRef=useRef<HTMLCanvasElement>(null);
  const dimensions=format==="story"?{w:1080,h:1920}:format==="landscape"?{w:1200,h:630}:{w:1080,h:1080};
- const signature="هاني عقل";
  const generated=useMemo(()=>({title:title||"رسالة خير",body:body||"كلمات طيبة تترك أثرًا طيبًا."}),[title,body]);
  async function generateAIImage(){
-  setIsGenerating(true);setNotice("يجري إنشاء الصورة بالذكاء الاصطناعي…");
+  if(isGenerating)return;
+  setIsGenerating(true);
+  setNotice("⏳ بدأ طلب إنشاء الصورة… انتظر حتى تكتمل العملية.");
   try{
    const ratio=format==="story"?"9:16":format==="landscape"?"16:9":"1:1";
    const response=await fetch("/api/social-studio/generate-image",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:imagePrompt,aspectRatio:ratio})});
-   const data=await response.json();
-   if(!response.ok||!data.image)throw new Error(data.error||"تعذر إنشاء الصورة.");
-   setAiImage(data.image);setNotice("تم إنشاء الصورة. التوقيع سيُدمج فيها عند التنزيل.");
-  }catch(error){setNotice(error instanceof Error?error.message:"تعذر إنشاء الصورة.");}
-  finally{setIsGenerating(false);}
+   const raw=await response.text();
+   let data:{image?:string;error?:string}={};
+   try{data=JSON.parse(raw);}catch{throw new Error("الخادم أعاد استجابة غير مفهومة ("+response.status+").");}
+   if(!response.ok||!data.image)throw new Error(data.error||"تعذر إنشاء الصورة (HTTP "+response.status+").");
+   setAiImage(data.image);
+   setNotice("✓ تم إنشاء صورة جديدة. ظهرت في المعاينة ويمكن تنزيلها.");
+  }catch(error){
+   setNotice("تعذر إنشاء الصورة: "+(error instanceof Error?error.message:"خطأ غير معروف"));
+  }finally{setIsGenerating(false);}
  }
  function generate(){
   const chosen=themes.find(x=>x.label===tone)||themes[0];
-  setTitle(chosen.title);
-  setBody(chosen.body);
+  setTitle(chosen.title);setBody(chosen.body);
   setCaption(chosen.body+"\n\n#رسالة_خير #هاني_عقل #كلمة_طيبة");
   setNotice("تم تجهيز النص. يمكنك تعديل المحتوى؛ التوقيع ثابت ولا يمكن تغييره.");
  }
@@ -77,7 +81,7 @@ export default function SocialStudioPage(){
  <nav className="studio-tabs">{(["post","article","image"] as const).map((v)=><button className={mode===v?"active":""} onClick={()=>setMode(v)} key={v}>{v==="post"?"منشور جاهز":v==="article"?"مقال للنشر":"تصميم صورة"}</button>)}</nav>
  <section className="studio-work">
  <div className="studio-controls">
- {mode==="image"&&<div className="ai-image-controls"><label>وصف الصورة التي تريد إنشاءها<textarea rows={4} value={imagePrompt} onChange={e=>setImagePrompt(e.target.value)} placeholder="صف المشهد والإضاءة والأجواء والتفاصيل…"/></label><button className="gold-button" onClick={generateAIImage} disabled={isGenerating}>{isGenerating?"جارٍ إنشاء الصورة…":"✦ أنشئ صورة بالذكاء الاصطناعي"}</button></div>}
+ {mode==="image"&&<div className="ai-image-controls"><label>وصف الصورة التي تريد إنشاءها<textarea rows={4} value={imagePrompt} onChange={e=>setImagePrompt(e.target.value)} placeholder="صف المشهد والإضاءة والأجواء والتفاصيل…"/></label><button type="button" className="gold-button" onClick={generateAIImage} disabled={isGenerating}>{isGenerating?"جارٍ إنشاء الصورة…":"✦ أنشئ صورة بالذكاء الاصطناعي"}</button><p className="studio-notice" role="status" aria-live="polite">{notice||"ستظهر هنا حالة إنشاء الصورة أو سبب تعذّرها."}</p></div>}
  <label>موضوع المحتوى<input value={topic} onChange={e=>setTopic(e.target.value)} placeholder="اكتب موضوع المنشور"/></label>
  <label>التصنيف<select value={tone} onChange={e=>setTone(e.target.value)}>{themes.map(t=><option key={t.label}>{t.label}</option>)}</select></label>
  <button className="gold-button" onClick={generate}>توليد محتوى جاهز</button>
@@ -86,7 +90,6 @@ export default function SocialStudioPage(){
  {mode==="article"&&<p className="studio-hint">يمكنك إعداد مقال أطول هنا؛ أضف فقراته في مربع النص ثم انسخه للنشر.</p>}
  <label>وصف النشر والوسوم<textarea rows={3} value={caption} onChange={e=>setCaption(e.target.value)} placeholder="وصف مختصر ووسوم اختيارية"/></label>
  <div className="studio-buttons"><button onClick={copy}>نسخ المنشور</button><button onClick={download}>تنزيل الصورة PNG</button></div>
- {notice&&<p className="studio-notice" role="status">{notice}</p>}
  </div>
  <div className="studio-preview-wrap"><div className="studio-preview" style={{backgroundImage:"linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.82)),url("+(aiImage||backgrounds[bg])+")",aspectRatio:format==="story"?"9/16":format==="landscape"?"1200/630":"1/1"}}><div className="preview-copy"><h2>{generated.title}</h2><p>{generated.body}</p></div><div className="fixed-signature">هاني عقل</div></div>
  <div className="studio-options"><label>مقاس الصورة<select value={format} onChange={e=>setFormat(e.target.value)}><option value="square">مربع 1:1</option><option value="story">ستوري / ريلز 9:16</option><option value="landscape">أفقي 1.91:1</option></select></label><label>الخلفية<select value={bg} onChange={e=>setBg(Number(e.target.value))}><option value={0}>شروق هادئ</option><option value={1}>طبيعة سينمائية</option><option value={2}>غابة خضراء</option><option value={3}>جبال وضباب</option></select></label></div>
