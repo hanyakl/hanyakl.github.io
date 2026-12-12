@@ -10,7 +10,8 @@ type PublishedArticle = {
   slug: string;
   kind: string;
   title_ar: string;
-  summary_ar: string | null;\n  image?: string;
+  summary_ar: string | null;
+  image?: string;
   published_at: string | null;
   editorial?: boolean;
 };
@@ -30,7 +31,8 @@ const editorialArticles: PublishedArticle[] = localArticles.map((article) => ({
   slug: article.slug,
   kind: "article",
   title_ar: article.title,
-  summary_ar: article.excerpt,\n  image: article.image,
+  summary_ar: article.excerpt,
+  image: article.image,
   published_at: null,
   editorial: true
 }));
