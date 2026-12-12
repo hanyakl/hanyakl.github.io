@@ -26,10 +26,24 @@ export default function SocialStudioPage(){
  const [bg,setBg]=useState(0);
  const [format,setFormat]=useState("square");
  const [notice,setNotice]=useState("");
+ const [imagePrompt,setImagePrompt]=useState("مشهد فوتوغرافي سينمائي هادئ يعبّر عن الأمل والسكينة، ضوء ذهبي ناعم ومساحة فارغة أنيقة للنص.");
+ const [aiImage,setAiImage]=useState("");
+ const [isGenerating,setIsGenerating]=useState(false);
  const canvasRef=useRef<HTMLCanvasElement>(null);
  const dimensions=format==="story"?{w:1080,h:1920}:format==="landscape"?{w:1200,h:630}:{w:1080,h:1080};
  const signature="هاني عقل";
  const generated=useMemo(()=>({title:title||"رسالة خير",body:body||"كلمات طيبة تترك أثرًا طيبًا."}),[title,body]);
+ async function generateAIImage(){
+  setIsGenerating(true);setNotice("يجري إنشاء الصورة بالذكاء الاصطناعي…");
+  try{
+   const ratio=format==="story"?"9:16":format==="landscape"?"16:9":"1:1";
+   const response=await fetch("/api/social-studio/generate-image",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:imagePrompt,aspectRatio:ratio})});
+   const data=await response.json();
+   if(!response.ok||!data.image)throw new Error(data.error||"تعذر إنشاء الصورة.");
+   setAiImage(data.image);setNotice("تم إنشاء الصورة. التوقيع سيُدمج فيها عند التنزيل.");
+  }catch(error){setNotice(error instanceof Error?error.message:"تعذر إنشاء الصورة.");}
+  finally{setIsGenerating(false);}
+ }
  function generate(){
   const chosen=themes.find(x=>x.label===tone)||themes[0];
   setTitle(chosen.title);
@@ -53,7 +67,7 @@ export default function SocialStudioPage(){
    canvas.toBlob(blob=>{if(!blob){setNotice("تعذر تجهيز الصورة؛ جرّب صورة خلفية أخرى.");return;}const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="resalet-khair-social.png";a.click();URL.revokeObjectURL(a.href);setNotice("تم تنزيل الصورة بتوقيع ثابت مدمج داخلها.");},"image/png");
   };
   img.onerror=()=>setNotice("تعذر تحميل الخلفية المختارة. اختر صورة أخرى.");
-  img.src=backgrounds[bg];
+  img.src=aiImage||backgrounds[bg];
  }
  async function copy(){try{await navigator.clipboard.writeText((caption||generated.title+"\n\n"+generated.body)+"\n\n— هاني عقل | رسالة خير");setNotice("تم نسخ المنشور مع التوقيع.");}catch{setNotice("تعذر النسخ من المتصفح.");}}
  function wrap(ctx:CanvasRenderingContext2D,text:string,max:number){const words=text.split(" ");const lines:string[]=[];let line="";for(const word of words){const test=line?line+" "+word:word;if(ctx.measureText(test).width>max&&line){lines.push(line);line=word;}else line=test;}if(line)lines.push(line);return lines;}
@@ -63,6 +77,7 @@ export default function SocialStudioPage(){
  <nav className="studio-tabs">{(["post","article","image"] as const).map((v)=><button className={mode===v?"active":""} onClick={()=>setMode(v)} key={v}>{v==="post"?"منشور جاهز":v==="article"?"مقال للنشر":"تصميم صورة"}</button>)}</nav>
  <section className="studio-work">
  <div className="studio-controls">
+ {mode==="image"&&<div className="ai-image-controls"><label>وصف الصورة التي تريد إنشاءها<textarea rows={4} value={imagePrompt} onChange={e=>setImagePrompt(e.target.value)} placeholder="صف المشهد والإضاءة والأجواء والتفاصيل…"/></label><button className="gold-button" onClick={generateAIImage} disabled={isGenerating}>{isGenerating?"جارٍ إنشاء الصورة…":"✦ أنشئ صورة بالذكاء الاصطناعي"}</button></div>}
  <label>موضوع المحتوى<input value={topic} onChange={e=>setTopic(e.target.value)} placeholder="اكتب موضوع المنشور"/></label>
  <label>التصنيف<select value={tone} onChange={e=>setTone(e.target.value)}>{themes.map(t=><option key={t.label}>{t.label}</option>)}</select></label>
  <button className="gold-button" onClick={generate}>توليد محتوى جاهز</button>
@@ -73,7 +88,7 @@ export default function SocialStudioPage(){
  <div className="studio-buttons"><button onClick={copy}>نسخ المنشور</button><button onClick={download}>تنزيل الصورة PNG</button></div>
  {notice&&<p className="studio-notice" role="status">{notice}</p>}
  </div>
- <div className="studio-preview-wrap"><div className="studio-preview" style={{backgroundImage:"linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.82)),url("+backgrounds[bg]+")",aspectRatio:format==="story"?"9/16":format==="landscape"?"1200/630":"1/1"}}><div className="preview-copy"><h2>{generated.title}</h2><p>{generated.body}</p></div><div className="fixed-signature">هاني عقل</div></div>
+ <div className="studio-preview-wrap"><div className="studio-preview" style={{backgroundImage:"linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.82)),url("+(aiImage||backgrounds[bg])+")",aspectRatio:format==="story"?"9/16":format==="landscape"?"1200/630":"1/1"}}><div className="preview-copy"><h2>{generated.title}</h2><p>{generated.body}</p></div><div className="fixed-signature">هاني عقل</div></div>
  <div className="studio-options"><label>مقاس الصورة<select value={format} onChange={e=>setFormat(e.target.value)}><option value="square">مربع 1:1</option><option value="story">ستوري / ريلز 9:16</option><option value="landscape">أفقي 1.91:1</option></select></label><label>الخلفية<select value={bg} onChange={e=>setBg(Number(e.target.value))}><option value={0}>شروق هادئ</option><option value={1}>طبيعة سينمائية</option><option value={2}>غابة خضراء</option><option value={3}>جبال وضباب</option></select></label></div>
  <p className="fixed-note">التوقيع أسفل يسار الصورة ثابت، مدمج عند التنزيل، ولا يوجد حقل لتعديله أو حذفه.</p></div>
  </section>
