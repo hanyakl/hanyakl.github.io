@@ -26,7 +26,7 @@ export default async function ArticleDetail({ params }: { params: Promise<{ slug
         <article className="article-detail">
           <div className="meta">مادة افتتاحية <i>•</i> {editorial.category}</div>
           <h1>{editorial.title}</h1>
-          <p className="detail-excerpt">{editorial.excerpt}</p>
+          <img className="article-detail-image" src={editorial.image} alt={editorial.title} /><p className="detail-excerpt">{editorial.excerpt}</p>
           <div className="body">{editorial.body.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
           <footer>مادة تحريرية افتتاحية <strong>Hany Akl | هاني عقل</strong></footer>
           <Link className="back-articles" href="/articles">← العودة إلى المقالات</Link>
@@ -53,7 +53,7 @@ export default async function ArticleDetail({ params }: { params: Promise<{ slug
       <header><Link href="/" className="brand">✦ رسالة خير <small>هاني عقل</small></Link><Link href="/articles">كل المقالات ←</Link></header>
       <article className="article-detail">
         <div className="meta">{kindLabels[article.kind] ?? "مقال"} <i>•</i> {article.published_at ? new Date(article.published_at).toLocaleDateString("ar") : "منشور"}</div>
-        <h1>{article.title_ar}</h1>
+        <h1>{article.title_ar}</h1>\n        <img className="article-detail-image" src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=1400&q=85" alt={article.title_ar} />
         {article.summary_ar && <p className="detail-excerpt">{article.summary_ar}</p>}
         <div className="body">{paragraphs.map((paragraph: string, index: number) => <p key={index}>{paragraph}</p>)}</div>
         <footer>بقلمي <strong>Hany Akl | هاني عقل</strong></footer>
