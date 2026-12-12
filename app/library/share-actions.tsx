@@ -4,7 +4,7 @@ import {useState} from "react";
 type Props={title:string;text:string;url?:string;compact?:boolean};
 export default function ShareActions({title,text,url,compact=false}:Props){
  const [status,setStatus]=useState("");
- const pageUrl=url || (typeof window!=="undefined"?window.location.href:"");
+ const pageUrl=typeof window!=="undefined"?(url ? new URL(url,window.location.origin).toString() : window.location.href):(url||"");
  const signature="\n\nهاني عقل | رسالة خير";
  const message=(text||title)+signature+"\n"+pageUrl;
  async function copy(){try{await navigator.clipboard.writeText(message);setStatus("تم نسخ النص والرابط مع التوقيع");}catch{setStatus("تعذر النسخ؛ استخدم زر المشاركة");}}
