@@ -11,12 +11,12 @@ const sections=[
  {n:"04",title:"كتب الحديث النبوي",en:"PROPHETIC HADITH",desc:"تصفّح كتب الحديث الستة وابحث في الروايات مع أرقامها وأبوابها وبيانات التخريج والمصدر.",href:"/library/hadith",image:"https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=1200&q=85",tag:"السنة النبوية"},
  {n:"05",title:"السيرة النبوية",en:"PROPHETIC BIOGRAPHY",desc:"محطات من حياة النبي ﷺ مرتبة زمنيًا، ومتصلة بمصادرها.",href:"/library/seerah",image:"https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1200&q=85",tag:"نور الهدى"},
  {n:"06",title:"قصص الأنبياء",en:"STORIES OF THE PROPHETS",desc:"قصص الأنبياء كما وردت في القرآن والسنة، مع التمييز بين الثابت وما يحتاج إلى بيان.",href:"/library/prophets",image:"https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=1200&q=85",tag:"عبر وهداية"},
- {n:"07",title:"قصص الصحابة",en:"THE COMPANIONS",desc:"سير الصحابة والصحابيات ومواقف من حياتهم، مع عزو الروايات إلى مصادرها.",href:"/library/companions",image:"https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=1200&q=85",tag:"قدوات وأثر"}
+ {n:"08",title:"استوديو السوشيال",en:"SOCIAL PUBLISHING STUDIO",desc:"أنشئ منشورات ومقالات وصورًا جاهزة للنشر بتوقيع هاني عقل الثابت.",href:"/social-studio",image:"https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=1200&q=85",tag:"صناعة المحتوى"},\n {n:"07",title:"قصص الصحابة",en:"THE COMPANIONS",desc:"سير الصحابة والصحابيات ومواقف من حياتهم، مع عزو الروايات إلى مصادرها.",href:"/library/companions",image:"https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=1200&q=85",tag:"قدوات وأثر"}
 ];
 export default function LibraryHub(){
  const [query,setQuery]=useState("");
  const [activeTag,setActiveTag]=useState("الكل");
- const tags=["الكل","القراءة والتدبّر","الذكر والدعاء","فهم المعاني","السنة النبوية","نور الهدى","عبر وهداية","قدوات وأثر"];
+ const tags=["الكل","القراءة والتدبّر","الذكر والدعاء","فهم المعاني","السنة النبوية","نور الهدى","عبر وهداية","قدوات وأثر","صناعة المحتوى"];
  const filteredSections=useMemo(()=>sections.filter((s)=>{
   const matchesTag=activeTag==="الكل"||s.tag===activeTag;
   const haystack=`${s.title} ${s.en} ${s.desc} ${s.tag}`;
