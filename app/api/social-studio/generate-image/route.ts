@@ -64,12 +64,17 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: message }, { status });
     }
 
-    const imageData = result?.result?.image;
+    // Cloudflare REST returns the generated image as result (base64 string).
+    // Some Workers bindings expose the same payload as result.image.
+    const imageData = typeof result?.result === "string"
+      ? result.result
+      : result?.result?.image;
     if (typeof imageData !== "string" || !imageData.length) {
-      return NextResponse.json({ error: "الخدمة لم تُرجع ملف صورة صالحًا. حاول مرة أخرى." }, { status: 502 });
+      return NextResponse.json({ error: "استجابة خدمة الصور لا تحتوي على صورة قابلة للعرض." }, { status: 502 });
     }
 
-    return NextResponse.json({ image: "data:image/jpeg;base64," + imageData });
+    // FLUX.1 schnell REST response is a base64-encoded PNG.
+    return NextResponse.json({ image: "data:image/png;base64," + imageData });
   } catch (error) {
     const message = error instanceof Error && error.name === "TimeoutError"
       ? "استغرق التوليد وقتًا أطول من المتوقع. حاول مرة أخرى."
