@@ -83,7 +83,7 @@ export default function HomeExperience() {
     </div>
 
     <nav className="rk-bottom-links" aria-label="روابط سريعة">
-      {quickLinks.map(link=><a href={link.href} key={link.title} aria-label={link.desc}><span>{link.icon}</span><b>{link.title}</b></a>)}
+      {quickLinks.map(link=><a href={link.href} key={link.title} aria-label={link.desc}><span className="rk-nav-icon" aria-hidden="true">{link.title==="رحلتي" ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 17.5 8.2 12l3.5 3.2L20.5 5.5"/><path d="M15.5 5.5h5v5"/><circle cx="5" cy="6" r="1.4"/><path d="M5 9v2"/></svg> : link.icon}</span><b>{link.title}</b></a>)}
     </nav>
 
     <footer className="rk-footer"><a className="rk-brand" href="/"><img src="/feather-gold.svg" alt="" /><span><b>رسالة خير</b><small>منصة إسلامية شاملة للعلم والمعرفة</small></span></a><div><a href="/about">عن المنصة</a><a href="/privacy">الخصوصية</a><a href="/terms">ميثاقنا</a><a href="/en">English</a></div><small>© {new Date().getFullYear()} رسالة خير · إعداد وإشراف هاني عقل</small></footer>
