@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 const sections = [
   { id:"library", title:"المكتبة الإسلامية", sub:"كل أبواب القراءة والمعرفة في مكان واحد", href:"/library", image:"https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?auto=format&fit=crop&w=900&q=85", tag:"معرفة نافعة" }
@@ -9,7 +9,6 @@ const sections = [
 
 
 export default function HomeExperience() {
-  const [query,setQuery]=useState("");
   const [count,setCount]=useState(0);
   const [countLoaded,setCountLoaded]=useState(false);
   useEffect(()=>{
@@ -20,7 +19,6 @@ export default function HomeExperience() {
     if(!countLoaded)return;
     try { window.localStorage.setItem("resalet-khair-tasbeeh-count",String(count)); } catch {}
   },[count,countLoaded]);
-  const filtered=sections;
   return <main className="rk-home" dir="rtl">
     <header className="rk-header">
       <a className="rk-brand" href="/" aria-label="رسالة خير - الرئيسية">
