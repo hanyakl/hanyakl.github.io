@@ -3,20 +3,10 @@
 import { useEffect, useMemo, useState } from "react";
 
 const sections = [
-  { id:"seerah", title:"السيرة النبوية", sub:"حياة النبي ﷺ كاملة", href:"/library/seerah", image:"https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=900&q=85", tag:"سيرة وعِبرة" },
-  { id:"prophets", title:"قصص الأنبياء", sub:"سيرهم ودروسهم", href:"/library/prophets", image:"https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=85", tag:"قصص وعِبر" },
-  { id:"tafsir", title:"التفسير", sub:"تدبر وفهم القرآن الكريم", href:"/library/tafsir", image:"https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=900&q=85", tag:"فهم وتدبر" },
-  { id:"library", title:"المكتبة الإسلامية", sub:"كتب وبحوث ومراجع نافعة", href:"/library", image:"https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?auto=format&fit=crop&w=900&q=85", tag:"معرفة نافعة" }
+  { id:"library", title:"المكتبة الإسلامية", sub:"كل أبواب القراءة والمعرفة في مكان واحد", href:"/library", image:"https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?auto=format&fit=crop&w=900&q=85", tag:"معرفة نافعة" }
 ];
 
-const quickLinks = [
-  { title:"القرآن الكريم", desc:"تلاوة واستماع وقراءة", href:"/library/quran", icon:"۞" },
-  { title:"إذاعة رسالة خير", desc:"إذاعات قرآنية متنوعة", href:"/radio", icon:"♫" },
-  { title:"أدعية وأذكار", desc:"زاد يومي للقلب والروح", href:"/library/adhkar", icon:"۩" },
-  { title:"مقالات اليوم", desc:"إصداران صباحي ومسائي", href:"/daily-articles", icon:"✎" },
-  { title:"شخصيات إسلامية", desc:"سير ومواقف ملهمة", href:"/library/companions", icon:"✧" },
-  { title:"رحلتي مع رسالة خير", desc:"تابع وردك وتقدمك اليومي", href:"/journey", icon:"☼" }
-];
+
 
 export default function HomeExperience() {
   const [query,setQuery]=useState("");
@@ -30,7 +20,7 @@ export default function HomeExperience() {
     if(!countLoaded)return;
     try { window.localStorage.setItem("resalet-khair-tasbeeh-count",String(count)); } catch {}
   },[count,countLoaded]);
-  const filtered=useMemo(()=>sections.filter(s=>!query||(s.title+" "+s.sub).includes(query)),[query]);
+  const filtered=sections;
   return <main className="rk-home" dir="rtl">
     <header className="rk-header">
       <a className="rk-brand" href="/" aria-label="رسالة خير - الرئيسية">
@@ -57,14 +47,12 @@ export default function HomeExperience() {
     </section>
 
     <section className="rk-section rk-main-sections">
-      <div className="rk-section-heading"><span className="rk-eyebrow">أَبْوَابُ الْمَعْرِفَة</span><h2>افتح بابًا من أبواب الخير</h2><p>مساحات للقراءة والتدبر والتعلّم، بمحتوى يُثري يومك.</p></div>
-      <label className="rk-search"><span>⌕</span><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="ابحث في الأقسام…" aria-label="ابحث في الأقسام" /></label>
-      <div className="rk-feature-grid">
-        {filtered.map(item=><a className="rk-feature-card" href={item.href} key={item.id}>
-          <div className="rk-feature-image" style={{backgroundImage:"linear-gradient(0deg,rgba(4,4,4,.94),rgba(4,4,4,.04) 88%),url("+item.image+")"}} />
-          <div className="rk-feature-content"><span>{item.tag}</span><h3>{item.title}</h3><p>{item.sub}</p><b>اكتشف المزيد <i>←</i></b></div>
-        </a>)}
-        {filtered.length===0&&<p className="rk-empty">لا توجد نتائج مطابقة. جرّب كلمة أخرى.</p>}
+      <div className="rk-section-heading"><span className="rk-eyebrow">مَكْتَبَةُ الْمَعْرِفَة</span><h2>كل أبواب العلم في مكان واحد</h2><p>القرآن والتفسير والسيرة والحديث والقصص والأذكار، في مكتبة واحدة منظمة.</p></div>
+      <div className="rk-feature-grid rk-library-gateway">
+        <a className="rk-feature-card" href="/library">
+          <div className="rk-feature-image" style={{backgroundImage:"linear-gradient(0deg,rgba(4,4,4,.94),rgba(4,4,4,.04) 88%),url("+sections[0].image+")"}} />
+          <div className="rk-feature-content"><span>مكتبة واحدة · أبواب متعددة</span><h3>المكتبة الإسلامية</h3><p>اختر القسم الذي تريده من داخل المكتبة دون تكرار البطاقات على الرئيسية.</p><b>استكشف المكتبة <i>←</i></b></div>
+        </a>
       </div>
     </section>
 
@@ -82,10 +70,6 @@ export default function HomeExperience() {
       <div><span className="rk-eyebrow">وِرْدُكَ الْيَوْمِي</span><h2>اجعل لسانك عامرًا بذكر الله</h2><p>سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p><small>اضغط للتسبيح</small></div>
       <div className="rk-counter"><button type="button" onClick={()=>setCount(v=>v+1)} aria-label="زيادة عداد التسبيح">＋</button><strong aria-live="polite">{count}</strong><button type="button" className="rk-reset" onClick={()=>setCount(0)}>إعادة</button></div>
     </section>
-
-    <nav className="rk-bottom-links" aria-label="روابط سريعة">
-      {quickLinks.map(link=><a href={link.href} key={link.title}><span>{link.icon}</span><b>{link.title}</b><small>{link.desc}</small></a>)}
-    </nav>
 
     <footer className="rk-footer"><a className="rk-brand" href="/"><img src="/feather-gold.svg" alt="" /><span><b>رسالة خير</b><small>منصة إسلامية شاملة للعلم والمعرفة</small></span></a><div><a href="/about">عن المنصة</a><a href="/privacy">الخصوصية</a><a href="/terms">ميثاقنا</a><a href="/en">English</a></div><small>© {new Date().getFullYear()} رسالة خير · إعداد وإشراف هاني عقل</small></footer>
   </main>;
