@@ -52,14 +52,14 @@ export default function SocialStudioPage(){
  function generate(){
   const chosen=themes.find(x=>x.label===tone)||themes[0];
   const cleanTopic=topic.trim();
-  const topicTag=cleanTopic?`#${cleanTopic.replace(/\\s+/g,"_")}`:"";
+  const topicTag=cleanTopic?`#${cleanTopic.replace(/\s+/g,"_")}`:"";
   const finalTitle=cleanTopic?`${chosen.title}.. ${cleanTopic}`:chosen.title;
   const finalBody=cleanTopic
    ?`في رحاب الحديث عن (${cleanTopic}): ${chosen.body}`
    :chosen.body;
   setTitle(finalTitle);
   setBody(finalBody);
-  setCaption(\`${finalTitle}\n\n${finalBody}\n\n#رسالة_خير #هاني_عقل #كلمة_طيبة ${topicTag}\`.trim());
+  setCaption(`${finalTitle}\n\n${finalBody}\n\n#رسالة_خير #هاني_عقل #كلمة_طيبة ${topicTag}`.trim());
   setNotice("✓ تم تجهيز النص وربطه بموضوع المحتوى مع التوقيع الثابت.");
  }
 
