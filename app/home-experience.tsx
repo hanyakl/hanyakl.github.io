@@ -12,14 +12,20 @@ const sections = [
 const quickLinks = [
   { title:"المصحف", desc:"قراءة واستماع", href:"/library/quran", icon:"▤" },
   { title:"صوتيات", desc:"إذاعة وتلاوات", href:"/radio", icon:"♫" },
-  { title:"الرئيسية", desc:"رسالة خير", href:"/", icon:"⌂" },
   { title:"زاد المسلم", desc:"أذكار وأدعية", href:"/library/adhkar", icon:"♡" },
-  { title:"المكتبة", desc:"علوم ومعرفة", href:"/library", icon:"▥" }
+  { title:"المكتبة", desc:"علوم ومعرفة", href:"/library", icon:"▥" },
+  { title:"رحلتي", desc:"رحلتي مع الخير", href:"/journey", icon:"✧" }
 ];
 
 export default function HomeExperience() {
+  const [dailyArticle,setDailyArticle]=useState<{title:string;body:string;category:string}|null>(null);
   const [count,setCount]=useState(0);
   const [countLoaded,setCountLoaded]=useState(false);
+  useEffect(()=>{
+    let active=true;
+    fetch("/api/daily-articles?edition=morning",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(data=>{if(active&&data?.articles?.length)setDailyArticle(data.articles[0]);}).catch(()=>{});
+    return ()=>{active=false;};
+  },[]);
   useEffect(()=>{
     try { const saved=window.localStorage.getItem("resalet-khair-tasbeeh-count"); if(saved!==null){const n=Number(saved);if(Number.isSafeInteger(n)&&n>=0)setCount(n);} } catch {}
     setCountLoaded(true);
@@ -70,7 +76,7 @@ export default function HomeExperience() {
 
     <section className="rk-article">
       <div className="rk-article-art" aria-hidden="true"><span>☼</span></div>
-      <div className="rk-article-copy"><span className="rk-eyebrow">مَقَالُ الْيَوْم</span><h2>الصدق… مفتاح البركة في الحياة</h2><p>من أعظم القيم التي دعا إليها الإسلام، وهو أساس الثقة بين الناس وسبب للرضا والسكينة.</p><a className="rk-button" href="/articles">اقرأ المقال <span>←</span></a></div>
+      <div className="rk-article-copy"><span className="rk-eyebrow">مَقَالُ الْيَوْم</span><h2>{dailyArticle?.title??"كلمة طيبة… وأثر يبقى"}</h2><p>{dailyArticle?.body??"تأملات نافعة وكلمات تضيء يومك. تابع مقالات رسالة خير المتجددة صباحًا ومساءً."}</p><a className="rk-button" href="/daily-articles">اقرأ مقالات اليوم <span>←</span></a></div>
     </section>
 
     <section className="rk-daily">
