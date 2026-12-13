@@ -21,3 +21,46 @@
   .rk-bottom-links b{font-size:10px;white-space:nowrap;color:#f1e5cf}
   .rk-bottom-links small{display:none}
 }
+
+/* Horizontal swipe rows on mobile: browse cards side-to-side */
+@media(max-width:620px){
+  .rk-feature-grid{
+    display:flex;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    overflow-y:hidden;
+    direction:rtl;
+    gap:12px;
+    padding:0 2px 12px;
+    scroll-snap-type:x mandatory;
+    scroll-padding-inline:2px;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior-inline:contain;
+    scrollbar-width:thin;
+  }
+  .rk-feature-grid>.rk-feature-card{
+    flex:0 0 min(82vw,330px);
+    min-width:0;
+    scroll-snap-align:start;
+    min-height:270px;
+  }
+  .rk-quick-grid{
+    display:flex;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    overflow-y:hidden;
+    direction:rtl;
+    gap:12px;
+    padding:0 4% 12px;
+    width:100%;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior-inline:contain;
+    scrollbar-width:thin;
+  }
+  .rk-quick-grid>.rk-wide-card{
+    flex:0 0 86%;
+    min-width:0;
+    scroll-snap-align:start;
+  }
+}
