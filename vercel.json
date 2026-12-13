@@ -1,23 +1,17 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "schedules": {
-    "daily-editorial-morning": {
-      "schedule": "0 0 * * *",
+  "crons": [
+    {
       "path": "/api/cron/daily-editorial?edition=morning",
-      "requestMethod": "GET",
-      "timezone": "Asia/Amman"
+      "schedule": "0 21 * * *"
     },
-    "daily-editorial-evening": {
-      "schedule": "0 12 * * *",
+    {
       "path": "/api/cron/daily-editorial?edition=evening",
-      "requestMethod": "GET",
-      "timezone": "Asia/Amman"
+      "schedule": "0 9 * * *"
     },
-    "facebook-daily-post": {
-      "schedule": "0 10 * * *",
+    {
       "path": "/api/cron/facebook-daily",
-      "requestMethod": "GET",
-      "timezone": "Asia/Amman"
+      "schedule": "0 7 * * *"
     }
-  }
+  ]
 }
