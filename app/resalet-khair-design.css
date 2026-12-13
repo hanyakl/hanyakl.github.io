@@ -14,10 +14,10 @@
 /* Mobile app-style bottom navigation for Resalet Khair */
 @media(max-width:620px){
   .rk-home{padding-bottom:88px}
-  .rk-bottom-links{position:fixed;z-index:50;bottom:0;left:0;right:0;width:100%;max-width:none;margin:0;padding:9px max(10px,env(safe-area-inset-left)) calc(9px + env(safe-area-inset-bottom));grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;border-top:1px solid #9b783f;background:linear-gradient(180deg,rgba(20,18,14,.97),rgba(5,5,5,.99));box-shadow:0 -8px 26px #0009;backdrop-filter:blur(14px)}
+  .rk-bottom-links{position:fixed;z-index:50;bottom:0;left:0;right:0;width:100%;max-width:none;margin:0;padding:9px max(10px,env(safe-area-inset-left)) calc(9px + env(safe-area-inset-bottom));grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;border-top:1px solid #9b783f;background:linear-gradient(180deg,rgba(20,18,14,.97),rgba(5,5,5,.99));box-shadow:0 -8px 26px #0009;backdrop-filter:blur(14px)}
   .rk-bottom-links a{min-height:58px;border:0;border-radius:12px;background:transparent;gap:0;padding:3px 1px}
   .rk-bottom-links a:last-child{grid-column:auto}
   .rk-bottom-links span{font-size:23px;line-height:1.2;color:#e3bb70}
-  .rk-bottom-links b{font-size:10px;white-space:nowrap;color:#f1e5cf}
+  .rk-bottom-links b{font-size:9px;white-space:nowrap;color:#f1e5cf}
   .rk-bottom-links small{display:none}
 }
