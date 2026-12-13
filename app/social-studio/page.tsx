@@ -59,7 +59,7 @@ export default function SocialStudioPage(){
    :chosen.body;
   setTitle(finalTitle);
   setBody(finalBody);
-  setCaption(`${finalTitle}\\n\\n${finalBody}\\n\\n#رسالة_خير #هاني_عقل #كلمة_طيبة ${topicTag}`.trim());
+  setCaption(\`${finalTitle}\n\n${finalBody}\n\n#رسالة_خير #هاني_عقل #كلمة_طيبة ${topicTag}\`.trim());
   setNotice("✓ تم تجهيز النص وربطه بموضوع المحتوى مع التوقيع الثابت.");
  }
 
