@@ -51,10 +51,18 @@ export default function SocialStudioPage(){
  }
  function generate(){
   const chosen=themes.find(x=>x.label===tone)||themes[0];
-  setTitle(chosen.title);setBody(chosen.body);
-  setCaption(chosen.body+"\n\n#رسالة_خير #هاني_عقل #كلمة_طيبة");
-  setNotice("تم تجهيز النص. يمكنك تعديل المحتوى؛ التوقيع ثابت ولا يمكن تغييره.");
+  const cleanTopic=topic.trim();
+  const topicTag=cleanTopic?`#${cleanTopic.replace(/\\s+/g,"_")}`:"";
+  const finalTitle=cleanTopic?`${chosen.title}.. ${cleanTopic}`:chosen.title;
+  const finalBody=cleanTopic
+   ?`في رحاب الحديث عن (${cleanTopic}): ${chosen.body}`
+   :chosen.body;
+  setTitle(finalTitle);
+  setBody(finalBody);
+  setCaption(`${finalTitle}\\n\\n${finalBody}\\n\\n#رسالة_خير #هاني_عقل #كلمة_طيبة ${topicTag}`.trim());
+  setNotice("✓ تم تجهيز النص وربطه بموضوع المحتوى مع التوقيع الثابت.");
  }
+
  async function download(){
   const canvas=canvasRef.current;if(!canvas)return;
   const {w,h}=dimensions;canvas.width=w;canvas.height=h;
