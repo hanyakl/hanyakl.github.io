@@ -1,8 +1,10 @@
 # Facebook Daily Publishing
 
 The Facebook cron publishes one article at 10:00 AM in the `Asia/Amman` timezone.
-It reads the morning editorial for the current Jordan date and prevents duplicate
-publishing with `facebook_publication_log`.
+Vercel Cron schedules are expressed in UTC, so the 10:00 AM Jordan schedule is
+configured as `0 7 * * *`. The endpoint calculates the Jordan calendar date
+independently and prevents duplicate publication with
+`facebook_publication_log`.
 
 ## Meta setup
 
@@ -20,8 +22,8 @@ publishing with `facebook_publication_log`.
    - `PUBLIC_SITE_URL`
 6. Configure `GEMINI_API_KEY` for daily editorial generation if it is not already set.
 
-The cron endpoint is `/api/cron/facebook-daily`. It requires
-`Authorization: Bearer <CRON_SECRET>`.
+The publishing endpoint is `/api/cron/facebook-daily`. Vercel sends the
+`CRON_SECRET` as a Bearer authorization header for configured Cron Jobs.
 
 The publishing token must remain server-side and must never be added to browser
 code or committed to the repository.
