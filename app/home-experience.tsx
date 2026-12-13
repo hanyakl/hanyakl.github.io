@@ -14,7 +14,8 @@ const quickLinks = [
   { title:"صوتيات", desc:"إذاعة وتلاوات", href:"/radio", icon:"♫" },
   { title:"الرئيسية", desc:"رسالة خير", href:"/", icon:"⌂" },
   { title:"زاد المسلم", desc:"أذكار وأدعية", href:"/library/adhkar", icon:"♡" },
-  { title:"المكتبة", desc:"علوم ومعرفة", href:"/library", icon:"▥" }
+  { title:"المكتبة", desc:"علوم ومعرفة", href:"/library", icon:"▥" },
+  { title:"رحلتي", desc:"وردي وتقدمي", href:"/journey", icon:"✧" }
 ];
 
 export default function HomeExperience() {
@@ -53,6 +54,7 @@ export default function HomeExperience() {
       </div>
     </section>
 
+    <div className="rk-horizontal-pages" aria-label="أقسام رسالة خير">
     <section className="rk-section rk-main-sections">
       <div className="rk-section-heading"><span className="rk-eyebrow">مَكْتَبَةُ الْمَعْرِفَة</span><h2>كل أبواب العلم في مكان واحد</h2><p>القرآن والتفسير والسيرة والحديث والقصص والأذكار، في مكتبة واحدة منظمة.</p></div>
       <div className="rk-feature-grid rk-library-gateway">
@@ -78,6 +80,7 @@ export default function HomeExperience() {
       <div className="rk-counter"><button type="button" onClick={()=>setCount(v=>v+1)} aria-label="زيادة عداد التسبيح">＋</button><strong aria-live="polite">{count}</strong><button type="button" className="rk-reset" onClick={()=>setCount(0)}>إعادة</button></div>
     </section>
 
+    </div>
 
     <nav className="rk-bottom-links" aria-label="روابط سريعة">
       {quickLinks.map(link=><a href={link.href} key={link.title} aria-label={link.desc}><span>{link.icon}</span><b>{link.title}</b></a>)}
