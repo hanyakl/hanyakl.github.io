@@ -22,8 +22,8 @@ export async function POST(request: Request) {
     if (prompt.length < 4) {
       return NextResponse.json({ error: "اكتب وصفًا أوضح للصورة." }, { status: 400 });
     }
-    if (prompt.length > 1800) {
-      return NextResponse.json({ error: "الوصف طويل جدًا؛ اختصره إلى 1800 حرف." }, { status: 400 });
+    if (prompt.length > 1500) {
+      return NextResponse.json({ error: "الوصف طويل جدًا؛ اختصره إلى 1500 حرف." }, { status: 400 });
     }
 
     const ratioGuidance: Record<string, string> = {
@@ -41,10 +41,10 @@ export async function POST(request: Request) {
       "Elegant restrained composition, realistic natural lighting, refined photographic detail.",
       "Leave clean negative space suitable for an Arabic editorial overlay.",
       "Image description: " + prompt
-    ].join(" ");
+    ].join(" ").slice(0, 2048);
 
     const response = await fetch(
-      CLOUDFLARE_ENDPOINT + "/" + encodeURIComponent(accountId) + "/ai/run/" + encodeURIComponent(MODEL),
+      CLOUDFLARE_ENDPOINT + "/" + encodeURIComponent(accountId) + "/ai/run/" + MODEL,
       {
         method: "POST",
         headers: {
