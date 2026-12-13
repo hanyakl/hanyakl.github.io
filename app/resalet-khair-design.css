@@ -10,3 +10,14 @@
 .rk-footer{width:92%;max-width:1240px;margin:auto;padding:22px 0 30px;border-top:1px solid #604b2c;display:flex;align-items:center;justify-content:space-between;gap:20px}.rk-footer>div{display:flex;gap:20px;flex-wrap:wrap;color:#c4b79e;font-size:11px}.rk-footer>small{font:10px Arial;color:#c4b28e;line-height:2;direction:rtl}
 @media(max-width:900px){.rk-header{flex-wrap:wrap;padding:16px 0}.rk-nav{order:3;width:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding:5px 0 10px}.rk-nav a{font-size:12px}.rk-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rk-feature-card{min-height:300px}}
 @media(max-width:620px){.rk-header{width:92%;min-height:0}.rk-brand b{font-size:22px}.rk-brand img{width:40px;height:40px}.rk-hero{min-height:500px}.rk-hero-image{background-position:43% center}.rk-hero-overlay{background:linear-gradient(270deg,rgba(0,0,0,.9),rgba(0,0,0,.5)),linear-gradient(0deg,rgba(0,0,0,.65),transparent)}.rk-hero-copy{width:88%;padding:55px 0}.rk-hero h1{font-size:62px}.rk-hero-lead{font-size:14px;max-width:390px}.rk-section{margin:45px auto}.rk-feature-grid{gap:10px}.rk-feature-card{min-height:245px;border-radius:22px 22px 15px 15px}.rk-feature-content{padding:16px 9px 13px}.rk-feature-content h3{font-size:19px}.rk-feature-content p{font-size:10px}.rk-feature-content>b{font-size:10px}.rk-quick-grid{grid-template-columns:1fr;gap:12px}.rk-wide-card{min-height:175px;padding:20px}.rk-wide-card h2{font-size:27px}.rk-quran-mark{font-size:75px}.rk-article{grid-template-columns:1fr;margin-top:22px}.rk-article-art{min-height:170px}.rk-article-copy{padding:22px}.rk-daily{align-items:flex-start;flex-direction:column;padding:22px}.rk-bottom-links{grid-template-columns:repeat(2,1fr);gap:9px}.rk-bottom-links a:last-child{grid-column:1/-1}.rk-footer{flex-wrap:wrap}.rk-footer>div{gap:13px}.rk-footer>small{width:100%}}
+
+/* Mobile app-style bottom navigation for Resalet Khair */
+@media(max-width:620px){
+  .rk-home{padding-bottom:88px}
+  .rk-bottom-links{position:fixed;z-index:50;bottom:0;left:0;right:0;width:100%;max-width:none;margin:0;padding:9px max(10px,env(safe-area-inset-left)) calc(9px + env(safe-area-inset-bottom));grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;border-top:1px solid #9b783f;background:linear-gradient(180deg,rgba(20,18,14,.97),rgba(5,5,5,.99));box-shadow:0 -8px 26px #0009;backdrop-filter:blur(14px)}
+  .rk-bottom-links a{min-height:58px;border:0;border-radius:12px;background:transparent;gap:0;padding:3px 1px}
+  .rk-bottom-links a:last-child{grid-column:auto}
+  .rk-bottom-links span{font-size:23px;line-height:1.2;color:#e3bb70}
+  .rk-bottom-links b{font-size:10px;white-space:nowrap;color:#f1e5cf}
+  .rk-bottom-links small{display:none}
+}
