@@ -117,3 +117,66 @@
   .rk-bottom-links a{min-width:0}
   .rk-bottom-links b{font-size:9px}
 }
+
+
+/* Final mobile navigation correction: one horizontal icon rail with a clear Journey symbol */
+@media(max-width:620px){
+  .rk-nav{
+    display:flex!important;
+    flex-wrap:nowrap!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    white-space:nowrap;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .rk-nav::-webkit-scrollbar{display:none}
+  .rk-bottom-links{
+    display:flex!important;
+    flex-direction:row!important;
+    flex-wrap:nowrap!important;
+    align-items:center;
+    justify-content:flex-start;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    direction:rtl;
+    gap:8px!important;
+    padding:8px 12px calc(8px + env(safe-area-inset-bottom))!important;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+  .rk-bottom-links::-webkit-scrollbar{display:none}
+  .rk-bottom-links a{
+    flex:0 0 64px!important;
+    width:64px!important;
+    min-width:64px!important;
+    min-height:58px!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center;
+    justify-content:center;
+    gap:2px!important;
+    padding:3px 0!important;
+  }
+  .rk-bottom-links a:last-child{grid-column:auto!important}
+  .rk-bottom-links .rk-nav-icon{
+    width:25px;
+    height:25px;
+    display:grid;
+    place-items:center;
+    color:#e3bb70;
+    font-size:23px;
+    line-height:1;
+  }
+  .rk-bottom-links .rk-nav-icon svg{
+    display:block;
+    width:24px;
+    height:24px;
+  }
+  .rk-bottom-links b{
+    display:block!important;
+    font-size:9px!important;
+    line-height:1.3;
+    white-space:nowrap;
+  }
+}
