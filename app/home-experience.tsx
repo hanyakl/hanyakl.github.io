@@ -8,6 +8,15 @@ const sections = [
 
 
 
+
+const quickLinks = [
+  { title:"المصحف", desc:"قراءة واستماع", href:"/library/quran", icon:"▤" },
+  { title:"صوتيات", desc:"إذاعة وتلاوات", href:"/radio", icon:"♫" },
+  { title:"الرئيسية", desc:"رسالة خير", href:"/", icon:"⌂" },
+  { title:"زاد المسلم", desc:"أذكار وأدعية", href:"/library/adhkar", icon:"♡" },
+  { title:"المكتبة", desc:"علوم ومعرفة", href:"/library", icon:"▥" }
+];
+
 export default function HomeExperience() {
   const [count,setCount]=useState(0);
   const [countLoaded,setCountLoaded]=useState(false);
@@ -68,6 +77,11 @@ export default function HomeExperience() {
       <div><span className="rk-eyebrow">وِرْدُكَ الْيَوْمِي</span><h2>اجعل لسانك عامرًا بذكر الله</h2><p>سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p><small>اضغط للتسبيح</small></div>
       <div className="rk-counter"><button type="button" onClick={()=>setCount(v=>v+1)} aria-label="زيادة عداد التسبيح">＋</button><strong aria-live="polite">{count}</strong><button type="button" className="rk-reset" onClick={()=>setCount(0)}>إعادة</button></div>
     </section>
+
+
+    <nav className="rk-bottom-links" aria-label="روابط سريعة">
+      {quickLinks.map(link=><a href={link.href} key={link.title} aria-label={link.desc}><span>{link.icon}</span><b>{link.title}</b></a>)}
+    </nav>
 
     <footer className="rk-footer"><a className="rk-brand" href="/"><img src="/feather-gold.svg" alt="" /><span><b>رسالة خير</b><small>منصة إسلامية شاملة للعلم والمعرفة</small></span></a><div><a href="/about">عن المنصة</a><a href="/privacy">الخصوصية</a><a href="/terms">ميثاقنا</a><a href="/en">English</a></div><small>© {new Date().getFullYear()} رسالة خير · إعداد وإشراف هاني عقل</small></footer>
   </main>;
