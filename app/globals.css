@@ -315,3 +315,23 @@ a{color:inherit;text-decoration:none}
 .share-actions button:focus-visible,.share-actions a:focus-visible{outline:2px solid #d5b36e;outline-offset:3px}
 .share-actions small{flex-basis:100%;color:#d5b36e;font-size:12px}
 .share-actions.compact{margin-top:12px}
+
+
+/* Embedded official Quran radio player */
+.radio-player{margin-top:22px;padding:18px 20px;background:linear-gradient(145deg,#292216,#15120d);border:1px solid rgba(226,201,143,.42);box-shadow:0 12px 35px rgba(0,0,0,.2);max-width:620px}
+.radio-player-top,.radio-player-footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.radio-player-live{display:inline-flex;align-items:center;gap:8px;color:#e7ce99;font-size:11px}
+.radio-player-live i{width:7px;height:7px;border-radius:50%;background:#c9a45d;box-shadow:0 0 10px rgba(201,164,93,.7)}
+.radio-player-status{font-size:10px;color:#a99a7b}
+.radio-player-controls{display:flex;align-items:center;gap:15px;padding:19px 0 16px}
+.radio-play-button{flex:0 0 54px;width:54px;height:54px;border:1px solid #d8b66e;border-radius:50%;background:linear-gradient(145deg,#e4c783,#b48a43);color:#17130b;font-size:22px;cursor:pointer;box-shadow:0 0 0 6px rgba(201,164,93,.08)}
+.radio-play-button:focus-visible{outline:2px solid #f3e3bd;outline-offset:4px}
+.radio-player-info{display:flex;flex-direction:column;gap:5px}
+.radio-player-info strong{font-size:16px;color:#f0e5cf}
+.radio-player-info small{font-size:11px;color:#aaa08e}
+.radio-sound-mark{margin-inline-start:auto;color:#d8b66e;font-size:30px}
+.radio-player audio{display:none}
+.radio-player-error{margin:0 0 12px;color:#e5b4a6;font-size:11px;line-height:1.8}
+.radio-player-error a,.radio-player-footer a{color:#e2c783;text-decoration:underline}
+.radio-player-footer{padding-top:12px;border-top:1px solid rgba(205,169,100,.17);font-size:10px;color:#948975}
+@media(max-width:520px){.radio-player{padding:15px}.radio-player-controls{gap:12px}.radio-play-button{flex-basis:48px;width:48px;height:48px}.radio-player-info strong{font-size:14px}.radio-player-footer{align-items:flex-start;flex-direction:column;gap:7px}}
