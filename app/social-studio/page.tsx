@@ -17,7 +17,7 @@ const themes=[
 {label:"إنساني",title:"كن سندًا",body:"لا تعرف ما الذي يمر به الآخرون؛ فكن لينًا في حديثك، كريمًا في عذرك، حاضرًا حين تستطيع المساعدة. الرحمة لا تحتاج مناسبة، بل قلبًا يشعر."}
 ];
 export default function SocialStudioPage(){
- const [mode,setMode]=useState<"post"|"article"|"image">("post");
+ const [mode,setMode]=useState<"post"|"article"|"image">("image");
  const [topic,setTopic]=useState("الأمل وحسن التوكل");
  const [tone,setTone]=useState("إيماني");
  const [title,setTitle]=useState(themes[0].title);
