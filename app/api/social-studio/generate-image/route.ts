@@ -62,12 +62,16 @@ export async function POST(request: Request) {
     const result = await response.json().catch(() => null);
     if (!response.ok) {
       const providerMessage = result?.error?.message;
-      const safeMessage = typeof providerMessage === "string"
-        ? providerMessage.slice(0, 500)
-        : "تعذر الاتصال بخدمة Gemini لتوليد الصور.";
       const status = response.status === 429 ? 429
         : response.status === 403 || response.status === 401 ? 403
         : response.status === 400 ? 400 : 502;
+      const safeMessage = response.status === 429
+        ? "حصة Gemini المجانية لتوليد الصور غير متاحة لهذا المشروع حاليًا. فعّل الفوترة في Google AI Studio أو استخدم مشروعًا لديه حصة مدفوعة، ثم أعد المحاولة."
+        : response.status === 403 || response.status === 401
+          ? "Gemini رفض مفتاح API أو صلاحياته. راجع مفتاح GEMINI_API_KEY وإعدادات Gemini API."
+          : typeof providerMessage === "string"
+            ? providerMessage.slice(0, 300)
+            : "تعذر الاتصال بخدمة Gemini لتوليد الصور.";
       return NextResponse.json({ error: safeMessage }, { status });
     }
 
