@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import "./share-good.css";
 
-type Kind = "آية قرآنية" | "حديث نبوي" | "ذكر" | "دعاء";
+type Kind = "آية قرآنية" | "حديث نبوي" | "ذكر" | "دعاء";\ntype FilterKind = Kind | "الكل";
 type Card = { id:string; kind:Kind; title:string; text:string; source:string; en:string };
 const cards:Card[] = [
  {id:"q1",kind:"آية قرآنية",title:"مع العسر يسر",text:"فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا",source:"سورة الشرح، الآيتان ٥–٦",en:"For indeed, with hardship comes ease. Indeed, with hardship comes ease."},
@@ -15,9 +15,9 @@ const cards:Card[] = [
  {id:"a1",kind:"دعاء",title:"دعاء جامع",text:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",source:"سورة البقرة، الآية ٢٠١",en:"Our Lord, grant us good in this world and good in the Hereafter, and protect us from the punishment of the Fire."},
  {id:"a2",kind:"دعاء",title:"دعاء العلم",text:"رَبِّ زِدْنِي عِلْمًا",source:"سورة طه، الآية ١١٤",en:"My Lord, increase me in knowledge."}
 ];
-const kinds:Kind[]=["الكل" as Kind,"آية قرآنية","حديث نبوي","ذكر","دعاء"];
+const kinds:FilterKind[]=["الكل","آية قرآنية","حديث نبوي","ذكر","دعاء"];
 export default function ShareGoodPage(){
- const [kind,setKind]=useState<Kind|"الكل">("الكل");
+ const [kind,setKind]=useState<FilterKind>("الكل");
  const [selected,setSelected]=useState("q1");
  const [english,setEnglish]=useState(false);
  const [custom,setCustom]=useState(false);
