@@ -3,7 +3,8 @@
 import { useMemo, useState } from "react";
 import "./share-good.css";
 
-type Kind = "آية قرآنية" | "حديث نبوي" | "ذكر" | "دعاء";\ntype FilterKind = Kind | "الكل";
+type Kind = "آية قرآنية" | "حديث نبوي" | "ذكر" | "دعاء";
+type FilterKind = Kind | "الكل";
 type Card = { id:string; kind:Kind; title:string; text:string; source:string; en:string };
 const cards:Card[] = [
  {id:"q1",kind:"آية قرآنية",title:"مع العسر يسر",text:"فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا",source:"سورة الشرح، الآيتان ٥–٦",en:"For indeed, with hardship comes ease. Indeed, with hardship comes ease."},
