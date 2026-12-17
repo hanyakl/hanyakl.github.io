@@ -101,7 +101,7 @@ export default function QuranReader(){
    <section className="quran-reader-intro"><p className="library-kicker">THE HOLY QURAN</p><h1>اقرأ كتاب الله</h1><p>نص المصحف بالرسم العثماني من خدمة القرآن الكريم السحابية، مع فهرس السور والاستماع للآيات.</p></section>
    <section className="quran-reader-tools" aria-label="أدوات المصحف">
     <div className="quran-surah-search"><label htmlFor="quran-surah-search">ابحث عن سورة</label><input id="quran-surah-search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="اسم السورة أو رقمها"/></div>
-    <div className="quran-surah-select"><label htmlFor="quran-surah-select">اختر السورة</label><select id="quran-surah-select" value={surahNumber} onChange={e=>setSurahNumber(Number(e.target.value))}>{(query?visibleSurahs:surahs).map(s=><option key={s.number} value={s.number}>{s.number}. {s.name}</option>)}</select></div>
+    <div className="quran-surah-picker"><label>اختر السورة — جميع السور في شريط أفقي</label><nav className="quran-surah-strip" aria-label="فهرس سور القرآن الكريم">{(query?visibleSurahs:surahs).map(s=><button type="button" key={s.number} className={`quran-surah-chip${surahNumber===s.number?" active":""}`} aria-pressed={surahNumber===s.number} onClick={()=>setSurahNumber(s.number)}><span className="quran-surah-chip-number">{s.number}</span><span className="quran-surah-chip-name">{s.name}</span></button>)}</nav></div>
     {savedPosition&&<button type="button" className="quran-continue-button" onClick={continueReading}>تابع من حيث توقفت · سورة {savedPosition.surah}، آية {savedPosition.ayah}</button>}
    </section>
    {query&&visibleSurahs.length===0&&<p className="quran-error" role="status">لا توجد سورة مطابقة لبحثك.</p>}
