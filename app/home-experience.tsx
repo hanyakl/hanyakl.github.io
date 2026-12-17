@@ -10,8 +10,8 @@ const sections = [
 
 
 const nestedSections = [
+{id:"audio",title:"الصوتيات",icon:"♫",desc:"استمع وتعلّم",links:[["إذاعة القرآن الكريم","/radio"],["التلاوات والقرّاء","/radio"],["التفسير والدروس المسموعة","/radio"],["كل الإذاعات والقنوات","/radio"]]},
 {id:"quran",title:"القرآن الكريم",icon:"۞",desc:"تلاوة وتدبّر",links:[["المصحف الشريف","/library/quran"],["التفسير","/library/tafsir"],["القراء والتلاوات","/radio"]]},
-{id:"audio",title:"الصوتيات",icon:"♫",desc:"استمع وتعلّم",links:[["إذاعات القرآن","/radio"],["قصص الأنبياء صوتيًا","/library/prophets"],["السيرة صوتيًا","/library/seerah"],["الدروس والمحاضرات","/radio"]]},
 {id:"adhkar",title:"الأذكار والأدعية",icon:"♡",desc:"زاد يومك",links:[["أذكار الصباح والمساء","/library/adhkar"],["الأدعية","/library/adhkar"],["أذكار المناسبات","/library/adhkar"]]},
 {id:"hadith",title:"الحديث النبوي",icon:"❖",desc:"السنة ومصادرها",links:[["كتب الحديث","/library/hadith"],["الأحاديث والأبواب","/library/hadith"]]},
 {id:"stories",title:"القصص والسيرة",icon:"✧",desc:"عبر وقدوات",links:[["قصص الأنبياء","/library/prophets"],["السيرة النبوية","/library/seerah"],["قصص الصحابة","/library/companions"]]},
@@ -46,7 +46,7 @@ export default function HomeExperience() {
         <span><b>رسالة خير</b><small>منصة إسلامية شاملة</small></span>
       </a>
       <nav className="rk-nav" aria-label="القائمة الرئيسية">
-        <a className="active" href="/">الرئيسية</a><a href="/library/quran">القرآن الكريم</a><a href="/library/tafsir">التفسير</a><a href="/library/seerah">السيرة النبوية</a><a href="/library/prophets">قصص الأنبياء</a><a href="/library">المكتبة</a><a href="/radio">الراديو</a><a href="/daily-articles">مقالات اليوم</a><a href="/journey">رحلتي</a>
+        <a className="active" href="/">الرئيسية</a><a href="/library/quran">القرآن الكريم</a><a href="/library/tafsir">التفسير</a><a href="/library/seerah">السيرة النبوية</a><a href="/library/prophets">قصص الأنبياء</a><a href="/library">المكتبة</a><a href="/radio">الصوتيات</a><a href="/daily-articles">مقالات اليوم</a><a href="/journey">رحلتي</a>
       </nav>
       <a className="rk-language" href="/en">AR <span>⌄</span></a>
     </header>
@@ -75,7 +75,7 @@ export default function HomeExperience() {
     </section>
 
     <section className="rk-nested-hub" aria-labelledby="rk-hub-title">
-<div className="rk-section-heading"><span className="rk-eyebrow">أَبْوَابُ رِسَالَةِ خَيْر</span><h2 id="rk-hub-title">اختر بابك… وافتح ما بداخله</h2><p>الأقسام كلها أمامك في صفوف أفقية، وكل باب يفتح أقسامه الداخلية.</p></div>
+<div className="rk-section-heading"><span className="rk-eyebrow">أَبْوَابُ رِسَالَةِ خَيْر</span><h2 id="rk-hub-title">اختر بابك… وافتح ما بداخله</h2><p>أيقونات واضحة على طريقة التطبيقات الإسلامية، وكل باب يفتح محتواه الداخلي بسهولة.</p></div>
 <div className="rk-hub-icons" role="group" aria-label="الأقسام الرئيسية">{nestedSections.map(section=><button type="button" aria-pressed={activeHub===section.id} className={activeHub===section.id?"active":""} key={section.id} onClick={()=>setActiveHub(section.id)}><span className="rk-hub-icon">{section.icon}</span><b>{section.title}</b><small>{section.desc}</small></button>)}</div>
 <div className="rk-hub-panel" aria-live="polite"><div><span className="rk-eyebrow">داخل القسم</span><h3>{activeHubSection.title}</h3><p>اختر القسم الفرعي الذي تريد فتحه.</p></div><div className="rk-hub-subitems">{activeHubSection.links.map(([title,href])=><a href={href} key={title}>{title}<span>←</span></a>)}</div></div></section>
 
