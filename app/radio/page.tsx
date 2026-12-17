@@ -11,7 +11,7 @@ function OfficialRadioPlayer() {
     <div className="radio-player" aria-label="الاستماع إلى إذاعة القرآن الكريم السعودية">
       <div className="radio-player-top"><span className="radio-player-live"><i /> الإذاعة الرسمية</span><span className="radio-player-status">بث مباشر</span></div>
       <div className="radio-player-controls">
-        <span className="radio-play-button" aria-hidden="true">▶</span>
+        <span className="radio-play-button" aria-hidden="true">LIVE</span>
         <div className="radio-player-info"><strong>إذاعة القرآن الكريم السعودية</strong><small>البث المباشر من هيئة الإذاعة والتلفزيون السعودية</small></div>
         <span className="radio-sound-mark" aria-hidden="true">♫</span>
       </div>
@@ -27,7 +27,7 @@ const stations = [
     title: "إذاعة القرآن الكريم السعودية",
     description: "البث الإذاعي الرسمي من المملكة العربية السعودية.",
     action: "استمع من المصدر الرسمي",
-    href: "https://radioplus.sba.sa/live/4",
+    href: "https://radioplus.sba.sa/ar/live/4",
     state: "المصدر الرسمي",
     category: "إذاعات صوتية"
   },
@@ -118,7 +118,7 @@ export default function QuranRadioPage() {
         <div className="radio-feature-copy">
           <span className="radio-live-dot">استمع الآن</span>
           <h2>اجعل للروح نصيبًا من السكينة</h2>
-          <p>اختر الإذاعة واستمع من مشغل رسالة خير. نستخدم بثًا منشورًا عبر القناة الرسمية للإذاعة، مع رابط بديل للمصدر الأصلي.</p>
+          <p>اختر الإذاعة وافتح البث من المصدر الرسمي مباشرةً. لا نعرض زر تشغيل وهميًا أو صوتًا لا يعمل داخل الصفحة.</p>
           <OfficialRadioPlayer />
         </div>
         <div className="radio-feature-art" aria-hidden="true">
