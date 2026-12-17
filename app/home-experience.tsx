@@ -60,7 +60,7 @@ export default function HomeExperience() {
         <p className="rk-hero-lead">منصة إسلامية شاملة للقرآن الكريم والسنة النبوية، وقصص الأنبياء والتفسير والمكتبة النافعة.</p>
         <p className="rk-author-credit">إعداد وإشراف <strong>هاني عقل</strong></p>
         <div className="rk-ornament">✧ ───────── ✧</div>
-        <div className="rk-hero-actions"><a className="rk-button" href="/library">اكتشف المكتبة <span>←</span></a><a className="rk-button rk-button-outline" href="/library/quran">ابدأ بالقرآن الكريم</a></div>
+        <div className="rk-hero-actions"><a className="rk-button" href="/library">اكتشف المكتبة <span>←</span></a><a className="rk-button rk-button-outline" href="/library/quran">ابدأ بالقرآن الكريم</a><a className="rk-button rk-button-outline" href="/studio">استوديو المحتوى</a></div>
       </div>
     </section>
 
