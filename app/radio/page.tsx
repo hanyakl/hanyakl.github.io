@@ -297,7 +297,7 @@ export default function QuranRadioPage() {
         <div className="section-grid radio-grid">
           {filteredStations.map((station) => (
             <article className="section-card radio-card" key={station.number}>
-              <span className="card-number">{station.number}</span>
+              <span className="radio-card-icon"><StationIcon category={station.category}/></span><span className="card-number">{station.number}</span>
               <h3>{station.title}</h3>
               <p>{station.description}</p>
               <span className="status">{station.state}</span>
