@@ -138,6 +138,14 @@ const stations = [
 ];
 
 
+
+function StationIcon({category}:{category:string}) {
+ const base={width:26,height:26,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:1.7,strokeLinecap:"round" as const,strokeLinejoin:"round" as const,"aria-hidden":true as const};
+ if(category==="قنوات مرئية") return <svg {...base}><rect x="3" y="5" width="18" height="13" rx="2"/><path d="m10 9 5 2.5-5 2.5V9ZM8 21h8"/></svg>;
+ if(category==="تفسير ودروس") return <svg {...base}><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg>;
+ return <svg {...base}><path d="M3 10v4h4l5 4V6l-5 4H3Z"/><path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a9 9 0 0 1 0 11"/></svg>;
+}
+
 type QuranReciter = { code: string; name: string; recitations?: { code: string; style?: string; riwayahs?: { name?: string; code?: string }[] }[] };
 type QuranSurah = { number: number; name?: string; name_ar?: string; ayah_count?: number };
 
