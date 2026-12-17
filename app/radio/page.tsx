@@ -307,7 +307,7 @@ function QuranRecitationLibrary() {
       </div>
       <div className="radio-player" style={{ marginTop: 18 }}>
         <div className="radio-player-top"><span className="radio-player-live"><i /> تلاوة مسجلة</span><span className="radio-player-status">تشغيل داخلي</span></div>
-        <audio ref={audioRef} key={audioUrl} src={audioUrl || undefined} controls preload="metadata" aria-label="مشغل تلاوة القرآن الكريم" style={{ width: "100%", marginTop: 12 }} onTimeUpdate={(event) => {
+        <audio className="quran-audio" ref={audioRef} key={audioUrl} src={audioUrl || undefined} controls preload="metadata" aria-label="مشغل تلاوة القرآن الكريم" style={{ width: "100%", marginTop: 12 }} onTimeUpdate={(event) => {
           const current = event.currentTarget.currentTime;
           if (current > 0) localStorage.setItem(storageKey, String(current));
         }} onEnded={() => localStorage.removeItem(storageKey)} onError={() => setMessage("تعذر تشغيل الملف من المصدر؛ اختر قارئًا أو سورة أخرى.")} />
