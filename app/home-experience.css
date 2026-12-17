@@ -24,3 +24,8 @@
 .rk-hub-subitems{display:flex;flex-wrap:wrap;gap:9px}.rk-hub-subitems a{display:flex;align-items:center;gap:18px;padding:11px 14px;border:1px solid #49402f;background:#191813;color:#e9dfca;text-decoration:none;font-size:12px}.rk-hub-subitems a:hover{border-color:#c9a45d;color:#e4c47f}.rk-hub-subitems a span{color:#c9a45d}
 @media(max-width:760px){.rk-hub-icons{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rk-hub-icons button{min-height:118px;padding:12px 6px}.rk-hub-icons button b{font-size:12px}.rk-hub-icons button small{font-size:9px}.rk-hub-panel{grid-template-columns:1fr;padding:17px}.rk-nested-hub{margin:54px auto}}
 @media(max-width:420px){.rk-hub-icons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Keyboard focus and skip navigation for homepage sections */
+.rk-skip-link{position:absolute;top:-60px;right:16px;z-index:100;background:#e8c77f;color:#171109;padding:10px 14px;border-radius:8px}
+.rk-skip-link:focus{top:12px}
+.rk-home a:focus-visible,.rk-home button:focus-visible{outline:2px solid #e8c77f;outline-offset:3px}
