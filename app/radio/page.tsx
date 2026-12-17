@@ -271,7 +271,6 @@ export default function QuranRadioPage() {
           <h2>اجعل للروح نصيبًا من السكينة</h2>
           <p>اختر الإذاعة واستمع من مشغل رسالة خير. نستخدم بثًا منشورًا عبر القناة الرسمية للإذاعة، مع رابط بديل للمصدر الأصلي.</p>
           <OfficialRadioPlayer />
-          <QuranRecitationLibrary />
         </div>
         <div className="radio-feature-art" aria-hidden="true">
           <span className="radio-orbit radio-orbit-one" />
@@ -280,6 +279,8 @@ export default function QuranRadioPage() {
           <small>رسالة خير · صوت يطمئن القلب</small>
         </div>
       </section>
+
+      <QuranRecitationLibrary />
 
       <section className="content-section">
         <div className="radio-section-heading">
