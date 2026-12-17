@@ -341,3 +341,6 @@ a{color:inherit;text-decoration:none}
 .rk-hub-icon svg{display:block;width:30px;height:30px;flex:none}
 .radio-card-icon{display:grid;place-items:center;width:48px;height:48px;margin-bottom:13px;border:1px solid rgba(201,164,93,.38);border-radius:50%;background:rgba(201,164,93,.08);color:var(--gold-soft)}
 .radio-card-icon svg{display:block;width:25px;height:25px;flex:none}
+
+/* Keep Quran recitation controls visible; only the custom live-radio player hides its native audio bar. */
+.radio-player audio.quran-audio{display:block;width:100%;height:42px;margin-top:14px;filter:sepia(.2)}
