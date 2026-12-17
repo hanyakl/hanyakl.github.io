@@ -187,17 +187,35 @@ function QuranRecitationLibrary() {
     let cancelled = false;
     setAudioUrl("");
     setMessage("جارٍ تجهيز ملف السورة…");
-    fetch(`https://api.mp3quran.net/v4/recitations/${encodeURIComponent(recitationCode)}/surahs/${surahNumber}?locale=ar`)
-      .then((r) => { if (!r.ok) throw new Error("audio"); return r.json(); })
+    // A recitation code contains a real path separator (for example: mahmoud-husary/r1).
+    // Encode each segment separately so the slash remains part of the API route.
+    const recitationPath = recitationCode.split("/").map((part) => encodeURIComponent(part)).join("/");
+    fetch(`https://api.mp3quran.net/v4/recitations/${recitationPath}/surahs/${surahNumber}`)
+      .then(async (response) => {
+        const payload = await response.json().catch(() => null);
+        if (!response.ok) {
+          const apiCode = payload?.error?.code;
+          if (response.status === 404 || apiCode === "not_found" || apiCode === "audio_missing") {
+            throw new Error("SURAH_UNAVAILABLE");
+          }
+          throw new Error("AUDIO_REQUEST_FAILED");
+        }
+        return payload;
+      })
       .then((payload) => {
         if (cancelled) return;
         const url = payload?.data?.files?.original?.url;
         if (typeof url === "string" && url.startsWith("https://")) {
           setAudioUrl(url);
           setMessage("الملف جاهز. اضغط تشغيل للاستماع، وسيُحفظ تقدمك على هذا الجهاز.");
-        } else setMessage("هذا القارئ لا يملك ملفًا متاحًا لهذه السورة.");
+        } else setMessage("لم يُرجع المصدر رابطًا صوتيًا لهذه السورة. جرّب قارئًا آخر.");
       })
-      .catch(() => { if (!cancelled) setMessage("تعذر تجهيز هذه السورة لهذا القارئ."); });
+      .catch((error: Error) => {
+        if (cancelled) return;
+        setMessage(error.message === "SURAH_UNAVAILABLE"
+          ? "هذه السورة غير متاحة لهذا القارئ. اختر قارئًا آخر أو سورة أخرى."
+          : "تعذر الاتصال بمصدر التلاوات الآن. أعد المحاولة بعد قليل.");
+      });
     return () => { cancelled = true; };
   }, [recitationCode, surahNumber]);
 
