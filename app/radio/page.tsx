@@ -137,6 +137,116 @@ const stations = [
   }
 ];
 
+
+type QuranReciter = { code: string; name: string; recitations?: { code: string; style?: string; riwayahs?: { name?: string; code?: string }[] }[] };
+type QuranSurah = { number: number; name?: string; name_ar?: string; ayah_count?: number };
+
+function QuranRecitationLibrary() {
+  const [reciters, setReciters] = useState<QuranReciter[]>([]);
+  const [surahs, setSurahs] = useState<QuranSurah[]>([]);
+  const [recitationCode, setRecitationCode] = useState("");
+  const [surahNumber, setSurahNumber] = useState(1);
+  const [audioUrl, setAudioUrl] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [message, setMessage] = useState("جارٍ تحميل القرّاء والسور…");
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const storageKey = `rk-quran-audio-progress-v1:${recitationCode}:${surahNumber}`;
+
+  useEffect(() => {
+    let cancelled = false;
+    Promise.all([
+      fetch("https://api.mp3quran.net/v4/reciters?include=recitations&locale=ar").then((r) => { if (!r.ok) throw new Error("reciters"); return r.json(); }),
+      fetch("https://api.mp3quran.net/v4/surahs?locale=ar&all=true").then((r) => { if (!r.ok) throw new Error("surahs"); return r.json(); })
+    ]).then(([reciterPayload, surahPayload]) => {
+      if (cancelled) return;
+      const rows = Array.isArray(reciterPayload.data) ? reciterPayload.data : [];
+      const available = rows.filter((row: QuranReciter) => Array.isArray(row.recitations) && row.recitations.length);
+      setReciters(available);
+      const first = available[0]?.recitations?.[0]?.code ?? "";
+      setRecitationCode(first);
+      const chapters = Array.isArray(surahPayload.data) ? surahPayload.data : [];
+      setSurahs(chapters);
+      setMessage(available.length ? "اختر القارئ والسورة ثم اضغط تشغيل." : "لم تتوفر قائمة القرّاء حاليًا.");
+      setLoading(false);
+    }).catch(() => {
+      if (!cancelled) { setMessage("تعذر تحميل مكتبة القرّاء الآن. حاول تحديث الصفحة لاحقًا."); setLoading(false); }
+    });
+    return () => { cancelled = true; };
+  }, []);
+
+  useEffect(() => {
+    if (!recitationCode) return;
+    let cancelled = false;
+    setAudioUrl("");
+    setMessage("جارٍ تجهيز ملف السورة…");
+    fetch(`https://api.mp3quran.net/v4/recitations/${encodeURIComponent(recitationCode)}/surahs/${surahNumber}?locale=ar`)
+      .then((r) => { if (!r.ok) throw new Error("audio"); return r.json(); })
+      .then((payload) => {
+        if (cancelled) return;
+        const url = payload?.data?.files?.original?.url;
+        if (typeof url === "string" && url.startsWith("https://")) {
+          setAudioUrl(url);
+          setMessage("الملف جاهز. اضغط تشغيل للاستماع، وسيُحفظ تقدمك على هذا الجهاز.");
+        } else setMessage("هذا القارئ لا يملك ملفًا متاحًا لهذه السورة.");
+      })
+      .catch(() => { if (!cancelled) setMessage("تعذر تجهيز هذه السورة لهذا القارئ."); });
+    return () => { cancelled = true; };
+  }, [recitationCode, surahNumber]);
+
+  const selectedReciter = reciters.find((reciter) => reciter.recitations?.some((item) => item.code === recitationCode));
+  const recitationOptions = selectedReciter?.recitations ?? [];
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio || !audioUrl) return;
+    const saved = Number(localStorage.getItem(storageKey) ?? 0);
+    const restore = () => {
+      if (saved > 0 && Number.isFinite(audio.duration) && saved < audio.duration - 2) {
+        audio.currentTime = saved;
+        setMessage("تم استرجاع موضع الاستماع السابق.");
+      }
+    };
+    audio.addEventListener("loadedmetadata", restore, { once: true });
+    return () => audio.removeEventListener("loadedmetadata", restore);
+  }, [audioUrl, storageKey]);
+
+  return (
+    <section className="content-section" aria-labelledby="quran-audio-title">
+      <div className="radio-section-heading">
+        <div><span className="eyebrow">RECITATIONS LIBRARY</span><h2 id="quran-audio-title">مكتبة التلاوات القرآنية</h2></div>
+        <span className="radio-count">114 سورة</span>
+      </div>
+      <p className="lead">اختر القارئ والرواية والسورة، واستمع من مشغل داخلي. يُحفظ موضع التوقف للملفات المسجلة على جهازك.</p>
+      <div className="library-controls">
+        <label className="library-search-label" htmlFor="quran-reciter">القارئ</label>
+        <select id="quran-reciter" className="library-search-input" disabled={loading || !reciters.length} value={selectedReciter?.code ?? ""} onChange={(event) => {
+          const next = reciters.find((item) => item.code === event.target.value);
+          setRecitationCode(next?.recitations?.[0]?.code ?? "");
+        }}>
+          {reciters.map((reciter) => <option key={reciter.code} value={reciter.code}>{reciter.name}</option>)}
+        </select>
+        <label className="library-search-label" htmlFor="quran-riwayah">الرواية / نوع التلاوة</label>
+        <select id="quran-riwayah" className="library-search-input" disabled={!recitationOptions.length} value={recitationCode} onChange={(event) => setRecitationCode(event.target.value)}>
+          {recitationOptions.map((item) => <option key={item.code} value={item.code}>{item.riwayahs?.[0]?.name ?? item.style ?? item.code}</option>)}
+        </select>
+        <label className="library-search-label" htmlFor="quran-surah">السورة</label>
+        <select id="quran-surah" className="library-search-input" disabled={!surahs.length} value={surahNumber} onChange={(event) => setSurahNumber(Number(event.target.value))}>
+          {surahs.map((surah) => <option key={surah.number} value={surah.number}>{surah.number}. {surah.name_ar ?? surah.name ?? `سورة ${surah.number}`}</option>)}
+        </select>
+      </div>
+      <div className="radio-player" style={{ marginTop: 18 }}>
+        <div className="radio-player-top"><span className="radio-player-live"><i /> تلاوة مسجلة</span><span className="radio-player-status">تشغيل داخلي</span></div>
+        <audio ref={audioRef} key={audioUrl} src={audioUrl || undefined} controls preload="metadata" aria-label="مشغل تلاوة القرآن الكريم" style={{ width: "100%", marginTop: 12 }} onTimeUpdate={(event) => {
+          const current = event.currentTarget.currentTime;
+          if (current > 0) localStorage.setItem(storageKey, String(current));
+        }} onEnded={() => localStorage.removeItem(storageKey)} onError={() => setMessage("تعذر تشغيل الملف من المصدر؛ اختر قارئًا أو سورة أخرى.")} />
+        <p role="status" aria-live="polite">{loading ? "جارٍ تحميل المكتبة…" : message}</p>
+      </div>
+      <p className="radio-note">مصادر التلاوات عبر واجهة MP3Quran المفتوحة. الاستكمال محفوظ محليًا على الجهاز لهذا المتصفح، ولا يعمل مع البث المباشر.</p>
+    </section>
+  );
+}
+
 export default function QuranRadioPage() {
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("الكل");
@@ -161,6 +271,7 @@ export default function QuranRadioPage() {
           <h2>اجعل للروح نصيبًا من السكينة</h2>
           <p>اختر الإذاعة واستمع من مشغل رسالة خير. نستخدم بثًا منشورًا عبر القناة الرسمية للإذاعة، مع رابط بديل للمصدر الأصلي.</p>
           <OfficialRadioPlayer />
+          <QuranRecitationLibrary />
         </div>
         <div className="radio-feature-art" aria-hidden="true">
           <span className="radio-orbit radio-orbit-one" />
