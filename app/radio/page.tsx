@@ -10,6 +10,26 @@ function OfficialRadioPlayer() {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [playbackMessage, setPlaybackMessage] = useState("اضغط تشغيل لبدء البث المباشر");
   const [hlsReady, setHlsReady] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  const togglePlayback = async () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (!audio.paused) {
+      audio.pause();
+      setIsPlaying(false);
+      setPlaybackMessage("تم إيقاف البث.");
+      return;
+    }
+    try {
+      await audio.play();
+      setIsPlaying(true);
+      setPlaybackMessage("يعمل البث المباشر الآن");
+    } catch {
+      setIsPlaying(false);
+      setPlaybackMessage("لم يبدأ البث. جرّب زر التشغيل في المشغل الصوتي أو افتح المصدر الرسمي.");
+    }
+  };
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -50,11 +70,11 @@ function OfficialRadioPlayer() {
     <div className="radio-player" aria-label="الاستماع إلى إذاعة القرآن الكريم السعودية">
       <div className="radio-player-top"><span className="radio-player-live"><i /> الإذاعة الرسمية</span><span className="radio-player-status">بث مباشر</span></div>
       <div className="radio-player-controls">
-        <span className="radio-play-button" aria-hidden="true">♫</span>
+        <button className="radio-play-button" type="button" onClick={togglePlayback} aria-label={isPlaying ? "إيقاف إذاعة القرآن الكريم" : "تشغيل إذاعة القرآن الكريم"} aria-pressed={isPlaying}>{isPlaying ? "Ⅱ" : "▶"}</button>
         <div className="radio-player-info"><strong>إذاعة القرآن الكريم السعودية</strong><small>مشغل صوتي مباشر داخل رسالة خير</small></div>
         <span className="radio-sound-mark" aria-hidden="true">♫</span>
       </div>
-      <audio ref={audioRef} controls preload="none" onPlaying={() => setPlaybackMessage("يعمل البث المباشر الآن")} onWaiting={() => setPlaybackMessage("جارٍ تحميل البث…")} onError={() => setPlaybackMessage("لم يتوفر البث داخل المتصفح؛ افتح المصدر الرسمي.")} aria-label="مشغل إذاعة القرآن الكريم السعودية" style={{ width: "100%", marginTop: 14 }} />
+      <audio ref={audioRef} controls preload="none" onPlaying={() => { setIsPlaying(true); setPlaybackMessage("يعمل البث المباشر الآن"); }} onPause={() => setIsPlaying(false)} onWaiting={() => setPlaybackMessage("جارٍ تحميل البث…")} onError={() => { setIsPlaying(false); setPlaybackMessage("لم يتوفر البث داخل المتصفح؛ افتح المصدر الرسمي."); }} aria-label="مشغل إذاعة القرآن الكريم السعودية" style={{ width: "100%", marginTop: 14 }} />
       <small role="status" aria-live="polite">{hlsReady ? playbackMessage : playbackMessage}</small>
       <a className="radio-primary" href="https://radioplus.sba.sa/ar/live/4" target="_blank" rel="noreferrer">المشغل الرسمي البديل <span>↗</span></a>
       <div className="radio-player-footer"><span>البث مباشر؛ لا يمكن حفظ موضع الاستماع فيه</span><a href="https://www.aloula.sa/live/quranradio" target="_blank" rel="noreferrer">قناة القرآن الكريم ↗</a></div>
