@@ -12,3 +12,20 @@
 .ha-article-card p{color:#c2baaa;font-size:13px;line-height:2;margin:0 0 22px}
 .ha-article-card small{margin-top:auto;color:#92866e;font-size:10px}
 @media(max-width:760px){.ha-articles{margin:55px auto}.ha-article-grid{grid-template-columns:1fr}.ha-article-card{min-height:190px;padding:21px}.ha-article-card h3{margin-top:13px}}
+
+/* Horizontal nested navigation inspired by Futuh */
+.rk-nested-hub{width:min(1180px,90%);margin:76px auto}
+.rk-hub-icons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.rk-hub-icons button{min-width:0;min-height:142px;padding:18px 12px;border:1px solid #3b3427;background:linear-gradient(145deg,#171612,#0e0f0d);color:#eee7d8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:inherit;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.rk-hub-icons button:hover,.rk-hub-icons button.active{border-color:#c9a45d;background:linear-gradient(145deg,#292216,#14120d);transform:translateY(-2px)}
+.rk-hub-icon{font-size:30px;line-height:1;color:#d2ad68}.rk-hub-icons button b{font-size:14px}.rk-hub-icons button small{font-size:10px;color:#aaa08e}
+.rk-hub-panel{margin-top:14px;padding:22px;border:1px solid #57482d;background:radial-gradient(ellipse at 85% 10%,rgba(201,164,93,.1),transparent 55%),#11110f;display:grid;grid-template-columns:minmax(180px,.7fr) 1.3fr;gap:20px;align-items:center}
+.rk-hub-panel h3{margin:7px 0;font-size:22px;color:#ead8b2}.rk-hub-panel p{margin:0;color:#a9a092;font-size:12px}
+.rk-hub-subitems{display:flex;flex-wrap:wrap;gap:9px}.rk-hub-subitems a{display:flex;align-items:center;gap:18px;padding:11px 14px;border:1px solid #49402f;background:#191813;color:#e9dfca;text-decoration:none;font-size:12px}.rk-hub-subitems a:hover{border-color:#c9a45d;color:#e4c47f}.rk-hub-subitems a span{color:#c9a45d}
+@media(max-width:760px){.rk-hub-icons{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rk-hub-icons button{min-height:118px;padding:12px 6px}.rk-hub-icons button b{font-size:12px}.rk-hub-icons button small{font-size:9px}.rk-hub-panel{grid-template-columns:1fr;padding:17px}.rk-nested-hub{margin:54px auto}}
+@media(max-width:420px){.rk-hub-icons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Keyboard focus and skip navigation for homepage sections */
+.rk-skip-link{position:absolute;top:-60px;right:16px;z-index:100;background:#e8c77f;color:#171109;padding:10px 14px;border-radius:8px}
+.rk-skip-link:focus{top:12px}
+.rk-home a:focus-visible,.rk-home button:focus-visible{outline:2px solid #e8c77f;outline-offset:3px}

@@ -335,3 +335,12 @@ a{color:inherit;text-decoration:none}
 .radio-player-error a,.radio-player-footer a{color:#e2c783;text-decoration:underline}
 .radio-player-footer{padding-top:12px;border-top:1px solid rgba(205,169,100,.17);font-size:10px;color:#948975}
 @media(max-width:520px){.radio-player{padding:15px}.radio-player-controls{gap:12px}.radio-play-button{flex-basis:48px;width:48px;height:48px}.radio-player-info strong{font-size:14px}.radio-player-footer{align-items:flex-start;flex-direction:column;gap:7px}}
+
+/* Reliable SVG icon presentation for audio navigation */
+.rk-hub-icon{display:grid;place-items:center;width:46px;height:46px;color:#d2ad68}
+.rk-hub-icon svg{display:block;width:30px;height:30px;flex:none}
+.radio-card-icon{display:grid;place-items:center;width:48px;height:48px;margin-bottom:13px;border:1px solid rgba(201,164,93,.38);border-radius:50%;background:rgba(201,164,93,.08);color:var(--gold-soft)}
+.radio-card-icon svg{display:block;width:25px;height:25px;flex:none}
+
+/* Keep Quran recitation controls visible; only the custom live-radio player hides its native audio bar. */
+.radio-player audio.quran-audio{display:block;width:100%;height:42px;margin-top:14px;filter:sepia(.2)}
