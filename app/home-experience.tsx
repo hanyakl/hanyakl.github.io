@@ -10,14 +10,14 @@ const sections = [
 
 
 const nestedSections = [
-{id:"audio",title:"الصوتيات",icon:"♫",desc:"استمع وتعلّم",links:[["إذاعة القرآن الكريم","/radio"],["التلاوات والقرّاء","/radio"],["التفسير والدروس المسموعة","/radio"],["كل الإذاعات والقنوات","/radio"]]},
-{id:"quran",title:"القرآن الكريم",icon:"۞",desc:"تلاوة وتدبّر",links:[["المصحف الشريف","/library/quran"],["التفسير","/library/tafsir"],["القراء والتلاوات","/radio"]]},
-{id:"adhkar",title:"الأذكار والأدعية",icon:"♡",desc:"زاد يومك",links:[["أذكار الصباح والمساء","/library/adhkar"],["الأدعية","/library/adhkar"],["أذكار المناسبات","/library/adhkar"]]},
-{id:"hadith",title:"الحديث النبوي",icon:"❖",desc:"السنة ومصادرها",links:[["كتب الحديث","/library/hadith"],["الأحاديث والأبواب","/library/hadith"]]},
-{id:"stories",title:"القصص والسيرة",icon:"✧",desc:"عبر وقدوات",links:[["قصص الأنبياء","/library/prophets"],["السيرة النبوية","/library/seerah"],["قصص الصحابة","/library/companions"]]},
-{id:"library",title:"المكتبة الإسلامية",icon:"▤",desc:"المعرفة النافعة",links:[["جميع أبواب المكتبة","/library"],["كتب التفسير","/library/tafsir"],["كتب الحديث","/library/hadith"]]},
-{id:"daily",title:"مقالات اليوم",icon:"✎",desc:"كلمة وأثر",links:[["مقالات اليوم","/daily-articles"],["أرشيف المقالات","/articles"]]},
-{id:"journey",title:"رحلتي مع الخير",icon:"☼",desc:"تابع أثرك",links:[["افتح رحلتي","/journey"]]}
+{id:"audio",title:"الصوتيات",icon:"audio",desc:"استمع وتعلّم",links:[["إذاعة القرآن الكريم","/radio"],["التلاوات والقرّاء","/radio"],["التفسير والدروس المسموعة","/radio"],["كل الإذاعات والقنوات","/radio"]]},
+{id:"quran",title:"القرآن الكريم",icon:"quran",desc:"تلاوة وتدبّر",links:[["المصحف الشريف","/library/quran"],["التفسير","/library/tafsir"],["القراء والتلاوات","/radio"]]},
+{id:"adhkar",title:"الأذكار والأدعية",icon:"heart",desc:"زاد يومك",links:[["أذكار الصباح والمساء","/library/adhkar"],["الأدعية","/library/adhkar"],["أذكار المناسبات","/library/adhkar"]]},
+{id:"hadith",title:"الحديث النبوي",icon:"book",desc:"السنة ومصادرها",links:[["كتب الحديث","/library/hadith"],["الأحاديث والأبواب","/library/hadith"]]},
+{id:"stories",title:"القصص والسيرة",icon:"spark",desc:"عبر وقدوات",links:[["قصص الأنبياء","/library/prophets"],["السيرة النبوية","/library/seerah"],["قصص الصحابة","/library/companions"]]},
+{id:"library",title:"المكتبة الإسلامية",icon:"library",desc:"المعرفة النافعة",links:[["جميع أبواب المكتبة","/library"],["كتب التفسير","/library/tafsir"],["كتب الحديث","/library/hadith"]]},
+{id:"daily",title:"مقالات اليوم",icon:"edit",desc:"كلمة وأثر",links:[["مقالات اليوم","/daily-articles"],["أرشيف المقالات","/articles"]]},
+{id:"journey",title:"رحلتي مع الخير",icon:"sun",desc:"تابع أثرك",links:[["افتح رحلتي","/journey"]]}
 ];
 
 export default function HomeExperience() {
@@ -76,7 +76,7 @@ export default function HomeExperience() {
 
     <section className="rk-nested-hub" aria-labelledby="rk-hub-title">
 <div className="rk-section-heading"><span className="rk-eyebrow">أَبْوَابُ رِسَالَةِ خَيْر</span><h2 id="rk-hub-title">اختر بابك… وافتح ما بداخله</h2><p>أيقونات واضحة على طريقة التطبيقات الإسلامية، وكل باب يفتح محتواه الداخلي بسهولة.</p></div>
-<div className="rk-hub-icons" role="group" aria-label="الأقسام الرئيسية">{nestedSections.map(section=><button type="button" aria-pressed={activeHub===section.id} className={activeHub===section.id?"active":""} key={section.id} onClick={()=>setActiveHub(section.id)}><span className="rk-hub-icon">{section.icon}</span><b>{section.title}</b><small>{section.desc}</small></button>)}</div>
+<div className="rk-hub-icons" role="group" aria-label="الأقسام الرئيسية">{nestedSections.map(section=><button type="button" aria-pressed={activeHub===section.id} className={activeHub===section.id?"active":""} key={section.id} onClick={()=>setActiveHub(section.id)}><span className="rk-hub-icon"><HubIcon name={section.icon}/></span><b>{section.title}</b><small>{section.desc}</small></button>)}</div>
 <div className="rk-hub-panel" aria-live="polite"><div><span className="rk-eyebrow">داخل القسم</span><h3>{activeHubSection.title}</h3><p>اختر القسم الفرعي الذي تريد فتحه.</p></div><div className="rk-hub-subitems">{activeHubSection.links.map(([title,href])=><a href={href} key={title}>{title}<span>←</span></a>)}</div></div></section>
 
     <section className="rk-article">
