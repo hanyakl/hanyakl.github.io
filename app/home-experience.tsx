@@ -24,7 +24,7 @@ export default function HomeExperience() {
   const [dailyArticle,setDailyArticle]=useState<{title:string;body:string;category:string}|null>(null);
   const [count,setCount]=useState(0);
   const [countLoaded,setCountLoaded]=useState(false);
-  const [activeHub,setActiveHub]=useState("quran");
+  const [activeHub,setActiveHub]=useState("audio");
   const activeHubSection=nestedSections.find(section=>section.id===activeHub)??nestedSections[0];
   useEffect(()=>{
     let active=true;
