@@ -190,7 +190,7 @@ function QuranRecitationLibrary() {
     setRecitationCode("");
     setAudioUrl("");
     setMessage("جارٍ تحميل روايات القارئ…");
-    fetch(`https://api.mp3quran.net/v4/reciters/${encodeURIComponent(selectedReciterCode)}?include=recitations&locale=ar`)
+    fetch(`https://api.mp3quran.net/v4/recitations?reciter=${encodeURIComponent(selectedReciterCode)}&all=true&locale=ar`)
       .then(async (response) => {
         const payload = await response.json().catch(() => null);
         if (!response.ok) throw new Error("RECITER_DETAIL_FAILED");
@@ -198,7 +198,7 @@ function QuranRecitationLibrary() {
       })
       .then((payload) => {
         if (cancelled) return;
-        const options: QuranRecitation[] = Array.isArray(payload?.data?.recitations) ? payload.data.recitations : [];
+        const options: QuranRecitation[] = Array.isArray(payload?.data) ? payload.data : [];
         setRecitationOptions(options);
         setRecitationCode(options[0]?.code ?? "");
         setMessage(options.length ? "اختر الرواية والسورة ثم اضغط تشغيل." : "لا توجد روايات متاحة لهذا القارئ.");
