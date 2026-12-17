@@ -146,12 +146,15 @@ function StationIcon({category}:{category:string}) {
  return <svg {...base}><path d="M3 10v4h4l5 4V6l-5 4H3Z"/><path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a9 9 0 0 1 0 11"/></svg>;
 }
 
-type QuranReciter = { code: string; name: string; recitations?: { code: string; style?: string; riwayahs?: { name?: string; code?: string }[] }[] };
+type QuranReciter = { code: string; name: string };
+type QuranRecitation = { code: string; style?: string; riwayahs?: { name?: string; code?: string }[]; coverage?: { surahs?: number[] } };
 type QuranSurah = { number: number; name?: string; name_ar?: string; ayah_count?: number };
 
 function QuranRecitationLibrary() {
   const [reciters, setReciters] = useState<QuranReciter[]>([]);
   const [surahs, setSurahs] = useState<QuranSurah[]>([]);
+  const [selectedReciterCode, setSelectedReciterCode] = useState("");
+  const [recitationOptions, setRecitationOptions] = useState<QuranRecitation[]>([]);
   const [recitationCode, setRecitationCode] = useState("");
   const [surahNumber, setSurahNumber] = useState(1);
   const [audioUrl, setAudioUrl] = useState("");
@@ -163,24 +166,48 @@ function QuranRecitationLibrary() {
   useEffect(() => {
     let cancelled = false;
     Promise.all([
-      fetch("https://api.mp3quran.net/v4/reciters?include=recitations&locale=ar").then((r) => { if (!r.ok) throw new Error("reciters"); return r.json(); }),
-      fetch("https://api.mp3quran.net/v4/surahs?locale=ar&all=true").then((r) => { if (!r.ok) throw new Error("surahs"); return r.json(); })
+      fetch("https://api.mp3quran.net/v4/reciters?all=true&locale=ar").then((r) => { if (!r.ok) throw new Error("reciters"); return r.json(); }),
+      fetch("https://api.mp3quran.net/v4/surahs?all=true&locale=ar").then((r) => { if (!r.ok) throw new Error("surahs"); return r.json(); })
     ]).then(([reciterPayload, surahPayload]) => {
       if (cancelled) return;
       const rows = Array.isArray(reciterPayload.data) ? reciterPayload.data : [];
-      const available = rows.filter((row: QuranReciter) => Array.isArray(row.recitations) && row.recitations.length);
-      setReciters(available);
-      const first = available[0]?.recitations?.[0]?.code ?? "";
-      setRecitationCode(first);
       const chapters = Array.isArray(surahPayload.data) ? surahPayload.data : [];
+      setReciters(rows.filter((row: QuranReciter) => row.code && row.name));
+      setSelectedReciterCode(rows[0]?.code ?? "");
       setSurahs(chapters);
-      setMessage(available.length ? "اختر القارئ والسورة ثم اضغط تشغيل." : "لم تتوفر قائمة القرّاء حاليًا.");
+      setMessage(rows.length ? "اختر القارئ والرواية والسورة ثم اضغط تشغيل." : "لم تتوفر قائمة القرّاء حاليًا.");
       setLoading(false);
     }).catch(() => {
       if (!cancelled) { setMessage("تعذر تحميل مكتبة القرّاء الآن. حاول تحديث الصفحة لاحقًا."); setLoading(false); }
     });
     return () => { cancelled = true; };
   }, []);
+
+  useEffect(() => {
+    if (!selectedReciterCode) return;
+    let cancelled = false;
+    setRecitationOptions([]);
+    setRecitationCode("");
+    setAudioUrl("");
+    setMessage("جارٍ تحميل روايات القارئ…");
+    fetch(`https://api.mp3quran.net/v4/reciters/${encodeURIComponent(selectedReciterCode)}?include=recitations&locale=ar`)
+      .then(async (response) => {
+        const payload = await response.json().catch(() => null);
+        if (!response.ok) throw new Error("RECITER_DETAIL_FAILED");
+        return payload;
+      })
+      .then((payload) => {
+        if (cancelled) return;
+        const options: QuranRecitation[] = Array.isArray(payload?.data?.recitations) ? payload.data.recitations : [];
+        setRecitationOptions(options);
+        setRecitationCode(options[0]?.code ?? "");
+        setMessage(options.length ? "اختر الرواية والسورة ثم اضغط تشغيل." : "لا توجد روايات متاحة لهذا القارئ.");
+      })
+      .catch(() => {
+        if (!cancelled) setMessage("تعذر تحميل روايات هذا القارئ. اختر قارئًا آخر أو أعد المحاولة.");
+      });
+    return () => { cancelled = true; };
+  }, [selectedReciterCode]);
 
   useEffect(() => {
     if (!recitationCode) return;
@@ -219,8 +246,7 @@ function QuranRecitationLibrary() {
     return () => { cancelled = true; };
   }, [recitationCode, surahNumber]);
 
-  const selectedReciter = reciters.find((reciter) => reciter.recitations?.some((item) => item.code === recitationCode));
-  const recitationOptions = selectedReciter?.recitations ?? [];
+  const selectedReciter = reciters.find((reciter) => reciter.code === selectedReciterCode);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -245,9 +271,8 @@ function QuranRecitationLibrary() {
       <p className="lead">اختر القارئ والرواية والسورة، واستمع من مشغل داخلي. يُحفظ موضع التوقف للملفات المسجلة على جهازك.</p>
       <div className="library-controls">
         <label className="library-search-label" htmlFor="quran-reciter">القارئ</label>
-        <select id="quran-reciter" className="library-search-input" disabled={loading || !reciters.length} value={selectedReciter?.code ?? ""} onChange={(event) => {
-          const next = reciters.find((item) => item.code === event.target.value);
-          setRecitationCode(next?.recitations?.[0]?.code ?? "");
+        <select id="quran-reciter" className="library-search-input" disabled={loading || !reciters.length} value={selectedReciterCode} onChange={(event) => {
+          setSelectedReciterCode(event.target.value);
         }}>
           {reciters.map((reciter) => <option key={reciter.code} value={reciter.code}>{reciter.name}</option>)}
         </select>
