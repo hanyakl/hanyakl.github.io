@@ -1,86 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import ReliableRadioPlayer from "../radio-player";
 
 declare global { interface Window { Hls?: any } }
 
 const SAUDI_RADIO_STREAM = "https://m.live.net.sa:1935/live/quransa/playlist.m3u8";
-
-function OfficialRadioPlayer() {
-  const audioRef = useRef<HTMLAudioElement>(null);
-  const [playbackMessage, setPlaybackMessage] = useState("اضغط تشغيل لبدء البث المباشر");
-  const [hlsReady, setHlsReady] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
-
-  const togglePlayback = async () => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (!audio.paused) {
-      audio.pause();
-      setIsPlaying(false);
-      setPlaybackMessage("تم إيقاف البث.");
-      return;
-    }
-    try {
-      await audio.play();
-      setIsPlaying(true);
-      setPlaybackMessage("يعمل البث المباشر الآن");
-    } catch {
-      setIsPlaying(false);
-      setPlaybackMessage("لم يبدأ البث. جرّب زر التشغيل في المشغل الصوتي أو افتح المصدر الرسمي.");
-    }
-  };
-
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (audio.canPlayType("application/vnd.apple.mpegurl")) {
-      audio.src = SAUDI_RADIO_STREAM;
-      setHlsReady(true);
-      return;
-    }
-    let script = document.querySelector<HTMLScriptElement>('script[data-hls-player="true"]');
-    const attach = () => {
-      if (!audioRef.current || !window.Hls?.isSupported()) return;
-      const hls = new window.Hls({ enableWorker: true });
-      hls.loadSource(SAUDI_RADIO_STREAM);
-      hls.attachMedia(audioRef.current);
-      hls.on(window.Hls.Events.MANIFEST_PARSED, () => setHlsReady(true));
-      hls.on(window.Hls.Events.ERROR, (_event: unknown, data: { fatal?: boolean }) => {
-        if (data.fatal) setPlaybackMessage("تعذر تشغيل البث هنا؛ استخدم المشغل الرسمي أدناه.");
-      });
-      return () => hls.destroy();
-    };
-    if (window.Hls) return attach();
-    if (!script) {
-      script = document.createElement("script");
-      script.src = "https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js";
-      script.async = true;
-      script.dataset.hlsPlayer = "true";
-      document.head.appendChild(script);
-    }
-    let cleanup: (() => void) | undefined;
-    const onLoad = () => { cleanup = attach(); };
-    script.addEventListener("load", onLoad, { once: true });
-    script.addEventListener("error", () => setPlaybackMessage("تعذر تحميل مشغل البث؛ استخدم المصدر الرسمي."), { once: true });
-    return () => { script?.removeEventListener("load", onLoad); cleanup?.(); };
-  }, []);
-
-  return (
-    <div className="radio-player" aria-label="الاستماع إلى إذاعة القرآن الكريم السعودية">
-      <div className="radio-player-top"><span className="radio-player-live"><i /> الإذاعة الرسمية</span><span className="radio-player-status">بث مباشر</span></div>
-      <div className="radio-player-controls">
-        <button className="radio-play-button" type="button" onClick={togglePlayback} aria-label={isPlaying ? "إيقاف إذاعة القرآن الكريم" : "تشغيل إذاعة القرآن الكريم"} aria-pressed={isPlaying}>{isPlaying ? "Ⅱ" : "▶"}</button>
-        <div className="radio-player-info"><strong>إذاعة القرآن الكريم السعودية</strong><small>مشغل صوتي مباشر داخل رسالة خير</small></div>
-        <span className="radio-sound-mark" aria-hidden="true">♫</span>
-      </div>
-      <audio ref={audioRef} controls preload="none" onPlaying={() => { setIsPlaying(true); setPlaybackMessage("يعمل البث المباشر الآن"); }} onPause={() => setIsPlaying(false)} onWaiting={() => setPlaybackMessage("جارٍ تحميل البث…")} onError={() => { setIsPlaying(false); setPlaybackMessage("لم يتوفر البث داخل المتصفح؛ افتح المصدر الرسمي."); }} aria-label="مشغل إذاعة القرآن الكريم السعودية" style={{ width: "100%", marginTop: 14 }} />
-      <small role="status" aria-live="polite">{hlsReady ? playbackMessage : playbackMessage}</small>
-      <a className="radio-primary" href="https://radioplus.sba.sa/ar/live/4" target="_blank" rel="noreferrer">المشغل الرسمي البديل <span>↗</span></a>
-      <div className="radio-player-footer"><span>البث مباشر؛ لا يمكن حفظ موضع الاستماع فيه</span><a href="https://www.aloula.sa/live/quranradio" target="_blank" rel="noreferrer">قناة القرآن الكريم ↗</a></div>
-    </div>
-  );
-}
 
 const stations = [
   {
@@ -341,7 +266,7 @@ export default function QuranRadioPage() {
           <span className="radio-live-dot">استمع الآن</span>
           <h2>اجعل للروح نصيبًا من السكينة</h2>
           <p>اختر الإذاعة واستمع من مشغل رسالة خير. نستخدم بثًا منشورًا عبر القناة الرسمية للإذاعة، مع رابط بديل للمصدر الأصلي.</p>
-          <OfficialRadioPlayer />
+          <ReliableRadioPlayer />
         </div>
         <div className="radio-feature-art" aria-hidden="true">
           <span className="radio-orbit radio-orbit-one" />
