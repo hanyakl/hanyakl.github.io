@@ -7,3 +7,10 @@
 .studio-nav a:hover,.studio-nav a:focus-visible{border-color:#c9a45d;color:#fff;outline:2px solid #c9a45d;outline-offset:2px}
 .studio-page a:focus-visible,.studio-page button:focus-visible{outline:2px solid #e1c27e;outline-offset:3px}
 @media(max-width:760px){.studio-top{align-items:flex-start;flex-wrap:wrap;gap:12px}.studio-nav{order:3;width:100%;gap:7px}.studio-nav a{font-size:12px;padding:7px 9px}.studio-top>span{margin-inline-start:auto}}
+
+/* Prominent generation feedback */
+.studio-status{display:block;min-height:44px;margin:14px 0;padding:12px 14px;border-radius:9px;border:1px solid #55472f;background:#0d0d0b;line-height:1.8}
+.studio-status-info{color:#e5d2aa;border-color:#55472f}
+.studio-status-success{color:#c9edc8;border-color:#416b42;background:#101a10}
+.studio-status-error{color:#ffd0c9;border-color:#8a4037;background:#21100e}
+.studio-actions button:disabled{opacity:.55;cursor:wait}
