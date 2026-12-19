@@ -66,6 +66,10 @@ export async function POST(request: Request) {
   }
 
   if (payload.mode === "image") {
+    return NextResponse.json({ error: "توليد الصور متوقف مؤقتًا. يمكنك استخدام الاستوديو لتوليد النصوص وتنزيل تصميم المنشور." }, { status: 503 });
+  }
+
+  if (payload.mode === "image") {
     // Use the already-configured Gemini key for both text and image generation.
     // This avoids a separate Cloudflare token/account dependency.
     const apiKey = process.env.GEMINI_API_KEY;
