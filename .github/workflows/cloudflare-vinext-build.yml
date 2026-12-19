@@ -1,0 +1,65 @@
+name: Cloudflare Vinext Build Test
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - cloudflare/vinext-audit-2026-12-19
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout isolated Cloudflare branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install current project dependencies
+        run: npm ci
+      - name: Select vinext options from source usage
+        id: options
+        shell: bash
+        run: |
+          if grep -R -E 'revalidatePath|revalidateTag|revalidate[[:space:]]*=|use cache' app --include='*.ts' --include='*.tsx'; then
+            echo "cdn=response-store" >> "$GITHUB_OUTPUT"
+            echo "response=self-contained" >> "$GITHUB_OUTPUT"
+          else
+            echo "cdn=none" >> "$GITHUB_OUTPUT"
+            echo "response=none" >> "$GITHUB_OUTPUT"
+          fi
+          if grep -R -E "from ['\"]next/image['\"]" app --include='*.ts' --include='*.tsx'; then
+            echo "images=cloudflare-images" >> "$GITHUB_OUTPUT"
+          else
+            echo "images=none" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Initialize vinext for Cloudflare Workers in CI workspace only
+        run: >-
+          npx --yes vinext init
+          --platform=cloudflare
+          --name=resalet-khair
+          --cdn-cache=${{ steps.options.outputs.cdn }}
+          --data-cache=none
+          --image-optimization=${{ steps.options.outputs.images }}
+      - name: Build with vinext
+        run: npm run build:vinext
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder
+      - name: Preserve generated config as CI artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloudflare-vinext-generated-config
+          path: |
+            package.json
+            vite.config.ts
+            cloudflare.config.ts
+            wrangler.jsonc
+            tsconfig.json
+          if-no-files-found: warn
