@@ -68,7 +68,7 @@ export default function StudioClient(){
   <section className="studio-intro"><span>استوديو رسالة خير</span><h1>اصنع منشورك… وشاركه</h1><p>اكتب وصف فكرتك، ودع الاستوديو يجهز لك النص، ثم حرّره ونزّله أو شاركه.</p></section>
   <section className="studio-layout">
    <div className="studio-editor" id="studio-editor">
-    <label>فكرة المحتوى للذكاء الاصطناعي<textarea value={prompt} onChange={e=>setPrompt(e.target.value)} rows={3} maxLength={3000} placeholder="مثال: صورة سينمائية واقعية عن بر الوالدين…"/></label>
+    <label>فكرة المحتوى للذكاء الاصطناعي<textarea value={prompt} onChange={e=>setPrompt(e.target.value)} rows={3} maxLength={3000} placeholder="مثال: منشور مؤثر عن بر الوالدين…"/></label>
     <div className="studio-actions" id="studio-tools">
      <button type="button" disabled={busy!==null} onClick={()=>generate("text")}>{busy==="text"?"جارٍ توليد النص…":"توليد نص بالذكاء الاصطناعي"}</button>
     </div>
