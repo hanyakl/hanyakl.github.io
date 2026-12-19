@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://resalet-khair-production.vercel.app"),
+  metadataBase: new URL("https://resalet-khair-jo.vercel.app"),
   title: {
     default: "رسالة خير | نورٌ يُهدى وأثرٌ يبقى",
     template: "%s | رسالة خير"
