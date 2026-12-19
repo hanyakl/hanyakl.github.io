@@ -1,0 +1,41 @@
+name: Deploy Resalet Khair Cloudflare Preview
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout isolated Cloudflare branch
+        uses: actions/checkout@v4
+        with:
+          ref: cloudflare/vinext-audit-2026-12-19
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build Cloudflare Worker
+        run: npm run build:vinext
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+      - name: Create first-deploy secret file
+        shell: bash
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          test -n "$GEMINI_API_KEY" || (echo "GEMINI_API_KEY secret is missing" && exit 1)
+          node -e 'require("fs").writeFileSync("/tmp/worker-secrets.json", JSON.stringify({GEMINI_API_KEY: process.env.GEMINI_API_KEY}))'
+      - name: Deploy isolated preview Worker
+        run: npx cf deploy --prebuilt --mode production --secrets-file /tmp/worker-secrets.json
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
