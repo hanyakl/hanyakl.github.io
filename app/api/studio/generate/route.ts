@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 
-export const runtime = "nodejs";
 export const maxDuration = 60;
 
 type RequestPayload = { mode?: string; prompt?: string };
@@ -63,10 +62,6 @@ export async function POST(request: Request) {
     } catch (error) {
       return NextResponse.json({ error: "تعذر الاتصال بخدمة كتابة النص: " + errorMessage(error, "خطأ غير معروف") }, { status: 502 });
     }
-  }
-
-  if (payload.mode === "image") {
-    return NextResponse.json({ error: "توليد الصور متوقف مؤقتًا. يمكنك استخدام الاستوديو لتوليد النصوص وتنزيل تصميم المنشور." }, { status: 503 });
   }
 
   if (payload.mode === "image") {
