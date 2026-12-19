@@ -9,18 +9,38 @@ const sections = [
 
 
 
-const quickLinks = [
-  { title:"المصحف", desc:"قراءة واستماع", href:"/library/quran", icon:"▤" },
-  { title:"صوتيات", desc:"إذاعة وتلاوات", href:"/radio", icon:"♫" },
-  { title:"زاد المسلم", desc:"أذكار وأدعية", href:"/library/adhkar", icon:"♡" },
-  { title:"المكتبة", desc:"علوم ومعرفة", href:"/library", icon:"▥" },
-  { title:"رحلتي", desc:"رحلتي مع الخير", href:"/journey", icon:"✧" }
+const nestedSections = [
+{id:"audio",title:"الصوتيات",icon:"audio",desc:"استمع وتعلّم",links:[["إذاعة القرآن الكريم","/radio"],["التلاوات والقرّاء","/radio"],["التفسير والدروس المسموعة","/radio"],["كل الإذاعات والقنوات","/radio"]]},
+{id:"quran",title:"القرآن الكريم",icon:"quran",desc:"تلاوة وتدبّر",links:[["المصحف الشريف","/library/quran"],["التفسير","/library/tafsir"],["القراء والتلاوات","/radio"]]},
+{id:"adhkar",title:"الأذكار والأدعية",icon:"heart",desc:"زاد يومك",links:[["أذكار الصباح والمساء","/library/adhkar"],["الأدعية","/library/adhkar"],["أذكار المناسبات","/library/adhkar"]]},
+{id:"hadith",title:"الحديث النبوي",icon:"book",desc:"السنة ومصادرها",links:[["كتب الحديث","/library/hadith"],["الأحاديث والأبواب","/library/hadith"]]},
+{id:"stories",title:"القصص والسيرة",icon:"spark",desc:"عبر وقدوات",links:[["قصص الأنبياء","/library/prophets"],["السيرة النبوية","/library/seerah"],["قصص الصحابة","/library/companions"]]},
+{id:"library",title:"المكتبة الإسلامية",icon:"library",desc:"المعرفة النافعة",links:[["جميع أبواب المكتبة","/library"],["كتب التفسير","/library/tafsir"],["كتب الحديث","/library/hadith"]]},
+{id:"daily",title:"مقالات اليوم",icon:"edit",desc:"كلمة وأثر",links:[["مقالات اليوم","/daily-articles"],["أرشيف المقالات","/articles"]]},
+{id:"journey",title:"رحلتي مع الخير",icon:"sun",desc:"تابع أثرك",links:[["افتح رحلتي","/journey"]]}
 ];
+
+
+function HubIcon({name}:{name:string}) {
+  const common={width:30,height:30,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:1.7,strokeLinecap:"round" as const,strokeLinejoin:"round" as const,"aria-hidden":true as const};
+  switch(name){
+    case "audio": return <svg {...common}><path d="M3 10v4h4l5 4V6l-5 4H3Z"/><path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a9 9 0 0 1 0 11"/></svg>;
+    case "quran": return <svg {...common}><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 17a2.5 2.5 0 0 1 2.5-2.5H20M8 7h8M8 10h6"/></svg>;
+    case "heart": return <svg {...common}><path d="M20.8 8.7c0 5-8.8 10-8.8 10s-8.8-5-8.8-10A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z"/></svg>;
+    case "book": return <svg {...common}><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5ZM4 17a2.5 2.5 0 0 1 2.5-2.5H20"/></svg>;
+    case "spark": return <svg {...common}><path d="m12 2 1.8 7.2L21 11l-7.2 1.8L12 20l-1.8-7.2L3 11l7.2-1.8L12 2Z"/></svg>;
+    case "library": return <svg {...common}><path d="M4 4h4v16H4zM10 4h4v16h-4zM16 4h4v16h-4z"/></svg>;
+    case "edit": return <svg {...common}><path d="m4 16.5-.8 4.3 4.3-.8L20 7.5 16.5 4 4 16.5Z"/><path d="m14.8 5.7 3.5 3.5"/></svg>;
+    default: return <svg {...common}><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>;
+  }
+}
 
 export default function HomeExperience() {
   const [dailyArticle,setDailyArticle]=useState<{title:string;body:string;category:string}|null>(null);
   const [count,setCount]=useState(0);
   const [countLoaded,setCountLoaded]=useState(false);
+  const [activeHub,setActiveHub]=useState("audio");
+  const activeHubSection=nestedSections.find(section=>section.id===activeHub)??nestedSections[0];
   useEffect(()=>{
     let active=true;
     fetch("/api/daily-articles?edition=morning",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(data=>{if(active&&data?.articles?.length)setDailyArticle(data.articles[0]);}).catch(()=>{});
@@ -34,14 +54,14 @@ export default function HomeExperience() {
     if(!countLoaded)return;
     try { window.localStorage.setItem("resalet-khair-tasbeeh-count",String(count)); } catch {}
   },[count,countLoaded]);
-  return <main className="rk-home" dir="rtl">
+  return <main className="rk-home" dir="rtl" id="main-content"><a className="rk-skip-link" href="#rk-hub-title">انتقل إلى أقسام المنصة</a>
     <header className="rk-header">
       <a className="rk-brand" href="/" aria-label="رسالة خير - الرئيسية">
         <img src="/feather-gold.svg" alt="" />
         <span><b>رسالة خير</b><small>منصة إسلامية شاملة</small></span>
       </a>
       <nav className="rk-nav" aria-label="القائمة الرئيسية">
-        <a className="active" href="/">الرئيسية</a><a href="/library/quran">القرآن الكريم</a><a href="/library/tafsir">التفسير</a><a href="/library/seerah">السيرة النبوية</a><a href="/library/prophets">قصص الأنبياء</a><a href="/library">المكتبة</a><a href="/radio">الراديو</a><a href="/daily-articles">مقالات اليوم</a><a href="/journey">رحلتي</a>
+        <a className="active" href="/">الرئيسية</a><a href="/library/quran">القرآن الكريم</a><a href="/library/tafsir">التفسير</a><a href="/library/seerah">السيرة النبوية</a><a href="/library/prophets">قصص الأنبياء</a><a href="/library">المكتبة</a><a href="/radio">الصوتيات</a><a href="/daily-articles">مقالات اليوم</a><a href="/journey">رحلتي</a>
       </nav>
       <a className="rk-language" href="/en">AR <span>⌄</span></a>
     </header>
@@ -55,7 +75,7 @@ export default function HomeExperience() {
         <p className="rk-hero-lead">منصة إسلامية شاملة للقرآن الكريم والسنة النبوية، وقصص الأنبياء والتفسير والمكتبة النافعة.</p>
         <p className="rk-author-credit">إعداد وإشراف <strong>هاني عقل</strong></p>
         <div className="rk-ornament">✧ ───────── ✧</div>
-        <div className="rk-hero-actions"><a className="rk-button" href="/library">اكتشف المكتبة <span>←</span></a><a className="rk-button rk-button-outline" href="/library/quran">ابدأ بالقرآن الكريم</a></div>
+        <div className="rk-hero-actions"><a className="rk-button" href="/library">اكتشف المكتبة <span>←</span></a><a className="rk-button rk-button-outline" href="/library/quran">ابدأ بالقرآن الكريم</a><a className="rk-button rk-button-outline" href="/studio">استوديو المحتوى</a></div>
       </div>
     </section>
 
@@ -69,10 +89,10 @@ export default function HomeExperience() {
       </div>
     </section>
 
-    <section className="rk-quick-grid">
-      <a className="rk-wide-card rk-quran-card" href="/library/quran"><div><span className="rk-eyebrow">تِلَاوَةٌ وَتَدَبُّر</span><h2>القرآن الكريم</h2><p>تلاوة · استماع · قراءة</p><b className="rk-pill">تصفح المصحف <span>←</span></b></div><span className="rk-quran-mark">۞</span></a>
-      <a className="rk-wide-card rk-radio-card" href="/radio"><div><span className="rk-eyebrow">صَوْتٌ يَمْلَأُ الْقَلْبَ سَكِينَة</span><h2>إذاعة رسالة خير</h2><p>قرآن · تلاوات · دروس ومحاضرات</p><b className="rk-play">▶</b></div><span className="rk-wave">〰 〰 〰</span></a>
-    </section>
+    <section className="rk-nested-hub" aria-labelledby="rk-hub-title">
+<div className="rk-section-heading"><span className="rk-eyebrow">أَبْوَابُ رِسَالَةِ خَيْر</span><h2 id="rk-hub-title">اختر بابك… وافتح ما بداخله</h2><p>أيقونات واضحة على طريقة التطبيقات الإسلامية، وكل باب يفتح محتواه الداخلي بسهولة.</p></div>
+<div className="rk-hub-icons" role="group" aria-label="الأقسام الرئيسية">{nestedSections.map(section=><button type="button" aria-pressed={activeHub===section.id} className={activeHub===section.id?"active":""} key={section.id} onClick={()=>setActiveHub(section.id)}><span className="rk-hub-icon"><HubIcon name={section.icon}/></span><b>{section.title}</b><small>{section.desc}</small></button>)}</div>
+<div className="rk-hub-panel" aria-live="polite"><div><span className="rk-eyebrow">داخل القسم</span><h3>{activeHubSection.title}</h3><p>اختر القسم الفرعي الذي تريد فتحه.</p></div><div className="rk-hub-subitems">{activeHubSection.links.map(([title,href])=><a href={href} key={title}>{title}<span>←</span></a>)}</div></div></section>
 
     <section className="rk-article">
       <div className="rk-article-art" aria-hidden="true"><span>☼</span></div>
@@ -85,9 +105,6 @@ export default function HomeExperience() {
     </section>
 
 
-    <nav className="rk-bottom-links" aria-label="روابط سريعة">
-      {quickLinks.map(link=><a href={link.href} key={link.title} aria-label={link.desc}><span>{link.icon}</span><b>{link.title}</b></a>)}
-    </nav>
 
     <footer className="rk-footer"><a className="rk-brand" href="/"><img src="/feather-gold.svg" alt="" /><span><b>رسالة خير</b><small>منصة إسلامية شاملة للعلم والمعرفة</small></span></a><div><a href="/about">عن المنصة</a><a href="/privacy">الخصوصية</a><a href="/terms">ميثاقنا</a><a href="/en">English</a></div><small>© {new Date().getFullYear()} رسالة خير · إعداد وإشراف هاني عقل</small></footer>
   </main>;

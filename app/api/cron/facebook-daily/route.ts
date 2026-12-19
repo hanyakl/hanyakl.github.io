@@ -61,7 +61,7 @@ export async function GET(request:NextRequest) {
 
   const dateNumber=Number(date.slice(-2));
   const article=articles[dateNumber%articles.length];
-  const siteUrl=(process.env.PUBLIC_SITE_URL||"https://hanyakl.github.io").replace(/\/$/,"");
+  const siteUrl=(process.env.PUBLIC_SITE_URL||"https://resalet-khair-jo.vercel.app").replace(/\/$/,"");
   const caption=[
     `#${article.category.replace(/\s+/g,"")}`,
     article.title,
