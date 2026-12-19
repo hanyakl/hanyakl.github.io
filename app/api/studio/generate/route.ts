@@ -66,56 +66,55 @@ export async function POST(request: Request) {
   }
 
   if (payload.mode === "image") {
-    const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
-    const token = process.env.CLOUDFLARE_API_TOKEN;
-    if (!accountId || !token) return NextResponse.json({ error: "خدمة الصور غير مربوطة في إعدادات المعاينة." }, { status: 503 });
+    // Use the already-configured Gemini key for both text and image generation.
+    // This avoids a separate Cloudflare token/account dependency.
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey) return NextResponse.json({ error: "خدمة الصور غير مربوطة: مفتاح Gemini غير موجود في بيئة المعاينة." }, { status: 503 });
     try {
       const response = await fetch(
-        "https://api.cloudflare.com/client/v4/accounts/" + accountId + "/ai/run/@cf/black-forest-labs/flux-1-schnell",
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
         {
           method: "POST",
-          headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
           body: JSON.stringify({
-            prompt: "Premium photorealistic cinematic social media image, elegant restrained black and warm gold palette, realistic lighting, refined photographic detail, no text, no letters, no watermark, no logo. Subject and scene: " + prompt
+            contents: [{
+              role: "user",
+              parts: [{
+                text: "أنشئ صورة فوتوغرافية واقعية عالية الجودة تصلح للنشر على وسائل التواصل. لا تكتب أي كلمات أو حروف داخل الصورة، ولا تضف علامة مائية أو شعارًا. أسلوب سينمائي راقٍ، إضاءة طبيعية، ألوان متوازنة، وتكوين واضح. وصف الصورة: " + prompt
+              }]
+            }],
+            generationConfig: {
+              responseModalities: ["TEXT", "IMAGE"],
+              imageConfig: { aspectRatio: "4:5" }
+            }
           }),
           signal: AbortSignal.timeout(55000)
         }
       );
 
-      const contentType = response.headers.get("content-type") || "";
-      if (!response.ok) {
-        const raw = await response.text();
-        let detail = raw;
-        try {
-          const parsed = JSON.parse(raw);
-          detail = parsed?.errors?.[0]?.message || parsed?.error?.message || raw;
-        } catch { /* keep raw response */ }
-        return NextResponse.json({ error: "تعذر إنشاء الصورة (" + response.status + "): " + String(detail).slice(0, 280) }, { status: 502 });
-      }
-
-      if (contentType.startsWith("image/")) {
-        const bytes = Buffer.from(await response.arrayBuffer());
-        if (!bytes.length) return NextResponse.json({ error: "خدمة الصور أعادت ملفًا فارغًا." }, { status: 502 });
-        return NextResponse.json({ image: "data:" + contentType + ";base64," + bytes.toString("base64") });
-      }
-
       const raw = await response.text();
-      let data: any;
-      try { data = JSON.parse(raw); }
-      catch { return NextResponse.json({ error: "وصل رد غير صالح من خدمة الصور." }, { status: 502 }); }
-
-      if (data?.success === false) {
-        const detail = data?.errors?.map((item: { message?: string }) => item.message).filter(Boolean).join("؛ ");
-        return NextResponse.json({ error: "خدمة الصور رفضت الطلب: " + (detail || "تحقق من صلاحية Workers AI وحصة الاستخدام.").slice(0, 260) }, { status: 502 });
+      let data: any = {};
+      try { data = raw ? JSON.parse(raw) : {}; } catch { /* handled below */ }
+      if (!response.ok) {
+        const detail = data?.error?.message || "رفض مزود توليد الصور الطلب.";
+        return NextResponse.json({ error: "تعذر إنشاء الصورة (" + response.status + "): " + String(detail).slice(0, 300) }, { status: 502 });
       }
 
-      const image = data?.result?.image || data?.result?.data?.[0] || data?.image;
-      if (typeof image !== "string" || !image.length) {
-        return NextResponse.json({ error: "تم الاتصال بخدمة الصور لكنها لم تُرجع صورة. تحقق من صلاحية Workers AI في Cloudflare." }, { status: 502 });
+      const parts = data?.candidates?.[0]?.content?.parts ?? [];
+      const imagePart = parts.find((part: any) => part?.inlineData?.data || part?.inline_data?.data);
+      const imageData = imagePart?.inlineData?.data || imagePart?.inline_data?.data;
+      const mimeType = imagePart?.inlineData?.mimeType || imagePart?.inline_data?.mime_type || "image/png";
+      if (typeof imageData !== "string" || !imageData.length) {
+        const reason = data?.candidates?.[0]?.finishReason;
+        const textPart = parts.find((part: any) => typeof part?.text === "string")?.text;
+        return NextResponse.json({
+          error: "لم تُرجع خدمة Gemini ملف صورة. " + (reason ? "سبب الإنهاء: " + reason + ". " : "") + (textPart ? String(textPart).slice(0, 180) : "جرّب وصفًا آخر.")
+        }, { status: 502 });
       }
-      return NextResponse.json({ image: image.startsWith("data:") ? image : "data:image/png;base64," + image });
+
+      return NextResponse.json({ image: "data:" + mimeType + ";base64," + imageData });
     } catch (error) {
-      return NextResponse.json({ error: "انقطع الاتصال بخدمة الصور: " + errorMessage(error, "انتهت مهلة الانتظار") }, { status: 502 });
+      return NextResponse.json({ error: "تعذر الاتصال بخدمة إنشاء الصور: " + errorMessage(error, "انتهت مهلة الانتظار") }, { status: 502 });
     }
   }
 
