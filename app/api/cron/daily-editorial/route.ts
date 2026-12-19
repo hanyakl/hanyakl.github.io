@@ -30,7 +30,7 @@ export async function GET(request:NextRequest){
  "الإصدار: "+(edition==="morning"?"صباحي":"مسائي")+".",
  'أعد JSON فقط بالشكل {"articles":[{"category":"...","title":"...","body":"...","imageIndex":0}]} واجعل imageIndex عددًا صحيحًا بين 0 و7.'
  ].join(" ");
- const aiResponse=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key="+encodeURIComponent(apiKey),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.85,responseMimeType:"application/json"}}),signal:AbortSignal.timeout(45000)});
+ const aiResponse=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key="+encodeURIComponent(apiKey),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.85,responseMimeType:"application/json"}}),signal:AbortSignal.timeout(45000)});
  if(!aiResponse.ok)return NextResponse.json({error:"AI generation failed",details:(await aiResponse.text()).slice(0,400)},{status:502});
  const ai=await aiResponse.json(),raw=ai?.candidates?.[0]?.content?.parts?.map((p:{text?:string})=>p.text??"").join("")??"";
  let parsed:{articles?:Array<{category?:string;title?:string;body?:string;imageIndex?:number}>};
