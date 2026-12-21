@@ -2,6 +2,9 @@ name: Deploy Resalet Khair Cloudflare Preview
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - cloudflare/vinext-audit-2026-12-19
 
 permissions:
   contents: read
