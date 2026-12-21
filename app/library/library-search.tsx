@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 type LibraryEntry = {
   id: string;
@@ -63,6 +63,11 @@ export default function LibrarySearch({ entries, language }: Props) {
   const [category, setCategory] = useState("all");
   const [copied, setCopied] = useState("");
   const t = labels[language];
+
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get("category");
+    if (requested && ["quran", "adhkar", "hadith", "dua"].includes(requested)) setCategory(requested);
+  }, []);
   const categories = [
     ["all", t.all],
     ["quran", t.quran],
