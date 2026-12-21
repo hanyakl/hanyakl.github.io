@@ -66,3 +66,17 @@
 .rk-qibla-card>small{font-size:10px;line-height:1.8;color:#a9a092;margin-top:10px}
 @media(max-width:760px){.rk-prayer-tools{margin:54px auto}.rk-prayer-grid{grid-template-columns:1fr}.rk-prayer-times,.rk-qibla-card{padding:17px}}
 @media(max-width:420px){.rk-prayer-list{gap:4px}.rk-prayer-list>div{padding:10px 2px}.rk-prayer-list span{font-size:10px}.rk-prayer-list b{font-size:12px}.rk-prayer-topline button{padding:8px 9px;font-size:10px}}
+
+
+/* First-visit salawat welcome */
+.rk-salawat-backdrop{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:rgba(5,5,4,.82);backdrop-filter:blur(8px)}
+.rk-salawat-welcome{width:min(430px,100%);padding:34px 26px 25px;text-align:center;border:1px solid #80683d;background:radial-gradient(ellipse at 50% 0,rgba(201,164,93,.16),transparent 62%),linear-gradient(145deg,#1b1914,#0c0d0c);box-shadow:0 24px 90px rgba(0,0,0,.55);color:#f0e5ce}
+.rk-salawat-mark{display:grid;place-items:center;width:68px;height:68px;margin:0 auto 16px;border:1px solid #8e7548;border-radius:50%;color:#e4c47f;font-size:32px}
+.rk-salawat-eyebrow{font-size:10px;letter-spacing:2px;color:#c9a45d}
+.rk-salawat-welcome h2{margin:13px 0 9px;font-size:22px;font-weight:700;color:#f0dfb8}
+.rk-salawat-welcome p{margin:0 0 23px;color:#e9d8b5;font-size:19px}
+.rk-salawat-play{width:100%;padding:14px 18px;border:1px solid #d4b36e;background:linear-gradient(135deg,#d6b66f,#a9823f);color:#17130b;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.rk-salawat-play span{margin-left:8px}
+.rk-salawat-skip{margin-top:14px;padding:8px 14px;border:0;background:transparent;color:#bdb19b;font:inherit;font-size:12px;cursor:pointer}
+.rk-salawat-foot,.rk-salawat-note{display:block;margin-top:14px;color:#948a79;font-size:10px;line-height:1.8}
+.rk-salawat-note{margin:0 0 12px;color:#e4c47f}
