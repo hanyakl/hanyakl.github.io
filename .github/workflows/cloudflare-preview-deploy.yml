@@ -22,6 +22,8 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Initialize vinext for the existing Cloudflare Worker in CI workspace
+        run: npx --yes vinext init --platform=cloudflare --name=resalet-khair-preview --cdn-cache=none --data-cache=none --image-optimization=none
       - name: Build Cloudflare Worker
         run: npm run build:vinext
         env:
