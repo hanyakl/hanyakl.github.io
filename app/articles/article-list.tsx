@@ -42,16 +42,18 @@ const editorialArticles: PublishedArticle[] = localArticles.map((article) => ({
 export default function ArticleList() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("الكل");
-  const [articles, setArticles] = useState<PublishedArticle[]>(editorialArticles);
+  const [articles, setArticles] = useState<PublishedArticle[]>([]);
+  const [loading, setLoading] = useState(true);
   const [connectionMessage, setConnectionMessage] = useState("");
   const [refreshTick, setRefreshTick] = useState(0);
 
   useEffect(() => {
     let active = true;
+    setLoading(true);
     async function loadPublishedArticles() {
       const supabase = getSupabaseBrowserClient();
       if (!supabase) {
-        if (active) setConnectionMessage("قاعدة البيانات غير متاحة حاليًا؛ تظهر المواد الافتتاحية فقط.");
+        if (active) { setArticles(editorialArticles); setConnectionMessage("قاعدة البيانات غير متاحة حاليًا؛ تظهر المواد الافتتاحية فقط."); setLoading(false); }
         return;
       }
       const today = new Intl.DateTimeFormat("en-CA", {
@@ -72,7 +74,9 @@ export default function ArticleList() {
       ]);
       if (!active) return;
       if (publishedResult.error && dailyResult.error) {
+        setArticles(editorialArticles);
         setConnectionMessage("تعذر تحديث أرشيف المقالات. أعد المحاولة بعد قليل.");
+        setLoading(false);
         return;
       }
       const published = (publishedResult.data ?? []) as PublishedArticle[];
@@ -98,8 +102,9 @@ export default function ArticleList() {
       setConnectionMessage(combined.length
         ? "يعرض الأرشيف المقالات المنشورة ومواد الإصدارات اليومية خلال آخر 30 يومًا."
         : "لا توجد مقالات منشورة أو إصدارات يومية خلال آخر 30 يومًا؛ تظهر المواد الافتتاحية للمراجعة.");
+      setLoading(false);
     }
-    void loadPublishedArticles();
+    void loadPublishedArticles().catch(() => { if (active) { setArticles(editorialArticles); setConnectionMessage("تعذر تحديث أرشيف المقالات. أعد المحاولة بعد قليل."); setLoading(false); } });
     return () => { active = false; };
   }, [refreshTick]);
 
@@ -128,7 +133,8 @@ export default function ArticleList() {
         <div>{categories.map((item) => <button key={item} className={category === item ? "active" : ""} onClick={() => setCategory(item)}>{item}</button>)}</div>
       </div>
       {connectionMessage && <p className="note" role="status">{connectionMessage}</p>}
-      {visible.length > 0 && (
+      {loading && <p className="note" role="status">جارٍ تحديث المقالات والإصدارات اليومية…</p>}
+      {!loading && visible.length > 0 && (
         <div className="article-list">
           {visible.map((article) => (
             <article key={article.slug}>
@@ -140,7 +146,7 @@ export default function ArticleList() {
           ))}
         </div>
       )}
-      {visible.length === 0 && <p className="note">لا توجد نتائج مطابقة لبحثك.</p>}
+      {!loading && visible.length === 0 && <p className="note">لا توجد نتائج مطابقة لبحثك.</p>}
     </>
   );
 }
