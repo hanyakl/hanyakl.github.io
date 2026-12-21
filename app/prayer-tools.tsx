@@ -132,7 +132,7 @@ export default function PrayerTools() {
     }
   };
 
-  const compassRotation = heading === null ? 0 : qibla - heading;
+  const compassRotation = heading === null ? qibla : qibla - heading;
 
   return (
     <section className="rk-prayer-tools" aria-labelledby="rk-prayer-title">
