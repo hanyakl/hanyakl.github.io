@@ -46,8 +46,20 @@ export default function HomeExperience() {
   const activeHubSection=nestedSections.find(section=>section.id===activeHub)??nestedSections[0];
   useEffect(()=>{
     let active=true;
-    fetch("/api/daily-articles?edition=morning",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(data=>{if(active&&data?.articles?.length)setDailyArticle(data.articles[0]);}).catch(()=>{});
-    return ()=>{active=false;};
+    const loadDailyArticle=()=>{
+      const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Amman",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+      const value=(type:string)=>parts.find(part=>part.type===type)?.value??"00";
+      const date=value("year")+"-"+value("month")+"-"+value("day");
+      const edition=Number(value("hour"))<12?"morning":"evening";
+      fetch("/api/daily-articles?edition="+edition+"&date="+date+"&v="+Date.now(),{cache:"no-store",headers:{"Cache-Control":"no-cache"}})
+        .then(async response=>response.ok?response.json():null)
+        .then(data=>{if(active&&data?.articles?.length){const article=data.articles[0];setDailyArticle({title:article.title,body:article.body,category:article.category});}})
+        .catch(()=>{});
+    };
+    loadDailyArticle();
+    const timer=window.setInterval(loadDailyArticle,5*60*1000);
+    window.addEventListener("focus",loadDailyArticle);
+    return ()=>{active=false;window.clearInterval(timer);window.removeEventListener("focus",loadDailyArticle);};
   },[]);
   useEffect(()=>{
     try { const saved=window.localStorage.getItem("resalet-khair-tasbeeh-count"); if(saved!==null){const n=Number(saved);if(Number.isSafeInteger(n)&&n>=0)setCount(n);} } catch {}
