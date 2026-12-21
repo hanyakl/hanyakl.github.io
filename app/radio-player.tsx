@@ -27,6 +27,27 @@ const stations = [
     detail: "إذاعة قرآنية مستمرة",
     url: "https://usa3.fastcast4u.com/proxy/trtelalquran/stream",
     type: "audio" as const
+  },
+  {
+    id: "cairo",
+    name: "إذاعة القرآن الكريم من القاهرة",
+    detail: "البث القرآني المصري — 98.2 FM",
+    url: "https://stream.radiojar.com/8s5u5tpdtwzuv",
+    type: "audio" as const
+  },
+  {
+    id: "afasy",
+    name: "إذاعة مشاري العفاسي",
+    detail: "تلاوات قرآنية متواصلة",
+    url: "https://qurango.net/radio/mishary_alafasi",
+    type: "audio" as const
+  },
+  {
+    id: "mustafa",
+    name: "إذاعة الشيخ مصطفى إسماعيل",
+    detail: "تلاوات خاشعة لكبار القراء",
+    url: "https://qurango.net/radio/mustafa_ismail",
+    type: "audio" as const
   }
 ];
 
