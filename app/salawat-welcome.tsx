@@ -6,7 +6,6 @@ const VISIT_KEY = "rk-salawat-welcome-seen";
 
 export default function SalawatWelcome() {
   const [visible, setVisible] = useState(false);
-  const [speaking, setSpeaking] = useState(false);
   const [unsupported, setUnsupported] = useState(false);
 
   useEffect(() => {
@@ -39,9 +38,6 @@ export default function SalawatWelcome() {
     const arabicVoice = voices.find((voice) => voice.lang.toLowerCase().startsWith("ar"));
     if (arabicVoice) phrase.voice = arabicVoice;
 
-    phrase.onstart = () => setSpeaking(true);
-    phrase.onend = () => setSpeaking(false);
-    phrase.onerror = () => setSpeaking(false);
 
     dismiss();
     window.speechSynthesis.speak(phrase);
