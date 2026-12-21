@@ -53,7 +53,7 @@ export default function HomeExperience() {
       const edition=Number(value("hour"))<12?"morning":"evening";
       fetch("/api/daily-articles?edition="+edition+"&date="+date+"&v="+Date.now(),{cache:"no-store",headers:{"Cache-Control":"no-cache"}})
         .then(async response=>response.ok?response.json():null)
-        .then(data=>{if(active&&data?.articles?.length){const article=data.articles[0];setDailyArticle({title:article.title,body:article.body,category:article.category});}})
+        .then(data=>{if(active&&data?.articles?.length){const article=data.articles[0];setDailyArticle({title:article.title,body:article.body,category:article.category});}else if(active){setDailyArticle(null);}})
         .catch(()=>{});
     };
     loadDailyArticle();
