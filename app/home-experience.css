@@ -29,3 +29,40 @@
 .rk-skip-link{position:absolute;top:-60px;right:16px;z-index:100;background:#e8c77f;color:#171109;padding:10px 14px;border-radius:8px}
 .rk-skip-link:focus{top:12px}
 .rk-home a:focus-visible,.rk-home button:focus-visible{outline:2px solid #e8c77f;outline-offset:3px}
+
+
+/* Prayer times and Qibla tools */
+.rk-prayer-tools{width:min(1180px,90%);margin:76px auto}
+.rk-prayer-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.8fr);gap:16px;margin-top:26px}
+.rk-prayer-times,.rk-qibla-card{border:1px solid #49402f;background:linear-gradient(145deg,#171612,#0e0f0d);padding:22px}
+.rk-prayer-topline{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.rk-prayer-topline>div{display:grid;gap:5px}
+.rk-prayer-caption{color:#c9a45d;font-size:11px}
+.rk-prayer-topline strong{color:#f0e5ce;font-size:15px}
+.rk-prayer-topline button,.rk-qibla-card button{border:1px solid #c9a45d;background:#c9a45d;color:#17130b;padding:9px 13px;font:inherit;font-size:11px;font-weight:700;cursor:pointer}
+.rk-prayer-topline button:disabled{opacity:.6;cursor:wait}
+.rk-prayer-next{margin:20px 0;padding:18px;border:1px solid #5a492d;background:radial-gradient(ellipse at 50% 0,rgba(201,164,93,.14),transparent 70%),#11110e;display:grid;justify-items:center;gap:5px}
+.rk-prayer-next span,.rk-prayer-next small{color:#b7aa8c;font-size:11px}
+.rk-prayer-next strong{font-size:24px;color:#f0dfb8}
+.rk-prayer-next b{font:700 28px Arial,sans-serif;letter-spacing:2px;color:#d5b66f;direction:ltr}
+.rk-prayer-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.rk-prayer-list>div{padding:12px 5px;border:1px solid #39352b;background:#11110f;display:grid;justify-items:center;gap:7px}
+.rk-prayer-list span{font-size:11px;color:#aaa08e}
+.rk-prayer-list b{font:700 14px Arial,sans-serif;color:#f0dfb8;direction:ltr}
+.rk-prayer-note{font-size:10px;line-height:1.9;color:#a9a092;margin:14px 0 0}
+.rk-qibla-card{display:flex;flex-direction:column;align-items:center;text-align:center}
+.rk-compass{width:178px;height:178px;margin:18px auto 10px;border:1px solid #75603b;border-radius:50%;position:relative;background:radial-gradient(circle,#262116 0,#14130f 65%,#0b0c0b 100%);box-shadow:inset 0 0 0 8px rgba(201,164,93,.06),0 0 22px rgba(0,0,0,.25)}
+.rk-compass:before,.rk-compass:after{content:"";position:absolute;background:#655537}
+.rk-compass:before{width:1px;height:145px;left:50%;top:16px}
+.rk-compass:after{height:1px;width:145px;top:50%;left:16px}
+.rk-compass-north,.rk-compass-east,.rk-compass-south,.rk-compass-west{position:absolute;font-size:11px;color:#d6c7a8;z-index:1}
+.rk-compass-north{top:7px;left:calc(50% - 5px)}.rk-compass-east{right:10px;top:calc(50% - 8px)}.rk-compass-south{bottom:7px;left:calc(50% - 5px)}.rk-compass-west{left:10px;top:calc(50% - 8px)}
+.rk-compass-needle{position:absolute;inset:25px;z-index:2;display:flex;justify-content:center;align-items:flex-start;transition:transform .25s ease}
+.rk-compass-needle:before{content:"";width:3px;height:65px;background:linear-gradient(#e4c47f 0 50%,#65563a 50%);border-radius:4px}
+.rk-compass-needle span{position:absolute;top:-8px;color:#e4c47f;font-size:20px}
+.rk-compass-center{position:absolute;z-index:3;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#211d13;border:1px solid #8e7548;display:grid;place-items:center;color:#f0dfb8;font-size:9px}
+.rk-qibla-degree{font:700 24px Arial,sans-serif;color:#e4c47f;direction:ltr}
+.rk-qibla-card>p{font-size:10px;color:#aaa08e;margin:6px 0 14px}
+.rk-qibla-card>small{font-size:10px;line-height:1.8;color:#a9a092;margin-top:10px}
+@media(max-width:760px){.rk-prayer-tools{margin:54px auto}.rk-prayer-grid{grid-template-columns:1fr}.rk-prayer-times,.rk-qibla-card{padding:17px}}
+@media(max-width:420px){.rk-prayer-list{gap:4px}.rk-prayer-list>div{padding:10px 2px}.rk-prayer-list span{font-size:10px}.rk-prayer-list b{font-size:12px}.rk-prayer-topline button{padding:8px 9px;font-size:10px}}
