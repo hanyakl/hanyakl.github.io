@@ -44,6 +44,7 @@ export default function ArticleList() {
   const [category, setCategory] = useState("الكل");
   const [articles, setArticles] = useState<PublishedArticle[]>(editorialArticles);
   const [connectionMessage, setConnectionMessage] = useState("");
+  const [refreshTick, setRefreshTick] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -100,14 +101,21 @@ export default function ArticleList() {
     }
     void loadPublishedArticles();
     return () => { active = false; };
+  }, [refreshTick]);
+
+  useEffect(() => {
+    const refresh = () => setRefreshTick(value => value + 1);
+    const timer = window.setInterval(refresh, 5 * 60 * 1000);
+    window.addEventListener("focus", refresh);
+    return () => { window.clearInterval(timer); window.removeEventListener("focus", refresh); };
   }, []);
 
   const categories = useMemo(
-    () => ["الكل", ...Array.from(new Set(articles.map((a) => kindLabels[a.kind] ?? a.kind)))],
+    () => ["الكل", ...Array.from(new Set(articles.map((a) => a.category ?? kindLabels[a.kind] ?? a.kind)))],
     [articles]
   );
   const visible = useMemo(() => articles.filter((article) => {
-    const label = kindLabels[article.kind] ?? article.kind;
+    const label = article.category ?? kindLabels[article.kind] ?? article.kind;
     const matchesCategory = category === "الكل" || label === category;
     const matchesQuery = !query || [article.title_ar, article.summary_ar ?? "", label].join(" ").includes(query);
     return matchesCategory && matchesQuery;
