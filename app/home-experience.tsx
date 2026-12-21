@@ -2,6 +2,7 @@
 
 import PrayerTools from "./prayer-tools";
 import SalawatWelcome from "./salawat-welcome";
+import { getSupabaseBrowserClient } from "../lib/supabase/browser";
 
 import { useEffect, useState } from "react";
 
@@ -51,10 +52,23 @@ export default function HomeExperience() {
       const value=(type:string)=>parts.find(part=>part.type===type)?.value??"00";
       const date=value("year")+"-"+value("month")+"-"+value("day");
       const edition=Number(value("hour"))<12?"morning":"evening";
-      fetch("/api/daily-articles?edition="+edition+"&date="+date+"&v="+Date.now(),{cache:"no-store",headers:{"Cache-Control":"no-cache"}})
-        .then(async response=>response.ok?response.json():null)
-        .then(data=>{if(active&&data?.articles?.length){const article=data.articles[0];setDailyArticle({title:article.title,body:article.body,category:article.category});}else if(active){setDailyArticle(null);}})
-        .catch(()=>{});
+      const load=async()=>{
+        let article:{title:string;body:string;category:string}|null=null;
+        try{
+          const response=await fetch("/api/daily-articles?edition="+edition+"&date="+date+"&v="+Date.now(),{cache:"no-store",headers:{"Cache-Control":"no-cache"}});
+          const data=response.ok?await response.json():null;
+          if(data?.articles?.length)article=data.articles[0];
+        }catch{}
+        if(!article){
+          const supabase=getSupabaseBrowserClient();
+          if(supabase){
+            const {data}=await supabase.from("daily_editorial_entries").select("title,body,category").eq("jordan_date",date).eq("edition",edition).order("position",{ascending:true}).limit(1).maybeSingle();
+            if(data)article=data;
+          }
+        }
+        if(active&&article)setDailyArticle(article);
+      };
+      void load().catch(()=>{});
     };
     loadDailyArticle();
     const timer=window.setInterval(loadDailyArticle,5*60*1000);
