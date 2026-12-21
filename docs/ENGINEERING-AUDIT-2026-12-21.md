@@ -18,8 +18,11 @@ The platform is a Next.js App Router application backed by Supabase. The reposit
 
 ### P1 — deterministic builds
 - `package.json` declares Next.js, React, React DOM, TypeScript and type packages as `latest`. This makes future installs non-reproducible even though a lockfile exists.
-- Existing scripts are `build`, `typecheck`, and `validate`; there is no test, lint, or CI quality-gate script in the package manifest.
-- No full build or browser test was executed during this remote source audit. A green historical deployment is not a substitute for validating the current branch.
+- The branch now defines a `check` script and a GitHub Actions quality-gate workflow for type checking, content validation, and production build. These checks passed on the engineering branch.
+- The Cloudflare Pages build log showed that ordinary `next build` completed successfully, but Pages then failed because its configured output directory was `. next`. A normal Next.js build directory is not a valid deployment strategy for this app's dynamic routes and API handlers.
+- A separate Cloudflare Workers validation workflow now runs `vinext check`, initializes the Cloudflare Workers adapter, and builds the Worker. The compatibility scan reported 95% compatibility (9 supported checks, 1 partial Strict Mode note, 0 blocking issues), and the Worker build completed successfully.
+- The Cloudflare Workers build reported five moderate dependency advisories from the newly installed adapter toolchain. Review the detailed `npm audit` output before production rollout.
+- No live Worker deployment or browser end-to-end test has yet been performed. A successful build is not proof that the live app's integrations work.
 
 ### P1 — Studio behavior mismatch
 - `app/studio/studio-client.tsx` exposes only AI text generation. It does not expose the existing image-generation mode.
@@ -63,7 +66,7 @@ The platform is a Next.js App Router application backed by Supabase. The reposit
 
 1. Establish the canonical live host and identify which host owns production traffic.
 2. Freeze a verified baseline and preserve the current Supabase content.
-3. Add CI checks and pin dependencies using the exact lockfile-resolved versions.
+3. Keep the CI checks and pinned dependencies; review the five moderate adapter dependency advisories before release.
 4. Extract typed server-only provider/data modules without changing behavior.
 5. Fix and test Studio text/image modes separately; image mode remains gated on confirmed provider credit.
 6. Verify Meta credentials in the chosen host's secret store without exposing values; run a dry-run before any real page post.
@@ -73,4 +76,4 @@ The platform is a Next.js App Router application backed by Supabase. The reposit
 
 ## Verification limits
 
-This is a source-and-configuration audit, not a complete runtime certification. The remote GitHub connector did not provide a local checkout/build environment, and no live authenticated browser session was available for end-to-end interaction testing. No production deployment, database mutation, content deletion, Meta post, or paid AI generation was performed.
+This audit now includes successful GitHub Actions checks for typecheck, content validation, the Next.js production build, vinext compatibility scanning, and the Cloudflare Workers production build. It is still not a complete runtime certification: no live Worker deployment or authenticated browser session was used for end-to-end interaction testing. No production deployment, database mutation, content deletion, Meta post, or paid AI generation was performed.
