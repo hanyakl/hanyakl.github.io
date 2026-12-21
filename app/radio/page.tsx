@@ -67,7 +67,7 @@ const stations = [
     title: "قناة القرآن الكريم السعودية",
     description: "البث الرسمي لقناة القرآن الكريم التابعة لهيئة الإذاعة والتلفزيون السعودية.",
     action: "شاهد القناة الرسمية",
-    href: "https://www.youtube.com/@QuranTVSA/live",
+    href: "https://www.youtube.com/@SaudiQuranTv/live",
     state: "قناة رسمية",
     category: "قنوات مرئية"
   },
@@ -79,6 +79,42 @@ const stations = [
     href: "https://www.youtube.com/results?search_query=تفسير+الشعراوي",
     state: "تفسير وخواطر",
     category: "تفسير ودروس"
+  },
+  {
+    number: "09",
+    title: "قناة السنة النبوية – المسجد النبوي",
+    description: "البث الرسمي من المسجد النبوي الشريف في المدينة المنورة.",
+    action: "شاهد البث الرسمي",
+    href: "https://www.youtube.com/@SaudiSunnahTv/live",
+    state: "قناة رسمية مباشرة",
+    category: "قنوات مرئية"
+  },
+  {
+    number: "10",
+    title: "قناة القرآن الكريم – البث الرسمي من مكة",
+    description: "البث الرسمي لقناة القرآن الكريم من المسجد الحرام.",
+    action: "شاهد البث الرسمي",
+    href: "https://www.youtube.com/@SaudiQuranTv/live",
+    state: "قناة رسمية مباشرة",
+    category: "قنوات مرئية"
+  },
+  {
+    number: "11",
+    title: "إذاعة مشاري العفاسي",
+    description: "إذاعة صوتية متواصلة لتلاوات الشيخ مشاري العفاسي.",
+    action: "استمع من المشغل الداخلي",
+    href: "https://qurango.net/radio/mishary_alafasi",
+    state: "بث صوتي",
+    category: "إذاعات صوتية"
+  },
+  {
+    number: "12",
+    title: "إذاعة الشيخ مصطفى إسماعيل",
+    description: "تلاوات مختارة بصوت الشيخ مصطفى إسماعيل.",
+    action: "استمع من المشغل الداخلي",
+    href: "https://qurango.net/radio/mustafa_ismail",
+    state: "بث صوتي",
+    category: "إذاعات صوتية"
   }
 ];
 
