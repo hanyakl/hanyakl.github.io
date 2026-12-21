@@ -14,7 +14,7 @@ type LibraryEntry = {
 
 type Props = {
   entries: LibraryEntry[];
-  language: "ar" | "en";
+  language: "ar" | "en" | "fr" | "tr" | "ur" | "id";
 };
 
 const labels = {
@@ -33,16 +33,28 @@ const labels = {
   },
   en: {
     search: "Search titles, Arabic text, or references…",
-    all: "All",
-    quran: "Quran references",
-    adhkar: "Remembrance",
-    hadith: "Hadith",
-    dua: "Supplications",
-    results: "results",
-    empty: "No matching results. Try another search.",
-    copy: "Copy text",
-    copied: "Copied",
-    source: "Source",
+    all: "All", quran: "Quran references", adhkar: "Remembrance", hadith: "Hadith", dua: "Supplications",
+    results: "results", empty: "No matching results. Try another search.", copy: "Copy text", copied: "Copied", source: "Source",
+  },
+  fr: {
+    search: "Rechercher un titre, un texte arabe ou une référence…",
+    all: "Tout", quran: "Références coraniques", adhkar: "Invocations", hadith: "Hadiths", dua: "Prières",
+    results: "résultats", empty: "Aucun résultat. Essayez un autre terme.", copy: "Copier le texte", copied: "Copié", source: "Source",
+  },
+  tr: {
+    search: "Başlık, Arapça metin veya kaynak ara…",
+    all: "Tümü", quran: "Kur’an kaynakları", adhkar: "Zikirler", hadith: "Hadisler", dua: "Dualar",
+    results: "sonuç", empty: "Eşleşen sonuç bulunamadı. Başka bir kelime deneyin.", copy: "Metni kopyala", copied: "Kopyalandı", source: "Kaynak",
+  },
+  ur: {
+    search: "عنوان، عربی متن یا حوالہ تلاش کریں…",
+    all: "سب", quran: "قرآنی حوالے", adhkar: "اذکار", hadith: "احادیث", dua: "دعائیں",
+    results: "نتائج", empty: "کوئی نتیجہ نہیں ملا۔ دوسرا لفظ آزمائیں۔", copy: "متن نقل کریں", copied: "نقل ہوگیا", source: "ماخذ",
+  },
+  id: {
+    search: "Cari judul, teks Arab, atau referensi…",
+    all: "Semua", quran: "Referensi Al-Qur’an", adhkar: "Zikir", hadith: "Hadis", dua: "Doa",
+    results: "hasil", empty: "Tidak ada hasil yang cocok. Coba kata lain.", copy: "Salin teks", copied: "Tersalin", source: "Sumber",
   },
 };
 
@@ -79,10 +91,10 @@ export default function LibrarySearch({ entries, language }: Props) {
   }
 
   return (
-    <div className="library-browser" dir={language === "ar" ? "rtl" : "ltr"}>
+    <div className="library-browser" dir={language === "ar" || language === "ur" ? "rtl" : "ltr"}>
       <label className="library-search-label" htmlFor={`library-search-${language}`}>{t.search}</label>
       <input id={`library-search-${language}`} className="library-search-input" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t.search} />
-      <div className="library-filters" role="group" aria-label={language === "ar" ? "تصنيف المكتبة" : "Library categories"}>
+      <div className="library-filters" role="group" aria-label={labels[language].all}>
         {categories.map(([value, label]) => (
           <button key={value} type="button" className={category === value ? "library-filter active" : "library-filter"} aria-pressed={category === value} onClick={() => setCategory(value)}>{label}</button>
         ))}

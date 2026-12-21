@@ -1,1 +1,23 @@
-export const metadata={title:"Pustaka Al-Qur’an dan Zikir | Resalet Khair"}; const names=["Al-Qur’an","Tafsir","Zikir dan Doa","Hadis Nabi","Kisah Para Nabi","Kisah Sahabat"]; const links=["/library/quran","/library/tafsir","/library/adhkar","/library/hadith","/library/prophets","/library/companions"]; export default function LibraryPage(){return <main className="content-shell english-page" lang="id" dir="ltr"><a className="back-link" href="/id">← Beranda</a><span className="language"><a href="/">العربية</a> · <a href="/en/library">English</a></span><p className="eyebrow">KNOWLEDGE LIBRARY</p><h1>Pustaka Al-Qur’an dan Zikir</h1><p className="lead">Jelajahi referensi Al-Qur’an, zikir, dan hadis yang tersedia. Teks keagamaan asli tetap ditampilkan dalam bahasa Arab.</p><section className="content-section"><h2>Pustaka Al-Qur’an dan Zikir</h2><div className="section-grid">{names.map((name,i)=><article className="section-card" key={name}><span className="card-number">0{i+1}</span><h3>{name}</h3><p>Konten dan referensi keagamaan yang bermanfaat.</p><a className="card-link" href={links[i]}>{name} →</a></article>)}</div><p className="source-note">Beberapa halaman materi masih tersedia dalam bahasa Arab.</p></section><footer className="footer"><a href="/id">Resalet Khair</a><a href="/">العربية</a></footer></main>}
+import LibrarySearch from "../../library/library-search";
+import { getLocalizedLibraryEntries } from "../../library/localized-library-data";
+
+export const metadata = { title: "Pustaka Al-Qur’an dan Zikir | Resalet Khair" };
+
+export default function LocalizedLibraryPage() {
+  const entries = getLocalizedLibraryEntries("id");
+  return (
+    <main className="content-shell english-page" lang="id" dir="ltr">
+      <a className="back-link" href="/id">← Beranda</a>
+      <span className="language"><a href="/library">العربية</a> · <a href="/en/library">English</a></span>
+      <p className="eyebrow">PUSTAKA ILMU</p>
+      <h1>Pustaka Al-Qur’an dan Zikir</h1>
+      <p className="lead">Cari referensi Al-Qur’an, zikir Nabi, hadis, dan doa umum. Teks asli berbahasa Arab dipertahankan untuk menjaga keakuratan redaksi sumber.</p>
+      <section className="content-section">
+        <h2>Jelajahi pustaka</h2>
+        <LibrarySearch entries={entries} language="id" />
+        <p className="source-note">Judul ditampilkan dalam bahasa Inggris jika hanya versi tersebut yang tersedia. Teks keagamaan tetap dalam bahasa Arab; terjemahan yang belum ditinjau tidak disajikan sebagai teks kanonis.</p>
+      </section>
+      <footer className="footer"><a href="/id">Resalet Khair</a><a href="/library">العربية</a><span>Pesan kebaikan</span></footer>
+    </main>
+  );
+}
