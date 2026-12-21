@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { getSupabaseBrowserClient } from "../../lib/supabase/browser";
 
 type Edition = "morning" | "evening";
 type Entry = { id:string; category:string; title:string; text:string; image:string; createdAt?:string; verse?:string };
@@ -62,7 +63,31 @@ export default function DailyEditorial(){
  const automatic:Edition=clock.hour<12?"morning":"evening";const edition=manual??automatic;
  const displayDate=requestedDate??clock.date;
  useEffect(()=>{const update=()=>setClock(getJordanClock());update();const id=window.setInterval(update,30000);return()=>window.clearInterval(id);},[]);
- useEffect(()=>{let active=true;if(!displayDate)return;setLoading(true);setLoadError("");fetch("/api/daily-articles?edition="+edition+"&date="+displayDate+"&v="+refreshTick,{cache:"no-store",headers:{"Cache-Control":"no-cache"}}).then(async r=>{const data=await r.json();if(!r.ok)throw new Error(data.error||"تعذر تحديث المقالات.");return data;}).then(data=>{if(!active)return;const rows=(data.articles??[]) as Array<{id:string;category:string;title:string;body:string;image_url:string|null;created_at?:string;position?:number}>;setRemote(rows.map((a,i)=>({id:a.id,category:a.category,title:a.title,text:a.body,image:a.image_url||morning[i%morning.length].image,createdAt:a.created_at})));setLastUpdated(data.lastUpdated??null);if(!rows.length)setLoadError("لم يصل محتوى هذا الإصدار بعد. جرّب التحديث بعد اكتمال تجهيز مواد اليوم.");}).catch(error=>{if(active){setRemote([]);setLastUpdated(null);setLoadError(error instanceof Error?error.message:"تعذر الاتصال بخدمة المقالات.");}}).finally(()=>{if(active)setLoading(false);});return()=>{active=false;};},[edition,displayDate,refreshTick]);
+ useEffect(()=>{let active=true;if(!displayDate)return;setLoading(true);setLoadError("");
+ const load=async()=>{
+  let rows:Array<{id:string;category:string;title:string;body:string;image_url:string|null;created_at?:string;position?:number}>=[];
+  let lastUpdated:string|null=null;
+  try{
+   const response=await fetch("/api/daily-articles?edition="+edition+"&date="+displayDate+"&v="+refreshTick,{cache:"no-store",headers:{"Cache-Control":"no-cache"}});
+   const data=await response.json();
+   if(response.ok){rows=(data.articles??[]) as typeof rows;lastUpdated=data.lastUpdated??null;}
+  }catch{}
+  if(!rows.length){
+   const supabase=getSupabaseBrowserClient();
+   if(!supabase)throw new Error("تعذر الاتصال بقاعدة بيانات المقالات.");
+   const {data,error}=await supabase.from("daily_editorial_entries").select("id,jordan_date,edition,position,category,title,body,image_url,created_at").eq("jordan_date",displayDate).eq("edition",edition).order("position",{ascending:true});
+   if(error)throw new Error("تعذر تحميل منشورات هذا الإصدار: "+error.message);
+   rows=(data??[]) as typeof rows;
+   lastUpdated=rows.reduce<string|null>((latest,item)=>!latest||String(item.created_at??"")>latest?String(item.created_at??""):latest,null);
+  }
+  if(!active)return;
+  setRemote(rows.map((a,i)=>({id:a.id,category:a.category,title:a.title,text:a.body,image:a.image_url||morning[i%morning.length].image,createdAt:a.created_at})));
+  setLastUpdated(lastUpdated);
+  setLoadError(rows.length?"":"لا توجد منشورات لهذا الإصدار في هذا التاريخ.");
+ };
+ void load().catch(error=>{if(active){setRemote([]);setLastUpdated(null);setLoadError(error instanceof Error?error.message:"تعذر الاتصال بخدمة المقالات.");}}).finally(()=>{if(active)setLoading(false);});
+ return()=>{active=false;};
+},[edition,displayDate,refreshTick]);
  useEffect(()=>{const timer=window.setInterval(()=>setRefreshTick(v=>v+1),5*60*1000);const onVisible=()=>{if(document.visibilityState==="visible")setRefreshTick(v=>v+1);};document.addEventListener("visibilitychange",onVisible);return()=>{window.clearInterval(timer);document.removeEventListener("visibilitychange",onVisible);};},[]);
  useEffect(()=>{const params=new URLSearchParams(window.location.search);const date=params.get("date");const selected=params.get("edition");if(date&&/^\d{4}-\d{2}-\d{2}$/.test(date))setRequestedDate(date);if(selected==="morning"||selected==="evening")setManual(selected);},[]);
  const labelDate=displayDate?new Intl.DateTimeFormat("ar-JO",{timeZone:"Asia/Amman",dateStyle:"full"}).format(new Date(displayDate+"T12:00:00+03:00")):"جارٍ تحديث التاريخ…";
