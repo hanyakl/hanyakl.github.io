@@ -67,7 +67,7 @@ const stations = [
     title: "قناة القرآن الكريم السعودية",
     description: "البث الرسمي لقناة القرآن الكريم التابعة لهيئة الإذاعة والتلفزيون السعودية.",
     action: "شاهد القناة الرسمية",
-    href: "https://www.youtube.com/@QuranTVSA/live",
+    href: "https://www.youtube.com/@SaudiQuranTv/live",
     state: "قناة رسمية",
     category: "قنوات مرئية"
   },
@@ -79,6 +79,132 @@ const stations = [
     href: "https://www.youtube.com/results?search_query=تفسير+الشعراوي",
     state: "تفسير وخواطر",
     category: "تفسير ودروس"
+  },
+  {
+    number: "09",
+    title: "قناة السنة النبوية – المسجد النبوي",
+    description: "البث الرسمي من المسجد النبوي الشريف في المدينة المنورة.",
+    action: "شاهد البث الرسمي",
+    href: "https://www.youtube.com/@SaudiSunnahTv/live",
+    state: "قناة رسمية مباشرة",
+    category: "قنوات مرئية"
+  },
+  {
+    number: "10",
+    title: "قناة القرآن الكريم – البث الرسمي من مكة",
+    description: "البث الرسمي لقناة القرآن الكريم من المسجد الحرام.",
+    action: "شاهد البث الرسمي",
+    href: "https://www.youtube.com/@SaudiQuranTv/live",
+    state: "قناة رسمية مباشرة",
+    category: "قنوات مرئية"
+  },
+  {
+    number: "11",
+    title: "إذاعة مشاري العفاسي",
+    description: "إذاعة صوتية متواصلة لتلاوات الشيخ مشاري العفاسي.",
+    action: "استمع من المشغل الداخلي",
+    href: "https://qurango.net/radio/mishary_alafasi",
+    state: "بث صوتي",
+    category: "إذاعات صوتية"
+  },
+  {
+    number: "12",
+    title: "إذاعة الشيخ مصطفى إسماعيل",
+    description: "تلاوات مختارة بصوت الشيخ مصطفى إسماعيل.",
+    action: "استمع من المشغل الداخلي",
+    href: "https://qurango.net/radio/mustafa_ismail",
+    state: "بث صوتي",
+    category: "إذاعات صوتية"
+  },
+  {
+    number: "13", title: "راديو إسلام العالمي – جنوب أفريقيا",
+    description: "إذاعة إسلامية دولية باللغة الإنجليزية ولغات أخرى، تضم برامج دينية واجتماعية وحوارية.",
+    action: "استمع للبث الرسمي", href: "https://radioislam.org.za/audio_stream",
+    state: "بث عالمي مباشر", category: "إذاعات صوتية"
+  },
+  {
+    number: "14", title: "شبكة القرآن راديو – أكثر من 260 محطة",
+    description: "بوابة تضم مئات الإذاعات القرآنية حسب أسماء القراء والتلاوات والتفسير.",
+    action: "افتح قائمة الإذاعات", href: "https://quranradio.cc/eng/",
+    state: "260 إذاعة قرآنية", category: "بوابات قرآنية"
+  },
+  {
+    number: "15", title: "إذاعات القرآن – الرِسالة",
+    description: "مجموعة كبيرة من المحطات المباشرة للتلاوات ومعاني القرآن والتفسير.",
+    action: "استكشف المحطات", href: "https://arrisalah.org/en/radio",
+    state: "171 محطة مباشرة", category: "بوابات قرآنية"
+  },
+  {
+    number: "16", title: "راديو القرآن – Quran.com",
+    description: "محطات مختارة للقراء وسور القرآن الكريم، مع خيارات متنوعة للاستماع.",
+    action: "استمع واختر القارئ", href: "https://quran.com/radio",
+    state: "محطات قرآنية", category: "بوابات قرآنية"
+  },
+  {
+    number: "17", title: "صدى – إذاعات القرآن حول العالم",
+    description: "إذاعات قرآنية من دول متعددة وقنوات مستقلة لعدد كبير من القراء.",
+    action: "استمع للمحطات", href: "https://sadaa.app/en/",
+    state: "إذاعات متعددة اللغات", category: "بوابات قرآنية"
+  },
+  {
+    number: "18", title: "راديو إسلام إندونيسيا",
+    description: "محطات قرآنية ودروس ومحاضرات إسلامية من مصادر إندونيسية.",
+    action: "افتح مشغل الإذاعات", href: "https://player.radioislam.or.id/",
+    state: "قنوات صوتية متعددة", category: "بوابات قرآنية"
+  },
+  {
+    number: "19", title: "قناة إسلام – Islam Channel",
+    description: "قناة دولية تقدم برامج إيمانية وثقافية وأسرية ووثائقيات ومحتوى للأطفال.",
+    action: "شاهد البث والبرامج", href: "https://watch.islamchannel.tv/",
+    state: "بث وبرامج عند الطلب", category: "قنوات مرئية"
+  },
+  {
+    number: "20", title: "قناة اقرأ – IQRA TV",
+    description: "برامج قرآنية وأسئلة وأجوبة ودروس وتربية للأطفال ومحتوى تعليمي بلغات متعددة.",
+    action: "شاهد القناة والبرامج", href: "https://iqra.tv/iqra-tv-new/",
+    state: "قناة دولية متعددة البرامج", category: "قنوات مرئية"
+  },
+  {
+    number: "21", title: "قناة مدني – Madani Channel English",
+    description: "بث تعليمي وإرشادي على مدار الساعة، مع محتوى ديني واجتماعي وتربوي.",
+    action: "شاهد البث المباشر", href: "https://www.youtube.com/watch?v=CGZWEVaMsOI",
+    state: "بث مباشر باللغة الإنجليزية", category: "قنوات مرئية"
+  },
+  {
+    number: "22", title: "منهاج تي في – Minhaj TV",
+    description: "مكتبة علمية ومحاضرات ودروس في القرآن والحديث والسيرة والروحانيات وقضايا المجتمع.",
+    action: "شاهد البث والمكتبة", href: "https://www.minhaj.tv/",
+    state: "بث مباشر وأرشيف علمي", category: "قنوات مرئية"
+  },
+  {
+    number: "23", title: "قناة الإحسان – Al Ehsaan TV",
+    description: "برامج القرآن والحديث والسيرة والأسرة والمرأة والطفل والشباب والعمل الإنساني.",
+    action: "شاهد القناة", href: "https://www.alehsaan.tv/",
+    state: "قناة إسلامية دولية", category: "قنوات مرئية"
+  },
+  {
+    number: "24", title: "قناة رسالة – Risalah TV",
+    description: "قناة دعوية عالمية مع محتوى قرآني وتعليم العربية وبرامج مرئية عند الطلب.",
+    action: "شاهد البث", href: "https://www.risalah.tv/",
+    state: "بث مستمر ومحتوى تعليمي", category: "قنوات مرئية"
+  },
+  {
+    number: "25", title: "مكتبة برامج قناة اقرأ",
+    description: "برامج تفسير وأسئلة شرعية ودروس ومواد تربوية وتعليمية للأسرة.",
+    action: "تصفح البرامج", href: "https://iqra.tv/iqra-tv-new/",
+    state: "برامج تعليمية", category: "تفسير ودروس"
+  },
+  {
+    number: "26", title: "مكتبة محاضرات منهاج",
+    description: "أرشيف واسع من المحاضرات والدروس في القرآن والحديث والسيرة والسلام وقضايا الحياة.",
+    action: "تصفح المكتبة", href: "https://www.minhaj.tv/",
+    state: "دروس ومحاضرات", category: "تفسير ودروس"
+  },
+  {
+    number: "27", title: "برامج إسلام تشانل",
+    description: "سلاسل ووثائقيات وقصص إسلامية وبرامج أسرية وثقافية يمكن مشاهدتها عند الطلب.",
+    action: "تصفح الحلقات", href: "https://watch.islamchannel.tv/",
+    state: "مكتبة برامج", category: "تفسير ودروس"
   }
 ];
 
@@ -246,7 +372,7 @@ function QuranRecitationLibrary() {
 export default function QuranRadioPage() {
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("الكل");
-  const categories = ["الكل", "إذاعات صوتية", "قنوات مرئية", "تفسير ودروس"];
+  const categories = ["الكل", "إذاعات صوتية", "قنوات مرئية", "بوابات قرآنية", "تفسير ودروس"];
   const filteredStations = useMemo(() => stations.filter((station) => {
     const matchesCategory = activeCategory === "الكل" || station.category === activeCategory;
     const text = `${station.title} ${station.description} ${station.state}`;
