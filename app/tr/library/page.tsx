@@ -1,1 +1,23 @@
-export const metadata={title:"Kur’an ve Zikir Kütüphanesi | Resalet Khair"}; const names=["Kur’an-ı Kerim","Tefsir","Zikirler ve dualar","Hadis-i Şerif","Peygamberlerin kıssaları","Sahabe hayatları"]; const links=["/library/quran","/library/tafsir","/library/adhkar","/library/hadith","/library/prophets","/library/companions"]; export default function LibraryPage(){return <main className="content-shell english-page" lang="tr" dir="ltr"><a className="back-link" href="/tr">← Ana sayfa</a><span className="language"><a href="/">العربية</a> · <a href="/en/library">English</a></span><p className="eyebrow">KNOWLEDGE LIBRARY</p><h1>Kur’an ve Zikir Kütüphanesi</h1><p className="lead">Kur’an kaynaklarını, zikirleri ve hadis referanslarını keşfedin. Dini metinlerin Arapça asılları, doğrulanmamış çeviriler eklenmeden korunur.</p><section className="content-section"><h2>Kur’an ve Zikir Kütüphanesi</h2><div className="section-grid">{names.map((name,i)=><article className="section-card" key={name}><span className="card-number">0{i+1}</span><h3>{name}</h3><p>Güvenilir dini içerikler ve kaynaklar.</p><a className="card-link" href={links[i]}>{name} →</a></article>)}</div><p className="source-note">Ayrıntılı metinlerin bazıları Arapça olarak sunulabilir.</p></section><footer className="footer"><a href="/tr">Resalet Khair</a><a href="/">العربية</a></footer></main>}
+import LibrarySearch from "../../library/library-search";
+import { getLocalizedLibraryEntries } from "../../library/localized-library-data";
+
+export const metadata = { title: "Kur’an ve Zikir Kütüphanesi | Resalet Khair" };
+
+export default function LocalizedLibraryPage() {
+  const entries = getLocalizedLibraryEntries("tr");
+  return (
+    <main className="content-shell english-page" lang="tr" dir="ltr">
+      <a className="back-link" href="/tr">← Ana sayfa</a>
+      <span className="language"><a href="/library">العربية</a> · <a href="/en/library">English</a></span>
+      <p className="eyebrow">BİLGİ KÜTÜPHANESİ</p>
+      <h1>Kur’an ve Zikir Kütüphanesi</h1>
+      <p className="lead">Kur’an kaynaklarını, peygamberî zikirleri, hadisleri ve genel duaları arayın. Dinî metinlerin asıl ifadelerini korumak için orijinal Arapça metinler gösterilir.</p>
+      <section className="content-section">
+        <h2>Kütüphaneyi keşfet</h2>
+        <LibrarySearch entries={entries} language="tr" />
+        <p className="source-note">Yalnızca İngilizce başlığı bulunan kayıtların başlıkları İngilizce gösterilir. Dinî metinlerin aslı Arapça korunur; doğrulanmamış çeviriler kanonik metin olarak sunulmaz.</p>
+      </section>
+      <footer className="footer"><a href="/tr">Resalet Khair</a><a href="/library">العربية</a><span>Bir iyilik mesajı</span></footer>
+    </main>
+  );
+}
