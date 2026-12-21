@@ -50,7 +50,7 @@ async function makeCard(entry:Entry,edition:Edition,date:string){
 }
 async function copyText(text:string){await navigator.clipboard.writeText(text);}
 export default function DailyEditorial(){
- const [clock,setClock]=useState({date:"2026-01-01",hour:8,time:"08:00"});
+ const [clock,setClock]=useState({date:"",hour:8,time:"--:--"});
  const [manual,setManual]=useState<Edition|null>(null);
  const [message,setMessage]=useState("");
  const [remote,setRemote]=useState<Entry[]>([]);
@@ -62,10 +62,10 @@ export default function DailyEditorial(){
  const automatic:Edition=clock.hour<12?"morning":"evening";const edition=manual??automatic;
  const displayDate=requestedDate??clock.date;
  useEffect(()=>{const update=()=>setClock(getJordanClock());update();const id=window.setInterval(update,30000);return()=>window.clearInterval(id);},[]);
- useEffect(()=>{let active=true;setLoading(true);setLoadError("");fetch("/api/daily-articles?edition="+edition+"&date="+displayDate+"&v="+refreshTick,{cache:"no-store",headers:{"Cache-Control":"no-cache"}}).then(async r=>{const data=await r.json();if(!r.ok)throw new Error(data.error||"تعذر تحديث المقالات.");return data;}).then(data=>{if(!active)return;const rows=(data.articles??[]) as Array<{id:string;category:string;title:string;body:string;image_url:string|null;created_at?:string;position?:number}>;setRemote(rows.map((a,i)=>({id:a.id,category:a.category,title:a.title,text:a.body,image:a.image_url||morning[i%morning.length].image,createdAt:a.created_at})));setLastUpdated(data.lastUpdated??null);if(!rows.length)setLoadError("لم يصل محتوى هذا الإصدار بعد. جرّب التحديث بعد اكتمال تجهيز مواد اليوم.");}).catch(error=>{if(active){setRemote([]);setLastUpdated(null);setLoadError(error instanceof Error?error.message:"تعذر الاتصال بخدمة المقالات.");}}).finally(()=>{if(active)setLoading(false);});return()=>{active=false;};},[edition,displayDate,refreshTick]);
+ useEffect(()=>{let active=true;if(!displayDate)return;setLoading(true);setLoadError("");fetch("/api/daily-articles?edition="+edition+"&date="+displayDate+"&v="+refreshTick,{cache:"no-store",headers:{"Cache-Control":"no-cache"}}).then(async r=>{const data=await r.json();if(!r.ok)throw new Error(data.error||"تعذر تحديث المقالات.");return data;}).then(data=>{if(!active)return;const rows=(data.articles??[]) as Array<{id:string;category:string;title:string;body:string;image_url:string|null;created_at?:string;position?:number}>;setRemote(rows.map((a,i)=>({id:a.id,category:a.category,title:a.title,text:a.body,image:a.image_url||morning[i%morning.length].image,createdAt:a.created_at})));setLastUpdated(data.lastUpdated??null);if(!rows.length)setLoadError("لم يصل محتوى هذا الإصدار بعد. جرّب التحديث بعد اكتمال تجهيز مواد اليوم.");}).catch(error=>{if(active){setRemote([]);setLastUpdated(null);setLoadError(error instanceof Error?error.message:"تعذر الاتصال بخدمة المقالات.");}}).finally(()=>{if(active)setLoading(false);});return()=>{active=false;};},[edition,displayDate,refreshTick]);
  useEffect(()=>{const timer=window.setInterval(()=>setRefreshTick(v=>v+1),5*60*1000);const onVisible=()=>{if(document.visibilityState==="visible")setRefreshTick(v=>v+1);};document.addEventListener("visibilitychange",onVisible);return()=>{window.clearInterval(timer);document.removeEventListener("visibilitychange",onVisible);};},[]);
  useEffect(()=>{const params=new URLSearchParams(window.location.search);const date=params.get("date");const selected=params.get("edition");if(date&&/^\d{4}-\d{2}-\d{2}$/.test(date))setRequestedDate(date);if(selected==="morning"||selected==="evening")setManual(selected);},[]);
- const labelDate=new Intl.DateTimeFormat("ar-JO",{timeZone:"Asia/Amman",dateStyle:"full"}).format(new Date(displayDate+"T12:00:00+03:00"));
+ const labelDate=displayDate?new Intl.DateTimeFormat("ar-JO",{timeZone:"Asia/Amman",dateStyle:"full"}).format(new Date(displayDate+"T12:00:00+03:00")):"جارٍ تحديث التاريخ…";
  const articles=remote;
  const shareText=(a:Entry)=>a.title+"\n\n"+a.text+"\n\nهاني عقل | رسالة خير";
  const download=async(a:Entry)=>{const blob=await makeCard(a,edition,displayDate);const url=URL.createObjectURL(blob);const anchor=document.createElement("a");anchor.href=url;anchor.download="رسالة-خير-"+a.id+".png";anchor.click();URL.revokeObjectURL(url);};
