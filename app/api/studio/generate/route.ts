@@ -66,60 +66,10 @@ export async function POST(request: Request) {
   }
 
   if (payload.mode === "image") {
-    return NextResponse.json({ error: "توليد الصور متوقف مؤقتًا. يمكنك استخدام الاستوديو لتوليد النصوص وتنزيل تصميم المنشور." }, { status: 503 });
-  }
-
-  if (payload.mode === "image") {
-    // Use the already-configured Gemini key for both text and image generation.
-    // This avoids a separate Cloudflare token/account dependency.
-    const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey) return NextResponse.json({ error: "خدمة الصور غير مربوطة: مفتاح Gemini غير موجود في بيئة المعاينة." }, { status: 503 });
-    try {
-      const response = await fetch(
-        "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-          body: JSON.stringify({
-            contents: [{
-              role: "user",
-              parts: [{
-                text: "أنشئ صورة فوتوغرافية واقعية عالية الجودة تصلح للنشر على وسائل التواصل. لا تكتب أي كلمات أو حروف داخل الصورة، ولا تضف علامة مائية أو شعارًا. أسلوب سينمائي راقٍ، إضاءة طبيعية، ألوان متوازنة، وتكوين واضح. وصف الصورة: " + prompt
-              }]
-            }],
-            generationConfig: {
-              responseModalities: ["TEXT", "IMAGE"],
-              imageConfig: { aspectRatio: "4:5" }
-            }
-          }),
-          signal: AbortSignal.timeout(55000)
-        }
-      );
-
-      const raw = await response.text();
-      let data: any = {};
-      try { data = raw ? JSON.parse(raw) : {}; } catch { /* handled below */ }
-      if (!response.ok) {
-        const detail = data?.error?.message || "رفض مزود توليد الصور الطلب.";
-        return NextResponse.json({ error: "تعذر إنشاء الصورة (" + response.status + "): " + String(detail).slice(0, 300) }, { status: 502 });
-      }
-
-      const parts = data?.candidates?.[0]?.content?.parts ?? [];
-      const imagePart = parts.find((part: any) => part?.inlineData?.data || part?.inline_data?.data);
-      const imageData = imagePart?.inlineData?.data || imagePart?.inline_data?.data;
-      const mimeType = imagePart?.inlineData?.mimeType || imagePart?.inline_data?.mime_type || "image/png";
-      if (typeof imageData !== "string" || !imageData.length) {
-        const reason = data?.candidates?.[0]?.finishReason;
-        const textPart = parts.find((part: any) => typeof part?.text === "string")?.text;
-        return NextResponse.json({
-          error: "لم تُرجع خدمة Gemini ملف صورة. " + (reason ? "سبب الإنهاء: " + reason + ". " : "") + (textPart ? String(textPart).slice(0, 180) : "جرّب وصفًا آخر.")
-        }, { status: 502 });
-      }
-
-      return NextResponse.json({ image: "data:" + mimeType + ";base64," + imageData });
-    } catch (error) {
-      return NextResponse.json({ error: "تعذر الاتصال بخدمة إنشاء الصور: " + errorMessage(error, "انتهت مهلة الانتظار") }, { status: 502 });
-    }
+    return NextResponse.json({
+      code: "IMAGE_GENERATION_PAUSED",
+      error: "توليد الصور بالذكاء الاصطناعي متوقف حاليًا بسبب رصيد الخدمة. يمكنك تنزيل تصميم المنشور النصي من المعاينة دون تكلفة توليد صور."
+    }, { status: 503 });
   }
 
   return NextResponse.json({ error: "نوع التوليد غير معروف. حدّث الصفحة وحاول مجددًا." }, { status: 400 });
