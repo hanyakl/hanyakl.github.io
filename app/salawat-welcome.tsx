@@ -5,6 +5,22 @@ import { useEffect, useState } from "react";
 const VISIT_KEY = "rk-salawat-welcome-seen";
 const MESSAGE = "صلّوا على رسول الله. اللهم صلِّ وسلم وبارك على نبينا محمد.";
 
+const pickArabicMaleVoice = (voices: SpeechSynthesisVoice[]) => {
+  const arabic = voices.filter((voice) => voice.lang.toLowerCase().startsWith("ar"));
+  if (!arabic.length) return undefined;
+
+  // Prefer Arabic voices whose installed voice name explicitly identifies a male voice.
+  const maleName = arabic.find((voice) =>
+    /\b(male|man|masculine|hamed|hamid|naayf|nayef|naif|tarik|tariq|majid|maged)\b/i.test(voice.name)
+  );
+  if (maleName) return maleName;
+
+  // Prefer a Saudi Arabic voice as a locale fallback, with a lower pitch below.
+  return arabic.find((voice) => voice.lang.toLowerCase() === "ar-sa")
+    ?? arabic.find((voice) => voice.lang.toLowerCase().startsWith("ar-eg"))
+    ?? arabic[0];
+};
+
 export default function SalawatWelcome() {
   const [fallbackVisible, setFallbackVisible] = useState(false);
   const [unsupported, setUnsupported] = useState(false);
@@ -43,12 +59,12 @@ export default function SalawatWelcome() {
         const phrase = new SpeechSynthesisUtterance(MESSAGE);
         phrase.lang = "ar";
         phrase.rate = 0.84;
-        phrase.pitch = 1;
+        phrase.pitch = 0.78;
         phrase.volume = 1;
 
         const chooseVoice = () => {
           const voices = window.speechSynthesis.getVoices();
-          const arabicVoice = voices.find((voice) => voice.lang.toLowerCase().startsWith("ar"));
+          const arabicVoice = pickArabicMaleVoice(voices);
           if (arabicVoice) phrase.voice = arabicVoice;
         };
         chooseVoice();
@@ -92,8 +108,9 @@ export default function SalawatWelcome() {
       const phrase = new SpeechSynthesisUtterance(MESSAGE);
       phrase.lang = "ar";
       phrase.rate = 0.84;
+      phrase.pitch = 0.78;
       phrase.volume = 1;
-      const voice = window.speechSynthesis.getVoices().find((item) => item.lang.toLowerCase().startsWith("ar"));
+      const voice = pickArabicMaleVoice(window.speechSynthesis.getVoices());
       if (voice) phrase.voice = voice;
       phrase.onstart = () => {
         try { window.sessionStorage.setItem(VISIT_KEY, "1"); } catch {}
