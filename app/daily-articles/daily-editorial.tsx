@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 type Edition = "morning" | "evening";
 type Entry = { id:string; category:string; title:string; text:string; image:string; createdAt?:string; verse?:string };
@@ -32,7 +32,6 @@ function getJordanClock(){
  const value=(type:string)=>parts.find(p=>p.type===type)?.value??"00";
  return {date:value("year")+"-"+value("month")+"-"+value("day"),hour:Number(value("hour")),time:value("hour")+":"+value("minute")};
 }
-function dayNumber(date:string){return Math.floor(Date.parse(date+"T00:00:00Z")/86400000);}
 function wrapText(ctx:CanvasRenderingContext2D,text:string,maxWidth:number){const words=text.split(" ");const lines:string[]=[];let line="";for(const word of words){const next=line?line+" "+word:word;if(ctx.measureText(next).width>maxWidth&&line){lines.push(line);line=word;}else line=next;}if(line)lines.push(line);return lines;}
 async function makeCard(entry:Entry,edition:Edition,date:string){
  const canvas=document.createElement("canvas");canvas.width=1080;canvas.height=1350;const ctx=canvas.getContext("2d");if(!ctx)throw new Error("تعذر تجهيز الصورة");
