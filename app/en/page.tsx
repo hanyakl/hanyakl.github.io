@@ -6,7 +6,7 @@ const sections = [
   ["03", "Prophetic Hadith", "Selected narrations presented with source and verification details.", "/en/library#hadith", "Browse the library", "hadith"],
   ["04", "Quran Radio", "A listening space built around streams whose sources are being reviewed.", "/en/radio", "Open radio", "radio"],
   ["05", "Knowledge & Reflections", "Articles and reflections connecting meaningful ideas with everyday life.", "", "Coming soon", "video"],
-  ["06", "Video Library", "Purposeful media shared with respect for creators and publishing rights.", "", "Coming soon"],
+  ["06", "Video Library", "Purposeful media shared with respect for creators and publishing rights.", "", "Coming soon", "video"],
   ["07", "A Message of Goodness", "Humanitarian initiatives listed only after organizations and processes are verified.", "", "Under review", "humanity"],
   ["09", "My Space", "Save favorites and return to useful content when secure accounts are available.", "", "Future phase", "profile"]
 ];
