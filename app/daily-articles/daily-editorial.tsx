@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 type Edition = "morning" | "evening";
-type Entry = { id:string; category:string; title:string; text:string; image:string; verse?:string };
+type Entry = { id:string; category:string; title:string; text:string; image:string; createdAt?:string; verse?:string };
 
 const morning:Entry[] = [
  {id:"m1",category:"حكمة اليوم",title:"ابدأ يومك بقلبٍ مطمئن",text:"ليس المطلوب أن تعرف كيف ستنتهي كل الطرق؛ يكفي أن تبدأ يومك بنية صالحة، وتسعى فيما تستطيع، وتستودع الله ما عجزت عنه. الطمأنينة لا تعني غياب المسؤوليات، بل أن تحملها بقلب يعرف أين يتجه.",image:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=88"},
@@ -54,14 +54,11 @@ export default function DailyEditorial(){
  const [clock,setClock]=useState({date:"2026-01-01",hour:8,time:"08:00"});
  const [manual,setManual]=useState<Edition|null>(null);
  const [message,setMessage]=useState("");
- const [remote,setRemote]=useState<Entry[]>([]);
- const automatic:Edition=clock.hour<12?"morning":"evening";const edition=manual??automatic;
+ const [remote,setRemote]=useState<Entry[]>([]);\n const [loading,setLoading]=useState(true);\n const [loadError,setLoadError]=useState("");\n const [refreshTick,setRefreshTick]=useState(0);\n const [requestedDate,setRequestedDate]=useState<string|null>(null);\n const [lastUpdated,setLastUpdated]=useState<string|null>(null);
+ const automatic:Edition=clock.hour<12?"morning":"evening";const edition=manual??automatic;\n const displayDate=requestedDate??clock.date;
  useEffect(()=>{const update=()=>setClock(getJordanClock());update();const id=window.setInterval(update,30000);return()=>window.clearInterval(id);},[]);
- useEffect(()=>{let active=true;fetch("/api/daily-articles?edition="+edition+"&date="+clock.date,{cache:"no-store"}).then(r=>r.json()).then(data=>{if(active)setRemote((data.articles??[]).map((a: {id:string;category:string;title:string;body:string;image_url:string})=>({id:a.id,category:a.category,title:a.title,text:a.body,image:a.image_url})));}).catch(()=>{if(active)setRemote([]);});return()=>{active=false;};},[edition,clock.date]);
- const list=edition==="morning"?morning:evening;
- const offset=((dayNumber(clock.date)%list.length)+list.length)%list.length;
- const articles=useMemo(()=>remote.length?remote.slice(0,4):Array.from({length:4},(_,i)=>list[(offset+i)%list.length]),[remote,edition,offset]);
- const labelDate=new Intl.DateTimeFormat("ar-JO",{timeZone:"Asia/Amman",dateStyle:"full"}).format(new Date(clock.date+"T12:00:00+03:00"));
+ useEffect(()=>{let active=true;setLoading(true);setLoadError("");fetch("/api/daily-articles?edition="+edition+"&date="+displayDate+"&v="+refreshTick,{cache:"no-store",headers:{"Cache-Control":"no-cache"}}).then(async r=>{const data=await r.json();if(!r.ok)throw new Error(data.error||"تعذر تحديث المقالات.");return data;}).then(data=>{if(!active)return;const rows=(data.articles??[]) as Array<{id:string;category:string;title:string;body:string;image_url:string|null;created_at?:string;position?:number}>;setRemote(rows.map((a,i)=>({id:a.id,category:a.category,title:a.title,text:a.body,image:a.image_url||morning[i%morning.length].image,createdAt:a.created_at})));setLastUpdated(data.lastUpdated??null);if(!rows.length)setLoadError("لم يصل محتوى هذا الإصدار بعد. جرّب التحديث بعد اكتمال تجهيز مواد اليوم.");}).catch(error=>{if(active){setRemote([]);setLastUpdated(null);setLoadError(error instanceof Error?error.message:"تعذر الاتصال بخدمة المقالات.");}}).finally(()=>{if(active)setLoading(false);});return()=>{active=false;};},[edition,displayDate,refreshTick]);\n useEffect(()=>{const timer=window.setInterval(()=>setRefreshTick(v=>v+1),5*60*1000);const onVisible=()=>{if(document.visibilityState==="visible")setRefreshTick(v=>v+1);};document.addEventListener("visibilitychange",onVisible);return()=>{window.clearInterval(timer);document.removeEventListener("visibilitychange",onVisible);};},[]);\n useEffect(()=>{const params=new URLSearchParams(window.location.search);const date=params.get("date");const selected=params.get("edition");if(date&&/^\\d{4}-\\d{2}-\\d{2}$/.test(date))setRequestedDate(date);if(selected==="morning"||selected==="evening")setManual(selected);},[]);
+ const labelDate=new Intl.DateTimeFormat("ar-JO",{timeZone:"Asia/Amman",dateStyle:"full"}).format(new Date(displayDate+"T12:00:00+03:00"));\n const articles=remote;
  const shareText=(a:Entry)=>a.title+"\n\n"+a.text+"\n\nهاني عقل | رسالة خير";
  const download=async(a:Entry)=>{const blob=await makeCard(a,edition,clock.date);const url=URL.createObjectURL(blob);const anchor=document.createElement("a");anchor.href=url;anchor.download="رسالة-خير-"+a.id+".png";anchor.click();URL.revokeObjectURL(url);};
  const instagram=async(a:Entry)=>{await download(a);await copyText(shareText(a));window.location.href="https://www.instagram.com/";setMessage("تم تجهيز الصورة وتنزيلها ونسخ النص. أرفق الصورة في إنستغرام والصق النص في وصف المنشور.");};
@@ -69,16 +66,15 @@ export default function DailyEditorial(){
  const whatsapp=(a:Entry)=>{const url="https://wa.me/?text="+encodeURIComponent(shareText(a)+"\n"+window.location.origin+"/daily-articles");window.open(url,"_blank","noopener,noreferrer");};
  return <main className="daily-page" dir="rtl">
   <header className="daily-header"><a href="/" className="daily-brand"><span>✦</span><b>رسالة خير</b><small>من قلمي · هاني عقل</small></a><a href="/articles">أرشيف المقالات ←</a></header>
-  <section className="daily-intro"><span className="daily-kicker">كَلِمَاتٌ تُضِيءُ الْيَوْم</span><h1>مقالات اليوم</h1><p>حكمٌ وخواطر هادئة وتأملات في الحياة… كلمة طيبة لكل وقت.</p><div className="daily-author">إعداد وتوقيع <strong>هاني عقل</strong></div><div className="daily-clock"><span>{labelDate}</span><b>{clock.time} · توقيت الأردن</b></div></section>
-  <section className="daily-switch" aria-label="اختيار إصدار المقالات"><div><span className="daily-kicker">إصدار اليوم</span><h2>{edition==="morning"?"الصباحي":"المسائي"}</h2><small>{edition==="morning"?"من 12:00 ليلاً حتى 11:59 صباحًا":"من 12:00 ظهرًا حتى نهاية اليوم"}</small></div><div className="daily-switch-buttons"><button className={edition==="morning"?"selected":""} onClick={()=>setManual("morning")}>الصباحي</button><button className={edition==="evening"?"selected":""} onClick={()=>setManual("evening")}>المسائي</button><button className="auto-button" onClick={()=>setManual(null)}>تلقائي</button></div></section>
-  <section className="daily-grid">{articles.map((a,i)=><article className="daily-card" key={a.id}>
+  <section className="daily-intro"><span className="daily-kicker">كَلِمَاتٌ تُضِيءُ الْيَوْم</span><h1>مقالات اليوم</h1><p>حكمٌ وخواطر هادئة وتأملات في الحياة… كلمة طيبة لكل وقت.</p><div className="daily-author">إعداد وتوقيع <strong>هاني عقل</strong></div><div className="daily-clock"><span>{labelDate}</span><b>{clock.time} · توقيت الأردن</b>{lastUpdated&&<small>آخر تحديث: {new Intl.DateTimeFormat("ar-JO",{timeZone:"Asia/Amman",hour:"2-digit",minute:"2-digit"}).format(new Date(lastUpdated))}</small>}</div></section>
+  <section className="daily-switch" aria-label="اختيار إصدار المقالات"><div><span className="daily-kicker">إصدار اليوم</span><h2>{edition==="morning"?"الصباحي":"المسائي"}</h2><small>{edition==="morning"?"من 12:00 ليلاً حتى 11:59 صباحًا":"من 12:00 ظهرًا حتى نهاية اليوم"}</small></div><div className="daily-switch-buttons"><button className={edition==="morning"?"selected":""} onClick={()=>setManual("morning")}>الصباحي</button><button className={edition==="evening"?"selected":""} onClick={()=>setManual("evening")}>المسائي</button><button className="auto-button" onClick={()=>setManual(null)}>تلقائي</button><button onClick={()=>setRefreshTick(v=>v+1)} disabled={loading}>{loading?"جارٍ التحديث…":"تحديث المحتوى"}</button></div></section>
+  {loading&&<p className="daily-message" role="status">جارٍ تحميل محتوى اليوم…</p>}\n  {!loading&&articles.length>0&&<section className="daily-grid">{articles.map((a,i)=><article className="daily-card" key={a.id}>
    <div className="daily-photo" style={{backgroundImage:"linear-gradient(0deg,rgba(0,0,0,.8),transparent 65%),url("+a.image+")"}}><span>{a.category}</span><small>0{i+1}</small></div>
    <div className="daily-card-body"><h2>{a.title}</h2><p>{a.text}</p><div className="daily-signature">هاني عقل</div>
     <div className="daily-actions"><button onClick={()=>void download(a)}>تحميل PNG</button><button onClick={()=>void copyText(shareText(a)).then(()=>setMessage("تم نسخ نص المقال."))}>نسخ النص</button></div>
     <div className="daily-share"><button onClick={()=>whatsapp(a)}>واتساب</button><button onClick={()=>facebook(a)}>فيسبوك</button><button onClick={()=>void instagram(a)}>إنستغرام</button></div>
    </div>
-  </article>)}</section>
-  {!remote.length&&<p className="daily-message" role="status">تُعرض مواد تمهيدية حاليًا. سيظهر الإصدار المولّد تلقائيًا بعد تفعيل مفاتيح الخدمة وربط قاعدة البيانات.</p>}
+  </article>)}</section>}\n  {!loading&&articles.length===0&&<p className="daily-message" role="status">{loadError||"لا توجد مواد لهذا الإصدار حتى الآن."}</p>}
   {message&&<p className="daily-message" role="status">{message}</p>}
   <footer className="daily-footer">رسالة خير <span>✦</span> هاني عقل · الكلمة الطيبة أثرٌ يبقى</footer>
  </main>;
