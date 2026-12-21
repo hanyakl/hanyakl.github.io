@@ -15,6 +15,6 @@ const paths: Record<FeatureIconName, string[]> = {
 
 export default function FeatureIcon({ name, ...props }: SVGProps<SVGSVGElement> & { name: FeatureIconName }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" {...props}>
-    {paths[name].map((d, i) => <path key={i} d={d} />)}
+    {(paths[name] ?? paths.knowledge).map((d, i) => <path key={i} d={d} />)}
   </svg>;
 }
