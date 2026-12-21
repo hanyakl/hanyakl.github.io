@@ -2,6 +2,9 @@ name: Validate Resalet Khair on Cloudflare Workers
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches:
+      - main
   push:
     branches:
       - engineering/platform-audit-2026-12-21
