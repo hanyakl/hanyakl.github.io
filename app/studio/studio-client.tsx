@@ -76,6 +76,7 @@ export default function StudioClient(){
     <label>عنوان المنشور<input value={title} onChange={e=>setTitle(e.target.value)} maxLength={90}/></label>
     <label>نص المنشور<textarea value={body} onChange={e=>setBody(e.target.value)} rows={7} maxLength={650}/></label>
     <p className="studio-signature-lock">التوقيع الثابت: هاني عقل | رسالة خير</p>
+    <p className="studio-status studio-status-info" role="note">توليد الصور الفوتوغرافية بالذكاء الاصطناعي متوقف مؤقتًا حتى يتوفر رصيد للخدمة. زر التنزيل الحالي ينشئ بطاقة نصية أسود وذهبي من المعاينة، وليس صورة مولّدة بالذكاء الاصطناعي.</p>
     <div className="studio-actions"><button type="button" onClick={download}>تنزيل الصورة PNG</button><button type="button" onClick={copy}>نسخ النص</button><button type="button" onClick={share}>مشاركة</button></div>
    </div>
    <div className="studio-preview" id="studio-preview"><h2>معاينة المنشور</h2><canvas ref={canvasRef} aria-label="معاينة صورة المنشور"/><small>تصميم أسود وذهبي للنص قابل للتنزيل والنشر.</small></div>

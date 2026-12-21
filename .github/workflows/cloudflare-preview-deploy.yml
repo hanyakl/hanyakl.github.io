@@ -1,43 +1,47 @@
-name: Deploy Resalet Khair Cloudflare Preview
+name: Validate Resalet Khair on Cloudflare Workers
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - engineering/platform-audit-2026-12-21
 
 permissions:
   contents: read
 
 jobs:
-  deploy-preview:
+  cloudflare-worker-build:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Checkout isolated Cloudflare branch
+      - name: Checkout the branch being validated
         uses: actions/checkout@v4
-        with:
-          ref: cloudflare/vinext-audit-2026-12-19
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - name: Install dependencies
+      - name: Install locked project dependencies
         run: npm ci
-      - name: Initialize vinext for Cloudflare in CI workspace
-        run: npx --yes vinext init --platform=cloudflare --name=resalet-khair --cdn-cache=none --data-cache=none --image-optimization=none
-      - name: Build Cloudflare Worker
+      - name: Check vinext compatibility
+        run: npx --yes vinext check
+      - name: Initialize vinext for Cloudflare Workers
+        run: npx --yes vinext init --platform=cloudflare --cdn-cache=none --data-cache=none --image-optimization=none --no-prerender
+      - name: Build the Cloudflare Worker
         run: npm run build:vinext
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
-      - name: Create first-deploy secret file
-        shell: bash
-        env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: |
-          test -n "$GEMINI_API_KEY" || (echo "GEMINI_API_KEY secret is missing" && exit 1)
-          node -e 'require("fs").writeFileSync("/tmp/worker-secrets.json", JSON.stringify({GEMINI_API_KEY: process.env.GEMINI_API_KEY}))'
-      - name: Deploy isolated preview Worker
-        run: npx cf deploy --prebuilt --mode production --secrets-file /tmp/worker-secrets.json
+      - name: Publish isolated Cloudflare Worker preview
+        if: github.event_name == 'pull_request' || github.ref == 'refs/heads/engineering/platform-audit-2026-12-21'
+        run: npx --yes @vinext/cloudflare previews deploy --preview-name resalet-khair-engineering
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

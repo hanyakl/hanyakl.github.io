@@ -1,5 +1,8 @@
 "use client";
 
+import PrayerTools from "./prayer-tools";
+import SalawatWelcome from "./salawat-welcome";
+
 import { useEffect, useState } from "react";
 
 const sections = [
@@ -54,7 +57,7 @@ export default function HomeExperience() {
     if(!countLoaded)return;
     try { window.localStorage.setItem("resalet-khair-tasbeeh-count",String(count)); } catch {}
   },[count,countLoaded]);
-  return <main className="rk-home" dir="rtl" id="main-content"><a className="rk-skip-link" href="#rk-hub-title">انتقل إلى أقسام المنصة</a>
+  return <main className="rk-home" dir="rtl" id="main-content"><SalawatWelcome /><a className="rk-skip-link" href="#rk-hub-title">انتقل إلى أقسام المنصة</a>
     <header className="rk-header">
       <a className="rk-brand" href="/" aria-label="رسالة خير - الرئيسية">
         <img src="/feather-gold.svg" alt="" />
@@ -93,6 +96,8 @@ export default function HomeExperience() {
 <div className="rk-section-heading"><span className="rk-eyebrow">أَبْوَابُ رِسَالَةِ خَيْر</span><h2 id="rk-hub-title">اختر بابك… وافتح ما بداخله</h2><p>أيقونات واضحة على طريقة التطبيقات الإسلامية، وكل باب يفتح محتواه الداخلي بسهولة.</p></div>
 <div className="rk-hub-icons" role="group" aria-label="الأقسام الرئيسية">{nestedSections.map(section=><button type="button" aria-pressed={activeHub===section.id} className={activeHub===section.id?"active":""} key={section.id} onClick={()=>setActiveHub(section.id)}><span className="rk-hub-icon"><HubIcon name={section.icon}/></span><b>{section.title}</b><small>{section.desc}</small></button>)}</div>
 <div className="rk-hub-panel" aria-live="polite"><div><span className="rk-eyebrow">داخل القسم</span><h3>{activeHubSection.title}</h3><p>اختر القسم الفرعي الذي تريد فتحه.</p></div><div className="rk-hub-subitems">{activeHubSection.links.map(([title,href])=><a href={href} key={title}>{title}<span>←</span></a>)}</div></div></section>
+
+    <PrayerTools />
 
     <section className="rk-article">
       <div className="rk-article-art" aria-hidden="true"><span>☼</span></div>

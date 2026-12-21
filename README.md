@@ -1,48 +1,75 @@
-# Hany Akl Platform
+# رسالة خير | Resalet Khair
 
-Bilingual Arabic/English platform for **Hany Akl | هاني عقل** and **رسالة خير**.
+منصة عربية/إنجليزية للقرآن الكريم والسنة والمعرفة النافعة والمحتوى الإيماني، بهوية «رسالة خير».
 
-## Current branch and release safety
+## الحالة التشغيلية
 
-- Development branch: `platform-foundation`
-- Production branch: `main`
-- Do not merge or publish to `main` without explicit owner approval.
-- The existing GitHub Pages site remains the live baseline during development.
+المستودع يحتوي تطبيق Next.js App Router يعمل مع Supabase، ومسارات API للمقالات اليومية ولوحة إدارة المحتوى والاستوديو وأتمتة النشر. لا تعتبر كل خدمة جاهزة لمجرد وجود مسارها؛ راجع قائمة القدرات أدناه ومتغيرات البيئة المطلوبة.
 
-## Stack
+- **فرع الإنتاج:** `main` — لا يُعدّل أو يُدمج إليه دون موافقة صريحة من مالك المنصة.
+- **فرع العمل الهندسي الحالي:** `engineering/platform-audit-2026-12-21`.
+- **قاعدة البيانات:** Supabase PostgreSQL/Auth. بيانات المحتوى الموجودة يجب أن تبقى محفوظة عند أي إعادة هيكلة.
+- **الاستضافة:** يوجد مسار Vercel ومسار Cloudflare Preview؛ يجب تحديد المضيف الأساسي لكل بيئة والتحقق من جدولة المهام والأسرار قبل نقل أي خدمة.
+- **اللغة والتخطيط:** العربية RTL افتراضيًا، مع صفحات إنجليزية.
 
-- Next.js App Router + TypeScript
-- Supabase PostgreSQL/Auth/Storage (planned; requires owner-authorized project)
-- Vercel Node.js deployment (planned; requires owner-authorized project)
-- Arabic RTL by default, with English localization planned.
+## المتطلبات
 
-## Local development
+- Node.js 22
+- npm (استخدم `npm ci` لتثبيت نسخ القفل بدقة)
 
-Requirements: Node.js 20.9+ and npm.
+## التشغيل المحلي
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Open http://localhost:3000.
-
-Before proposing a release:
+## فحوص ما قبل الدمج
 
 ```bash
 npm run typecheck
+npm run validate
 npm run build
+# أو تشغيل الفحوص الثلاثة معًا
+npm run check
 ```
 
-## Repository map
+يُشغّل GitHub Actions هذه الفحوص على طلبات الدمج وفروع العمل الهندسية. لا يُعد نجاح البناء وحده إثباتًا لعمل خدمات الطرف الثالث أو النشر الفعلي.
 
-- `app/`: Next.js application shell and responsive home page.
-- `content/`: reviewed starter content and reference data.
-- `docs/`: product, architecture, editorial, security, and release documentation.
-- `supabase/migrations/`: initial database schema and RLS policies.
+## القدرات والتكاملات
 
-## Important limitations
+| الجزء | الحالة / المتطلبات |
+|---|---|
+| الصفحة الرئيسية والمكتبة والتنقل | واجهات موجودة؛ يلزم اختبار المسارات والروابط والهواتف |
+| المقالات اليومية | قراءة/توليد عبر Supabase؛ تتطلب مفاتيح Supabase وGemini وجدولة موثوقة |
+| إدارة المحتوى | Supabase Auth وأدوار admin/editor وسياسات RLS |
+| استوديو النصوص | يتطلب `GEMINI_API_KEY` صالحًا في بيئة الخادم |
+| بطاقة PNG | تصميم محلي من النص على Canvas، وليست صورة مولّدة بالذكاء الاصطناعي |
+| توليد الصور بالذكاء الاصطناعي | متوقف مؤقتًا بسبب رصيد مزود الخدمة؛ لا يُعاد تفعيله دون التحقق من الرصيد والتكلفة |
+| النشر الآلي على Facebook | يتطلب `META_PAGE_ID` و`META_PAGE_ACCESS_TOKEN` و`CRON_SECRET` ومفاتيح Supabase؛ لا تنفذ نشرًا تجريبيًا على الصفحة الحقيقية |
+| الإذاعة والتلاوات | يلزم اختبار البث الفعلي ومصادر الصوت على أجهزة وشبكات مختلفة |
 
-The current homepage is a working front-end foundation, not a complete production service. Accounts, persistent favorites, admin publishing, audio streaming, contact processing, and Hany AI require backend implementation and owner-authorized provider accounts. Cards marked as in preparation are intentionally not presented as live services.
+## متغيرات البيئة
 
-See [Launch Readiness](docs/LAUNCH-CHECKLIST.md) before any deployment.
+راجع `.env.example` ووثائق التكاملات. لا تضع أسرار الخادم في متغيرات `NEXT_PUBLIC_*`، ولا ترسل مفاتيح الخدمة أو رموز Meta داخل المحادثات أو ملفات المصدر.
+
+## بنية المستودع
+
+- `app/`: صفحات Next.js ومكونات الواجهات ومسارات API.
+- `lib/`: وحدات مشتركة مثل عميل Supabase للمتصفح.
+- `content/`: محتوى مرجعي ثابت.
+- `supabase/migrations/`: تغييرات قاعدة البيانات المرقمة والمراجعة.
+- `docs/`: قرارات البنية، التشغيل، الأمان، وقوائم الإطلاق.
+
+## سلامة البيانات والإطلاق
+
+- لا تحذف أو تعيد توليد المقالات الموجودة أثناء إصلاح الواجهات.
+- لا تنقل cron أو تخفي مسارات من مضيف قبل إثبات البديل end-to-end.
+- لا تضف صلاحيات قراءة عامة لسجلات النشر أو سجلات الإدارة.
+- أي migration على قاعدة الإنتاج يجب مراجعتها وتشغيل نسخة احتياطية قبل تطبيقها.
+- لا تدمج إلى `main` ولا تغيّر DNS أو إعدادات الاستضافة دون موافقة المالك.
+
+راجع:
+- [التقرير الهندسي](docs/ENGINEERING-AUDIT-2026-12-21.md)
+- [قائمة الإطلاق](docs/LAUNCH-CHECKLIST.md)
+- [أتمتة فيسبوك](docs/FACEBOOK-AUTOMATION.md)
