@@ -169,3 +169,21 @@
  .rk-home-radio .rk-radio-station-choices button span{font-size:11px}
  .rk-home-radio .rk-radio-station-choices button small{font-size:9px}
 }
+
+
+/* Final mobile layout and visible Ftouh-inspired shell */
+@media(max-width:760px){
+  .rk-home{background:radial-gradient(ellipse at 50% 0,#3a3152 0,#211a36 55%,#171329 100%)!important}
+  .rk-header{background:rgba(29,23,48,.98)!important;border-bottom-color:#806b99!important}
+  .rk-nav{display:none!important}
+  .rk-app-bottom-nav{display:flex!important}
+  .rk-parent-dua{display:flex!important;align-items:center!important;gap:12px!important;margin:14px auto 0!important;padding:13px 15px!important;border:1px solid #a78a58!important;border-radius:16px!important;background:linear-gradient(105deg,#413552,#29223f 65%,#493750)!important;box-shadow:0 8px 24px #08051155!important}
+  .rk-parent-dua>div{min-width:0}
+  .rk-parent-dua p{white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.9!important}
+  .rk-hero{background:#211a35!important;border-color:#92754a!important}
+  .rk-hero-overlay{background:linear-gradient(270deg,rgba(26,20,43,.92),rgba(29,23,46,.62) 48%,rgba(15,12,25,.25)),linear-gradient(0deg,rgba(20,16,33,.72),transparent 65%)!important}
+}
+@media(min-width:621px) and (max-width:900px){
+  .rk-header{flex-wrap:wrap!important}
+  .rk-nav{order:3!important;width:100%!important;display:flex!important;overflow-x:auto!important}
+}
