@@ -72,33 +72,36 @@ export default function HomeExperience() {
 
     <section className="rk-parent-dua" aria-label="دعاء للوالدين"><span>♡</span><div><b>دعاء للوالدين</b><p>رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا</p></div></section>
 
-    <section className="rk-hero">
-      <div className="rk-hero-image" aria-hidden="true" />
-      <div className="rk-hero-overlay" />
-      <div className="rk-hero-copy">
-        <span className="rk-eyebrow">مَعْرِفَةٌ · هِدَايَةٌ · حَيَاةٌ أَفْضَل</span>
+    <section className="rk-app-welcome">
+      <div className="rk-app-welcome-copy">
+        <span className="rk-eyebrow">أهلاً بك في</span>
         <h1>رسالة خير</h1>
-        <p className="rk-hero-lead">منصة إسلامية شاملة للقرآن الكريم والسنة النبوية، وقصص الأنبياء والتفسير والمكتبة النافعة.</p>
-        <p className="rk-author-credit">إعداد وإشراف <strong>هاني عقل</strong></p>
-        <div className="rk-ornament">✧ ───────── ✧</div>
-        <div className="rk-hero-actions"><a className="rk-button" href="/library">اكتشف المكتبة <span>←</span></a><a className="rk-button rk-button-outline" href="/library/quran">ابدأ بالقرآن الكريم</a><a className="rk-button rk-button-outline" href="/studio">استوديو المحتوى</a></div>
+        <p>كل ما ينفع قلبك… في مكان واحد</p>
       </div>
+      <a className="rk-app-welcome-quran" href="/library/quran"><span>۞</span><b>ابدأ بالقرآن الكريم</b><i>←</i></a>
     </section>
 
-    <section className="rk-section rk-main-sections">
-      <div className="rk-section-heading"><span className="rk-eyebrow">مَكْتَبَةُ الْمَعْرِفَة</span><h2>كل أبواب العلم في مكان واحد</h2><p>القرآن والتفسير والسيرة والحديث والقصص والأذكار، في مكتبة واحدة منظمة.</p></div>
-      <div className="rk-feature-grid rk-library-gateway">
-        <a className="rk-feature-card" href="/library">
-          <div className="rk-feature-image" style={{backgroundImage:"linear-gradient(0deg,rgba(4,4,4,.94),rgba(4,4,4,.04) 88%),url("+sections[0].image+")"}} />
-          <div className="rk-feature-content"><span>مكتبة واحدة · أبواب متعددة</span><h3>المكتبة الإسلامية</h3><p>اختر القسم الذي تريده من داخل المكتبة دون تكرار البطاقات على الرئيسية.</p><b>استكشف المكتبة <i>←</i></b></div>
-        </a>
+    <section className="rk-app-launcher" aria-labelledby="rk-hub-title">
+      <div className="rk-app-launcher-heading"><div><span className="rk-eyebrow">مساحتك الإيمانية</span><h2 id="rk-hub-title">ماذا تريد أن تفتح اليوم؟</h2></div><a href="/library">كل الأقسام ←</a></div>
+      <div className="rk-app-launcher-grid">
+        <a href="/library/quran" className="rk-app-tile rk-app-tile-featured"><span className="rk-app-tile-icon">۞</span><b>القرآن الكريم</b><small>تلاوة وتدبّر</small></a>
+        <a href="/radio" className="rk-app-tile"><span className="rk-app-tile-icon">♫</span><b>الإذاعات</b><small>استمع مباشرة</small></a>
+        <a href="/library" className="rk-app-tile"><span className="rk-app-tile-icon">▤</span><b>المكتبة</b><small>كتب ومعرفة</small></a>
+        <a href="/library/tafsir" className="rk-app-tile"><span className="rk-app-tile-icon">✧</span><b>التفسير</b><small>فهم وتدبّر</small></a>
+        <a href="/library/adhkar" className="rk-app-tile"><span className="rk-app-tile-icon">♡</span><b>الأذكار</b><small>زاد يومك</small></a>
+        <a href="/library/hadith" className="rk-app-tile"><span className="rk-app-tile-icon">❖</span><b>الحديث الشريف</b><small>السنة النبوية</small></a>
+        <a href="/library/seerah" className="rk-app-tile"><span className="rk-app-tile-icon">☾</span><b>السيرة النبوية</b><small>هدي المصطفى</small></a>
+        <a href="/library/prophets" className="rk-app-tile"><span className="rk-app-tile-icon">◇</span><b>قصص الأنبياء</b><small>عبر وقدوات</small></a>
+        <a href="/library/companions" className="rk-app-tile"><span className="rk-app-tile-icon">♧</span><b>قصص الصحابة</b><small>نماذج ملهمة</small></a>
+        <a href="/studio" className="rk-app-tile"><span className="rk-app-tile-icon">✎</span><b>الاستوديو</b><small>اصنع محتواك</small></a>
+        <a href="/daily-articles" className="rk-app-tile"><span className="rk-app-tile-icon">▧</span><b>مقالات اليوم</b><small>كلمة وأثر</small></a>
+        <a href="/journey" className="rk-app-tile"><span className="rk-app-tile-icon">☼</span><b>رحلتي مع الخير</b><small>تابع وردك</small></a>
+        <a href="/prayer-times" className="rk-app-tile"><span className="rk-app-tile-icon">◷</span><b>مواقيت الصلاة</b><small>صلاتك أولاً</small></a>
+        <a href="/radio" className="rk-app-tile"><span className="rk-app-tile-icon">▣</span><b>التلاوات والقرّاء</b><small>أصوات ندية</small></a>
+        <a href="/articles" className="rk-app-tile"><span className="rk-app-tile-icon">✧</span><b>أرشيف المقالات</b><small>اقرأ المزيد</small></a>
+        <a href="/about" className="rk-app-tile"><span className="rk-app-tile-icon">❀</span><b>عن رسالة خير</b><small>رسالتنا وأثرنا</small></a>
       </div>
     </section>
-
-    <section className="rk-nested-hub" aria-labelledby="rk-hub-title">
-<div className="rk-section-heading"><span className="rk-eyebrow">أَبْوَابُ رِسَالَةِ خَيْر</span><h2 id="rk-hub-title">اختر بابك… وافتح ما بداخله</h2><p>أيقونات واضحة على طريقة التطبيقات الإسلامية، وكل باب يفتح محتواه الداخلي بسهولة.</p></div>
-<div className="rk-hub-icons" role="group" aria-label="الأقسام الرئيسية">{nestedSections.map(section=><button type="button" aria-pressed={activeHub===section.id} className={activeHub===section.id?"active":""} key={section.id} onClick={()=>setActiveHub(section.id)}><span className="rk-hub-icon"><HubIcon name={section.icon}/></span><b>{section.title}</b><small>{section.desc}</small></button>)}</div>
-<div className="rk-hub-panel" aria-live="polite"><div><span className="rk-eyebrow">داخل القسم</span><h3>{activeHubSection.title}</h3><p>اختر القسم الفرعي الذي تريد فتحه.</p></div><div className="rk-hub-subitems">{activeHubSection.links.map(([title,href])=><a href={href} key={title}>{title}<span>←</span></a>)}</div></div></section>
 
     <section className="rk-home-radio"><div className="rk-section-heading"><span className="rk-eyebrow">صوت يطمئن القلب</span><h2>استمع إلى إذاعة رسالة خير</h2><p>اختر محطة من المشغل الداخلي واستمع مباشرة.</p></div><ReliableRadioPlayer /><a className="rk-home-radio-more" href="/radio">جميع الإذاعات والتلاوات ←</a></section>\n
     <PrayerTools />
@@ -115,7 +118,7 @@ export default function HomeExperience() {
 
 
 
-    <nav className="rk-app-bottom-nav" aria-label="التنقل السريع"><a href="/library/quran"><span>۞</span><b>القرآن</b></a><a href="/library"><span>▤</span><b>المكتبة</b></a><a className="is-home" href="/"><span>⌂</span><b>الرئيسية</b></a><a href="/radio"><span>♫</span><b>الصوتيات</b></a><a href="/library/adhkar"><span>❋</span><b>الأذكار</b></a></nav>
+    <nav className="rk-app-bottom-nav" aria-label="التنقل السريع"><a href="/library/adhkar"><span>❋</span><b>الأذكار</b></a><a href="/radio"><span>♫</span><b>الصوتيات</b></a><a className="is-home" href="/"><span>⌂</span><b>الرئيسية</b></a><a href="/library"><span>▤</span><b>المكتبة</b></a><a href="/library/quran"><span>۞</span><b>القرآن</b></a></nav>
     <footer className="rk-footer"><a className="rk-brand" href="/"><img src="/feather-gold.svg" alt="" /><span><b>رسالة خير</b><small>منصة إسلامية شاملة للعلم والمعرفة</small></span></a><div><a href="/about">عن المنصة</a><a href="/privacy">الخصوصية</a><a href="/terms">ميثاقنا</a><a href="/en">English</a></div><small>© {new Date().getFullYear()} رسالة خير · إعداد وإشراف هاني عقل</small></footer>
   </main>;
 }
