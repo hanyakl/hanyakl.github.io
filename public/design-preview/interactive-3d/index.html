@@ -29,12 +29,28 @@ main{padding:5px 15px 24px}.page{display:none;animation:fade .22s ease}.page.act
 .counter{display:grid;place-items:center;gap:15px;padding:25px}.counter strong{font-size:38px;color:var(--gold)}.counter button{width:100px;height:100px;border-radius:50%;background:radial-gradient(#55466e,#302541);border:2px solid var(--gold);font-size:18px;color:#ffe4a1}
 .menu-panel{display:none;position:fixed;z-index:12;inset:0;background:#080611aa}.menu-panel.open{display:block}.drawer{position:absolute;right:0;top:0;bottom:0;width:min(82%,340px);background:#211b32;padding:24px 18px;border-left:1px solid #8b7048}.drawer h2{color:var(--gold);font-size:18px}.drawer button{display:block;width:100%;text-align:right;padding:14px;margin:5px 0;background:#302a46;border-radius:10px;font-size:12px}
 @media(min-width:521px){body{padding:20px 0}.app{border:1px solid #3e3652;border-radius:25px;min-height:calc(100vh - 40px)}.nav{bottom:20px;border-radius:0 0 25px 25px}.mini-player{bottom:86px}}
+
+/* Resalet Khair signature layer */
+.brand{display:flex;align-items:center;gap:8px}
+.brand-mark{width:32px;height:32px;display:grid;place-items:center;border:1px solid #b99555;border-radius:11px 11px 11px 3px;color:#f2d48d;background:linear-gradient(145deg,#57442d,#282039);font-size:19px;box-shadow:0 0 18px #e9c46f24}
+.brand small{letter-spacing:.15px}
+.parent-dua{display:flex;align-items:center;gap:10px;padding:11px 13px;margin:0 0 13px;border:1px solid #80633d88;border-radius:14px;background:linear-gradient(110deg,#342944,#29223a 60%,#403149);box-shadow:inset 0 1px #ffffff0a}
+.parent-dua .dua-mark{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#2b2138;background:linear-gradient(145deg,#f3d995,#b78d4d);font-size:18px}
+.parent-dua strong{display:block;color:#f4dca6;font-size:11px;margin-bottom:4px}
+.parent-dua span{display:block;color:#ded3e8;font-size:9px;line-height:1.7}
+.kh-sign{display:flex;align-items:center;justify-content:center;gap:7px;color:#bda777;font-size:9px;letter-spacing:.5px;margin:18px 0 4px;opacity:.9}
+.kh-sign:before,.kh-sign:after{content:"";width:35px;height:1px;background:linear-gradient(90deg,transparent,#9c7a49)}
+.kh-sign:after{transform:scaleX(-1)}
+.hero{border-color:#a88750;box-shadow:0 10px 28px #09061155}
+.hero .eyebrow{color:#f1d28a}
+.nav button.active{color:#f3d48e}
+.nav button.home .ico{background:linear-gradient(145deg,#f1d58f,#a98249);color:#241b32}
 </style></head>
 <body><div class="app">
-<header class="top"><div class="brand">✧ رسالة خير<small>نورٌ يرافق يومك</small></div><div class="top-actions"><button class="round" id="searchBtn">⌕</button><button class="round" id="menuBtn">☰</button></div></header>
+<header class="top"><div class="brand"><span class="brand-mark">✧</span><span>رسالة خير<small>كلمة طيبة • أثر باقٍ</small></span></div><div class="top-actions"><button class="round" id="searchBtn">⌕</button><button class="round" id="menuBtn">☰</button></div></header>
 <main>
 <section class="page active" id="home">
-<div class="date" id="dateLine">الثلاثاء • أهلاً بك في رسالة خير</div><div class="prayer-pill">◷ الصلاة القادمة: الظهر — 12:35</div>
+<div class="date" id="dateLine">أهلاً بك في رسالة خير</div><div class="parent-dua"><div class="dua-mark">♡</div><div><strong>دعاء للوالدين</strong><span>رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا</span></div></div><div class="prayer-pill">◷ الصلاة القادمة: الظهر — 12:35</div>
 <div class="hero"><div class="hero-content"><div class="eyebrow">✦ رسالة اليوم</div><h1>كيف يتحول القلب المنوّر<br>إلى طمأنينة في الحياة؟</h1><p>من نور القرآن تبدأ الحكاية</p></div></div>
 <div class="continue"><div class="book">۞</div><div class="ct">متابعة القراءة — سورة البقرة<small>آخر موضع وصلت إليه • آية ٧</small></div><button class="pill-gold" onclick="go('quran')">القراءة</button></div>
 <div class="section-head"><h3>قصص الأنبياء</h3><button class="more" onclick="go('library')">عرض المزيد ‹</button></div>
@@ -49,7 +65,7 @@ main{padding:5px 15px 24px}.page{display:none;animation:fade .22s ease}.page.act
 <div class="tile" onclick="go('library')"><div class="photo" style="background-image:url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=600')"></div><div class="tile-name">المكتبة الإسلامية <span>▤</span></div></div>
 <div class="tile" onclick="go('audio')"><div class="photo" style="background-image:url('https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600')"></div><div class="tile-name">الصوتيات والإذاعات <span>♫</span></div></div>
 <div class="tile" onclick="go('adhkar')"><div class="photo" style="background-image:url('https://images.unsplash.com/photo-1519681393784-d120267933ba?w=600')"></div><div class="tile-name">الأذكار والأدعية <span>❋</span></div></div>
-</div></section>
+</div><div class="kh-sign">رسالة خير — هاني عقل</div></section>
 <section class="page" id="quran"><div class="section-head"><h3>القرآن الكريم</h3><span class="more">المصحف الشريف</span></div><div class="searchbox">⌕ <input placeholder="ابحث عن سورة..." oninput="filterRows(this.value,'surahList')"></div><div class="continue"><div class="book">۞</div><div class="ct">متابعة القراءة<small>سورة البقرة • الآية ٧</small></div><span class="pill-gold">متابعة</span></div><div class="section-head"><h3>فهرس السور</h3><span class="more">١١٤ سورة</span></div><div class="list" id="surahList"></div></section>
 <section class="page" id="library"><div class="section-head"><h3>المكتبة الإسلامية</h3></div><div class="hero" style="height:145px"><div class="hero-content"><div class="eyebrow">مكتبة المعرفة</div><h1>اقرأ، تعلّم، وتدبّر</h1><p>مصادر إيمانية في مكان واحد</p></div></div><div class="tiles" id="libraryTiles"></div></section>
 <section class="page" id="audio"><div class="section-head"><h3>الصوتيات والإذاعات</h3></div><div class="searchbox">⌕ <input placeholder="ابحث عن قارئ أو إذاعة"></div><div class="section-head"><h3>إذاعات القرآن</h3></div><div class="list" id="radioList"></div><div class="section-head"><h3>القراء والتلاوات</h3></div><div class="list" id="reciterList"></div></section>
