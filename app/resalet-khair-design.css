@@ -222,3 +222,59 @@
  .rk-app-tile small{font-size:10px}
  .rk-home-radio,.rk-prayer-tools,.rk-article,.rk-daily{width:92%;margin-left:auto;margin-right:auto}
 }
+
+
+/* Horizontal app-shell redesign */
+.rk-home{display:grid;grid-template-columns:248px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:100vh;overflow:visible;background:#080907}
+.rk-app-sidebar{grid-column:1;grid-row:1 / span 2;position:sticky;top:0;height:100vh;min-height:620px;padding:24px 16px;display:flex;flex-direction:column;gap:7px;background:linear-gradient(180deg,#17140e,#0b0b09 75%);border-left:1px solid #806335;box-shadow:-12px 0 35px #0005;z-index:20}
+.rk-sidebar-brand{display:flex;align-items:center;gap:12px;padding:8px 10px 24px;border-bottom:1px solid #59472a;color:#f0d69a;font:700 25px Amiri,serif}
+.rk-sidebar-brand img{width:44px;height:44px;object-fit:contain;filter:drop-shadow(0 0 9px #c99a4b)}
+.rk-sidebar-caption{color:#9b865f;font-size:10px;padding:20px 12px 8px;letter-spacing:1px}
+.rk-side-link{display:flex;align-items:center;gap:13px;padding:11px 13px;border:1px solid transparent;border-radius:12px;color:#d9d0bf;transition:background .2s,border-color .2s,transform .2s}
+.rk-side-link span{width:27px;text-align:center;color:#d5ad62;font:25px Amiri,serif}
+.rk-side-link b{font-size:13px;font-weight:600}
+.rk-side-link:hover,.rk-side-link.is-active{background:linear-gradient(100deg,#4b371b55,#c39a4b16);border-color:#806335;color:#f5dfb2;transform:translateX(-3px)}
+.rk-sidebar-foot{margin-top:auto;padding:15px 10px 4px;border-top:1px solid #59472a;color:#9c8b6e;font:italic 13px Amiri,serif;text-align:center}
+.rk-home>.rk-header{grid-column:2;grid-row:1;width:100%;max-width:none;min-height:78px;margin:0;padding:0 34px;border-bottom:1px solid #46371f;background:#0c0c0a}
+.rk-home>.rk-header .rk-brand{display:none}
+.rk-home>.rk-header .rk-nav{justify-content:flex-start}
+.rk-app-main{grid-column:2;grid-row:2;min-width:0;overflow:hidden;padding:0 28px 30px}
+.rk-app-main>.rk-parent-dua{margin:18px 0 22px}
+.rk-app-main>.rk-app-welcome{margin:0 0 24px;min-height:210px;border-radius:22px}
+.rk-app-main>.rk-app-launcher{width:100%;max-width:none;margin:24px 0 34px}
+.rk-app-main>.rk-home-radio{width:100%;max-width:none;margin:34px 0}
+.rk-app-main>.rk-article,.rk-app-main>.rk-daily{width:100%;max-width:none}
+.rk-app-main>.rk-app-bottom-nav{display:none}
+.rk-home>.rk-footer{grid-column:2;width:auto;max-width:none;margin:0 28px}
+@media(max-width:900px){
+ .rk-home{grid-template-columns:190px minmax(0,1fr)}
+ .rk-app-sidebar{padding:18px 10px}
+ .rk-sidebar-brand{font-size:21px}
+ .rk-home>.rk-header{padding:0 18px}
+ .rk-home>.rk-header .rk-nav{gap:13px}
+ .rk-app-main{padding:0 18px 24px}
+}
+@media(max-width:680px){
+ .rk-home{display:block;min-height:100vh;padding-bottom:78px}
+ .rk-app-sidebar{display:none}
+ .rk-home>.rk-header{width:100%;min-height:58px;padding:0 14px;display:flex;flex-wrap:nowrap;gap:10px}
+ .rk-home>.rk-header .rk-brand{display:flex}
+ .rk-home>.rk-header .rk-brand b{font-size:19px}
+ .rk-home>.rk-header .rk-brand img{width:34px;height:34px}
+ .rk-home>.rk-header .rk-nav{order:initial;width:auto;flex:1;padding:0 0 2px;gap:15px}
+ .rk-home>.rk-header .rk-nav a{font-size:11px}
+ .rk-home>.rk-header .rk-language{display:none}
+ .rk-app-main{padding:0 13px 20px;overflow:visible}
+ .rk-app-main>.rk-app-welcome{min-height:175px}
+ .rk-app-main>.rk-app-launcher{margin:20px 0 28px}
+ .rk-app-main>.rk-app-launcher .rk-app-launcher-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+ .rk-app-main>.rk-app-launcher .rk-app-tile{min-height:112px;padding:10px 5px}
+ .rk-app-main>.rk-app-launcher .rk-app-tile-icon{font-size:25px}
+ .rk-app-main>.rk-app-launcher .rk-app-tile b{font-size:10px}
+ .rk-app-main>.rk-app-launcher .rk-app-tile small{font-size:9px}
+ .rk-app-main>.rk-app-bottom-nav{display:flex;position:fixed;z-index:80;bottom:0;left:0;right:0;width:100%;margin:0;padding:7px 5px calc(7px + env(safe-area-inset-bottom));justify-content:space-around;border-top:1px solid #8b6c39;background:#0b0a08f5;backdrop-filter:blur(16px)}
+ .rk-home>.rk-footer{display:none}
+}
+@media(max-width:390px){
+ .rk-app-main>.rk-app-launcher .rk-app-launcher-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
