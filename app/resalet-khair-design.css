@@ -102,3 +102,70 @@
  .rk-radio-station-choices button small{font-size:12px}
  .rk-radio-player-links{flex-direction:column;gap:10px}
 }
+
+/* Ftouh-inspired mobile app shell, branded for Resalet Khair */
+.rk-home{--rk-purple:#1b1730;--rk-purple-panel:#292440;--rk-purple-soft:#342d4d;background:radial-gradient(ellipse at 50% 0,#342b4b 0,#1b1730 50%,#151224 100%);color:#f7f0e3;padding-bottom:0}
+.rk-header{background:rgba(25,21,43,.96);border-bottom:1px solid #65527d}
+.rk-brand b{color:#f0d69b}.rk-brand small{color:#c1b5d1}
+.rk-language{color:#edcf8d}
+.rk-hero{min-height:470px;border:1px solid #806744;border-radius:22px;overflow:hidden;width:92%;max-width:1240px;margin:18px auto 0;box-shadow:0 18px 50px #09061266}
+.rk-hero-image{background-position:center 48%}
+.rk-hero-overlay{background:linear-gradient(270deg,rgba(21,17,37,.95),rgba(28,22,45,.65) 45%,rgba(15,12,25,.18)),linear-gradient(0deg,rgba(20,16,33,.75),transparent 65%)}
+.rk-hero-copy{padding:48px 0}
+.rk-hero h1{font-size:clamp(48px,7vw,76px);color:#f4dfb1}
+.rk-section,.rk-nested-hub,.rk-prayer-tools,.rk-home-radio{width:92%;max-width:1240px}
+.rk-feature-card,.rk-hub-icons button,.rk-hub-panel,.rk-prayer-times,.rk-qibla-card,.rk-radio-live-player{background:linear-gradient(145deg,#302947,#211c35);border-color:#67577d}
+.rk-feature-card{border-radius:22px 22px 16px 16px}
+.rk-hub-icons button{border-radius:18px;color:#f6eddf}
+.rk-hub-icons button.active{border-color:#e4c27e;background:linear-gradient(145deg,#4a3b5c,#2b2441);box-shadow:0 0 0 1px #d7b97844,0 12px 30px #09061155}
+.rk-hub-icon{color:#efd28d}
+.rk-hub-panel{border-radius:18px}
+.rk-hub-subitems a{background:#211c34;border-color:#5d4d73;border-radius:12px}
+.rk-section-heading h2,.rk-hero h1,.rk-article-copy h2,.rk-daily h2{color:#f3dfb6}
+.rk-parent-dua{width:92%;max-width:1240px;margin:17px auto 0;padding:13px 17px;display:flex;align-items:center;gap:13px;border:1px solid #9c7b4d;border-radius:16px;background:linear-gradient(105deg,#3b304f,#29223f 62%,#473750);box-shadow:inset 0 1px #ffffff12}
+.rk-parent-dua>span{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#f2d994,#b78b4b);color:#30243d;font-size:21px}
+.rk-parent-dua b{display:block;color:#f2d99e;font-size:12px;margin-bottom:3px}
+.rk-parent-dua p{margin:0;color:#f6ebda;font:700 17px Amiri,serif}
+.rk-home-radio{margin:60px auto}
+.rk-home-radio .rk-section-heading{margin-bottom:20px}
+.rk-home-radio .rk-radio-live-player{border-radius:20px;background:linear-gradient(145deg,#302947,#211c35);border-color:#76618e}
+.rk-home-radio .rk-radio-station-choices button{background:#211c34;border-color:#5e4e75;border-radius:12px}
+.rk-home-radio .rk-radio-station-choices button.selected{background:#403451;border-color:#e2c17c}
+.rk-home-radio .rk-radio-now-playing{color:#f4e8d4}
+.rk-home-radio-more{display:inline-flex;margin-top:14px;color:#f0d18d;font-size:13px}
+.rk-prayer-next{background:radial-gradient(ellipse at 50% 0,#4b3b5c,transparent 75%),#211c34;border-color:#806844}
+.rk-prayer-list>div{background:#211c34;border-color:#5c4b71}
+.rk-compass{background:radial-gradient(circle,#42344f,#201b31 70%);border-color:#9b7a4a}
+.rk-article{border-radius:20px;background:linear-gradient(120deg,#392d4b,#211b35);border-color:#9a7a4c}
+.rk-daily{border-color:#8d714b}
+.rk-footer{border-color:#66547d}
+.rk-app-bottom-nav{display:none}
+@media(max-width:620px){
+ .rk-home{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+ .rk-header{position:sticky;top:0;min-height:68px;padding:8px 4%;display:flex;flex-wrap:nowrap}
+ .rk-nav{display:none}
+ .rk-brand img{width:36px;height:36px}
+ .rk-brand b{font-size:20px}
+ .rk-hero{width:92%;min-height:390px;margin-top:12px;border-radius:19px}
+ .rk-hero-copy{padding:36px 0}
+ .rk-hero h1{font-size:50px}
+ .rk-hero-lead{font-size:14px;line-height:1.9}
+ .rk-parent-dua{margin-top:12px;padding:10px 12px}
+ .rk-parent-dua p{font-size:15px}
+ .rk-section,.rk-nested-hub,.rk-prayer-tools,.rk-home-radio{margin-top:48px;margin-bottom:48px}
+ .rk-hub-icons{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .rk-hub-icons button{min-height:124px;padding:13px 8px}
+ .rk-hub-icon{width:42px;height:42px}
+ .rk-hub-icons button b{font-size:13px}
+ .rk-hub-icons button small{font-size:10px}
+ .rk-app-bottom-nav{position:fixed;z-index:100;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:space-around;gap:2px;padding:7px 6px calc(7px + env(safe-area-inset-bottom));background:rgba(31,25,49,.97);border-top:1px solid #806744;box-shadow:0 -8px 28px #09061177;backdrop-filter:blur(18px)}
+ .rk-app-bottom-nav a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;color:#c7bbd7;text-decoration:none;font-size:9px}
+ .rk-app-bottom-nav a span{width:32px;height:28px;display:grid;place-items:center;font-size:20px;color:#e8c77f}
+ .rk-app-bottom-nav a b{font-size:9px;font-weight:600;white-space:nowrap}
+ .rk-app-bottom-nav a.is-home span{width:38px;height:38px;margin-top:-16px;border-radius:13px;background:linear-gradient(145deg,#f0d28c,#b58b4c);color:#2b213b;box-shadow:0 0 16px #e7c77a55}
+ .rk-home-radio .rk-radio-live-player{padding:14px}
+ .rk-home-radio .rk-radio-station-choices{grid-template-columns:1fr 1fr}
+ .rk-home-radio .rk-radio-station-choices button{min-height:75px;padding:10px}
+ .rk-home-radio .rk-radio-station-choices button span{font-size:11px}
+ .rk-home-radio .rk-radio-station-choices button small{font-size:9px}
+}
