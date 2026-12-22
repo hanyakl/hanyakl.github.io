@@ -30,7 +30,22 @@ export default function HomeExperience() {
     if(!countLoaded)return;
     try { window.localStorage.setItem("resalet-khair-tasbeeh-count",String(count)); } catch {}
   },[count,countLoaded]);
-  return <main className="rk-home" dir="rtl" id="main-content"><SalawatWelcome /><a className="rk-skip-link" href="#rk-hub-title">انتقل إلى أقسام المنصة</a>
+  return <main className="rk-home" dir="rtl" id="main-content">
+    <aside className="rk-app-sidebar" aria-label="التنقل الرئيسي">
+      <a className="rk-sidebar-brand" href="/" aria-label="رسالة خير"><img src="/feather-gold.svg" alt="" /><span>رسالة خير</span></a>
+      <div className="rk-sidebar-caption">مساحتك الإيمانية</div>
+      <a className="rk-side-link is-active" href="/"><span>⌂</span><b>الرئيسية</b></a>
+      <a className="rk-side-link" href="/library/quran"><span>۞</span><b>القرآن الكريم</b></a>
+      <a className="rk-side-link" href="/radio"><span>♫</span><b>الإذاعات والتلاوات</b></a>
+      <a className="rk-side-link" href="/library"><span>▤</span><b>المكتبة</b></a>
+      <a className="rk-side-link" href="/library/tafsir"><span>✧</span><b>التفسير</b></a>
+      <a className="rk-side-link" href="/library/adhkar"><span>❋</span><b>الأذكار</b></a>
+      <a className="rk-side-link" href="/library/hadith"><span>❖</span><b>الحديث الشريف</b></a>
+      <a className="rk-side-link" href="/daily-articles"><span>▧</span><b>مقالات اليوم</b></a>
+      <a className="rk-side-link" href="/studio"><span>✎</span><b>الاستوديو</b></a>
+      <a className="rk-side-link" href="/journey"><span>☼</span><b>رحلتي مع الخير</b></a>
+      <div className="rk-sidebar-foot">كل يوم… رسالة خير</div>
+    </aside><SalawatWelcome /><a className="rk-skip-link" href="#rk-hub-title">انتقل إلى أقسام المنصة</a>
     <header className="rk-header">
       <a className="rk-brand" href="/" aria-label="رسالة خير - الرئيسية">
         <img src="/feather-gold.svg" alt="" />
@@ -41,6 +56,7 @@ export default function HomeExperience() {
       </nav>
       <a className="rk-language" href="/en">AR <span>⌄</span></a>
     </header>
+    <div className="rk-app-main">
 
     <section className="rk-parent-dua" aria-label="دعاء للوالدين"><span>♡</span><div><b>دعاء للوالدين</b><p>رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا</p></div></section>
 
@@ -91,6 +107,7 @@ export default function HomeExperience() {
 
 
     <nav className="rk-app-bottom-nav" aria-label="التنقل السريع"><a href="/library/adhkar"><span>❋</span><b>الأذكار</b></a><a href="/radio"><span>♫</span><b>الصوتيات</b></a><a className="is-home" href="/"><span>⌂</span><b>الرئيسية</b></a><a href="/library"><span>▤</span><b>المكتبة</b></a><a href="/library/quran"><span>۞</span><b>القرآن</b></a></nav>
+    </div>
     <footer className="rk-footer"><a className="rk-brand" href="/"><img src="/feather-gold.svg" alt="" /><span><b>رسالة خير</b><small>منصة إسلامية شاملة للعلم والمعرفة</small></span></a><div><a href="/about">عن المنصة</a><a href="/privacy">الخصوصية</a><a href="/terms">ميثاقنا</a><a href="/en">English</a></div><small>© {new Date().getFullYear()} رسالة خير · إعداد وإشراف هاني عقل</small></footer>
   </main>;
 }
