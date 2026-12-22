@@ -22,6 +22,27 @@ body:after{content:"";position:fixed;inset:-25%;z-index:0;pointer-events:none;ba
 @keyframes orbit{to{transform:rotate(360deg)}}
 @media(max-width:620px){.world{filter:none}.portal{backdrop-filter:blur(8px)}.foot{font-size:10px}}
 
+
+/* Orbit spacing fix: keep every portal separate and visibly surrounding the title */
+.center{z-index:2}
+.portal{z-index:3;width:112px;height:120px;margin:-60px 0 0 -56px}
+.portal[data-id="quran"]{--x:0px!important;--y:-245px!important;--z:65px!important}
+.portal[data-id="library"]{--x:245px!important;--y:-125px!important;--z:45px!important}
+.portal[data-id="audio"]{--x:245px!important;--y:125px!important;--z:55px!important}
+.portal[data-id="adhkar"]{--x:0px!important;--y:245px!important;--z:65px!important}
+.portal[data-id="prayer"]{--x:-245px!important;--y:125px!important;--z:55px!important}
+.portal[data-id="studio"]{--x:-245px!important;--y:-125px!important;--z:45px!important}
+@media(max-width:620px){
+ .world{width:100vw;height:560px;transform:scale(.76)}
+ .center{width:126px;height:126px}
+ .portal{width:104px;height:108px;margin:-54px 0 0 -52px}
+ .portal[data-id="quran"]{--x:0px!important;--y:-205px!important}
+ .portal[data-id="library"]{--x:158px!important;--y:-112px!important}
+ .portal[data-id="audio"]{--x:158px!important;--y:112px!important}
+ .portal[data-id="adhkar"]{--x:0px!important;--y:205px!important}
+ .portal[data-id="prayer"]{--x:-158px!important;--y:112px!important}
+ .portal[data-id="studio"]{--x:-158px!important;--y:-112px!important}
+}
 </style></head><body>
 <header class="top"><div class="brand">✧ رسالة خير<small>بوابات رقمية للمعرفة والنور</small></div><div class="status">معاينة تفاعلية • تصميم 2030</div></header>
 <main class="stage" id="stage"><div class="world" id="world"><div class="ring"></div><div class="ring r2"></div><div class="center"><span>✧</span><b>رسالة خير</b><small>المعرفة • النور • الخير</small></div>
