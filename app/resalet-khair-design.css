@@ -187,3 +187,38 @@
   .rk-header{flex-wrap:wrap!important}
   .rk-nav{order:3!important;width:100%!important;display:flex!important;overflow-x:auto!important}
 }
+
+
+/* App-first launcher: real navigation tiles, not decorative cards */
+.rk-app-welcome{width:min(1180px,94%);margin:18px auto 22px;padding:28px 30px;min-height:178px;display:flex;align-items:center;justify-content:space-between;gap:22px;border:1px solid rgba(221,185,112,.48);border-radius:26px;background:radial-gradient(ellipse at 15% 0%,rgba(135,91,177,.35),transparent 48%),linear-gradient(125deg,#21182f,#332344 55%,#171329);box-shadow:0 18px 48px #09061166,inset 0 1px #ffffff12}
+.rk-app-welcome-copy h1{font-size:clamp(34px,5vw,54px);line-height:1.25;color:#f4d99c;margin:5px 0}
+.rk-app-welcome-copy p{margin:0;color:#ded2e8;font-size:15px}
+.rk-app-welcome-quran{display:flex;align-items:center;gap:13px;padding:14px 20px;border-radius:18px;background:linear-gradient(130deg,#f0d58f,#b98d4c);color:#241b2d;font-weight:800;white-space:nowrap;box-shadow:0 8px 24px #0004}
+.rk-app-welcome-quran span{font-size:30px}
+.rk-app-welcome-quran i{font-style:normal;font-size:20px}
+.rk-app-launcher{width:min(1180px,94%);margin:30px auto 48px}
+.rk-app-launcher-heading{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:18px}
+.rk-app-launcher-heading h2{font-size:clamp(22px,3vw,32px);margin:4px 0;color:#f5e8d1}
+.rk-app-launcher-heading>a{color:#e8c77f;font-size:13px;white-space:nowrap}
+.rk-app-launcher-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.rk-app-tile{min-height:148px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:17px 10px;border:1px solid #715b83;border-radius:21px;background:radial-gradient(ellipse at 50% 0%,rgba(142,102,185,.3),transparent 72%),linear-gradient(145deg,#302442,#1e192e);color:#f7f0e6;text-align:center;box-shadow:0 10px 26px #08051055,inset 0 1px #ffffff12;transition:transform .2s,border-color .2s,background .2s}
+.rk-app-tile:hover,.rk-app-tile:focus-visible{transform:translateY(-4px);border-color:#f0ce83;background:linear-gradient(145deg,#463454,#292039)}
+.rk-app-tile-featured{border-color:#d2aa63;background:radial-gradient(ellipse at 50% 0%,rgba(205,163,90,.3),transparent 70%),linear-gradient(145deg,#3d3046,#211a30)}
+.rk-app-tile-icon{width:58px;height:58px;display:grid;place-items:center;border-radius:18px;border:1px solid rgba(230,194,124,.6);background:linear-gradient(145deg,#493858,#261e37);color:#f2d18c;font-size:35px;line-height:1;box-shadow:0 7px 18px #08051066}
+.rk-app-tile b{font-size:16px;line-height:1.5}
+.rk-app-tile small{font-size:11px;color:#c7b9d4}
+@media(max-width:760px){
+ .rk-app-welcome{width:92%;margin:12px auto 17px;min-height:145px;padding:20px 17px;border-radius:22px;align-items:flex-start;flex-direction:column;gap:14px}
+ .rk-app-welcome-copy h1{font-size:37px}
+ .rk-app-welcome-copy p{font-size:13px}
+ .rk-app-welcome-quran{padding:10px 15px;font-size:13px}
+ .rk-app-launcher{width:92%;margin:22px auto 36px}
+ .rk-app-launcher-heading{align-items:center}
+ .rk-app-launcher-heading h2{font-size:21px}
+ .rk-app-launcher-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .rk-app-tile{min-height:132px;padding:13px 8px;border-radius:18px}
+ .rk-app-tile-icon{width:51px;height:51px;font-size:30px;border-radius:16px}
+ .rk-app-tile b{font-size:14px}
+ .rk-app-tile small{font-size:10px}
+ .rk-home-radio,.rk-prayer-tools,.rk-article,.rk-daily{width:92%;margin-left:auto;margin-right:auto}
+}
