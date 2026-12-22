@@ -2,6 +2,7 @@
 
 import PrayerTools from "./prayer-tools";
 import SalawatWelcome from "./salawat-welcome";
+import ReliableRadioPlayer from "./radio-player";
 
 import { useEffect, useState } from "react";
 
@@ -69,7 +70,7 @@ export default function HomeExperience() {
       <a className="rk-language" href="/en">AR <span>⌄</span></a>
     </header>
 
-    <section className="rk-hero">
+    <section className="rk-parent-dua" aria-label="دعاء للوالدين"><span>♡</span><div><b>دعاء للوالدين</b><p>رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا</p></div></section>\n\n    <section className="rk-hero">
       <div className="rk-hero-image" aria-hidden="true" />
       <div className="rk-hero-overlay" />
       <div className="rk-hero-copy">
@@ -97,7 +98,7 @@ export default function HomeExperience() {
 <div className="rk-hub-icons" role="group" aria-label="الأقسام الرئيسية">{nestedSections.map(section=><button type="button" aria-pressed={activeHub===section.id} className={activeHub===section.id?"active":""} key={section.id} onClick={()=>setActiveHub(section.id)}><span className="rk-hub-icon"><HubIcon name={section.icon}/></span><b>{section.title}</b><small>{section.desc}</small></button>)}</div>
 <div className="rk-hub-panel" aria-live="polite"><div><span className="rk-eyebrow">داخل القسم</span><h3>{activeHubSection.title}</h3><p>اختر القسم الفرعي الذي تريد فتحه.</p></div><div className="rk-hub-subitems">{activeHubSection.links.map(([title,href])=><a href={href} key={title}>{title}<span>←</span></a>)}</div></div></section>
 
-    <PrayerTools />
+    <section className="rk-home-radio"><div className="rk-section-heading"><span className="rk-eyebrow">صوت يطمئن القلب</span><h2>استمع إلى إذاعة رسالة خير</h2><p>اختر محطة من المشغل الداخلي واستمع مباشرة.</p></div><ReliableRadioPlayer /><a className="rk-home-radio-more" href="/radio">جميع الإذاعات والتلاوات ←</a></section>\n\n    <PrayerTools />
 
     <section className="rk-article">
       <div className="rk-article-art" aria-hidden="true"><span>☼</span></div>
@@ -111,6 +112,6 @@ export default function HomeExperience() {
 
 
 
-    <footer className="rk-footer"><a className="rk-brand" href="/"><img src="/feather-gold.svg" alt="" /><span><b>رسالة خير</b><small>منصة إسلامية شاملة للعلم والمعرفة</small></span></a><div><a href="/about">عن المنصة</a><a href="/privacy">الخصوصية</a><a href="/terms">ميثاقنا</a><a href="/en">English</a></div><small>© {new Date().getFullYear()} رسالة خير · إعداد وإشراف هاني عقل</small></footer>
+    <nav className="rk-app-bottom-nav" aria-label="التنقل السريع"><a href="/library/quran"><span>۞</span><b>القرآن</b></a><a href="/library"><span>▤</span><b>المكتبة</b></a><a className="is-home" href="/"><span>⌂</span><b>الرئيسية</b></a><a href="/radio"><span>♫</span><b>الصوتيات</b></a><a href="/library/adhkar"><span>❋</span><b>الأذكار</b></a></nav>\n    <footer className="rk-footer"><a className="rk-brand" href="/"><img src="/feather-gold.svg" alt="" /><span><b>رسالة خير</b><small>منصة إسلامية شاملة للعلم والمعرفة</small></span></a><div><a href="/about">عن المنصة</a><a href="/privacy">الخصوصية</a><a href="/terms">ميثاقنا</a><a href="/en">English</a></div><small>© {new Date().getFullYear()} رسالة خير · إعداد وإشراف هاني عقل</small></footer>
   </main>;
 }
