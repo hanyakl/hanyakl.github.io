@@ -46,6 +46,22 @@ jobs:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Bind Gemini key to isolated Cloudflare preview
+        if: github.event_name == 'pull_request' || github.ref == 'refs/heads/engineering/platform-audit-2026-12-21'
+        shell: bash
+        run: |
+          if [[ -z "${GEMINI_API_KEY:-}" ]]; then
+            echo "::error::GEMINI_API_KEY is not available to this workflow. Add it as a repository Actions secret to enable studio generation in the preview."
+            exit 1
+          fi
+          secret_file="$(mktemp)"
+          trap 'rm -f "$secret_file"' EXIT
+          jq -n --arg value "$GEMINI_API_KEY" '{GEMINI_API_KEY: $value}' > "$secret_file"
+          npx --yes wrangler preview secret bulk --secrets-file "$secret_file" --name resalet-khair-engineering --worker-name hany-akl-platform --message "Enable studio generation in the PR preview"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - name: Deploy official production Worker to Cloudflare
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: npx --yes @vinext/cloudflare deploy
