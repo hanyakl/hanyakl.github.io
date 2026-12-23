@@ -2,6 +2,7 @@ package com.hanyakl.resaletkhair
 
 import android.Manifest
 import android.app.Activity
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
@@ -47,7 +48,20 @@ class MainActivity : Activity() {
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 val url = request.url
-                return !(url.scheme == "https" && url.host == trustedHost)
+                if (url.scheme == "https" && url.host == trustedHost) return false
+
+                // Open trusted external destinations (radio stations, official channels)
+                // in the user's browser instead of silently blocking them inside WebView.
+                if (url.scheme == "https" || url.scheme == "http") {
+                    return try {
+                        startActivity(Intent(Intent.ACTION_VIEW, url))
+                        true
+                    } catch (_: Exception) {
+                        Toast.makeText(this@MainActivity, "تعذر فتح الرابط الخارجي.", Toast.LENGTH_SHORT).show()
+                        true
+                    }
+                }
+                return true
             }
         }
 
