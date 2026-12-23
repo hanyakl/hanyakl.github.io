@@ -4,7 +4,10 @@ import { useEffect, useState } from "react";
 
 declare global {
   interface Window {
-    AndroidRadio?: { postMessage: (message: string) => void };
+    AndroidRadio?: {
+      postMessage: (message: string) => void;
+      onmessage: ((event: MessageEvent) => void) | null;
+    };
   }
 }
 
