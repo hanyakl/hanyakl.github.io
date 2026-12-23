@@ -50,7 +50,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ar" dir="rtl">
-      <body>{children}</body>
+      <body>
+        {children}
+        <script
+          type="module"
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token":"f9f3dd4818a748d681bbbe400b89c2c5"}'
+        ></script>
+      </body>
     </html>
   );
 }
