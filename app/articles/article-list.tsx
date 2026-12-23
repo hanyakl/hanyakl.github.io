@@ -15,6 +15,14 @@ type PublishedArticle = {
   editorial?: boolean;
 };
 
+type DailyArticle = {
+  id: string;
+  edition: "morning" | "evening";
+  category: string;
+  title: string;
+  body: string;
+};
+
 const kindLabels: Record<string, string> = {
   article: "مقال",
   page: "صفحة",
@@ -39,6 +47,7 @@ export default function ArticleList() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("الكل");
   const [articles, setArticles] = useState<PublishedArticle[]>(editorialArticles);
+  const [dailyArticles, setDailyArticles] = useState<DailyArticle[]>([]);
   const [connectionMessage, setConnectionMessage] = useState("");
 
   useEffect(() => {
@@ -68,6 +77,25 @@ export default function ArticleList() {
     return () => { active = false; };
   }, []);
 
+  useEffect(() => {
+    let active = true;
+    async function loadDailyArticles() {
+      try {
+        const editions = await Promise.all((["morning", "evening"] as const).map(async (edition) => {
+          const response = await fetch(`/api/daily-articles?edition=${edition}`, { cache: "no-store" });
+          if (!response.ok) return [];
+          const data = await response.json();
+          return (data.articles ?? []).map((article: Omit<DailyArticle, "edition">) => ({ ...article, edition }));
+        }));
+        if (active) setDailyArticles(editions.flat());
+      } catch {
+        if (active) setDailyArticles([]);
+      }
+    }
+    void loadDailyArticles();
+    return () => { active = false; };
+  }, []);
+
   const categories = useMemo(
     () => ["الكل", ...Array.from(new Set(articles.map((a) => kindLabels[a.kind] ?? a.kind)))],
     [articles]
@@ -85,6 +113,22 @@ export default function ArticleList() {
         <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="ابحث في مقالاتي…" aria-label="ابحث في المقالات" />
         <div>{categories.map((item) => <button key={item} className={category === item ? "active" : ""} onClick={() => setCategory(item)}>{item}</button>)}</div>
       </div>
+      {dailyArticles.length > 0 && (
+        <>
+          <div className="daily-archive-heading"><h2>منشورات اليوم</h2><Link href="/daily-articles">عرض إصدارَي الصباح والمساء ←</Link></div>
+          <div className="article-list daily-archive-list">
+            {dailyArticles.map((article) => (
+              <article key={article.id}>
+                <div className="meta">{article.edition === "morning" ? "الإصدار الصباحي" : "الإصدار المسائي"} <i>•</i> {article.category}</div>
+                <h2>{article.title}</h2>
+                <p className="excerpt">{article.body}</p>
+                <footer><span>رسالة خير · هاني عقل</span><Link href="/daily-articles">عرض مقالات اليوم ←</Link></footer>
+                <ShareActions title={article.title} text={article.body} url="/daily-articles" compact />
+              </article>
+            ))}
+          </div>
+        </>
+      )}
       {connectionMessage && <p className="note" role="status">{connectionMessage}</p>}
       {visible.length > 0 && (
         <div className="article-list">

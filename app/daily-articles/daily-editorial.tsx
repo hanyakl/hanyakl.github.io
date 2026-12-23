@@ -78,7 +78,7 @@ export default function DailyEditorial(){
     <div className="daily-share"><button onClick={()=>whatsapp(a)}>واتساب</button><button onClick={()=>facebook(a)}>فيسبوك</button><button onClick={()=>void instagram(a)}>إنستغرام</button></div>
    </div>
   </article>)}</section>
-  {!remote.length&&<p className="daily-message" role="status">تُعرض مواد تمهيدية حاليًا. سيظهر الإصدار المولّد تلقائيًا بعد تفعيل مفاتيح الخدمة وربط قاعدة البيانات.</p>}
+  {!remote.length&&<p className="daily-message" role="status">لا توجد منشورات محفوظة لهذا الإصدار اليوم حتى الآن. تُعرض مواد تمهيدية مؤقتًا إلى أن يصل الإصدار اليومي من الخادم.</p>}
   {message&&<p className="daily-message" role="status">{message}</p>}
   <footer className="daily-footer">رسالة خير <span>✦</span> هاني عقل · الكلمة الطيبة أثرٌ يبقى</footer>
  </main>;
