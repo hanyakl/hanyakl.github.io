@@ -230,8 +230,8 @@ export default function StudioClient() {
             <button type="button" disabled={busy !== null} onClick={() => generate("text")}>
               {busy === "text" ? "جارٍ توليد النص…" : "توليد نص بالذكاء الاصطناعي"}
             </button>
-            <button type="button" disabled title="توليد الصور متوقف مؤقتًا حتى تأكيد خطة الحساب المجانية.">
-              توليد الصور متوقف مؤقتًا
+            <button type="button" disabled={busy !== null} onClick={() => generate("image")}>
+              {busy === "image" ? "جارٍ توليد الصورة…" : "توليد صورة بالذكاء الاصطناعي"}
             </button>
           </div>
           <p className={`studio-status studio-status-${statusKind}`} role="status" aria-live="polite">
@@ -241,7 +241,7 @@ export default function StudioClient() {
           <label>نص المنشور<textarea value={body} onChange={event => setBody(event.target.value)} rows={7} maxLength={650} /></label>
           <p className="studio-signature-lock">التوقيع الثابت: هاني عقل | رسالة خير</p>
           <p className="studio-status studio-status-info" role="note">
-            تم تجهيز الربط مع Cloudflare Workers AI، لكن توليد الصور متوقف الآن حتى يتم التحقق من خطة الحساب وحد الاستخدام المجاني. لن يتم إرسال طلب أو استهلاك حصة حتى تفعيل الميزة بعد هذا التحقق.
+            تستخدم الصور حصة Cloudflare Workers AI المجانية اليومية (حتى 10,000 Neurons للحساب، مشتركة مع استخداماته الأخرى). وفق الخطة المجانية، إذا نفدت الحصة تتوقف الطلبات حتى التجديد اليومي، ولا يعاد الطلب تلقائيًا.
           </p>
           <div className="studio-actions">
             <button type="button" onClick={downloadCard}>تنزيل بطاقة النص PNG</button>

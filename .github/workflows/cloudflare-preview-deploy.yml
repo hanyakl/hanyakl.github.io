@@ -31,20 +31,24 @@ jobs:
         run: npx --yes vinext check
       - name: Initialize vinext for Cloudflare Workers
         run: npx --yes vinext init --platform=cloudflare --cdn-cache=none --data-cache=none --image-optimization=none --no-prerender
-      - name: Add Workers AI binding with image inference disabled by default
+      - name: Add Workers AI binding for the free-tier preview
         run: |
           node --input-type=module <<'NODE'
           import { readFileSync, writeFileSync } from "node:fs";
           const file = "cloudflare.config.ts";
-          const config = readFileSync(file, "utf8");
-          const needle = "ASSETS: bindings.assets(),";
-          if (config.includes("AI: bindings.ai(")) {
-            console.log("Workers AI binding already configured.");
-          } else if (config.includes(needle)) {
-            writeFileSync(file, config.replace(needle, `${needle}\n      STUDIO_IMAGE_GENERATION_ENABLED: bindings.text("false"),\n      AI: bindings.ai({ dev: { remote: true } }),`));
+          let config = readFileSync(file, "utf8");
+          const assetBinding = "ASSETS: bindings.assets(),";
+          const enabledFlag = 'STUDIO_IMAGE_GENERATION_ENABLED: bindings.text("true"),';
+          if (!config.includes("STUDIO_IMAGE_GENERATION_ENABLED:")) {
+            if (!config.includes(assetBinding)) throw new Error(`Expected ${assetBinding} in ${file}`);
+            config = config.replace(assetBinding, `${assetBinding}\n      ${enabledFlag}`);
           } else {
-            throw new Error(`Could not add AI binding: expected ${needle} in ${file}`);
+            config = config.replace('STUDIO_IMAGE_GENERATION_ENABLED: bindings.text("false"),', enabledFlag);
           }
+          if (!config.includes("AI: bindings.ai(")) {
+            config = config.replace(enabledFlag, `${enabledFlag}\n      AI: bindings.ai({ dev: { remote: true } }),`);
+          }
+          writeFileSync(file, config);
           NODE
       - name: Build the Cloudflare Worker
         run: npm run build:vinext
