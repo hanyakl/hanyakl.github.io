@@ -13,7 +13,7 @@ import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.media.MediaMetadata
 import android.media.MediaPlayer
-import android.media.PlaybackState
+import android.media.session.PlaybackState
 import android.media.session.MediaSession
 import android.net.Uri
 import android.os.Build
@@ -82,7 +82,7 @@ class RadioPlaybackService : Service() {
         }
 
         if (currentUrl == url && player != null) {
-            if (buffering) return
+            if (isBuffering) return
             if (player?.isPlaying == true) return
             if (!requestAudioFocus()) {
                 failPlayback("تعذر الحصول على تركيز الصوت.")
