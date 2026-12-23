@@ -1,0 +1,29 @@
+name: Build Resalet Khair iOS
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "ios/**"
+      - ".github/workflows/build-ios.yml"
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Build iOS app for simulator
+        run: |
+          xcodebuild -project ios/ResaletKhair.xcodeproj -scheme ResaletKhair -sdk iphonesimulator -configuration Release -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: Package simulator app
+        run: |
+          cd build/Build/Products/Release-iphonesimulator
+          zip -r Resalet-Khair-iOS-Simulator.zip ResaletKhair.app
+      - name: Upload simulator build
+        uses: actions/upload-artifact@v4
+        with:
+          name: Resalet-Khair-iOS-Simulator
+          path: build/Build/Products/Release-iphonesimulator/Resalet-Khair-iOS-Simulator.zip
+          if-no-files-found: error
+          retention-days: 30
