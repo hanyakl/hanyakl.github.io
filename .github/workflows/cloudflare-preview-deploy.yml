@@ -57,7 +57,7 @@ jobs:
           secret_file="$(mktemp)"
           trap 'rm -f "$secret_file"' EXIT
           jq -n --arg value "$GEMINI_API_KEY" '{GEMINI_API_KEY: $value}' > "$secret_file"
-          npx --yes wrangler preview secret bulk --secrets-file "$secret_file" --name resalet-khair-engineering --worker-name hany-akl-platform --message "Enable studio generation in the PR preview"
+          npx --yes wrangler preview secret bulk "$secret_file" --name resalet-khair-engineering --worker-name hany-akl-platform --message "Enable studio generation in the PR preview"
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
