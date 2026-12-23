@@ -3,10 +3,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import ReliableRadioPlayer from "../radio-player";
 
-declare global { interface Window { Hls?: any } }
-
-const SAUDI_RADIO_STREAM = "https://m.live.net.sa:1935/live/quransa/playlist.m3u8";
-
 const stations = [
   {
     number: "01",
@@ -385,28 +381,34 @@ export default function QuranRadioPage() {
       <span className="language"><a href="/en/radio">English</a> · العربية</span>
       <p className="eyebrow">QURAN · RECITATION · TAFSIR</p>
       <h1>إذاعة رسالة خير</h1>
-      <p className="lead">مساحة هادئة للاستماع إلى القرآن الكريم، وإذاعاته من مصادرها، والتعرّف إلى التفسير والبرامج الإيمانية.</p>
+      <p className="lead">مساحة صوتية هادئة تجمع إذاعات القرآن وتلاوات القرّاء ومصادر التفسير الموثوقة في تجربة واحدة.</p>
+      <div className="radio-quick-stats" aria-label="محتويات صفحة الإذاعة">
+        <span><b>٦</b><small>محطات صوتية</small></span>
+        <span><b>١١٤</b><small>سورة للتلاوة</small></span>
+        <span><b>٢٧</b><small>مصدرًا متنوعًا</small></span>
+      </div>
 
       <section className="radio-feature">
         <div className="radio-feature-copy">
-          <span className="radio-live-dot">استمع الآن</span>
-          <h2>اجعل للروح نصيبًا من السكينة</h2>
-          <p>اختر الإذاعة واستمع من مشغل رسالة خير. نستخدم بثًا منشورًا عبر القناة الرسمية للإذاعة، مع رابط بديل للمصدر الأصلي.</p>
+          <span className="radio-live-dot">مجلس السكينة</span>
+          <h2>خذ نفسًا… ودع القرآن يرافقك</h2>
+          <p>اختر قارئك أو إذاعتك المفضّلة واستمع مباشرةً من مشغّل واضح وخفيف، مع روابط للمصادر الأصلية عند الحاجة.</p>
           <ReliableRadioPlayer />
         </div>
         <div className="radio-feature-art" aria-hidden="true">
           <span className="radio-orbit radio-orbit-one" />
           <span className="radio-orbit radio-orbit-two" />
+          <span className="radio-art-arch"><span>﴿ ﴾</span></span>
           <span className="radio-mic">♫</span>
-          <small>رسالة خير · صوت يطمئن القلب</small>
+          <div className="radio-art-caption"><b>لحظات من الطمأنينة</b><small>رسالة خير · نورٌ يُهدى وأثرٌ يبقى</small></div>
         </div>
       </section>
 
       <QuranRecitationLibrary />
 
-      <section className="content-section">
+      <section className="content-section" id="radio-catalog">
         <div className="radio-section-heading">
-          <div><span className="eyebrow">YOUR AUDIO SANCTUARY</span><h2>اختر ما تستمع إليه</h2></div>
+          <div><span className="eyebrow">YOUR AUDIO SANCTUARY</span><h2>منصّتك إلى عالم القرآن</h2></div>
           <span className="radio-count">{filteredStations.length} من {stations.length} مصادر</span>
         </div>
         <div className="library-controls" style={{ marginBottom: 22 }}>
