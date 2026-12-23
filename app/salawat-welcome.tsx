@@ -2,6 +2,12 @@
 
 import { useEffect, useState } from "react";
 
+declare global {
+  interface Window {
+    AndroidRadio?: { postMessage: (message: string) => void };
+  }
+}
+
 const VISIT_KEY = "rk-salawat-welcome-seen";
 
 export default function SalawatWelcome() {
@@ -22,6 +28,12 @@ export default function SalawatWelcome() {
   }
 
   function playSalawat() {
+    if (window.AndroidRadio) {
+      window.AndroidRadio.postMessage(JSON.stringify({ action: "speakWelcome" }));
+      dismiss();
+      return;
+    }
+
     if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
       setUnsupported(true);
       return;

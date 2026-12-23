@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.speech.tts.TextToSpeech
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
@@ -14,16 +15,27 @@ import android.widget.Toast
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import org.json.JSONObject
+import java.util.Locale
 
 class MainActivity : Activity() {
     private lateinit var webView: WebView
-    private val home = "https://hany-akl-platform.hany73akl.workers.dev"
-    private val trustedHost = "hany-akl-platform.hany73akl.workers.dev"
+    private val home = BuildConfig.WEB_APP_URL
+    private val trustedOrigin = Uri.parse(home).let { "${it.scheme}://${it.host}" }
+    private val trustedHost = Uri.parse(home).host.orEmpty()
+    private var textToSpeech: TextToSpeech? = null
+    private var textToSpeechReady = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.statusBarColor = android.graphics.Color.rgb(10, 10, 8)
         window.navigationBarColor = android.graphics.Color.rgb(10, 10, 8)
+        textToSpeech = TextToSpeech(this) { result ->
+            if (result == TextToSpeech.SUCCESS) {
+                val languageResult = textToSpeech?.setLanguage(Locale("ar"))
+                textToSpeechReady = languageResult != TextToSpeech.LANG_MISSING_DATA &&
+                    languageResult != TextToSpeech.LANG_NOT_SUPPORTED
+            }
+        }
         webView = WebView(this)
         webView.setBackgroundColor(android.graphics.Color.rgb(8, 8, 7))
         webView.settings.javaScriptEnabled = true
@@ -43,7 +55,7 @@ class MainActivity : Activity() {
             WebViewCompat.addWebMessageListener(
                 webView,
                 "AndroidRadio",
-                setOf("https://$trustedHost")
+                setOf(trustedOrigin)
             ) { _, message, sourceOrigin, isMainFrame, replyProxy ->
                 if (!isMainFrame || sourceOrigin.scheme != "https" || sourceOrigin.host != trustedHost) return@addWebMessageListener
                 try {
@@ -55,6 +67,7 @@ class MainActivity : Activity() {
                         }
                         "pause" -> RadioPlaybackService.command(this, RadioPlaybackService.ACTION_PAUSE)
                         "stop" -> RadioPlaybackService.command(this, RadioPlaybackService.ACTION_STOP)
+                        "speakWelcome" -> speakWelcome()
                     }
                 } catch (_: Exception) {
                     Toast.makeText(this, "تعذر التحكم في مشغل الإذاعة.", Toast.LENGTH_SHORT).show()
@@ -75,6 +88,19 @@ class MainActivity : Activity() {
         if (preferences.getBoolean("notification_requested", false)) return
         preferences.edit().putBoolean("notification_requested", true).apply()
         requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), REQUEST_NOTIFICATIONS)
+    }
+
+    private fun speakWelcome() {
+        if (!textToSpeechReady) {
+            Toast.makeText(this, "الصوت العربي غير جاهز. تحقق من تثبيت بيانات تحويل النص إلى كلام للعربية.", Toast.LENGTH_LONG).show()
+            return
+        }
+        textToSpeech?.speak(
+            "صلّوا على رسول الله. اللهم صلِّ وسلم وبارك على نبينا محمد.",
+            TextToSpeech.QUEUE_FLUSH,
+            null,
+            "risala-welcome-salawat"
+        )
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -98,6 +124,8 @@ class MainActivity : Activity() {
     }
 
     override fun onDestroy() {
+        textToSpeech?.stop()
+        textToSpeech?.shutdown()
         if (::webView.isInitialized) webView.destroy()
         super.onDestroy()
     }

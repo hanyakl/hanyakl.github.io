@@ -7,6 +7,10 @@ android {
     namespace 'com.hanyakl.resaletkhair'
     compileSdk 35
 
+    buildFeatures {
+        buildConfig true
+    }
+
     defaultConfig {
         applicationId 'com.hanyakl.resaletkhair'
         minSdk 23
@@ -21,6 +25,10 @@ android {
             applicationIdSuffix '.test'
             versionNameSuffix '-test'
             manifestPlaceholders = [appLabel: 'رسالة خير (تجريبي)']
+            buildConfigField 'String', 'WEB_APP_URL', '"https://resalet-khair-engineering-hany-akl-platform.hany73akl.workers.dev"'
+        }
+        release {
+            buildConfigField 'String', 'WEB_APP_URL', '"https://hany-akl-platform.hany73akl.workers.dev"'
         }
     }
 
