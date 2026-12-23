@@ -101,7 +101,11 @@ export default function StudioClient() {
     if (busy) return;
 
     setBusy(mode);
-    setStatus(mode === "image" ? "جارٍ توليد الصورة؛ قد يستغرق ذلك قليلًا…" : "جارٍ كتابة المنشور…");
+    setStatus(mode === "image"
+      ? /[\u0600-\u06FF]/.test(cleanPrompt)
+        ? "جارٍ تجهيز الوصف العربي ثم توليد الصورة؛ قد يستغرق ذلك قليلًا…"
+        : "جارٍ توليد الصورة؛ قد يستغرق ذلك قليلًا…"
+      : "جارٍ كتابة المنشور…");
     setStatusKind("info");
     try {
       const controller = new AbortController();
@@ -226,6 +230,9 @@ export default function StudioClient() {
           <label>فكرة المحتوى للذكاء الاصطناعي
             <textarea value={prompt} onChange={event => setPrompt(event.target.value)} rows={3} maxLength={3000} placeholder="مثال: منشور مؤثر عن بر الوالدين…" />
           </label>
+          <p className="studio-status studio-status-info" role="note">
+            لتطابق الصورة وصفك أكثر، اذكر العنصر الرئيسي والمكان والتفاصيل والأسلوب والإضاءة. يُترجم الوصف العربي إلى الإنجليزية قبل التوليد لتحسين فهم المشهد.
+          </p>
           <div className="studio-actions" id="studio-tools">
             <button type="button" disabled={busy !== null} onClick={() => generate("text")}>
               {busy === "text" ? "جارٍ توليد النص…" : "توليد نص بالذكاء الاصطناعي"}

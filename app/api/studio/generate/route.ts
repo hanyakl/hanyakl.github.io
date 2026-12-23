@@ -138,8 +138,29 @@ export async function POST(request: Request) {
     }
 
     try {
+      let imagePrompt = prompt;
+      // FLUX follows English visual prompts more reliably. Translate Arabic descriptions
+      // with Cloudflare's multilingual model before spending the image-generation quota.
+      if (/[\u0600-\u06FF]/.test(prompt)) {
+        const translation = await ai.run("@cf/meta/m2m100-1.2b", {
+          text: prompt,
+          source_lang: "ar",
+          target_lang: "en"
+        });
+        const translatedText = translation && typeof translation === "object" && "translated_text" in translation
+          ? (translation as { translated_text?: unknown }).translated_text
+          : undefined;
+        if (typeof translatedText !== "string" || !translatedText.trim()) {
+          return NextResponse.json({
+            code: "IMAGE_PROMPT_TRANSLATION_FAILED",
+            error: "تعذر فهم الوصف العربي وتجهيزه للصورة. لم يتم توليد صورة؛ جرّب وصفًا أبسط أو اكتبه بالإنجليزية."
+          }, { status: 502 });
+        }
+        imagePrompt = `Create an image that faithfully follows this user's requested scene. Depict the specified subject, setting, actions, and visual details; do not substitute a different scene or add unrelated prominent objects. User's description: ${translatedText.trim()}`;
+      }
+
       const result = await ai.run("@cf/black-forest-labs/flux-1-schnell", {
-        prompt,
+        prompt: imagePrompt,
         steps: 4
       });
       const image = result && typeof result === "object" && "image" in result
