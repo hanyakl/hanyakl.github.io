@@ -14,3 +14,4 @@
 .studio-status-success{color:#c9edc8;border-color:#416b42;background:#101a10}
 .studio-status-error{color:#ffd0c9;border-color:#8a4037;background:#21100e}
 .studio-actions button:disabled{opacity:.55;cursor:wait}
+.studio-generated-image{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain;border-radius:8px;border:1px solid #5b492b;background:#090a08}

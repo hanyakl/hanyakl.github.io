@@ -31,6 +31,21 @@ jobs:
         run: npx --yes vinext check
       - name: Initialize vinext for Cloudflare Workers
         run: npx --yes vinext init --platform=cloudflare --cdn-cache=none --data-cache=none --image-optimization=none --no-prerender
+      - name: Add Workers AI binding with image inference disabled by default
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from "node:fs";
+          const file = "cloudflare.config.ts";
+          const config = readFileSync(file, "utf8");
+          const needle = "ASSETS: bindings.assets(),";
+          if (config.includes("AI: bindings.ai(")) {
+            console.log("Workers AI binding already configured.");
+          } else if (config.includes(needle)) {
+            writeFileSync(file, config.replace(needle, `${needle}\n      STUDIO_IMAGE_GENERATION_ENABLED: bindings.text("false"),\n      AI: bindings.ai({ dev: { remote: true } }),`));
+          } else {
+            throw new Error(`Could not add AI binding: expected ${needle} in ${file}`);
+          }
+          NODE
       - name: Build the Cloudflare Worker
         run: npm run build:vinext
         env:

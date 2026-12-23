@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { env } from "cloudflare:workers";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -117,10 +118,51 @@ export async function POST(request: Request) {
   }
 
   if (payload.mode === "image") {
-    return NextResponse.json({
-      code: "IMAGE_GENERATION_PAUSED",
-      error: "توليد الصور بالذكاء الاصطناعي متوقف حاليًا بسبب رصيد الخدمة. يمكنك تنزيل تصميم المنشور النصي من المعاينة دون تكلفة توليد صور."
-    }, { status: 503 });
+    if (prompt.length > 2048) {
+      return NextResponse.json({ error: "وصف الصورة طويل جدًا؛ اختصره إلى 2048 حرفًا." }, { status: 400 });
+    }
+
+    if (process.env.STUDIO_IMAGE_GENERATION_ENABLED !== "true") {
+      return NextResponse.json({
+        code: "IMAGE_GENERATION_DISABLED",
+        error: "ميزة الصور مجهزة تقنيًا لكنها متوقفة مؤقتًا حتى يتم التحقق من خطة الحساب وحد الاستخدام المجاني. لم يتم استدعاء نموذج أو استهلاك حصة."
+      }, { status: 503 });
+    }
+
+    const ai = env?.AI;
+    if (!ai || typeof ai.run !== "function") {
+      return NextResponse.json({
+        code: "IMAGE_GENERATION_UNAVAILABLE",
+        error: "توليد الصور غير مهيأ في هذه البيئة بعد. استخدم نسخة المعاينة المحدّثة أو حاول لاحقًا."
+      }, { status: 503 });
+    }
+
+    try {
+      const result = await ai.run("@cf/black-forest-labs/flux-1-schnell", {
+        prompt,
+        steps: 4
+      });
+      const image = result && typeof result === "object" && "image" in result
+        ? (result as { image?: unknown }).image
+        : undefined;
+      if (typeof image !== "string" || image.length > 12_000_000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(image)) {
+        return NextResponse.json({
+          error: "لم تُرجع خدمة الصور ملفًا صالحًا. لم يتم حفظ أي صورة؛ حاول مرة أخرى لاحقًا."
+        }, { status: 502 });
+      }
+      return NextResponse.json({ image: `data:image/jpeg;charset=utf-8;base64,${image}` });
+    } catch (error) {
+      const detail = errorMessage(error, "").toLowerCase();
+      if (/quota|limit|neuron|usage|exceed/.test(detail)) {
+        return NextResponse.json({
+          code: "FREE_DAILY_QUOTA_EXHAUSTED",
+          error: "نفدت حصة توليد الصور المجانية لهذا اليوم. ستتمكن من المحاولة مجددًا بعد تجدد الحصة اليومية."
+        }, { status: 429 });
+      }
+      return NextResponse.json({
+        error: "تعذر توليد الصورة الآن من Cloudflare Workers AI. لم تُحتسب محاولة أخرى تلقائيًا؛ حاول لاحقًا."
+      }, { status: 502 });
+    }
   }
 
   return NextResponse.json({ error: "نوع التوليد غير معروف. حدّث الصفحة وحاول مجددًا." }, { status: 400 });
