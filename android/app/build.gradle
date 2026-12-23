@@ -22,9 +22,9 @@ android {
 
     buildTypes {
         debug {
-            applicationIdSuffix '.test'
-            versionNameSuffix '-test'
-            manifestPlaceholders = [appLabel: 'رسالة خير (تجريبي)']
+            applicationIdSuffix '.radiofix'
+            versionNameSuffix '-radiofix'
+            manifestPlaceholders = [appLabel: 'رسالة خير (إصلاح الصوت)']
             buildConfigField 'String', 'WEB_APP_URL', '"https://resalet-khair-engineering-hany-akl-platform.hany73akl.workers.dev"'
         }
         release {
