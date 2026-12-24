@@ -7,12 +7,29 @@ android {
     namespace 'com.hanyakl.resaletkhair'
     compileSdk 35
 
+    buildFeatures {
+        buildConfig true
+    }
+
     defaultConfig {
         applicationId 'com.hanyakl.resaletkhair'
         minSdk 23
         targetSdk 35
         versionCode 1
         versionName '1.0'
+        manifestPlaceholders = [appLabel: 'رسالة خير']
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix '.radiofix'
+            versionNameSuffix '-radiofix'
+            manifestPlaceholders = [appLabel: 'رسالة خير (إصلاح الصوت)']
+            buildConfigField 'String', 'WEB_APP_URL', '"https://resalet-khair-engineering-hany-akl-platform.hany73akl.workers.dev"'
+        }
+        release {
+            buildConfigField 'String', 'WEB_APP_URL', '"https://hany-akl-platform.hany73akl.workers.dev"'
+        }
     }
 
     compileOptions {
@@ -23,4 +40,8 @@ android {
     kotlinOptions {
         jvmTarget = '17'
     }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.15.0'
 }

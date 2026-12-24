@@ -1,0 +1,61 @@
+name: Generate daily editorial
+
+on:
+  schedule:
+    # 00:00 Asia/Amman (UTC+3)
+    - cron: "0 21 * * *"
+    # 12:00 Asia/Amman (UTC+3)
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+    inputs:
+      edition:
+        description: "الإصدار المطلوب"
+        required: true
+        type: choice
+        options:
+          - morning
+          - evening
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-editorial-${{ github.event.schedule || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Choose the scheduled edition
+        id: edition
+        shell: bash
+        env:
+          SCHEDULE: ${{ github.event.schedule || '' }}
+          DISPATCH_EDITION: ${{ inputs.edition || '' }}
+        run: |
+          if [[ "$SCHEDULE" == "0 21 * * *" ]]; then
+            echo "value=morning" >> "$GITHUB_OUTPUT"
+          elif [[ "$SCHEDULE" == "0 9 * * *" ]]; then
+            echo "value=evening" >> "$GITHUB_OUTPUT"
+          elif [[ "$DISPATCH_EDITION" == "morning" || "$DISPATCH_EDITION" == "evening" ]]; then
+            echo "value=$DISPATCH_EDITION" >> "$GITHUB_OUTPUT"
+          else
+            echo "Unsupported schedule or edition." >&2
+            exit 1
+          fi
+      - name: Trigger idempotent daily generation
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          SITE_URL: ${{ vars.DAILY_EDITORIAL_SITE_URL || 'https://hany-akl-platform.hany73akl.workers.dev' }}
+          EDITION: ${{ steps.edition.outputs.value }}
+        run: |
+          if [[ -z "$CRON_SECRET" ]]; then
+            echo "::error::Configure the CRON_SECRET GitHub Actions secret before enabling daily editorial generation."
+            exit 1
+          fi
+          curl --fail-with-body --silent --show-error --retry 2 --retry-delay 10 --retry-all-errors --max-time 90 \
+            -H "Authorization: Bearer ${CRON_SECRET}" \
+            "${SITE_URL%/}/api/cron/daily-editorial?edition=${EDITION}"

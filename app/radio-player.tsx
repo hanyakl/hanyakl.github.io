@@ -11,6 +11,23 @@ type Station = {
   region: string;
 };
 
+type NativeRadioState = {
+  type?: string;
+  playing?: boolean;
+  buffering?: boolean;
+  title?: string;
+  error?: string | null;
+};
+
+declare global {
+  interface Window {
+    AndroidRadio?: {
+      postMessage: (message: string) => void;
+      onmessage: ((event: MessageEvent) => void) | null;
+    };
+  }
+}
+
 const stations: Station[] = [
   {
     id: "huthaifi",
@@ -64,13 +81,68 @@ const stations: Station[] = [
 
 export default function ReliableRadioPlayer() {
   const audioRef = useRef<HTMLAudioElement>(null);
+  const initializedNativeStation = useRef(false);
   const [stationId, setStationId] = useState("huthaifi");
+  const [nativeAvailable, setNativeAvailable] = useState(false);
+  const [nativeTitle, setNativeTitle] = useState("");
   const [status, setStatus] = useState("اختر إذاعة واضغط تشغيل للاستماع.");
   const [isPlaying, setIsPlaying] = useState(false);
   const [hasError, setHasError] = useState(false);
   const station = stations.find((item) => item.id === stationId) ?? stations[0];
+  const displayedStation = nativeAvailable && nativeTitle
+    ? stations.find((item) => item.name === nativeTitle) ?? station
+    : station;
+
+  const sendNative = (payload: Record<string, string>) => {
+    try {
+      window.AndroidRadio?.postMessage(JSON.stringify(payload));
+    } catch {
+      setHasError(true);
+      setStatus("تعذر الاتصال بمشغل التطبيق. أغلق التطبيق وافتحه ثم حاول مجددًا.");
+    }
+  };
 
   useEffect(() => {
+    const bridge = window.AndroidRadio;
+    if (!bridge) return;
+    setNativeAvailable(true);
+
+    const receiveNativeState = (event: MessageEvent) => {
+      try {
+        const result = JSON.parse(String(event.data)) as NativeRadioState;
+        if (result.type !== "state") return;
+        const title = result.title ?? "";
+        setNativeTitle(title);
+        setIsPlaying(Boolean(result.playing));
+        setHasError(Boolean(result.error));
+        if (!initializedNativeStation.current) {
+          const matchedStation = stations.find((item) => item.name === title);
+          if (matchedStation) setStationId(matchedStation.id);
+          initializedNativeStation.current = true;
+        }
+        if (result.error) setStatus(result.error);
+        else if (result.buffering) setStatus("جارٍ الاتصال بالمحطة… يمكنك متابعة التصفح.");
+        else if (result.playing) setStatus("يعمل البث الآن وسيستمر في الخلفية داخل التطبيق.");
+        else if (title) setStatus("المحطة جاهزة. اضغط تشغيل للاستماع.");
+        else setStatus("اختر إذاعة واضغط تشغيل للاستماع.");
+      } catch {
+        setHasError(true);
+        setStatus("تعذر قراءة حالة مشغل التطبيق.");
+      }
+    };
+
+    bridge.onmessage = receiveNativeState;
+    const requestState = () => bridge.postMessage(JSON.stringify({ action: "state" }));
+    requestState();
+    const timer = window.setInterval(requestState, 1200);
+    return () => {
+      window.clearInterval(timer);
+      if (bridge.onmessage === receiveNativeState) bridge.onmessage = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (nativeAvailable) return;
     const audio = audioRef.current;
     if (!audio) return;
     audio.pause();
@@ -79,12 +151,17 @@ export default function ReliableRadioPlayer() {
     setIsPlaying(false);
     setHasError(false);
     setStatus(`تم اختيار إذاعة ${station.name}. اضغط تشغيل.`);
-  }, [station]);
+  }, [station, nativeAvailable]);
 
   const retryPlayback = async () => {
+    setHasError(false);
+    if (nativeAvailable) {
+      setStatus("جارٍ الاتصال بالبث…");
+      sendNative({ action: "play", url: station.url, title: station.name });
+      return;
+    }
     const audio = audioRef.current;
     if (!audio) return;
-    setHasError(false);
     setStatus("جارٍ إعادة الاتصال بالبث…");
     audio.load();
     try {
@@ -93,6 +170,18 @@ export default function ReliableRadioPlayer() {
       setHasError(true);
       setStatus("تعذر بدء البث. تحقق من اتصال الإنترنت ثم أعد المحاولة.");
     }
+  };
+
+  const togglePlayback = async () => {
+    if (nativeAvailable) {
+      if (isPlaying && nativeTitle === station.name) sendNative({ action: "pause" });
+      else sendNative({ action: "play", url: station.url, title: station.name });
+      return;
+    }
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (audio.paused) await retryPlayback();
+    else audio.pause();
   };
 
   return (
@@ -134,15 +223,16 @@ export default function ReliableRadioPlayer() {
         </div>
         <div className="rk-now-playing-copy">
           <small>{isPlaying ? "يُبث الآن" : "المحطة المختارة"}</small>
-          <b>{station.name}</b>
-          <span>{station.detail}</span>
+          <b>{displayedStation.name}</b>
+          <span>{displayedStation.detail}</span>
         </div>
         <span className="rk-now-playing-tag">{isPlaying ? "مباشر" : "جاهز"}</span>
       </div>
 
       <audio
         ref={audioRef}
-        controls
+        controls={!nativeAvailable}
+        hidden={nativeAvailable}
         preload="none"
         playsInline
         onPlaying={() => { setIsPlaying(true); setHasError(false); setStatus("يعمل البث الآن. استمتع بالاستماع."); }}
@@ -167,6 +257,24 @@ export default function ReliableRadioPlayer() {
         <a href="https://quran.tv/radio/" target="_blank" rel="noreferrer">مزيد من الإذاعات ↗</a>
       </div>
       <p className="rk-player-source-note">قد يختلف توفر البث حسب البلد وشبكة الاتصال؛ المحطات تُشغّل من مصادرها الصوتية الأصلية.</p>
+
+      <div className="rk-fixed-radio-player" role="region" aria-label="مشغل إذاعة ثابت">
+        <button
+          className="rk-fixed-radio-toggle"
+          type="button"
+          onClick={togglePlayback}
+          aria-label={isPlaying && (!nativeAvailable || nativeTitle === station.name) ? "إيقاف مؤقت" : "تشغيل الإذاعة"}
+          aria-pressed={isPlaying}
+        >
+          <span aria-hidden="true">{isPlaying && (!nativeAvailable || nativeTitle === station.name) ? "Ⅱ" : "▶"}</span>
+        </button>
+        <div className="rk-fixed-radio-copy">
+          <small>{isPlaying ? "يُبث الآن" : "استمع مباشرة"}</small>
+          <b>{nativeAvailable && nativeTitle ? displayedStation.name : station.name}</b>
+          <span>{nativeAvailable ? "يستمر التشغيل بالخلفية في التطبيق" : "مشغل ثابت أثناء التصفح"}</span>
+        </div>
+        <a className="rk-fixed-radio-link" href="#radio-live-player">المحطة <span aria-hidden="true">↑</span></a>
+      </div>
     </section>
   );
 }
