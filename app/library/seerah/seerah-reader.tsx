@@ -795,44 +795,32 @@ export default function SeerahReader(){
   return matchesQuery&&matchesCategory;
  });
  const countFor=(id)=>allItems.filter(item=>getSeerahCategory(item)===id).length;
- return <main className="library-experience seerah-library"><div className="library-wrap">
+ const activeTitle=activeCategory==="all"?"موسوعة السيرة كاملة":seerahCategories.find(x=>x.id===activeCategory)?.title;
+ return <main className="library-experience seerah-library seerah-premium"><div className="library-wrap">
   <LibraryHeader/>
   <Link className="library-back" href="/library">← العودة إلى المكتبة</Link>
-  <header className="detail-hero seerah-hero"><div className="detail-copy"><p className="library-kicker">THE COMPLETE PROPHETIC BIOGRAPHY</p><h1>السيرة النبوية</h1><h2>رحلة حياة رسول الله ﷺ</h2><p>مكتبة منظمة تجمع مراحل السيرة وأحداثها وشخصياتها، في أقسام واضحة وقراءة هادئة مدعومة بصور موضوعية ومراجع.</p><span className="detail-ornament">✦ ━━━━━━━━━</span></div><div className="detail-image" style={{backgroundImage:"linear-gradient(90deg,rgba(9,8,7,.12),rgba(9,8,7,.28)),url(https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1400&q=85)"}}/></header>
-  <section className="seerah-library-intro"><div><p className="library-kicker">EXPLORE THE SEERAH</p><h2>اختر القسم الذي تريد قراءته</h2><p>اضغط على القسم لعرض موضوعاته، أو استخدم البحث للوصول مباشرة إلى الحدث أو الشخصية.</p></div><div className="seerah-stats"><b>{allItems.length}</b><span>موضوعًا وفصلًا</span></div></section>
-  <section className="seerah-category-grid" aria-label="أقسام السيرة">
-   <button type="button" className={activeCategory==="all"?"seerah-category-card active":"seerah-category-card"} onClick={()=>{setActiveCategory("all");setOpened("");}}>
-    <div className="seerah-category-image all-image"><span>☷</span></div><div className="seerah-category-copy"><b>كل موضوعات السيرة</b><small>عرض المكتبة كاملة</small><em>{allItems.length} موضوع</em></div>
-   </button>
-   {seerahCategories.map(cat=><button type="button" key={cat.id} className={activeCategory===cat.id?"seerah-category-card active":"seerah-category-card"} onClick={()=>{setActiveCategory(cat.id);setOpened("");}}>
-    <div className="seerah-category-image" style={{backgroundImage:"linear-gradient(0deg,rgba(0,0,0,.48),rgba(0,0,0,.06)),url("+cat.image+")"}}><span>{cat.icon}</span></div><div className="seerah-category-copy"><b>{cat.title}</b><small>{cat.subtitle}</small><em>{countFor(cat.id)} موضوع</em></div>
-   </button>)}
-  </section>
-  <section className="detail-body seerah-content-body"><div className="detail-main">
-   <div className="seerah-results-head"><div><p className="library-kicker">READ & DISCOVER</p><h2>{activeCategory==="all"?"فهرس السيرة النبوية":seerahCategories.find(x=>x.id===activeCategory)?.title}</h2></div><span>{filtered.length} نتيجة</span></div>
-   <label className="seerah-search-label" htmlFor="seerah-search">ابحث في العناوين والنصوص والمراجع</label>
-   <div className="seerah-search-wrap"><span>⌕</span><input id="seerah-search" className="seerah-search" value={query} onChange={e=>{setQuery(e.target.value);setOpened("");}} placeholder="اكتب: الهجرة، بدر، خديجة، الوفود..." /><button type="button" onClick={()=>setQuery("")} aria-label="مسح البحث">×</button></div>
-   {activeCategory!=="all"&&<button type="button" className="seerah-clear-category" onClick={()=>setActiveCategory("all")}>عرض كل الأقسام ←</button>}
+  <header className="seerah-masthead">
+   <div className="seerah-masthead-art" aria-hidden="true"><div className="seerah-art-glow"/><div className="seerah-art-arch"><span>﷽</span><i>السيرة النبوية</i></div></div>
+   <div className="seerah-masthead-copy"><span className="seerah-eyebrow">موسوعة السيرة النبوية · رسالة خير</span><h1>السيرة النبوية</h1><p className="seerah-masthead-subtitle">رحلة النور من مكة إلى المدينة</p><p className="seerah-masthead-desc">قراءة مرتبة في حياة رسول الله ﷺ؛ أحداثها، ومواقفها، وشخصياتها، مع العناية بالمصادر والتمييز بين درجات الروايات.</p><div className="seerah-masthead-meta"><span>✦ توثيق ومراجع</span><span>✦ فهرس قابل للبحث</span><span>✦ قراءة هادئة</span></div></div>
+  </header>
+  <section className="seerah-journey" aria-label="المراحل الزمنية للسيرة"><div className="seerah-section-heading"><span>المسار الزمني</span><i/></div><div className="seerah-journey-track"><button className={activeCategory==="mecca"?"current":""} onClick={()=>{setActiveCategory("mecca");setOpened("");}}><b>01</b><span>العهد المكي</span><small>البعثة وبناء الإيمان</small></button><button className={activeCategory==="medina"?"current":""} onClick={()=>{setActiveCategory("medina");setOpened("");}}><b>02</b><span>العهد المدني</span><small>بناء المجتمع</small></button><button className={activeCategory==="battles"?"current":""} onClick={()=>{setActiveCategory("battles");setOpened("");}}><b>03</b><span>المغازي والوقائع</span><small>الأحداث والتحولات</small></button><button className={activeCategory==="character"?"current":""} onClick={()=>{setActiveCategory("character");setOpened("");}}><b>04</b><span>الشمائل والقدوة</span><small>الخلق والحياة</small></button></div></section>
+  <section className="seerah-library-intro"><div><span className="seerah-eyebrow">استكشف الموسوعة</span><h2>أبواب السيرة</h2><p>اختر مجالًا محددًا أو تصفح جميع المواد.</p></div><div className="seerah-total"><b>{allItems.length}</b><span>مادة وفصل</span></div></section>
+  <nav className="seerah-category-grid" aria-label="تصنيفات المكتبة"><button type="button" className={activeCategory==="all"?"seerah-category-card active":"seerah-category-card"} onClick={()=>{setActiveCategory("all");setOpened("");}}><span className="seerah-cat-index">00</span><span className="seerah-cat-name">كل الأبواب</span><small>{allItems.length} مادة</small></button>{seerahCategories.map((cat,i)=><button type="button" key={cat.id} className={activeCategory===cat.id?"seerah-category-card active":"seerah-category-card"} onClick={()=>{setActiveCategory(cat.id);setOpened("");}}><span className="seerah-cat-index">{String(i+1).padStart(2,"0")}</span><span className="seerah-cat-name">{cat.title}</span><small>{countFor(cat.id)} مادة</small></button>)}</nav>
+  <section className="seerah-reading-area"><div className="seerah-reading-main">
+   <div className="seerah-results-head"><div><span className="seerah-eyebrow">دليل المحتوى</span><h2>{activeTitle}</h2><p>افتح أي عنوان لقراءة مادته ومصادره.</p></div><strong>{filtered.length.toLocaleString("ar-EG")} <small>نتيجة</small></strong></div>
+   <label className="seerah-search-label" htmlFor="seerah-search">البحث في الموسوعة</label><div className="seerah-search-wrap"><span>⌕</span><input id="seerah-search" className="seerah-search" value={query} onChange={e=>{setQuery(e.target.value);setOpened("");}} placeholder="ابحث عن حدث أو شخصية أو كلمة..." /><button type="button" onClick={()=>setQuery("")} aria-label="مسح البحث">×</button></div>
+   {activeCategory!=="all"&&<button type="button" className="seerah-clear-category" onClick={()=>{setActiveCategory("all");setOpened("");}}>إظهار الموسوعة كاملة ←</button>}
    <div className="seerah-topic-list">{filtered.map((item,index)=>{
     const category=seerahCategories.find(x=>x.id===getSeerahCategory(item))||seerahCategories[7];
-    const key=item.title;
-    const isOpen=opened===key;
-    return <article className={isOpen?"seerah-topic open":"seerah-topic"} key={key}>
-     <button type="button" className="seerah-topic-trigger" aria-expanded={isOpen} onClick={()=>setOpened(isOpen?"":key)}>
-      <span className="seerah-topic-icon">{category.icon}</span><span className="seerah-topic-title"><b>{item.title}</b><small>{item.period}</small></span><span className="seerah-topic-number">{String(index+1).padStart(2,"0")}</span><span className="seerah-topic-toggle">{isOpen?"−":"＋"}</span>
-     </button>
-     {isOpen&&<div className="seerah-topic-content">
-      <div className="seerah-topic-cover" style={{backgroundImage:"linear-gradient(0deg,rgba(0,0,0,.52),rgba(0,0,0,.04)),url("+category.image+")"}}><span>{category.icon} {category.title}</span></div>
-      <small className="seerah-period">{item.period}</small>
-      {item.body.map((paragraph,i)=><p key={i}>{paragraph}</p>)}
-      <div className="seerah-source-box"><b>المراجع والمصادر</b><p>{item.source}</p></div>
-     </div>}
+    const isOpen=opened===item.title;
+    return <article className={isOpen?"seerah-topic open":"seerah-topic"} key={item.title}>
+     <button type="button" className="seerah-topic-trigger" aria-expanded={isOpen} onClick={()=>setOpened(isOpen?"":item.title)}><span className="seerah-topic-number">{String(index+1).padStart(2,"0")}</span><span className="seerah-topic-title"><b>{item.title}</b><small>{item.period} <i>·</i> {category.title}</small></span><span className="seerah-topic-toggle">{isOpen?"−":"＋"}</span></button>
+     {isOpen&&<div className="seerah-topic-content"><div className="seerah-reading-kicker"><span>{category.title}</span><span>{item.period}</span></div>{item.body.map((paragraph,i)=><p key={i}>{paragraph}</p>)}<div className="seerah-source-box"><b>المصادر والمراجع</b><p>{item.source}</p></div></div>}
     </article>;
    })}</div>
-   {filtered.length===0&&<div className="seerah-empty"><span>⌕</span><b>لم نعثر على موضوع مطابق</b><p>جرّب كلمة أخرى أو اعرض جميع الأقسام.</p><button type="button" onClick={()=>{setQuery("");setActiveCategory("all");}}>إظهار كل الموضوعات</button></div>}
-  </div>
-  <aside className="detail-aside seerah-reading-aside"><span>✦</span><h3>دليل القراءة</h3><p>اختر قسمًا من البطاقات المصورة، ثم افتح أي موضوع لقراءة تفاصيله ومراجعه.</p><div className="seerah-aside-note"><b>منهج التوثيق</b><small>نميز بين القرآن الكريم، والحديث الصحيح، والأخبار التاريخية التي قد تختلف رواياتها في التفاصيل.</small></div><div className="seerah-aside-note"><b>احترام المقامات</b><small>الصور المستخدمة للمساجد والعمارة والمخطوطات والطبيعة، دون تصوير النبي ﷺ أو الصحابة.</small></div></aside></section>
-  <section className="library-note"><span>✧</span><div><b>المصادر الأساسية</b><p>القرآن الكريم، وصحيحا البخاري ومسلم، وسيرة ابن هشام، مع مراجعة الأحاديث والروايات قبل اعتماد أي إضافة تفصيلية.</p></div></section>
+   {filtered.length===0&&<div className="seerah-empty"><b>لا توجد نتائج مطابقة</b><p>جرّب كلمة أخرى أو أعد عرض جميع الأبواب.</p><button type="button" onClick={()=>{setQuery("");setActiveCategory("all");}}>عرض الموسوعة كاملة</button></div>}
+  </div><aside className="seerah-reading-aside"><span className="seerah-aside-symbol">✧</span><span className="seerah-eyebrow">منهج الموسوعة</span><h3>اقرأ بتثبت</h3><p>نعرض أحداث السيرة في سياقها، ونفصل بين النصوص الثابتة والأخبار التاريخية التي تتفاوت رواياتها.</p><div className="seerah-aside-rule"/><b>أصول الاستدلال</b><small>القرآن الكريم · الصحيحان · كتب السيرة والتراجم</small><div className="seerah-aside-rule"/><b>تنبيه علمي</b><small>ذكر الخبر في كتاب من كتب السيرة لا يعني وحده صحة كل تفاصيله؛ والعزو هنا دليل رجوع لا حكم نهائي على كل رواية.</small></aside></section>
+  <footer className="seerah-endnote"><span>✦</span><p>اللهم صلِّ وسلم على نبينا محمد</p><small>رسالة خير · موسوعة السيرة النبوية</small></footer>
   <LibraryFooter/>
  </div></main>
 }
