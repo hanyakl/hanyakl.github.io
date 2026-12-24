@@ -308,3 +308,62 @@
  .rk-app-main>.rk-app-launcher .rk-app-tile-featured .rk-app-tile-icon{width:50px;height:50px}
  .rk-app-main>.rk-app-launcher .rk-app-tile-featured .rk-app-tile-icon svg{width:28px;height:28px}
 }
+
+
+/* Final black-and-gold production pass — remove legacy violet palette */
+.rk-home{
+  --rk-gold:#d5ad62;--rk-light:#f1d99e;
+  background:radial-gradient(ellipse at 78% 0%,rgba(184,143,69,.09),transparent 36%),#080907!important;
+}
+.rk-app-sidebar{
+  background:linear-gradient(180deg,#17140e 0%,#0b0b09 78%)!important;
+  border-left:1px solid #806335!important;
+}
+.rk-app-welcome{
+  background:radial-gradient(ellipse at 14% 0%,rgba(197,158,83,.18),transparent 48%),linear-gradient(125deg,#211c13,#17140f 58%,#100f0c)!important;
+  border-color:rgba(221,185,112,.48)!important;
+}
+.rk-app-welcome-copy p,.rk-app-tile small{color:#c8bdab!important}
+.rk-app-welcome-quran{
+  background:linear-gradient(130deg,#f0d58f,#b98d4c)!important;color:#241b12!important;
+}
+.rk-app-tile{
+  border-color:rgba(213,173,98,.38)!important;
+  background:radial-gradient(ellipse at 50% 0%,rgba(197,158,83,.13),transparent 72%),linear-gradient(145deg,#211d16,#12110e)!important;
+  box-shadow:0 10px 26px #0008,inset 0 1px #ffffff0d!important;
+}
+.rk-app-tile:hover,.rk-app-tile:focus-visible{
+  border-color:#f0ce83!important;
+  background:linear-gradient(145deg,#342a1b,#19150f)!important;
+}
+.rk-app-tile-icon{
+  color:#f2d18c!important;
+  background:radial-gradient(circle at 32% 25%,rgba(245,219,162,.18),transparent 62%),linear-gradient(145deg,#30291f,#171511)!important;
+  border-color:rgba(220,184,112,.55)!important;
+}
+.rk-app-launcher-heading h2{color:#f5e8d1!important}
+.rk-app-launcher-heading>a,.rk-home-radio-more{color:#e8c77f!important}
+.rk-parent-dua{
+  background:linear-gradient(105deg,#211d15,#15130f 65%,#211a10)!important;
+  border-color:#8e7040!important;
+}
+.rk-parent-dua>span{background:linear-gradient(145deg,#f2d994,#b78b4b)!important}
+.rk-parent-dua b{color:#f2d99e!important}
+.rk-home-radio .rk-radio-live-player{
+  background:linear-gradient(145deg,#211d16,#12110e)!important;border-color:#806335!important;
+}
+.rk-home-radio .rk-radio-station-choices button{background:#17140f!important;border-color:#59472a!important}
+.rk-home-radio .rk-radio-station-choices button.selected{background:#342a1b!important;border-color:#e2c17c!important}
+.rk-article{background:radial-gradient(ellipse at 20% 50%,#332719,#11100e 65%)!important}
+.rk-app-bottom-nav{background:rgba(11,10,8,.97)!important;border-color:#8b6c39!important}
+@media(max-width:680px){
+  .rk-home>.rk-header .rk-nav{display:none!important}
+  .rk-home>.rk-header{justify-content:space-between!important}
+  .rk-app-main>.rk-app-launcher .rk-app-launcher-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}
+  .rk-app-main>.rk-app-launcher .rk-app-tile{min-height:132px!important}
+  .rk-app-main>.rk-app-launcher .rk-app-tile b{font-size:13px!important}
+  .rk-app-main>.rk-app-launcher .rk-app-tile small{font-size:10px!important}
+}
+@media(max-width:390px){
+  .rk-app-main>.rk-app-launcher .rk-app-launcher-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
