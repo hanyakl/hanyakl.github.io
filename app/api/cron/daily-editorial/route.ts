@@ -36,13 +36,36 @@ export async function GET(request: NextRequest) {
   if (readError) return NextResponse.json({ error: "Daily articles table is not ready. Apply the new migration first.", details: readError.message }, { status: 503 });
   if (existing?.length) return NextResponse.json({ ok: true, edition, date, created: false, reason: "Already generated" });
 
+  // Read the other edition so the two daily batches do not recycle the same subjects.
+  const otherEdition = edition === "morning" ? "evening" : "morning";
+  const { data: otherArticles, error: otherReadError } = await supabase
+    .from("daily_articles")
+    .select("category,title,body")
+    .eq("jordan_date", date)
+    .eq("edition", otherEdition)
+    .order("position", { ascending: true });
+  if (otherReadError) return NextResponse.json({ error: "Could not compare the other daily edition.", details: otherReadError.message }, { status: 503 });
+
+  const avoidList = (otherArticles ?? []).map((article, index) =>
+    `${index + 1}) العنوان: ${article.title} | التصنيف: ${article.category} | الفكرة: ${String(article.body ?? "").slice(0, 260)}`
+  ).join("\\n");
+
+  const editionGuidance = edition === "morning"
+    ? "هوية الصباح: مقالات تبعث على الوعي والبدايات الطيبة، مثل التخطيط الهادئ، العادات الصغيرة، طلب العلم، بر الوالدين، حسن استثمار الوقت، التفاؤل الواقعي، الإتقان، ومواقف إنسانية ملهمة."
+    : "هوية المساء: مقالات تأملية أعمق للمراجعة والسكينة، مثل محاسبة النفس، التسامح، إصلاح العلاقات، الصبر عند الشدائد، جبر الخواطر، الامتنان، أثر العمل، والتوازن بين المسؤوليات.";
+
   const prompt = [
-    "اكتب أربعة مقالات عربية أصلية منفصلة لمنصة رسالة خير، متنوعة بين الإيمان والحياة والحكمة والأخلاق والعلاقات والصبر والامتنان والعمل النافع.",
-    "كل مقال بين 90 و130 كلمة، وله عنوان واضح وتصنيف مناسب ونص مكتمل، وليس منشورًا قصيرًا أو فكرة تصوير أو نكتة أو سؤال تفاعل.",
-    "اكتب بلغة عربية فصيحة طبيعية غير متكلفة، وغيّر الفكرة والأسلوب بين المقالات الأربعة.",
+    "أنت محرر رئيسي لمنصة رسالة خير. اكتب أربعة مقالات عربية أصلية مستقلة تمامًا، لا أربع صيغ لفكرة واحدة.",
+    editionGuidance,
+    "شرط أساسي: يجب أن تختلف مقالات هذا الإصدار اختلافًا واضحًا عن الإصدار الآخر في موضوع كل مقال وزاوية المعالجة والعنوان والأمثلة والبناء. لا تعِد صياغة الفكرة نفسها بكلمات أخرى، ولا تستخدم عناوين عامة متشابهة مثل طمأنينة القلب أو أثر الكلمة الطيبة إلا إذا كان الموضوع مختلفًا جذريًا.",
+    "هذه موضوعات الإصدار الآخر لهذا اليوم. اعتبرها قائمة ممنوع تكرارها أو الاقتراب من فكرتها، واختر أربعة موضوعات أخرى بعيدة عنها:",
+    avoidList || "لا يوجد إصدار آخر محفوظ لهذا اليوم؛ اختر أربعة موضوعات متنوعة وغير متقاربة.",
+    "اجعل المقالات الأربعة مختلفة أيضًا فيما بينها: لا تكرر التصنيف أو الرسالة أو المثال أو افتتاحية المقال. وزّعها على أربعة مجالات مختلفة.",
+    "كل مقال بين 90 و130 كلمة، بعنوان محدد وجذاب وتصنيف واضح ونص مكتمل، وليس منشورًا قصيرًا أو سؤال تفاعل.",
+    "اكتب بلغة عربية فصيحة طبيعية غير متكلفة، مع أمثلة ملموسة وزوايا جديدة، وتجنب الوعظ المكرر والعبارات المستهلكة.",
     "لا تختلق آيات أو أحاديث ولا تنسب أقوالًا إلى أصحابها دون تحقق. لا تصدر فتاوى أو نصائح طبية أو مالية.",
     "أعد JSON فقط بالشكل: {\"articles\":[{\"category\":\"...\",\"title\":\"...\",\"body\":\"...\",\"imageIndex\":0}]} واجعل imageIndex عددًا صحيحًا من 0 إلى 7.",
-    "الإصدار: " + (edition === "morning" ? "صباحي" : "مسائي")
+    "الإصدار الحالي: " + (edition === "morning" ? "صباحي" : "مسائي")
   ].join(" ");
 
   let response: Response;
