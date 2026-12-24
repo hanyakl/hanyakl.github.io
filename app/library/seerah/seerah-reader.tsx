@@ -762,18 +762,112 @@ const detailedTopics = [
 
 ];
 
+
+const seerahCategories=[
+ {id:"mecca",title:"العهد المكي",subtitle:"الوحي والدعوة والهجرة",icon:"🌙",image:"https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=900&q=80",keywords:["مكة","مكي","الوحي","الدعوة","الحبشة","الطائف","العقبة","الأرقم","قريش","الصفا","المقاطعة","حمزة","عمر","الإسراء","المطعم","مصعب"]},
+ {id:"medina",title:"العهد المدني",subtitle:"بناء المجتمع والتشريع",icon:"🕌",image:"https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=900&q=80",keywords:["المدينة","المدني","المسجد","المؤاخاة","الصحيفة","الأذان","الصيام","القبلة","الوفود","المرض","الوصايا","حجة الوداع","الحج","الوفاة"]},
+ {id:"battles",title:"الغزوات والمعارك",subtitle:"الأحداث العسكرية ودروسها",icon:"⚔️",image:"https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=900&q=80",keywords:["غزوة","بدر","أحد","الخندق","الأحزاب","حنين","تبوك","خيبر","مكة","مؤتة","وادي القرى","السويق","بحران","الرقاع","النضير","قينقاع","دومة","حمراء"]},
+ {id:"missions",title:"السرايا والبعوث",subtitle:"التحركات والمهام والرسائل",icon:"📜",image:"https://images.unsplash.com/photo-1455390582262-044cdeb277a1?auto=format&fit=crop&w=900&q=80",keywords:["سرية","السرايا","البعوث","كتاب النبي","هرقل","رسائل","الملوك","الرجيع","بئر معونة","ذات السلاسل","عبد الله بن جحش"]},
+ {id:"companions",title:"الصحابة وأهل البيت",subtitle:"السير والمواقف والقدوات",icon:"🤍",image:"https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80",keywords:["أبو بكر","عمر بن","عثمان","علي بن","حمزة","بلال","سلمان","مصعب","جعفر","زيد بن","أبو عبيدة","طلحة","الزبير","عبد الرحمن","سعد بن","أبو هريرة","جابر","ابن عباس","أبو طلحة","أبو الدرداء","أنس","حذيفة","أبي بن","عبد الله بن مسعود","خالد","فاطمة","أسماء","نسيبة","رفيدة","عائشة","أم سلمة","أم أيمن","سمية","الصحابة","الصحابيات"]},
+ {id:"family",title:"أمهات المؤمنين والأسرة",subtitle:"البيت النبوي والأسرة",icon:"🌿",image:"https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=80",keywords:["أمهات المؤمنين","خديجة","سودة","حفصة","جويرية","صفية","ميمونة","زينب","مارية","أبناء النبي","بناته","الأسرة","الزوجية"]},
+ {id:"character",title:"الشمائل والأخلاق",subtitle:"العبادة والرحمة والحياة اليومية",icon:"✨",image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80",keywords:["الشمائل","أخلاق","خلقه","عبادته","رحمته","الأطفال","طعام النبي","لباس النبي","بيته","معاملاته","دلائل النبوة","المعجزات"]},
+ {id:"lessons",title:"الدروس والمواقف",subtitle:"العبر والسياق والمواقف",icon:"📖",image:"https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80",keywords:["الدروس","موقف","الثبات","الابتلاء","العهود","الصلح","عام الحزن","بداية الوحي"]}
+];
+function getSeerahCategory(item){
+ const title=item.title||"";
+ const combined=title+" "+(item.period||"");
+ for(const cat of seerahCategories){if(cat.keywords.some(word=>title.includes(word)))return cat.id;}
+ if(/غزوة|بدر|أحد|الخندق|حنين|تبوك|خيبر/.test(combined))return "battles";
+ if(/السنة|الهجرة|البعثة|مكة|المدينة/.test(combined))return /مكة|البعثة/.test(combined)?"mecca":"medina";
+ return "lessons";
+}
 export default function SeerahReader(){
- const [opened,setOpened]=useState(0);
- const [extraOpened,setExtraOpened]=useState(-1);
+ const [opened,setOpened]=useState("");
  const [query,setQuery]=useState("");
- return <main className="library-experience"><div className="library-wrap">
+ const [activeCategory,setActiveCategory]=useState("all");
+ const allItems=[...chapters,...supplementarySections,...detailedTopics];
+ const normalized=query.trim().toLowerCase();
+ const filtered=allItems.filter(item=>{
+  const matchesQuery=!normalized||(item.title+" "+item.period+" "+item.body.join(" ")+" "+item.source).toLowerCase().includes(normalized);
+  const matchesCategory=activeCategory==="all"||getSeerahCategory(item)===activeCategory;
+  return matchesQuery&&matchesCategory;
+ });
+ const countFor=(id)=>allItems.filter(item=>getSeerahCategory(item)===id).length;
+ return <main className="library-experience seerah-library"><div className="library-wrap">
   <LibraryHeader/>
   <Link className="library-back" href="/library">← العودة إلى المكتبة</Link>
-  <header className="detail-hero"><div className="detail-copy"><p className="library-kicker">THE COMPLETE PROPHETIC BIOGRAPHY</p><h1>السيرة النبوية</h1><h2>حياة رسول الله ﷺ… من الميلاد إلى الوفاة</h2><p>قراءة تاريخية مرتبة في فصول متتابعة، تعرض الأحداث وسياقاتها، وتربط كل فصل بمراجعه. هذا سرد تحريري تعليمي، وليس بديلًا عن الرجوع إلى المصادر الأصلية.</p><span className="detail-ornament">✦ ━━━━━━━━━</span></div><div className="detail-image" style={{backgroundImage:"linear-gradient(90deg,rgba(9,8,7,.05),rgba(9,8,7,.1)),url(https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1400&q=85)"}}/></header>
-  <section className="detail-body"><div className="detail-main"><p className="library-kicker">A CHRONOLOGICAL ACCOUNT</p><h2>فصول السيرة النبوية</h2><p>اختر الفصل لقراءة أحداثه كاملة. الترتيب زمني، وتُذكر الروايات المختلف فيها بصيغة احترازية ولا تُعرض كحقائق قطعية.</p>
-   <label className="seerah-search-label" htmlFor="seerah-search">ابحث في فصول السيرة ومحاورها</label><input id="seerah-search" className="seerah-search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="مثال: الهجرة، بدر، خديجة، الوفود..." /><div className="detail-item-grid">{chapters.filter(c=>(c.title+" "+c.period+" "+c.body.join(" ")).includes(query.trim())).map((c)=><details className="detail-item detail-item-expand" key={c.title} open={opened===chapters.indexOf(c)} onToggle={(e)=>{if(e.currentTarget.open)setOpened(chapters.indexOf(c))}}><summary><span>{String(chapters.indexOf(c)+1).padStart(2,"0")}</span><b>{c.title}</b><i>{opened===chapters.indexOf(c)?"−":"＋"}</i></summary><small className="seerah-period">{c.period}</small>{c.body.map((p,j)=><p key={j}>{p}</p>)}<small className="seerah-source">المراجع: {c.source}</small></details>)}</div><div className="detail-item-grid">{supplementarySections.filter(c=>(c.title+" "+c.period+" "+c.body.join(" ")).includes(query.trim())).map((c,i)=><details className="detail-item detail-item-expand" key={c.title} open={extraOpened===i} onToggle={e=>{if(e.currentTarget.open)setExtraOpened(i)}}><summary><span>م{String(i+1).padStart(2,"0")}</span><b>{c.title}</b><i>{extraOpened===i?"−":"＋"}</i></summary><small className="seerah-period">{c.period}</small>{c.body.map((p,j)=><p key={j}>{p}</p>)}<small className="seerah-source">المراجع: {c.source}</small></details>)}</div><h2>ملفات موسوعية: الغزوات والصحابة والصحابيات والشمائل</h2><div className="detail-item-grid">{detailedTopics.filter(c=>(c.title+" "+c.period+" "+c.body.join(" ")).includes(query.trim())).map((c,i)=><details className="detail-item detail-item-expand" key={c.title}><summary><span>ت{String(i+1).padStart(2,"0")}</span><b>{c.title}</b><i>＋</i></summary><small className="seerah-period">{c.period}</small>{c.body.map((p,j)=><p key={j}>{p}</p>)}<small className="seerah-source">المراجع: {c.source}</small></details>)}</div>
-  </div><aside className="detail-aside"><span>✦</span><h3>منهج القراءة</h3><p>نعرض السيرة بترتيبها التاريخي، ونفصل بين نص القرآن والحديث، وبين التلخيص التاريخي والصياغة التحريرية.</p><small>تختلف بعض كتب السيرة في تحديد التواريخ والتفاصيل؛ لذلك نستخدم عبارات مثل «على المشهور» و«تذكر كتب السيرة» حيث يلزم، ولا نجزم بما لا يثبت.</small></aside></section>
+  <header className="detail-hero seerah-hero"><div className="detail-copy"><p className="library-kicker">THE COMPLETE PROPHETIC BIOGRAPHY</p><h1>السيرة النبوية</h1><h2>رحلة حياة رسول الله ﷺ</h2><p>مكتبة منظمة تجمع مراحل السيرة وأحداثها وشخصياتها، في أقسام واضحة وقراءة هادئة مدعومة بصور موضوعية ومراجع.</p><span className="detail-ornament">✦ ━━━━━━━━━</span></div><div className="detail-image" style={{backgroundImage:"linear-gradient(90deg,rgba(9,8,7,.12),rgba(9,8,7,.28)),url(https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1400&q=85)"}}/></header>
+  <section className="seerah-library-intro"><div><p className="library-kicker">EXPLORE THE SEERAH</p><h2>اختر القسم الذي تريد قراءته</h2><p>اضغط على القسم لعرض موضوعاته، أو استخدم البحث للوصول مباشرة إلى الحدث أو الشخصية.</p></div><div className="seerah-stats"><b>{allItems.length}</b><span>موضوعًا وفصلًا</span></div></section>
+  <section className="seerah-category-grid" aria-label="أقسام السيرة">
+   <button type="button" className={activeCategory==="all"?"seerah-category-card active":"seerah-category-card"} onClick={()=>{setActiveCategory("all");setOpened("");}}>
+    <div className="seerah-category-image all-image"><span>☷</span></div><div className="seerah-category-copy"><b>كل موضوعات السيرة</b><small>عرض المكتبة كاملة</small><em>{allItems.length} موضوع</em></div>
+   </button>
+   {seerahCategories.map(cat=><button type="button" key={cat.id} className={activeCategory===cat.id?"seerah-category-card active":"seerah-category-card"} onClick={()=>{setActiveCategory(cat.id);setOpened("");}}>
+    <div className="seerah-category-image" style={{backgroundImage:"linear-gradient(0deg,rgba(0,0,0,.48),rgba(0,0,0,.06)),url("+cat.image+")"}}><span>{cat.icon}</span></div><div className="seerah-category-copy"><b>{cat.title}</b><small>{cat.subtitle}</small><em>{countFor(cat.id)} موضوع</em></div>
+   </button>)}
+  </section>
+  <section className="detail-body seerah-content-body"><div className="detail-main">
+   <div className="seerah-results-head"><div><p className="library-kicker">READ & DISCOVER</p><h2>{activeCategory==="all"?"فهرس السيرة النبوية":seerahCategories.find(x=>x.id===activeCategory)?.title}</h2></div><span>{filtered.length} نتيجة</span></div>
+   <label className="seerah-search-label" htmlFor="seerah-search">ابحث في العناوين والنصوص والمراجع</label>
+   <div className="seerah-search-wrap"><span>⌕</span><input id="seerah-search" className="seerah-search" value={query} onChange={e=>{setQuery(e.target.value);setOpened("");}} placeholder="اكتب: الهجرة، بدر، خديجة، الوفود..." /><button type="button" onClick={()=>setQuery("")} aria-label="مسح البحث">×</button></div>
+   {activeCategory!=="all"&&<button type="button" className="seerah-clear-category" onClick={()=>setActiveCategory("all")}>عرض كل الأقسام ←</button>}
+   <div className="seerah-topic-list">{filtered.map((item,index)=>{
+    const category=seerahCategories.find(x=>x.id===getSeerahCategory(item))||seerahCategories[7];
+    const key=item.title;
+    const isOpen=opened===key;
+    return <article className={isOpen?"seerah-topic open":"seerah-topic"} key={key}>
+     <button type="button" className="seerah-topic-trigger" aria-expanded={isOpen} onClick={()=>setOpened(isOpen?"":key)}>
+      <span className="seerah-topic-icon">{category.icon}</span><span className="seerah-topic-title"><b>{item.title}</b><small>{item.period}</small></span><span className="seerah-topic-number">{String(index+1).padStart(2,"0")}</span><span className="seerah-topic-toggle">{isOpen?"−":"＋"}</span>
+     </button>
+     {isOpen&&<div className="seerah-topic-content">
+      <div className="seerah-topic-cover" style={{backgroundImage:"linear-gradient(0deg,rgba(0,0,0,.52),rgba(0,0,0,.04)),url("+category.image+")"}}><span>{category.icon} {category.title}</span></div>
+      <small className="seerah-period">{item.period}</small>
+      {item.body.map((paragraph,i)=><p key={i}>{paragraph}</p>)}
+      <div className="seerah-source-box"><b>المراجع والمصادر</b><p>{item.source}</p></div>
+     </div>}
+    </article>;
+   })}</div>
+   {filtered.length===0&&<div className="seerah-empty"><span>⌕</span><b>لم نعثر على موضوع مطابق</b><p>جرّب كلمة أخرى أو اعرض جميع الأقسام.</p><button type="button" onClick={()=>{setQuery("");setActiveCategory("all");}}>إظهار كل الموضوعات</button></div>}
+  </div>
+  <aside className="detail-aside seerah-reading-aside"><span>✦</span><h3>دليل القراءة</h3><p>اختر قسمًا من البطاقات المصورة، ثم افتح أي موضوع لقراءة تفاصيله ومراجعه.</p><div className="seerah-aside-note"><b>منهج التوثيق</b><small>نميز بين القرآن الكريم، والحديث الصحيح، والأخبار التاريخية التي قد تختلف رواياتها في التفاصيل.</small></div><div className="seerah-aside-note"><b>احترام المقامات</b><small>الصور المستخدمة للمساجد والعمارة والمخطوطات والطبيعة، دون تصوير النبي ﷺ أو الصحابة.</small></div></aside></section>
   <section className="library-note"><span>✧</span><div><b>المصادر الأساسية</b><p>القرآن الكريم، وصحيحا البخاري ومسلم، وسيرة ابن هشام، مع مراجعة الأحاديث والروايات قبل اعتماد أي إضافة تفصيلية.</p></div></section>
   <LibraryFooter/>
  </div></main>
 }
+
+
+/* Seerah library navigation and reading layout */
+
+.seerah-library{--seerah-gold:#c9a45c;--seerah-line:rgba(201,164,92,.22)}
+.seerah-library-intro{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:34px 0 18px;padding:0 2px}
+.seerah-library-intro h2,.seerah-results-head h2{margin:5px 0 8px;color:#f5ead4;font-size:clamp(22px,3vw,30px)}
+.seerah-library-intro p{margin:0;color:#bcb3a4;line-height:1.8}
+.seerah-stats{min-width:104px;text-align:center;border:1px solid var(--seerah-line);border-radius:16px;padding:12px;background:rgba(201,164,92,.06)}
+.seerah-stats b{display:block;color:var(--seerah-gold);font-size:27px}.seerah-stats span{font-size:11px;color:#c9c0b1}
+.seerah-category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 38px}
+.seerah-category-card{padding:0;overflow:hidden;text-align:right;border:1px solid var(--seerah-line);border-radius:17px;background:linear-gradient(145deg,#171513,#100f0e);color:#f3eadb;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+.seerah-category-card:hover,.seerah-category-card.active{transform:translateY(-3px);border-color:var(--seerah-gold);box-shadow:0 10px 30px rgba(0,0,0,.24)}
+.seerah-category-image{height:112px;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;position:relative}
+.seerah-category-image span{font-size:31px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.7))}
+.seerah-category-image.all-image{background:radial-gradient(circle at 30% 30%,#725b31,#211b12 65%,#100e0b)}
+.seerah-category-copy{padding:12px 13px 14px;display:flex;flex-direction:column;gap:5px}
+.seerah-category-copy b{font-size:15px;color:#f3e6ce}.seerah-category-copy small{font-size:11px;color:#aaa092;min-height:18px}.seerah-category-copy em{font-style:normal;font-size:11px;color:var(--seerah-gold);margin-top:3px}
+.seerah-content-body{margin-top:12px}.seerah-results-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.seerah-results-head h2{margin-bottom:0}.seerah-results-head>span{color:var(--seerah-gold);font-size:12px;white-space:nowrap}
+.seerah-search-wrap{display:flex;align-items:center;gap:9px;border:1px solid rgba(201,164,92,.3);border-radius:13px;background:#11100e;padding:0 13px;margin:8px 0 16px}
+.seerah-search-wrap>span{font-size:24px;color:var(--seerah-gold)}.seerah-search-wrap .seerah-search{border:0;background:transparent;box-shadow:none;flex:1;min-width:0;margin:0;padding:14px 0;color:#f4eadb;outline:none}.seerah-search-wrap button{border:0;background:transparent;color:#c9a45c;font-size:22px;cursor:pointer}
+.seerah-clear-category{background:transparent;border:0;color:var(--seerah-gold);padding:5px 0 14px;cursor:pointer}
+.seerah-topic-list{display:flex;flex-direction:column;gap:10px}
+.seerah-topic{border:1px solid rgba(201,164,92,.18);border-radius:14px;background:linear-gradient(135deg,rgba(31,27,21,.96),rgba(17,16,14,.98));overflow:hidden}
+.seerah-topic.open{border-color:rgba(201,164,92,.5)}
+.seerah-topic-trigger{display:flex;align-items:center;gap:12px;width:100%;padding:14px 15px;background:transparent;border:0;color:#f2e8d8;text-align:right;cursor:pointer}
+.seerah-topic-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:rgba(201,164,92,.1);font-size:19px;flex:none}
+.seerah-topic-title{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}.seerah-topic-title b{font-size:14px;line-height:1.65}.seerah-topic-title small{font-size:11px;color:#b2a58f}
+.seerah-topic-number{font-size:11px;color:#897957}.seerah-topic-toggle{font-size:20px;color:var(--seerah-gold);width:24px;text-align:center}
+.seerah-topic-content{padding:0 17px 18px;color:#d8d0c3;line-height:2;font-size:14px}.seerah-topic-content>p{margin:12px 0}
+.seerah-topic-cover{height:145px;border-radius:12px;background-size:cover;background-position:center;display:flex;align-items:end;padding:13px;margin-bottom:14px;color:#fff;font-size:12px}
+.seerah-source-box{margin-top:16px;padding:12px 14px;border-right:2px solid var(--seerah-gold);background:rgba(201,164,92,.07);border-radius:8px}
+.seerah-source-box b{font-size:12px;color:var(--seerah-gold)}.seerah-source-box p{font-size:12px;color:#c4b9a7;margin:5px 0 0;line-height:1.8}
+.seerah-empty{text-align:center;padding:35px 15px;border:1px dashed var(--seerah-line);border-radius:15px;color:#c8bdab}.seerah-empty>span{display:block;font-size:30px;color:var(--seerah-gold)}.seerah-empty button{border:1px solid var(--seerah-line);background:transparent;color:var(--seerah-gold);padding:9px 15px;border-radius:9px;cursor:pointer}
+.seerah-aside-note{margin-top:18px;padding-top:14px;border-top:1px solid var(--seerah-line)}.seerah-aside-note b{display:block;color:var(--seerah-gold);font-size:12px;margin-bottom:6px}.seerah-aside-note small{display:block;color:#bcb2a3;line-height:1.8}
+@media(max-width:900px){.seerah-category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.seerah-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.seerah-category-image{height:90px}.seerah-category-copy{padding:10px}.seerah-category-copy b{font-size:13px}.seerah-library-intro{align-items:center}.seerah-topic-trigger{padding:12px 10px;gap:9px}.seerah-topic-icon{width:34px;height:34px}.seerah-topic-title b{font-size:13px}.seerah-topic-content{padding:0 12px 14px;font-size:13px}.seerah-topic-cover{height:120px}.seerah-topic-number{display:none}}
