@@ -321,6 +321,57 @@ const detailedTopics = [
  "كان يزور المرضى ويواسي أصحاب الحاجات ويعامل الخدم برفق، وجاءت أحاديث صحيحة في النهي عن الظلم وسوء المعاملة.",
  "يُذكر مع كل موقف الصحابي الراوي والمصدر ودرجة الحديث حتى تكون السيرة معرفة قابلة للتوثيق والاقتداء."
  ],source:"صحيح البخاري، كتاب الأدب والصلاة؛ صحيح مسلم، كتاب الفضائل والآداب."}
+,
+ {title:"فاطمة الزهراء رضي الله عنها",period:"ابنة النبي ﷺ",body:[
+ "فاطمة بنت رسول الله ﷺ من خديجة رضي الله عنها، وهي أصغر بناته على المشهور، وزوج علي بن أبي طالب وأم الحسن والحسين. ثبتت في فضلها أحاديث صحيحة، منها أنها سيدة نساء أهل الجنة في روايات.",
+ "كانت قريبة من أبيها، وشهدت ما لقيه في مكة، وعاشت معه في المدينة. وتوفيت بعده بمدة قصيرة، وتذكر الروايات المشهورة أنها أول أهل بيته لحوقًا به.",
+ "تُدرس سيرتها من أحاديث الفضائل وأخبار أهل البيت، مع التثبت من تفاصيل الأحداث التي اختلفت فيها المصادر."
+ ],source:"صحيح البخاري وصحيح مسلم، فضائل فاطمة؛ ابن سعد، الطبقات الكبرى؛ الإصابة لابن حجر."},
+ {title:"أسماء بنت أبي بكر رضي الله عنها",period:"ذات النطاقين",body:[
+ "أسماء بنت أبي بكر رضي الله عنها من السابقات إلى الإسلام، وهي أخت عائشة لأبيها. ارتبط اسمها بأحداث الهجرة، إذ كانت تحمل الطعام والزاد للنبي ﷺ وأبيها في طريقهما.",
+ "وردت أخبارها في الصحيحين وكتب السيرة، واشتهرت بلقب ذات النطاقين في روايات معروفة. عاشت عمرًا طويلًا وشهدت أحداثًا مهمة في صدر الإسلام.",
+ "يُفرد لها هذا الباب لبيان دور النساء في الهجرة والدعوة، مع التفريق بين أصل الخبر والتفاصيل التي تختلف فيها الروايات."
+ ],source:"صحيح البخاري، كتاب مناقب الأنصار والهجرة؛ صحيح مسلم، فضائل أسماء؛ ابن هشام."},
+ {title:"نسيبة بنت كعب أم عمارة رضي الله عنها",period:"من الصحابيات المشهود لهن",body:[
+ "نسيبة بنت كعب الأنصارية رضي الله عنها من الصحابيات، وتذكر كتب المغازي مشاركتها في أحد ومواقفها في حماية النبي ﷺ.",
+ "وردت أخبار في ثباتها يوم أحد وفي بيعة العقبة، وتختلف أسانيد تفاصيل بعض المشاهد؛ لذلك يُعتمد في عرضها على الروايات التي يثبتها أهل الحديث وأهل المغازي مع بيان درجتها.",
+ "تُبرز سيرتها مشاركة المرأة المسلمة في نصرة الجماعة بحسب ظروف عصرها، دون تهويل أو إضافة حكايات لا تثبت."
+ ],source:"ابن سعد، الطبقات الكبرى؛ الإصابة لابن حجر؛ الاستيعاب لابن عبد البر، مع نقد أسانيد أخبار أحد."},
+ {title:"أم سليم بنت ملحان رضي الله عنها",period:"من نساء الأنصار",body:[
+ "أم سليم بنت ملحان الأنصارية والدة أنس بن مالك رضي الله عنه، وكانت من النساء المعروفات بالإيمان والثبات. تذكر كتب الحديث أخبارًا عن عقلها وحسن تصرفها.",
+ "ورد في صحيح مسلم خبر صبرها عند وفاة ابنها من أبي طلحة، وكيف أحسنت عرض الأمر على زوجها، وفي القصة معانٍ في الصبر والاحتساب.",
+ "كانت من الصحابيات اللاتي لهن رواية ومواقف في خدمة المجتمع، وتُجمع أخبارها من دواوين السنة قبل إضافة أي تفصيل."
+ ],source:"صحيح البخاري وصحيح مسلم، كتاب النكاح والفضائل؛ ابن سعد، الطبقات الكبرى."},
+ {title:"أم أيمن بركة الحبشية رضي الله عنها",period:"حاضنة النبي ﷺ",body:[
+ "أم أيمن بركة رضي الله عنها ممن حضن النبي ﷺ في صغره، وكانت قريبة من أهل بيته، وأسلمت وهاجرت، وتذكر كتب التراجم مكانتها عند رسول الله ﷺ.",
+ "وردت أخبار في فضلها وفي وصية النبي ﷺ بأهل بيته وأصحابه، وتحتاج بعض التفاصيل المشهورة عن حياتها إلى تمييز الصحيح من الضعيف.",
+ "تُعرض سيرتها بوصفها نموذجًا للوفاء والرعاية، مع توثيق كل خبر وعدم التسوية بين الروايات."
+ ],source:"صحيح مسلم، فضائل الصحابة؛ ابن سعد، الطبقات الكبرى؛ الإصابة لابن حجر."},
+ {title:"سمية بنت خياط رضي الله عنها",period:"من أوائل شهداء الإسلام",body:[
+ "سمية بنت خياط أم عمار بن ياسر رضي الله عنهما من أوائل من عُذبوا في مكة بسبب إسلامهم. وتذكر كتب السيرة أنها استشهدت تحت التعذيب، فكانت من أوائل شهداء الإسلام.",
+ "ارتبط ذكرها بصبر آل ياسر وثباتهم، وقد وردت أحاديث في مرور النبي ﷺ بهم وتذكيرهم بالصبر والوعد بالجنة، مع اختلاف ألفاظ الروايات وطرقها.",
+ "ينبغي نقل أخبار التعذيب بقدر الحاجة التاريخية، مع حفظ كرامة الصحابة وعدم إضافة مشاهد أو ألفاظ غير موثقة."
+ ],source:"مسند أحمد وأبو داود في أخبار آل ياسر؛ ابن هشام، تعذيب المستضعفين؛ ابن سعد."},
+ {title:"العشرة المبشرون بالجنة",period:"فضائل الصحابة",body:[
+ "وردت أحاديث تجمع عشرة من الصحابة في البشارة بالجنة: أبو بكر، وعمر، وعثمان، وعلي، وطلحة، والزبير، وعبد الرحمن بن عوف، وسعد بن أبي وقاص، وسعيد بن زيد، وأبو عبيدة بن الجراح رضي الله عنهم.",
+ "هذا الباب لا يغني عن التراجم الفردية؛ فلكل واحد منهم حياته ومواقفه ورواياته، كما أن فضائل الصحابة في السنة أوسع من هذه القائمة.",
+ "تُذكر البشارة بنص الحديث ومصدره ودرجة إسناده، ولا تُستخدم القائمة للمفاضلة الجدلية أو الانتقاص من سائر الصحابة."
+ ],source:"سنن أبي داود والترمذي وابن ماجه، أبواب المناقب؛ مسند أحمد؛ شروح الحديث وأحكام المحدثين."},
+ {title:"حجة الوداع وخطبة النبي ﷺ",period:"السنة العاشرة للهجرة",body:[
+ "حج النبي ﷺ بالناس في السنة العاشرة للهجرة، وبيّن لهم مناسك الحج بقوله وفعله، وقال: «خذوا عني مناسككم» في حديث صحيح المعنى والرواية.",
+ "وردت خطبته في عرفة وأيام منى بألفاظ متعددة في الصحيح والسنن؛ ومن معانيها حرمة الدماء والأموال، وإبطال أمور من الجاهلية، والوصية بالنساء، والتمسك بأصول الدين.",
+ "لا توجد صيغة واحدة متفق على أنها نص حرفي كامل لخطبة الوداع؛ لذا تُجمع فقراتها مع عزو كل فقرة إلى مصدرها، ولا تُركب نصوص متفرقة في خطبة واحدة."
+ ],source:"صحيح مسلم، كتاب الحج؛ صحيح البخاري، كتاب الحج والمغازي؛ سنن أبي داود والترمذي والنسائي."},
+ {title:"عام الوفود وإسلام القبائل",period:"السنة التاسعة وما حولها",body:[
+ "شهدت أواخر العهد المدني قدوم وفود من قبائل عربية إلى المدينة، تعلن الإسلام أو تتعلم أحكامه أو تجدد العهد. ولهذا اشتهرت السنة التاسعة عند أهل السيرة بعام الوفود.",
+ "لم تكن الوفود نمطًا واحدًا؛ فمنها من جاء للتعلم، ومنها من فاوض في الصلح أو الصدقة، ومنها من أعلن إسلام قومه. وتختلف المصادر في ترتيب الوفود وعددها وتواريخها.",
+ "ينظم هذا الباب أسماء الوفود في فهرس مستقل، ولا يثبت تاريخ محدد أو اسم ممثل قبيلة إلا إذا دعمته رواية معتبرة."
+ ],source:"صحيح البخاري، كتاب الوفود والعلم؛ ابن سعد، الطبقات الكبرى؛ ابن هشام، أخبار الوفود."},
+ {title:"العهود والمواثيق في السيرة",period:"تنظيم العلاقات في العهد المدني",body:[
+ "من أبرز ما تذكره مصادر السيرة صحيفة المدينة، وصلح الحديبية، والعهود والمكاتبات مع القبائل وبعض الجماعات المحيطة. وتُدرس كل وثيقة في سياقها التاريخي وأطرافها وبنودها.",
+ "تختلف طرق نقل بعض نصوص الوثائق، كما أن بعض النصوص الطويلة وردت في كتب السيرة دون أسانيد على شرط الصحيح؛ لذلك يجب تمييز النص المنقول تاريخيًا من الحديث الصحيح.",
+ "يعرض الباب مبادئ الوفاء بالعهد، وتنظيم الحقوق والواجبات، وفض النزاع، مع تجنب إسقاط المصطلحات السياسية المعاصرة على نصوص القرن الأول دون شرح."
+ ],source:"صحيح البخاري، كتاب الشروط؛ صحيح مسلم، كتاب الجهاد والسير؛ ابن هشام، صحيفة المدينة وصلح الحديبية؛ أبو عبيد، كتاب الأموال."}
 
 ];
 
@@ -333,7 +384,7 @@ export default function SeerahReader(){
   <Link className="library-back" href="/library">← العودة إلى المكتبة</Link>
   <header className="detail-hero"><div className="detail-copy"><p className="library-kicker">THE COMPLETE PROPHETIC BIOGRAPHY</p><h1>السيرة النبوية</h1><h2>حياة رسول الله ﷺ… من الميلاد إلى الوفاة</h2><p>قراءة تاريخية مرتبة في فصول متتابعة، تعرض الأحداث وسياقاتها، وتربط كل فصل بمراجعه. هذا سرد تحريري تعليمي، وليس بديلًا عن الرجوع إلى المصادر الأصلية.</p><span className="detail-ornament">✦ ━━━━━━━━━</span></div><div className="detail-image" style={{backgroundImage:"linear-gradient(90deg,rgba(9,8,7,.05),rgba(9,8,7,.1)),url(https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1400&q=85)"}}/></header>
   <section className="detail-body"><div className="detail-main"><p className="library-kicker">A CHRONOLOGICAL ACCOUNT</p><h2>فصول السيرة النبوية</h2><p>اختر الفصل لقراءة أحداثه كاملة. الترتيب زمني، وتُذكر الروايات المختلف فيها بصيغة احترازية ولا تُعرض كحقائق قطعية.</p>
-   <label className="seerah-search-label" htmlFor="seerah-search">ابحث في فصول السيرة ومحاورها</label><input id="seerah-search" className="seerah-search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="مثال: الهجرة، بدر، خديجة، الوفود..." /><div className="detail-item-grid">{chapters.filter(c=>(c.title+" "+c.period+" "+c.body.join(" ")).includes(query.trim())).map((c)=><details className="detail-item detail-item-expand" key={c.title} open={opened===chapters.indexOf(c)} onToggle={(e)=>{if(e.currentTarget.open)setOpened(chapters.indexOf(c))}}><summary><span>{String(chapters.indexOf(c)+1).padStart(2,"0")}</span><b>{c.title}</b><i>{opened===chapters.indexOf(c)?"−":"＋"}</i></summary><small className="seerah-period">{c.period}</small>{c.body.map((p,j)=><p key={j}>{p}</p>)}<small className="seerah-source">المراجع: {c.source}</small></details>)}</div><div className="detail-item-grid">{supplementarySections.filter(c=>(c.title+" "+c.period+" "+c.body.join(" ")).includes(query.trim())).map((c,i)=><details className="detail-item detail-item-expand" key={c.title} open={extraOpened===i} onToggle={e=>{if(e.currentTarget.open)setExtraOpened(i)}}><summary><span>م{String(i+1).padStart(2,"0")}</span><b>{c.title}</b><i>{extraOpened===i?"−":"＋"}</i></summary><small className="seerah-period">{c.period}</small>{c.body.map((p,j)=><p key={j}>{p}</p>)}<small className="seerah-source">المراجع: {c.source}</small></details>)}</div><h2>ملفات تفصيلية: الغزوات وأمهات المؤمنين</h2><div className="detail-item-grid">{detailedTopics.filter(c=>(c.title+" "+c.period+" "+c.body.join(" ")).includes(query.trim())).map((c,i)=><details className="detail-item detail-item-expand" key={c.title}><summary><span>ت{String(i+1).padStart(2,"0")}</span><b>{c.title}</b><i>＋</i></summary><small className="seerah-period">{c.period}</small>{c.body.map((p,j)=><p key={j}>{p}</p>)}<small className="seerah-source">المراجع: {c.source}</small></details>)}</div>
+   <label className="seerah-search-label" htmlFor="seerah-search">ابحث في فصول السيرة ومحاورها</label><input id="seerah-search" className="seerah-search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="مثال: الهجرة، بدر، خديجة، الوفود..." /><div className="detail-item-grid">{chapters.filter(c=>(c.title+" "+c.period+" "+c.body.join(" ")).includes(query.trim())).map((c)=><details className="detail-item detail-item-expand" key={c.title} open={opened===chapters.indexOf(c)} onToggle={(e)=>{if(e.currentTarget.open)setOpened(chapters.indexOf(c))}}><summary><span>{String(chapters.indexOf(c)+1).padStart(2,"0")}</span><b>{c.title}</b><i>{opened===chapters.indexOf(c)?"−":"＋"}</i></summary><small className="seerah-period">{c.period}</small>{c.body.map((p,j)=><p key={j}>{p}</p>)}<small className="seerah-source">المراجع: {c.source}</small></details>)}</div><div className="detail-item-grid">{supplementarySections.filter(c=>(c.title+" "+c.period+" "+c.body.join(" ")).includes(query.trim())).map((c,i)=><details className="detail-item detail-item-expand" key={c.title} open={extraOpened===i} onToggle={e=>{if(e.currentTarget.open)setExtraOpened(i)}}><summary><span>م{String(i+1).padStart(2,"0")}</span><b>{c.title}</b><i>{extraOpened===i?"−":"＋"}</i></summary><small className="seerah-period">{c.period}</small>{c.body.map((p,j)=><p key={j}>{p}</p>)}<small className="seerah-source">المراجع: {c.source}</small></details>)}</div><h2>ملفات موسوعية: الغزوات والصحابة والصحابيات والشمائل</h2><div className="detail-item-grid">{detailedTopics.filter(c=>(c.title+" "+c.period+" "+c.body.join(" ")).includes(query.trim())).map((c,i)=><details className="detail-item detail-item-expand" key={c.title}><summary><span>ت{String(i+1).padStart(2,"0")}</span><b>{c.title}</b><i>＋</i></summary><small className="seerah-period">{c.period}</small>{c.body.map((p,j)=><p key={j}>{p}</p>)}<small className="seerah-source">المراجع: {c.source}</small></details>)}</div>
   </div><aside className="detail-aside"><span>✦</span><h3>منهج القراءة</h3><p>نعرض السيرة بترتيبها التاريخي، ونفصل بين نص القرآن والحديث، وبين التلخيص التاريخي والصياغة التحريرية.</p><small>تختلف بعض كتب السيرة في تحديد التواريخ والتفاصيل؛ لذلك نستخدم عبارات مثل «على المشهور» و«تذكر كتب السيرة» حيث يلزم، ولا نجزم بما لا يثبت.</small></aside></section>
   <section className="library-note"><span>✧</span><div><b>المصادر الأساسية</b><p>القرآن الكريم، وصحيحا البخاري ومسلم، وسيرة ابن هشام، مع مراجعة الأحاديث والروايات قبل اعتماد أي إضافة تفصيلية.</p></div></section>
   <LibraryFooter/>
