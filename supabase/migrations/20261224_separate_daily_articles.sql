@@ -19,3 +19,6 @@ drop policy if exists "Daily articles are readable" on public.daily_articles;
 create policy "Daily articles are readable" on public.daily_articles for select to anon, authenticated using (true);
 revoke insert, update, delete on public.daily_articles from anon, authenticated;
 grant select on public.daily_articles to anon, authenticated;
+
+-- Allow the server-side service role used by the daily editorial API to read and write articles.
+grant select, insert, update, delete on table public.daily_articles to service_role;
