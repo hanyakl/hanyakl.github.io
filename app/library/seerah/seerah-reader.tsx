@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import React from "react";
 import { LibraryHeader, LibraryFooter } from "../library-brand";
 
 const chapters = [
@@ -789,11 +790,12 @@ export default function SeerahReader(){
  const [activeCategory,setActiveCategory]=useState("all");
  const allItems=[...chapters,...supplementarySections,...detailedTopics];
  const normalized=query.trim().toLowerCase();
+ const categoryOrder=["mecca","medina","battles","missions","companions","family","character","lessons"];
  const filtered=allItems.filter(item=>{
   const matchesQuery=!normalized||(item.title+" "+item.period+" "+item.body.join(" ")+" "+item.source).toLowerCase().includes(normalized);
   const matchesCategory=activeCategory==="all"||getSeerahCategory(item)===activeCategory;
   return matchesQuery&&matchesCategory;
- });
+ }).sort((a,b)=>activeCategory==="all"?categoryOrder.indexOf(getSeerahCategory(a))-categoryOrder.indexOf(getSeerahCategory(b)):0);
  const countFor=(id)=>allItems.filter(item=>getSeerahCategory(item)===id).length;
  const activeTitle=activeCategory==="all"?"موسوعة السيرة كاملة":seerahCategories.find(x=>x.id===activeCategory)?.title;
  return <main className="library-experience seerah-library seerah-premium"><div className="library-wrap">
@@ -813,10 +815,14 @@ export default function SeerahReader(){
    <div className="seerah-topic-list">{filtered.map((item,index)=>{
     const category=seerahCategories.find(x=>x.id===getSeerahCategory(item))||seerahCategories[7];
     const isOpen=opened===item.title;
-    return <article className={isOpen?"seerah-topic open":"seerah-topic"} key={item.title}>
+    const previousCategory=index>0?getSeerahCategory(filtered[index-1]):"";
+    return <React.Fragment key={item.title}>
+     {activeCategory==="all"&&previousCategory!==category.id&&<div className="seerah-group-heading"><span>{String(seerahCategories.findIndex(x=>x.id===category.id)+1).padStart(2,"0")}</span><div><b>{category.title}</b><small>{category.subtitle}</small></div><i>{filtered.filter(x=>getSeerahCategory(x)===category.id).length} مادة</i></div>}
+     <article className={isOpen?"seerah-topic open":"seerah-topic"}>
      <button type="button" className="seerah-topic-trigger" aria-expanded={isOpen} onClick={()=>setOpened(isOpen?"":item.title)}><span className="seerah-topic-number">{String(index+1).padStart(2,"0")}</span><span className="seerah-topic-title"><b>{item.title}</b><small>{item.period} <i>·</i> {category.title}</small></span><span className="seerah-topic-toggle">{isOpen?"−":"＋"}</span></button>
      {isOpen&&<div className="seerah-topic-content"><div className="seerah-reading-kicker"><span>{category.title}</span><span>{item.period}</span></div>{item.body.map((paragraph,i)=><p key={i}>{paragraph}</p>)}<div className="seerah-source-box"><b>المصادر والمراجع</b><p>{item.source}</p></div></div>}
-    </article>;
+    </article>
+    </React.Fragment>;
    })}</div>
    {filtered.length===0&&<div className="seerah-empty"><b>لا توجد نتائج مطابقة</b><p>جرّب كلمة أخرى أو أعد عرض جميع الأبواب.</p><button type="button" onClick={()=>{setQuery("");setActiveCategory("all");}}>عرض الموسوعة كاملة</button></div>}
   </div><aside className="seerah-reading-aside"><span className="seerah-aside-symbol">✧</span><span className="seerah-eyebrow">منهج الموسوعة</span><h3>اقرأ بتثبت</h3><p>نعرض أحداث السيرة في سياقها، ونفصل بين النصوص الثابتة والأخبار التاريخية التي تتفاوت رواياتها.</p><div className="seerah-aside-rule"/><b>أصول الاستدلال</b><small>القرآن الكريم · الصحيحان · كتب السيرة والتراجم</small><div className="seerah-aside-rule"/><b>تنبيه علمي</b><small>ذكر الخبر في كتاب من كتب السيرة لا يعني وحده صحة كل تفاصيله؛ والعزو هنا دليل رجوع لا حكم نهائي على كل رواية.</small></aside></section>
