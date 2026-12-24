@@ -776,8 +776,10 @@ const seerahCategories=[
 function getSeerahCategory(item){
  const title=item.title||"";
  const combined=title+" "+(item.period||"");
+ if(/غزوة|بدر|أحد|الخندق|حنين|تبوك|خيبر|فتح مكة/.test(title))return "battles";
+ if(/سرية|السرايا|البعوث|الرجيع|بئر معونة|ذات السلاسل|رسائل النبي|كتاب النبي/.test(title))return "missions";
+ if(/أمهات المؤمنين|خديجة|سودة|حفصة|جويرية|صفية|ميمونة|مارية|أبناء النبي|بناته|الأسرة|الزوجية/.test(title))return "family";
  for(const cat of seerahCategories){if(cat.keywords.some(word=>title.includes(word)))return cat.id;}
- if(/غزوة|بدر|أحد|الخندق|حنين|تبوك|خيبر/.test(combined))return "battles";
  if(/السنة|الهجرة|البعثة|مكة|المدينة/.test(combined))return /مكة|البعثة/.test(combined)?"mecca":"medina";
  return "lessons";
 }
