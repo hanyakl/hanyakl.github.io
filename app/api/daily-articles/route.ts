@@ -11,7 +11,7 @@ export async function GET(request: NextRequest) {
   const edition = request.nextUrl.searchParams.get("edition");
   const date = request.nextUrl.searchParams.get("date") ?? jordanDate();
   if (edition !== "morning" && edition !== "evening") return NextResponse.json({ error: "Invalid edition" }, { status: 400 });
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) return NextResponse.json({ error: "Invalid date" }, { status: 400 });
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return NextResponse.json({ error: "Invalid date" }, { status: 400 });
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
