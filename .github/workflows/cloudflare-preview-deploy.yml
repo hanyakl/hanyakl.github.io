@@ -31,7 +31,7 @@ jobs:
         run: npx --yes vinext check
       - name: Initialize vinext for Cloudflare Workers
         run: npx --yes vinext init --platform=cloudflare --cdn-cache=none --data-cache=none --image-optimization=none --no-prerender
-      - name: Add Workers AI binding for the free-tier preview
+      - name: Align Worker runtime bindings with production
         run: |
           node --input-type=module <<'NODE'
           import { readFileSync, writeFileSync } from "node:fs";
@@ -39,12 +39,25 @@ jobs:
           let config = readFileSync(file, "utf8");
           const assetBinding = "ASSETS: bindings.assets(),";
           const enabledFlag = 'STUDIO_IMAGE_GENERATION_ENABLED: bindings.text("true"),';
+          const publicBindings = {
+            NEXT_PUBLIC_SUPABASE_URL: "https://gqamsuwyxstxeiimwsab.supabase.co",
+            NEXT_PUBLIC_SUPABASE_ANON_KEY: "sb_publishable_v30tyeM91DEjRRPkFW1_wQ_iBvQbLqr",
+          };
           if (!config.includes("STUDIO_IMAGE_GENERATION_ENABLED:")) {
             if (!config.includes(assetBinding)) throw new Error(`Expected ${assetBinding} in ${file}`);
             config = config.replace(assetBinding, `${assetBinding}\n      ${enabledFlag}`);
           } else {
             config = config.replace('STUDIO_IMAGE_GENERATION_ENABLED: bindings.text("false"),', enabledFlag);
           }
+          for (const [name, value] of Object.entries(publicBindings)) {
+            if (!config.includes(`${name}:`)) {
+              if (!config.includes(assetBinding)) throw new Error(`Expected ${assetBinding} in ${file}`);
+              config = config.replace(assetBinding, `${assetBinding}\n      ${name}: bindings.text(${JSON.stringify(value)}),`);
+            }
+          }
+          const compatibilityDate = /compatibilityDate:\s*["'][^"']+["']/;
+          if (!compatibilityDate.test(config)) throw new Error(`Expected compatibilityDate in ${file}`);
+          config = config.replace(compatibilityDate, 'compatibilityDate: "2026-12-24"');
           if (!config.includes("AI: bindings.ai(")) {
             config = config.replace(enabledFlag, `${enabledFlag}\n      AI: bindings.ai({ dev: { remote: true } }),`);
           }
@@ -53,8 +66,8 @@ jobs:
       - name: Build the Cloudflare Worker
         run: npm run build:vinext
         env:
-          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          NEXT_PUBLIC_SUPABASE_URL: "https://gqamsuwyxstxeiimwsab.supabase.co"
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: "sb_publishable_v30tyeM91DEjRRPkFW1_wQ_iBvQbLqr"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - name: Publish isolated Cloudflare Worker preview
         if: github.event_name == 'pull_request' || github.ref == 'refs/heads/engineering/platform-audit-2026-12-21'
@@ -62,8 +75,8 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          NEXT_PUBLIC_SUPABASE_URL: "https://gqamsuwyxstxeiimwsab.supabase.co"
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: "sb_publishable_v30tyeM91DEjRRPkFW1_wQ_iBvQbLqr"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - name: Bind Gemini key to isolated Cloudflare preview
         if: github.event_name == 'pull_request' || github.ref == 'refs/heads/engineering/platform-audit-2026-12-21'
@@ -87,6 +100,6 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          NEXT_PUBLIC_SUPABASE_URL: "https://gqamsuwyxstxeiimwsab.supabase.co"
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: "sb_publishable_v30tyeM91DEjRRPkFW1_wQ_iBvQbLqr"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
