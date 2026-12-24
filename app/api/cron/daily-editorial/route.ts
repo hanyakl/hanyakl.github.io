@@ -71,7 +71,7 @@ export async function GET(request: NextRequest) {
   }
 
   const articles = (parsed.articles ?? []).slice(0, 4);
-  if (articles.length !== 4 || articles.some(article => typeof article.title !== "string" || typeof article.body !== "string" || article.title.trim().length < 5 || article.body.trim().split(/\\s+/).length < 60)) {
+  if (articles.length !== 4 || articles.some(article => typeof article.title !== "string" || typeof article.body !== "string" || article.title.trim().length < 5 || article.body.trim().split(/\s+/).length < 60)) {
     return NextResponse.json({ error: "لم يُرجع الذكاء الاصطناعي أربعة مقالات مكتملة. لم يتم حفظ الإصدار." }, { status: 502 });
   }
 
