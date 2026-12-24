@@ -49,7 +49,7 @@ jobs:
       - name: Trigger idempotent daily generation
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
-          SITE_URL: ${{ vars.DAILY_EDITORIAL_SITE_URL || 'https://hany-akl-platform.workers.dev' }}
+          SITE_URL: ${{ vars.DAILY_EDITORIAL_SITE_URL || 'https://hany-akl-platform.hany73akl.workers.dev' }}
           EDITION: ${{ steps.edition.outputs.value }}
         run: |
           if [[ -z "$CRON_SECRET" ]]; then
