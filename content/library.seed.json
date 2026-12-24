@@ -102,7 +102,14 @@
       "grader": "Al-Albani",
       "source_url": "https://sunnah.com/abudawud:5068",
       "repeat_count": null,
-      "rights_status": "Individual hadith selection; link and collection attribution; no bulk collection reproduction"
+      "rights_status": "Individual hadith selection; link and collection attribution; no bulk collection reproduction",
+      "occasions": [
+        "morning",
+        "evening"
+      ],
+      "category_ar": "الصباح",
+      "content_type": "prophetic_hadith",
+      "review_status": "needs_second_review"
     },
     {
       "id": "ADH-002",
@@ -118,7 +125,14 @@
       "grader": "Al-Albani",
       "source_url": "https://sunnah.com/abudawud/43/302",
       "repeat_count": null,
-      "rights_status": "Individual hadith selection; link and collection attribution; no bulk collection reproduction"
+      "rights_status": "Individual hadith selection; link and collection attribution; no bulk collection reproduction",
+      "occasions": [
+        "morning",
+        "evening"
+      ],
+      "category_ar": "الصباح",
+      "content_type": "prophetic_hadith",
+      "review_status": "needs_second_review"
     },
     {
       "id": "ADH-003",
@@ -133,7 +147,14 @@
       "source_url": "https://sunnah.com/bukhari:6306",
       "virtue_note": "The narration specifies recitation with firm certainty during day or night and dying before the corresponding evening or morning. Do not shorten or alter this condition.",
       "repeat_count": null,
-      "rights_status": "Individual hadith selection; link and collection attribution; no bulk collection reproduction"
+      "rights_status": "Individual hadith selection; link and collection attribution; no bulk collection reproduction",
+      "occasions": [
+        "morning",
+        "evening"
+      ],
+      "category_ar": "الصباح",
+      "content_type": "prophetic_hadith",
+      "review_status": "needs_second_review"
     },
     {
       "id": "ADH-004",
@@ -147,7 +168,13 @@
       "source_url": "https://sunnah.com/bukhari:6312",
       "repeat_count": null,
       "rights_status": "Individual hadith selection; link and collection attribution; no bulk collection reproduction",
-      "title_en": "Supplication upon waking from sleep"
+      "title_en": "Supplication upon waking from sleep",
+      "occasions": [
+        "waking"
+      ],
+      "category_ar": "الاستيقاظ",
+      "content_type": "prophetic_hadith",
+      "review_status": "needs_second_review"
     },
     {
       "id": "ADH-005",
@@ -161,7 +188,13 @@
       "source_url": "https://sunnah.com/bukhari:6324",
       "repeat_count": null,
       "rights_status": "Individual hadith selection; link and collection attribution; no bulk collection reproduction",
-      "title_en": "Remembrance before sleep"
+      "title_en": "Remembrance before sleep",
+      "occasions": [
+        "sleep"
+      ],
+      "category_ar": "النوم",
+      "content_type": "prophetic_hadith",
+      "review_status": "needs_second_review"
     },
     {
       "id": "ADH-006",
@@ -175,7 +208,13 @@
       "source_url": "https://sunnah.com/abudawud:5095",
       "repeat_count": null,
       "rights_status": "Individual hadith selection; link and collection attribution; no bulk collection reproduction",
-      "title_en": "Supplication when leaving home"
+      "title_en": "Supplication when leaving home",
+      "occasions": [
+        "home_exit"
+      ],
+      "category_ar": "المنزل",
+      "content_type": "prophetic_hadith",
+      "review_status": "needs_second_review"
     },
     {
       "id": "ADH-007",
@@ -189,7 +228,13 @@
       "source_url": "https://sunnah.com/abudawud:5096",
       "repeat_count": null,
       "rights_status": "Individual hadith selection; link and collection attribution; no bulk collection reproduction",
-      "title_en": "Supplication when entering home"
+      "title_en": "Supplication when entering home",
+      "occasions": [
+        "home_entry"
+      ],
+      "category_ar": "المنزل",
+      "content_type": "prophetic_hadith",
+      "review_status": "needs_second_review"
     },
     {
       "id": "ADH-008",
@@ -203,7 +248,13 @@
       "source_url": "https://sunnah.com/muslim:763",
       "repeat_count": null,
       "rights_status": "Individual hadith selection; link and collection attribution; no bulk collection reproduction",
-      "title_en": "Supplication on the way to the mosque"
+      "title_en": "Supplication on the way to the mosque",
+      "occasions": [
+        "mosque"
+      ],
+      "category_ar": "المسجد",
+      "content_type": "prophetic_hadith",
+      "review_status": "needs_second_review"
     },
     {
       "id": "ADH-009",
@@ -217,7 +268,13 @@
       "source_url": "https://sunnah.com/bukhari:6346",
       "repeat_count": null,
       "rights_status": "Individual hadith selection; link and collection attribution; no bulk collection reproduction",
-      "title_en": "Supplication for distress"
+      "title_en": "Supplication for distress",
+      "occasions": [
+        "distress"
+      ],
+      "category_ar": "الكرب",
+      "content_type": "prophetic_hadith",
+      "review_status": "needs_second_review"
     },
     {
       "id": "ADH-010",
@@ -231,7 +288,13 @@
       "source_url": "https://sunnah.com/abudawud:3106",
       "repeat_count": null,
       "rights_status": "Individual hadith selection; link and collection attribution; no bulk collection reproduction",
-      "title_en": "Supplication when visiting the sick"
+      "title_en": "Supplication when visiting the sick",
+      "occasions": [
+        "sickness"
+      ],
+      "category_ar": "المرض",
+      "content_type": "prophetic_hadith",
+      "review_status": "needs_second_review"
     },
     {
       "id": "ADH-011",
@@ -245,7 +308,59 @@
       "source_url": "https://sunnah.com/urn/411740",
       "repeat_count": null,
       "rights_status": "Individual hadith selection; link and collection attribution; no bulk collection reproduction",
-      "title_en": "Remembrance upon hearing thunder"
+      "title_en": "Remembrance upon hearing thunder",
+      "occasions": [
+        "weather"
+      ],
+      "category_ar": "الطقس",
+      "content_type": "companion_athar",
+      "review_status": "needs_second_review"
+    },
+    {
+      "id": "ADH-012",
+      "type": "prophetic_dhikr",
+      "content_type": "prophetic_hadith",
+      "title_ar": "دعاء دخول المسجد والخروج منه",
+      "title_en": "Entering and leaving the mosque",
+      "narrator_ar": "أبو حميد أو أبو أسيد الأنصاري رضي الله عنهما",
+      "collection": "Sahih Muslim",
+      "reference": "713a",
+      "arabic_text": "اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",
+      "arabic_exit": "اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ",
+      "grading": "صحيح؛ أخرجه مسلم",
+      "grader": "صحيح مسلم",
+      "source_url": "https://sunnah.com/urn/215380",
+      "repeat_count": null,
+      "occasions": [
+        "mosque_entry",
+        "mosque_exit"
+      ],
+      "category_ar": "المسجد",
+      "variant_note": "ورد في بعض طرق الحديث زيادة الصلاة على النبي ﷺ عند الدخول والخروج؛ راجع الرواية المشار إليها.",
+      "rights_status": "Individual hadith selection; link and collection attribution; no bulk collection reproduction",
+      "review_status": "needs_second_review"
+    },
+    {
+      "id": "ADH-013",
+      "type": "prophetic_dhikr",
+      "content_type": "prophetic_hadith",
+      "title_ar": "التسمية عند الطعام",
+      "title_en": "Mentioning Allah before eating",
+      "narrator_ar": "عائشة رضي الله عنها",
+      "collection": "Riyad as-Salihin (عن أبي داود والترمذي)",
+      "reference": "728",
+      "arabic_text": "بِسْمِ اللَّهِ",
+      "arabic_if_forgot": "بِسْمِ اللَّهِ فِي أَوَّلِهِ وَآخِرِهِ",
+      "grading": "ورد في حديث حسّنه أهل العلم؛ يُراجع تخريجه قبل الاعتماد النهائي",
+      "source_url": "https://sunnah.com/riyadussalihin/2/2",
+      "repeat_count": null,
+      "occasions": [
+        "food"
+      ],
+      "category_ar": "الطعام والشراب",
+      "variant_note": "عند نسيان التسمية في أول الطعام يقول: بسم الله في أوله وآخره.",
+      "rights_status": "Individual hadith selection; link and collection attribution; no bulk collection reproduction",
+      "review_status": "needs_second_review"
     }
   ],
   "general_supplications": [
