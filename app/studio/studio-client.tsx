@@ -5,6 +5,12 @@ import "./studio.css";
 
 type GenerationMode = "text" | "image";
 
+declare global {
+  interface Window {
+    AndroidDownloads?: { postMessage: (message: string) => void };
+  }
+}
+
 export default function StudioClient() {
   const [title, setTitle] = useState("كلمة طيبة… وأثر يبقى");
   const [body, setBody] = useState("اجعل في يومك مساحة للقرآن، ووقتًا للذكر، وقلبًا يحسن الظن بالله. فالأثر الطيب قد يبدأ بكلمة صادقة.");
@@ -169,25 +175,71 @@ export default function StudioClient() {
     }
   };
 
-  const downloadCard = () => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
+  const saveImageFile = async (blob: Blob, filename: string) => {
+    if (window.AndroidDownloads?.postMessage) {
+      try {
+        const base64 = await new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error("تعذر تجهيز ملف الصورة للحفظ."));
+          reader.onload = () => {
+            const value = typeof reader.result === "string" ? reader.result : "";
+            const separator = value.indexOf(",");
+            if (separator < 0) reject(new Error("تعذر قراءة بيانات الصورة."));
+            else resolve(value.slice(separator + 1));
+          };
+          reader.readAsDataURL(blob);
+        });
+        window.AndroidDownloads.postMessage(JSON.stringify({
+          action: "saveImage",
+          filename,
+          mimeType: blob.type.split(";")[0] || "image/png",
+          base64
+        }));
+        setStatus("اختر مجلد التنزيلات في نافذة الحفظ التي فتحها التطبيق.");
+        setStatusKind("info");
+        return;
+      } catch {
+        // Fall back to the browser's download mechanism if the native bridge is unavailable.
+      }
+    }
+
+    const objectUrl = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
-    anchor.download = "resalet-khair-post.png";
-    anchor.href = canvas.toDataURL("image/png");
+    anchor.download = filename;
+    anchor.href = objectUrl;
+    anchor.style.display = "none";
+    document.body.appendChild(anchor);
     anchor.click();
-    setStatus("تم تجهيز بطاقة المنشور النصية PNG.");
+    anchor.remove();
+    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 60_000);
+    setStatus("بدأ تنزيل الصورة. تحقق من مجلد التنزيلات.");
     setStatusKind("success");
   };
 
-  const downloadGeneratedImage = () => {
+  const downloadCard = async () => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    try {
+      const blob = await new Promise<Blob>((resolve, reject) => {
+        canvas.toBlob(result => result ? resolve(result) : reject(new Error("تعذر إنشاء ملف PNG.")), "image/png");
+      });
+      await saveImageFile(blob, "resalet-khair-post.png");
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : "تعذر تنزيل بطاقة PNG.");
+      setStatusKind("error");
+    }
+  };
+
+  const downloadGeneratedImage = async () => {
     if (!generatedImage) return;
-    const anchor = document.createElement("a");
-    anchor.download = "resalet-khair-ai-image.jpg";
-    anchor.href = generatedImage;
-    anchor.click();
-    setStatus("بدأ تنزيل الصورة المولّدة.");
-    setStatusKind("success");
+    try {
+      const response = await fetch(generatedImage);
+      if (!response.ok) throw new Error("تعذر تجهيز الصورة المولّدة للتنزيل.");
+      await saveImageFile(await response.blob(), "resalet-khair-ai-image.jpg");
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : "تعذر تنزيل الصورة المولّدة.");
+      setStatusKind("error");
+    }
   };
 
   const share = async () => {

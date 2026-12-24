@@ -7,6 +7,7 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.util.Base64
 import android.speech.tts.TextToSpeech
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
@@ -25,6 +26,7 @@ class MainActivity : Activity() {
     private val trustedHost = Uri.parse(home).host.orEmpty()
     private var textToSpeech: TextToSpeech? = null
     private var textToSpeechReady = false
+    private var pendingImageBytes: ByteArray? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -88,12 +90,79 @@ class MainActivity : Activity() {
                 }
                 replyProxy.postMessage(RadioPlaybackService.stateJson())
             }
+
+            WebViewCompat.addWebMessageListener(
+                webView,
+                "AndroidDownloads",
+                setOf(trustedOrigin)
+            ) { _, message, sourceOrigin, isMainFrame, replyProxy ->
+                if (!isMainFrame || sourceOrigin.scheme != "https" || sourceOrigin.host != trustedHost) return@addWebMessageListener
+                try {
+                    val data = JSONObject(message.data ?: "{}")
+                    if (data.optString("action") != "saveImage") return@addWebMessageListener
+                    val mimeType = data.optString("mimeType")
+                    if (mimeType != "image/png" && mimeType != "image/jpeg") {
+                        throw IllegalArgumentException("نوع ملف صورة غير مدعوم.")
+                    }
+                    val encoded = data.optString("base64")
+                    if (encoded.isEmpty() || encoded.length > 16_000_000) {
+                        throw IllegalArgumentException("حجم الصورة غير صالح أو كبير جدًا.")
+                    }
+                    val bytes = Base64.decode(encoded, Base64.DEFAULT)
+                    if (bytes.isEmpty() || bytes.size > 12_000_000) {
+                        throw IllegalArgumentException("حجم الصورة غير صالح أو كبير جدًا.")
+                    }
+                    val requestedName = data.optString("filename", "resalet-khair-post.png")
+                    val fileName = requestedName.substringAfterLast('/').substringAfterLast('\\')
+                        .filter { it.isLetterOrDigit() || it in ".-_ " }
+                        .take(120)
+                        .ifEmpty { if (mimeType == "image/png") "resalet-khair-post.png" else "resalet-khair-image.jpg" }
+                    pendingImageBytes = bytes
+                    val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+                        addCategory(Intent.CATEGORY_OPENABLE)
+                        type = mimeType
+                        putExtra(Intent.EXTRA_TITLE, fileName)
+                    }
+                    startActivityForResult(intent, REQUEST_SAVE_IMAGE)
+                    replyProxy.postMessage("{\"ok\":true}")
+                } catch (error: Exception) {
+                    clearPendingImage()
+                    Toast.makeText(this, error.message ?: "تعذر فتح نافذة حفظ الصورة.", Toast.LENGTH_LONG).show()
+                    replyProxy.postMessage("{\"ok\":false}")
+                }
+            }
         } else {
             Toast.makeText(this, "حدّث Android System WebView لتفعيل تشغيل الراديو بالخلفية.", Toast.LENGTH_LONG).show()
         }
 
         setContentView(webView)
         if (savedInstanceState == null) webView.loadUrl(home) else webView.restoreState(savedInstanceState)
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != REQUEST_SAVE_IMAGE) return
+
+        val bytes = pendingImageBytes
+        clearPendingImage()
+        val destination = data?.data
+        if (resultCode != RESULT_OK || destination == null || bytes == null) {
+            Toast.makeText(this, "لم يتم حفظ الصورة.", Toast.LENGTH_SHORT).show()
+            return
+        }
+        try {
+            val output = contentResolver.openOutputStream(destination, "w")
+                ?: throw IllegalStateException("تعذر فتح الملف للحفظ.")
+            output.use { it.write(bytes) }
+            Toast.makeText(this, "تم حفظ الصورة بنجاح.", Toast.LENGTH_LONG).show()
+        } catch (_: Exception) {
+            Toast.makeText(this, "تعذر حفظ الصورة في الموقع المحدد.", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun clearPendingImage() {
+        pendingImageBytes = null
     }
 
     private fun requestNotificationPermissionIfNeeded() {
@@ -146,5 +215,6 @@ class MainActivity : Activity() {
 
     companion object {
         private const val REQUEST_NOTIFICATIONS = 1007
+        private const val REQUEST_SAVE_IMAGE = 1008
     }
 }
