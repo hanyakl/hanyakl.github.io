@@ -278,3 +278,33 @@
 @media(max-width:390px){
  .rk-app-main>.rk-app-launcher .rk-app-launcher-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+
+/* Bespoke Resalet Khair icon language — hand-drawn line symbols */
+.rk-home .rk-side-icon{width:34px;height:34px;display:grid;place-items:center;flex:0 0 34px}
+.rk-home .rk-side-icon svg{width:23px;height:23px;fill:none;stroke:#d8b56f;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.rk-home .rk-side-icon .rk-icon-orbit{stroke:rgba(216,181,111,.22);stroke-width:.65;stroke-dasharray:2 3;fill:none}
+.rk-app-tile-icon svg{width:31px;height:31px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.rk-app-tile-icon .rk-icon-orbit{stroke:rgba(241,211,151,.28);stroke-width:.7;stroke-dasharray:2 3;fill:none}
+.rk-app-tile{position:relative;overflow:hidden;isolation:isolate}
+.rk-app-tile:before{content:"";position:absolute;inset:8px;border:1px solid rgba(226,190,121,.08);border-radius:15px;pointer-events:none;z-index:-1}
+.rk-app-tile-icon{position:relative;border-radius:19px;background:radial-gradient(circle at 32% 25%,rgba(245,219,162,.22),transparent 62%),linear-gradient(145deg,#30291f,#171511);border:1px solid rgba(220,184,112,.55);box-shadow:0 0 0 4px rgba(220,184,112,.045),0 9px 22px rgba(0,0,0,.28)}
+.rk-app-tile-featured .rk-app-tile-icon{width:64px;height:64px;background:radial-gradient(circle at 35% 25%,rgba(255,238,194,.32),transparent 60%),linear-gradient(145deg,#70542b,#292014);box-shadow:0 0 0 5px rgba(221,185,112,.08),0 0 26px rgba(205,163,90,.14)}
+.rk-app-tile-featured .rk-app-tile-icon svg{width:35px;height:35px}
+.rk-side-link span.rk-side-icon{font:inherit}
+.rk-side-link .rk-side-icon svg{width:23px;height:23px}
+.rk-app-welcome-quran>span{display:grid;place-items:center;width:38px;height:38px}
+.rk-app-welcome-quran svg{width:32px;height:32px;fill:none;stroke:#2a2115;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rk-parent-dua .rk-dua-mark{display:grid;place-items:center}
+.rk-parent-dua .rk-dua-mark svg{width:22px;height:22px;fill:none;stroke:#30243d;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.rk-article-art>span{display:grid;place-items:center}
+.rk-article-art svg{width:94px;height:94px;fill:none;stroke:#e8bd6a;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.rk-app-bottom-nav a>span{display:grid;place-items:center}
+.rk-app-bottom-nav a>span svg{width:22px;height:22px;fill:none;stroke:#e8c77f;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rk-app-bottom-nav a.is-home>span svg{stroke:#2b213b}
+@media(max-width:680px){
+ .rk-app-main>.rk-app-launcher .rk-app-tile-icon{width:46px;height:46px}
+ .rk-app-main>.rk-app-launcher .rk-app-tile-icon svg{width:25px;height:25px}
+ .rk-app-main>.rk-app-launcher .rk-app-tile-featured .rk-app-tile-icon{width:50px;height:50px}
+ .rk-app-main>.rk-app-launcher .rk-app-tile-featured .rk-app-tile-icon svg{width:28px;height:28px}
+}
