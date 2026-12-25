@@ -259,7 +259,7 @@ export default function ReliableRadioPlayer() {
 
       <audio
         ref={audioRef}
-        controls={!nativeAvailable}
+        controls={false}
         hidden={nativeAvailable}
         preload="none"
         playsInline
@@ -296,7 +296,7 @@ export default function ReliableRadioPlayer() {
 
       <div className="rk-fixed-radio-player" role="region" aria-label="مشغل إذاعة ثابت">
         <button
-          className="rk-fixed-radio-toggle"
+          className="rk-fixed-radio-toggle rk-unified-audio-toggle"
           type="button"
           onClick={togglePlayback}
           aria-label={isPlaying && (!nativeAvailable || nativeTitle === station.name) ? "إيقاف مؤقت" : "تشغيل الإذاعة"}
