@@ -121,6 +121,10 @@ export default function QuranReader(){
   return minutes+":"+String(seconds).padStart(2,"0");
  }
  async function toggleAudio(){
+  if(nativeAvailable&&window.AndroidRadio){
+   window.AndroidRadio.postMessage(JSON.stringify({action:isPlaying?"pause":"play",url:audioUrl,title:"القرآن الكريم — "+(surah?.name||"تلاوة")}));
+   return;
+  }
   const audio=audioRef.current;
   if(!audio)return;
   try{
@@ -148,6 +152,7 @@ export default function QuranReader(){
  useEffect(()=>{
   const audio=audioRef.current;
   if(!audio||!audioUrl)return;
+  if(nativeAvailable&&window.AndroidRadio)return;
   audio.src=audioUrl;
   audio.load();
   audio.play().then(()=>setIsPlaying(true)).catch(()=>{
