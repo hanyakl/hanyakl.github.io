@@ -5,9 +5,9 @@ import {usePathname} from "next/navigation";
 
 declare global { interface Window { AndroidRadio?: {postMessage:(message:string)=>void;onmessage:((event:MessageEvent)=>void)|null}; } }
 const stations=[
- {name:"تراتيل قرآنية",url:"https://backup.qurango.net/radio/tarateel"},
+ {name:"إذاعة تراتيل قرآنية",url:"https://backup.qurango.net/radio/tarateel"},
  {name:"عبدالباسط عبدالصمد — مجود",url:"https://backup.qurango.net/radio/abdulbasit_abdulsamad_mojawwad"},
- {name:"مشاري العفاسي",url:"https://qurango.net/radio/mishary_alafasi"},
+ {name:"مشاري العفاسي",url:"https://backup.qurango.net/radio/mishary_alafasi"},
  {name:"ماهر المعيقلي",url:"https://backup.qurango.net/radio/maher"},
  {name:"مصطفى إسماعيل",url:"https://qurango.net/radio/mustafa_ismail"},
  {name:"إذاعة القرآن الكريم — تلاوات",url:"https://usa3.fastcast4u.com/proxy/trtelalquran/stream"}
