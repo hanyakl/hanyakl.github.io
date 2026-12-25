@@ -818,18 +818,18 @@ const seerahIconPaths={
  all:<><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16M6.3 6.3l11.4 11.4M17.7 6.3 6.3 17.7"/></>
 };
 const seerahUniqueIcons={
- mecca:<><path d="M3 20h18M5 20V9l7-6 7 6v11M8 12h8M10 20v-5h4v5"/><path d="M12 3V1M3 9l9-6 9 6"/></>,
- medina:<><path d="M3 20h18M5 20V8l7-5 7 5v12"/><path d="M8 11h8M8 15h8M12 3V1M10 20v-4h4v4"/></>,
- battles:<><path d="M4 20 19 5M7 4l13 13M4 7l4 4M16 16l4 4"/><path d="m13 3 2 2-2 2"/></>,
- missions:<><path d="M5 3h10l4 4v14H5zM15 3v5h4"/><path d="M8 12h8M8 16h6"/><path d="m8 8 1 1 2-2"/></>,
- companions:<><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M14 15c4-1 7 2 8 6"/></>,
+ mecca:<><path d="M12 2l2.4 4.8L19.5 8l-3.7 3.6.9 5.2L12 14.3 7.3 16.8l.9-5.2L4.5 8l5.1-1.2L12 2z"/><path d="M5 20h14M8 22h8"/></>,
+ medina:<><path d="M4 21V11a8 8 0 0 1 16 0v10M2 21h20M9 21v-5a3 3 0 0 1 6 0v5M12 3V1.5M12 7.5c-2.5 1.5-4 3.5-4 5.5h8c0-2-1.5-4-4-5.5z"/></>,
+ battles:<><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v8M8 12h8"/></>,
+ missions:<><path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4"/><path d="M19 17V5a2 2 0 0 0-2-2H4M10 8h5M10 12h5"/></>,
+ companions:<><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></>,
  family:<><path d="M12 20S4 15 4 9a4 4 0 0 1 8-2 4 4 0 0 1 8 2c0 6-8 11-8 11Z"/><path d="M8 12h8"/></>,
  character:<><path d="M12 2 14 9l7 3-7 3-2 7-2-7-7-3 7-3 2-7Z"/><path d="m18 3 .6 2.4L21 6l-2.4.6L18 9l-.6-2.4L15 6l2.4-.6L18 3Z"/></>,
- lessons:<><path d="M4 5a3 3 0 0 1 3-3h12v18H7a3 3 0 0 1-3-3V5Z"/><path d="M8 7h7M8 11h7M8 15h5M4 17a3 3 0 0 1 3-3"/></>,
+ lessons:<><path d="M12 2v20M12 6h7M5 12h14M12 18h7"/><circle cx="12" cy="6" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="18" r="2"/></>,
  all:<><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></>
 };
 function SeerahIcon({name}){
- return <svg className="seerah-custom-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{seerahUniqueIcons[name]||seerahIconPaths.lessons}</svg>;
+ return <svg className="seerah-custom-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="url(#goldGrad)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{seerahUniqueIcons[name]||seerahUniqueIcons.lessons}</svg>;
 }
 function getSeerahCategory(item){
  const title=item.title||"";
@@ -859,7 +859,7 @@ export default function SeerahReader(){
  }).sort((a,b)=>activeCategory==="all"?categoryOrder.indexOf(getSeerahCategory(a))-categoryOrder.indexOf(getSeerahCategory(b)):0);
  const countFor=(id)=>allItems.filter(item=>getSeerahCategory(item)===id).length;
  const activeTitle=activeCategory==="all"?"موسوعة السيرة كاملة":seerahCategories.find(x=>x.id===activeCategory)?.title;
- return <main className="library-experience seerah-library seerah-premium"><div className="library-wrap">
+ return <main className="library-experience seerah-library seerah-premium"><div className="library-wrap"><svg className="seerah-gradient-defs" aria-hidden="true"><defs><linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stopColor="#F6E27A"/><stop offset="50%" stopColor="#D4AF37"/><stop offset="100%" stopColor="#9A7209"/></linearGradient></defs></svg>
   <LibraryHeader/>
   <Link className="library-back" href="/library">← العودة إلى المكتبة</Link>
   <header className="seerah-masthead">
