@@ -15,17 +15,15 @@ android {
         applicationId 'com.hanyakl.resaletkhair'
         minSdk 23
         targetSdk 35
-        versionCode 1
-        versionName '1.0'
+        versionCode 2
+        versionName '1.1'
         manifestPlaceholders = [appLabel: 'رسالة خير']
     }
 
     buildTypes {
         debug {
-            applicationIdSuffix '.radiofix'
-            versionNameSuffix '-radiofix'
-            manifestPlaceholders = [appLabel: 'رسالة خير (إصلاح الصوت)']
-            buildConfigField 'String', 'WEB_APP_URL', '"https://resalet-khair-engineering-hany-akl-platform.hany73akl.workers.dev"'
+            manifestPlaceholders = [appLabel: 'رسالة خير - إذاعات وقنوات']
+            buildConfigField 'String', 'WEB_APP_URL', '"https://hany-akl-platform.hany73akl.workers.dev/radio"'
         }
         release {
             buildConfigField 'String', 'WEB_APP_URL', '"https://hany-akl-platform.hany73akl.workers.dev"'
