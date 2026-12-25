@@ -1052,3 +1052,14 @@
  .rk-axis-tabs small{font-size:9px}
  .rk-branch-tile{flex-basis:112px;min-height:100px}
 }
+
+
+/* Final navigation de-duplication: the three axes are the single section directory */
+.rk-home .rk-app-sidebar{display:none!important}
+.rk-home>.rk-header .rk-nav{display:none!important}
+.rk-home .rk-app-bottom-nav{display:none!important}
+.rk-home .rk-app-welcome-quran{display:none!important}
+.rk-home .rk-app-welcome{grid-template-columns:1fr!important}
+.rk-home .rk-app-welcome-copy{text-align:center!important;margin-inline:auto!important}
+.rk-home .rk-three-axes{position:relative;z-index:2}
+.rk-home .rk-axis-tabs>button{cursor:pointer}
