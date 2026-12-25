@@ -82,6 +82,7 @@ const stations: Station[] = [
 export default function ReliableRadioPlayer() {
   const audioRef = useRef<HTMLAudioElement>(null);
   const initializedNativeStation = useRef(false);
+  const resumeAfterStationChange = useRef(false);
   const [stationId, setStationId] = useState("huthaifi");
   const [nativeAvailable, setNativeAvailable] = useState(false);
   const [nativeTitle, setNativeTitle] = useState("");
@@ -145,13 +146,34 @@ export default function ReliableRadioPlayer() {
     if (nativeAvailable) return;
     const audio = audioRef.current;
     if (!audio) return;
+    const shouldResume = resumeAfterStationChange.current;
+    resumeAfterStationChange.current = false;
     audio.pause();
     audio.src = station.url;
     audio.load();
-    setIsPlaying(false);
+    if (shouldResume) { void audio.play().catch(() => { setHasError(true); setStatus("تعذر الانتقال إلى المحطة الجديدة. اضغط تشغيل للمحاولة."); }); }
+    else { setIsPlaying(false); }
     setHasError(false);
     setStatus(`تم اختيار إذاعة ${station.name}. اضغط تشغيل.`);
   }, [station, nativeAvailable]);
+
+  const selectStation = (next: Station) => {
+    if (next.id === stationId) return;
+    const wasPlaying = isPlaying;
+    setStationId(next.id);
+    setHasError(false);
+    if (nativeAvailable) {
+      if (wasPlaying) { setStatus(`جارٍ الانتقال إلى ${next.name}…`); sendNative({ action: "play", url: next.url, title: next.name }); }
+      else setStatus(`تم اختيار ${next.name}. اضغط تشغيل للاستماع.`);
+      return;
+    }
+    resumeAfterStationChange.current = wasPlaying;
+    setStatus(wasPlaying ? `جارٍ الانتقال إلى ${next.name}…` : `تم اختيار ${next.name}. اضغط تشغيل للاستماع.`);
+  };
+  const moveStation = (direction: number) => {
+    const index = stations.findIndex((item) => item.id === stationId);
+    selectStation(stations[(index + direction + stations.length) % stations.length]);
+  };
 
   const retryPlayback = async () => {
     setHasError(false);
@@ -185,7 +207,7 @@ export default function ReliableRadioPlayer() {
   };
 
   return (
-    <section className={`rk-radio-live-player${isPlaying ? " is-playing" : ""}`} id="radio-live-player" aria-label="إذاعات القرآن الكريم">
+    <section className={`rk-radio-live-player rk-radio-vintage${isPlaying ? " is-playing" : ""}`} id="radio-live-player" aria-label="راديو رسالة خير">
       <div className="rk-player-topline">
         <span className="rk-radio-live-label"><i /> بث صوتي مباشر</span>
         <span className="rk-player-quality">صوت فقط · استهلاك أقل للبيانات</span>
@@ -194,21 +216,32 @@ export default function ReliableRadioPlayer() {
       <div className="rk-player-heading">
         <div>
           <span className="rk-player-kicker">اختر صوتًا يرافق لحظتك</span>
-          <h3>إذاعات قرآنية مختارة</h3>
+          <h3>راديو رسالة خير</h3>
         </div>
         <div className="rk-player-emblem" aria-hidden="true">
           <span className="rk-wave-mark"><i /><i /><i /><i /><i /><i /><i /></span>
         </div>
       </div>
 
-      <div className="rk-radio-station-choices" role="group" aria-label="اختيار الإذاعة">
+      <div className="rk-vintage-radio-face">
+        <div className="rk-vintage-brand"><span>رسالة خير</span><small>RADIO · LIVE</small></div>
+        <div className="rk-vintage-display"><small>المحطة الحالية</small><strong>{displayedStation.name}</strong><span>{displayedStation.number} / 06　·　{displayedStation.region}</span></div>
+        <div className="rk-vintage-dial" aria-hidden="true"><i /><b>FM</b><span>88</span><span>96</span><span>104</span><span>108</span></div>
+        <div className="rk-vintage-controls">
+          <button type="button" onClick={() => moveStation(-1)} aria-label="المحطة السابقة">⏮</button>
+          <button type="button" className="rk-vintage-main-play" onClick={togglePlayback} aria-label={isPlaying ? "إيقاف مؤقت" : "تشغيل الراديو"}>{isPlaying ? "Ⅱ" : "▶"}</button>
+          <button type="button" onClick={() => moveStation(1)} aria-label="المحطة التالية">⏭</button>
+        </div>
+        <div className="rk-vintage-status"><i />{isPlaying ? "على الهواء الآن" : "اختر محطتك واستمع"}</div>
+      </div>
+      <div className="rk-radio-station-choices" role="group" aria-label="تغيير محطة الراديو">
         {stations.map((item) => (
           <button
             key={item.id}
             type="button"
             className={stationId === item.id ? "selected" : ""}
             aria-pressed={stationId === item.id}
-            onClick={() => setStationId(item.id)}
+            onClick={() => selectStation(item)}
           >
             <span className="rk-station-number">{item.number}</span>
             <span className="rk-station-copy"><b>{item.name}</b><small>{item.detail}</small></span>
