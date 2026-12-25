@@ -489,3 +489,43 @@
  .seerah-library .seerah-category-card{min-height:108px;padding:12px}
  .seerah-library .seerah-cat-icon{width:34px;height:34px}
 }
+
+
+/* Replace photographic thumbnails with balanced topic emblems */
+.seerah-library .seerah-topic-trigger{
+ grid-template-columns:46px minmax(0,1fr) 26px!important;
+ gap:11px!important;
+}
+.seerah-library .seerah-topic-symbol{
+ width:42px;height:42px;display:grid;place-items:center;
+ border:1px solid rgba(198,166,106,.42);
+ border-radius:12px;
+ color:#d9bd83;
+ background:linear-gradient(145deg,#302719,#17140e);
+ box-shadow:inset 0 1px rgba(255,255,255,.035);
+}
+.seerah-library .seerah-topic-symbol svg{width:23px;height:23px}
+.seerah-library .seerah-topic-hero{
+ display:flex!important;align-items:center;gap:13px;
+ min-height:76px;margin:0 0 16px;padding:12px 14px!important;
+ border:1px solid rgba(198,166,106,.26)!important;
+ border-radius:11px!important;background:linear-gradient(120deg,#211b11,#14120e)!important;
+}
+.seerah-library .seerah-topic-hero-icon{
+ width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;
+ border:1px solid rgba(198,166,106,.45);border-radius:13px;
+ color:#e0c78f;background:linear-gradient(145deg,#382d1b,#17140e);
+}
+.seerah-library .seerah-topic-hero-icon svg{width:27px;height:27px}
+.seerah-library .seerah-topic-hero>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.seerah-library .seerah-topic-hero>div b{color:#eadbb9;font-size:13px}
+.seerah-library .seerah-topic-hero>div small{color:#a89a7e;font-size:10px}
+.seerah-library .seerah-topic-thumb,
+.seerah-library .seerah-topic-thumb img{display:none!important}
+@media(max-width:560px){
+ .seerah-library .seerah-topic-trigger{grid-template-columns:40px minmax(0,1fr) 23px!important;gap:9px!important;padding:9px 10px!important}
+ .seerah-library .seerah-topic-symbol{width:38px;height:38px;border-radius:10px}
+ .seerah-library .seerah-topic-symbol svg{width:21px;height:21px}
+ .seerah-library .seerah-topic-hero{min-height:66px;padding:9px 10px!important}
+ .seerah-library .seerah-topic-hero-icon{width:42px;height:42px;flex-basis:42px}
+}
