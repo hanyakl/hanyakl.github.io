@@ -864,3 +864,65 @@
  .seerah-library .seerah-category-card{min-height:88px!important;padding:7px 5px!important}
  .seerah-library .seerah-cat-name{font-size:9px!important}
 }
+
+
+/* 2026 nested gold medallion icon system — final override */
+.rk-home .rk-app-tile-icon,
+.rk-home .rk-side-icon,
+.rk-home .rk-app-welcome-quran>span{
+  display:grid!important;place-items:center!important;position:relative!important;
+}
+.rk-home .rk-app-tile-icon{
+  border-radius:50%!important;
+  border:1px solid rgba(237,202,129,.88)!important;
+  background:radial-gradient(circle at 34% 24%,#66502c 0%,#302515 38%,#11100c 78%)!important;
+  box-shadow:0 0 0 3px rgba(211,171,94,.13),0 0 0 6px rgba(211,171,94,.045),inset 0 1px 8px rgba(255,232,180,.16),0 10px 24px rgba(0,0,0,.42)!important;
+}
+.rk-home .rk-app-tile-icon:before{
+  content:"";position:absolute;inset:4px;border:1px dashed rgba(245,220,164,.48);border-radius:50%;pointer-events:none;
+}
+.rk-home .rk-app-tile-icon svg{width:37px!important;height:37px!important;overflow:visible}
+.rk-home .rk-app-tile-featured .rk-app-tile-icon{width:68px!important;height:68px!important}
+.rk-home .rk-app-tile-featured .rk-app-tile-icon svg{width:43px!important;height:43px!important}
+.rk-home .rk-side-icon svg{width:30px!important;height:30px!important;overflow:visible}
+.rk-home .rk-app-tile-icon svg .rk-icon-ring,
+.rk-home .rk-side-icon svg .rk-icon-ring,
+.rk-home .rk-app-welcome-quran svg .rk-icon-ring{fill:none;stroke:#e4c27b;stroke-width:.55}
+.rk-home .rk-app-tile-icon svg .rk-icon-ring-inner,
+.rk-home .rk-side-icon svg .rk-icon-ring-inner{stroke:#f2d99d;stroke-width:.45;stroke-dasharray:1.2 1.5}
+.rk-home .rk-app-tile-icon svg .rk-icon-medallion,
+.rk-home .rk-side-icon svg .rk-icon-medallion{fill:rgba(223,183,105,.13);stroke:#c99d50;stroke-width:.55}
+.rk-home .rk-app-tile-icon svg .rk-icon-glyph,
+.rk-home .rk-side-icon svg .rk-icon-glyph{fill:none;stroke:#ffdf98;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rk-home .rk-app-tile-icon svg .rk-icon-rays,
+.rk-home .rk-side-icon svg .rk-icon-rays{fill:none;stroke:#e6c37e;stroke-width:.65;stroke-linecap:round;opacity:.8}
+.rk-home .rk-app-tile-featured .rk-app-tile-icon svg .rk-icon-glyph{stroke-width:1.9}
+.seerah-library .seerah-cat-icon{
+  width:58px!important;height:58px!important;flex:0 0 58px!important;border-radius:50%!important;
+  position:relative!important;border:1px solid #e2bd70!important;
+  background:radial-gradient(circle at 32% 25%,#584324 0%,#241d12 48%,#0d0c09 100%)!important;
+  box-shadow:0 0 0 3px rgba(212,173,98,.14),0 0 0 6px rgba(212,173,98,.045),inset 0 1px 8px #f4d99a20,0 8px 20px #0008!important;
+}
+.seerah-library .seerah-cat-icon:before,
+.seerah-library .seerah-topic-symbol:before{
+  content:"";position:absolute;inset:4px;border:1px dashed #e4c47b88;border-radius:50%;pointer-events:none;
+}
+.seerah-library .seerah-cat-icon:after,
+.seerah-library .seerah-topic-symbol:after{
+  content:"";position:absolute;inset:9px;border:1px solid #c69b4e77;border-radius:50%;pointer-events:none;
+}
+.seerah-library .seerah-cat-icon .seerah-custom-icon{width:29px!important;height:29px!important;position:relative;z-index:2;stroke:#f3d58f!important;stroke-width:1.5!important;filter:drop-shadow(0 0 4px #d8ae5b55)!important}
+.seerah-library .seerah-topic-symbol{
+  width:58px!important;height:58px!important;flex:0 0 58px!important;border-radius:50%!important;
+  border:1px solid #e2bd70!important;background:radial-gradient(circle at 32% 25%,#584324 0%,#241d12 48%,#0d0c09 100%)!important;
+  box-shadow:0 0 0 3px rgba(212,173,98,.14),0 0 0 6px rgba(212,173,98,.045),inset 0 1px 8px #f4d99a20,0 8px 20px #0008!important;
+}
+.seerah-library .seerah-topic-symbol svg{width:30px!important;height:30px!important;position:relative;z-index:2;stroke:#f3d58f!important;stroke-width:1.5!important;filter:drop-shadow(0 0 4px #d8ae5b55)!important}
+@media(max-width:680px){
+ .rk-home .rk-app-tile-icon{width:50px!important;height:50px!important}
+ .rk-home .rk-app-tile-icon svg{width:31px!important;height:31px!important}
+ .rk-home .rk-app-tile-featured .rk-app-tile-icon{width:56px!important;height:56px!important}
+ .rk-home .rk-app-tile-featured .rk-app-tile-icon svg{width:35px!important;height:35px!important}
+ .seerah-library .seerah-cat-icon,.seerah-library .seerah-topic-symbol{width:48px!important;height:48px!important;flex-basis:48px!important}
+ .seerah-library .seerah-cat-icon .seerah-custom-icon,.seerah-library .seerah-topic-symbol svg{width:24px!important;height:24px!important}
+}
