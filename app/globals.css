@@ -648,3 +648,16 @@ body{background:var(--rk-vip-bg);color:var(--rk-vip-text)}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+
+/* Unified gold audio controls used by recorded Quran audio files */
+.rk-unified-audio{display:flex;align-items:center;gap:14px;width:100%;margin-top:12px;padding:14px 16px;border:1px solid rgba(201,164,93,.28);border-radius:14px;background:linear-gradient(135deg,#201c15,#141210);color:var(--cream)}
+.rk-unified-audio audio{display:none}
+.rk-unified-audio-toggle{flex:0 0 48px;width:48px;height:48px;border:0;border-radius:50%;background:var(--gold);color:#17130b;display:grid;place-items:center;font-size:20px;font-weight:800;cursor:pointer;box-shadow:0 0 0 5px rgba(201,164,93,.09)}
+.rk-unified-audio-toggle:disabled{opacity:.45;cursor:not-allowed}
+.rk-unified-audio-main{min-width:0;flex:1;display:grid;gap:5px}
+.rk-unified-audio-main>b{font-size:13px;color:var(--gold-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk-unified-audio-main input[type=range]{width:100%;accent-color:var(--gold);cursor:pointer}
+.rk-unified-audio-time{display:flex;justify-content:space-between;direction:ltr;color:var(--muted);font:11px Arial,sans-serif}
+.rk-unified-audio-error{color:#e4a29a;font-size:11px}
+@media(max-width:480px){.rk-unified-audio{gap:11px;padding:12px}.rk-unified-audio-toggle{flex-basis:44px;width:44px;height:44px}}
