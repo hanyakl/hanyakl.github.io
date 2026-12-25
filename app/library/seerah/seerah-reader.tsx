@@ -806,20 +806,6 @@ const seerahCategories=[
  {id:"character",title:"الشمائل والأخلاق",subtitle:"العبادة والرحمة والحياة اليومية",icon:"✨",image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80",keywords:["الشمائل","أخلاق","خلقه","عبادته","رحمته","الأطفال","طعام النبي","لباس النبي","بيته","معاملاته","دلائل النبوة","المعجزات"]},
  {id:"lessons",title:"الدروس والمواقف",subtitle:"العبر والسياق والمواقف",icon:"📖",image:"https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80",keywords:["الدروس","موقف","الثبات","الابتلاء","العهود","الصلح","عام الحزن","بداية الوحي"]}
 ];
-const seerahVisuals = [
- {match:/بدر|أحد|الخندق|الأحزاب|حنين|تبوك|خيبر|غزوة|معركة/,image:"https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=900&q=80",alt:"مشهد تاريخي رمزي للطبيعة والطرق"},
- {match:/الهجرة|الحبشة|الطائف|العقبة|قريش|مكة|حراء|الأرقم|الصفا|شعب أبي طالب/,image:"https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=900&q=80",alt:"مشهد معماري لمكة والحرم"},
- {match:/المدينة|المسجد|المؤاخاة|الصحيفة|الأذان|القبلة/,image:"https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=900&q=80",alt:"عمارة مسجد تاريخية"},
- {match:/رسائل|الملوك|كتاب النبي|الوفود|العهود|الصلح/,image:"https://images.unsplash.com/photo-1455390582262-044cdeb277a1?auto=format&fit=crop&w=900&q=80",alt:"مخطوطات وكتابة تاريخية"},
- {match:/أمهات المؤمنين|خديجة|الأسرة|أبناء النبي|بناته|الزواج/,image:"https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=80",alt:"مشهد منزلي تراثي هادئ"},
- {match:/الصحابة|بلال|مصعب|حمزة|عمر بن|أبو بكر|علي بن|جعفر|سلمان/,image:"https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80",alt:"طبيعة جبلية ترمز إلى الثبات والرحلة"},
- {match:/الشمائل|الأخلاق|العبادة|الرحمة|الصلاة|الصيام|الحج|حجة الوداع/,image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80",alt:"مشهد طبيعي تأملي"},
- {match:/.*/,image:"https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80",alt:"كتب ومراجع تاريخية"}
-];
-function getSeerahVisual(item){
- const title=item.title||"";
- return seerahVisuals.find(x=>x.match.test(title))||seerahVisuals[seerahVisuals.length-1];
-}
 const seerahIconPaths={
  mecca:<><path d="M12 3 3.5 10v10h17V10L12 3Z"/><path d="M9 20v-6h6v6M7 10h10"/></>,
  medina:<><path d="M4 20h16M6 20V9l6-5 6 5v11M9 12h6M12 12v8"/></>,
@@ -883,8 +869,8 @@ export default function SeerahReader(){
     return <React.Fragment key={item.title}>
      {activeCategory==="all"&&previousCategory!==category.id&&<div className="seerah-group-heading"><span>{String(seerahCategories.findIndex(x=>x.id===category.id)+1).padStart(2,"0")}</span><div><b>{category.title}</b><small>{category.subtitle}</small></div><i>{filtered.filter(x=>getSeerahCategory(x)===category.id).length} مادة</i></div>}
      <article className={isOpen?"seerah-topic open":"seerah-topic"}>
-     <button type="button" className="seerah-topic-trigger" aria-expanded={isOpen} onClick={()=>setOpened(isOpen?"":item.title)}><span className="seerah-topic-thumb"><img src={getSeerahVisual(item).image} alt={getSeerahVisual(item).alt} loading="lazy"/></span><span className="seerah-topic-title"><b>{item.title}</b><small>{item.period} <i>·</i> {category.title}</small></span><span className="seerah-topic-toggle">{isOpen?"−":"＋"}</span></button>
-     {isOpen&&<div className="seerah-topic-content"><figure className="seerah-topic-hero"><img src={getSeerahVisual(item).image} alt={getSeerahVisual(item).alt} loading="lazy"/><figcaption>{item.title} <span>· صورة رمزية للموضوع وليست تجسيدًا لشخصيات السيرة</span></figcaption></figure><div className="seerah-reading-kicker"><span>{category.title}</span><span>{item.period}</span></div>{item.body.map((paragraph,i)=><p key={i}>{paragraph}</p>)}<div className="seerah-source-box"><b>المصادر والمراجع</b><p>{item.source}</p></div></div>}
+     <button type="button" className="seerah-topic-trigger" aria-expanded={isOpen} onClick={()=>setOpened(isOpen?"":item.title)}><span className="seerah-topic-symbol"><SeerahIcon name={category.id}/></span><span className="seerah-topic-title"><b>{item.title}</b><small>{item.period} <i>·</i> {category.title}</small></span><span className="seerah-topic-toggle">{isOpen?"−":"＋"}</span></button>
+     {isOpen&&<div className="seerah-topic-content"><div className="seerah-topic-hero"><span className="seerah-topic-hero-icon"><SeerahIcon name={category.id}/></span><div><b>{item.title}</b><small>{category.subtitle} · رمز بصري للباب</small></div></div><div className="seerah-reading-kicker"><span>{category.title}</span><span>{item.period}</span></div>{item.body.map((paragraph,i)=><p key={i}>{paragraph}</p>)}<div className="seerah-source-box"><b>المصادر والمراجع</b><p>{item.source}</p></div></div>}
     </article>
     </React.Fragment>;
    })}</div>
