@@ -817,8 +817,19 @@ const seerahIconPaths={
  lessons:<><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4Z"/><path d="M8 8h7M8 12h7M8 16h5"/></>,
  all:<><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16M6.3 6.3l11.4 11.4M17.7 6.3 6.3 17.7"/></>
 };
+const seerahUniqueIcons={
+ mecca:<><path d="M3 20h18M5 20V9l7-6 7 6v11M8 12h8M10 20v-5h4v5"/><path d="M12 3V1M3 9l9-6 9 6"/></>,
+ medina:<><path d="M3 20h18M5 20V8l7-5 7 5v12"/><path d="M8 11h8M8 15h8M12 3V1M10 20v-4h4v4"/></>,
+ battles:<><path d="M4 20 19 5M7 4l13 13M4 7l4 4M16 16l4 4"/><path d="m13 3 2 2-2 2"/></>,
+ missions:<><path d="M5 3h10l4 4v14H5zM15 3v5h4"/><path d="M8 12h8M8 16h6"/><path d="m8 8 1 1 2-2"/></>,
+ companions:<><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M14 15c4-1 7 2 8 6"/></>,
+ family:<><path d="M12 20S4 15 4 9a4 4 0 0 1 8-2 4 4 0 0 1 8 2c0 6-8 11-8 11Z"/><path d="M8 12h8"/></>,
+ character:<><path d="M12 2 14 9l7 3-7 3-2 7-2-7-7-3 7-3 2-7Z"/><path d="m18 3 .6 2.4L21 6l-2.4.6L18 9l-.6-2.4L15 6l2.4-.6L18 3Z"/></>,
+ lessons:<><path d="M4 5a3 3 0 0 1 3-3h12v18H7a3 3 0 0 1-3-3V5Z"/><path d="M8 7h7M8 11h7M8 15h5M4 17a3 3 0 0 1 3-3"/></>,
+ all:<><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></>
+};
 function SeerahIcon({name}){
- return <svg className="seerah-custom-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{seerahIconPaths[name]||seerahIconPaths.lessons}</svg>;
+ return <svg className="seerah-custom-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{seerahUniqueIcons[name]||seerahIconPaths.lessons}</svg>;
 }
 function getSeerahCategory(item){
  const title=item.title||"";
