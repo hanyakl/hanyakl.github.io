@@ -93,6 +93,34 @@ export default function ReliableRadioPlayer() {
     ? stations.find((item) => item.name === nativeTitle) ?? station
     : station;
 
+  // تحسين الاستماع في الخلفية على متصفحات Android التي تدعم Media Session.
+  useEffect(() => {
+    if (typeof navigator === "undefined" || !("mediaSession" in navigator)) return;
+    const mediaSession = navigator.mediaSession;
+    if (typeof MediaMetadata !== "undefined") {
+      mediaSession.metadata = new MediaMetadata({
+        title: station.name,
+        artist: "إذاعة رسالة خير",
+        album: station.detail
+      });
+    }
+    const audio = audioRef.current;
+    try {
+      mediaSession.setActionHandler("play", () => {
+        if (audio?.paused) void audio.play().catch(() => {});
+      });
+      mediaSession.setActionHandler("pause", () => audio?.pause());
+      mediaSession.setActionHandler("stop", () => audio?.pause());
+    } catch {}
+    return () => {
+      try {
+        mediaSession.setActionHandler("play", null);
+        mediaSession.setActionHandler("pause", null);
+        mediaSession.setActionHandler("stop", null);
+      } catch {}
+    };
+  }, [station.name, station.detail]);
+
   const sendNative = (payload: Record<string, string>) => {
     try {
       window.AndroidRadio?.postMessage(JSON.stringify(payload));
@@ -235,8 +263,16 @@ export default function ReliableRadioPlayer() {
         hidden={nativeAvailable}
         preload="none"
         playsInline
-        onPlaying={() => { setIsPlaying(true); setHasError(false); setStatus("يعمل البث الآن. استمتع بالاستماع."); }}
-        onPause={() => setIsPlaying(false)}
+        onPlaying={() => {
+          setIsPlaying(true);
+          setHasError(false);
+          setStatus("يعمل البث الآن. يمكنك متابعة التصفح إذا كان المتصفح يسمح بالتشغيل في الخلفية.");
+          try { if ("mediaSession" in navigator) navigator.mediaSession.playbackState = "playing"; } catch {}
+        }}
+        onPause={() => {
+          setIsPlaying(false);
+          try { if ("mediaSession" in navigator) navigator.mediaSession.playbackState = "paused"; } catch {}
+        }}
         onWaiting={() => setStatus("جارٍ الاتصال بالمحطة وتحميل الصوت…")}
         onCanPlay={() => { if (!isPlaying) setStatus("البث جاهز. اضغط زر التشغيل."); }}
         onError={() => {
