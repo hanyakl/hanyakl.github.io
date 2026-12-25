@@ -742,3 +742,52 @@
 @media(max-width:360px){
  .seerah-library .seerah-category-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
+
+
+/* 2026 navigation refresh: replace tall side menus with compact horizontal navigation */
+.rk-home{
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto auto minmax(0,1fr)!important;
+}
+.rk-app-sidebar{
+  grid-column:1!important;grid-row:1!important;position:relative!important;top:auto!important;
+  width:100%!important;height:auto!important;min-height:0!important;padding:10px clamp(12px,3vw,38px)!important;
+  display:flex!important;flex-direction:row!important;align-items:center!important;gap:9px!important;
+  overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;
+  border-left:0!important;border-bottom:1px solid #806335!important;box-shadow:0 8px 24px #0004!important;
+  scrollbar-width:thin;scrollbar-color:#8b6c39 transparent;
+}
+.rk-sidebar-brand{flex:0 0 auto!important;padding:4px 14px 4px 18px!important;border:0!important;border-left:1px solid #59472a!important;font-size:18px!important}
+.rk-sidebar-brand img{width:32px!important;height:32px!important}
+.rk-sidebar-caption,.rk-sidebar-foot{display:none!important}
+.rk-side-link{flex:0 0 auto!important;display:inline-flex!important;gap:8px!important;padding:8px 12px!important;border:1px solid #80633555!important;border-radius:24px!important;background:#17140f!important}
+.rk-side-link span{width:20px!important;display:grid!important;place-items:center!important}
+.rk-side-link span svg{width:20px;height:20px;fill:none;stroke:#e4c47f;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rk-side-link b{font-size:12px!important}
+.rk-side-link:hover,.rk-side-link.is-active{transform:none!important;background:linear-gradient(110deg,#4b371b88,#c39a4b22)!important}
+.rk-home>.rk-header{grid-column:1!important;grid-row:2!important;padding-inline:clamp(12px,3vw,38px)!important}
+.rk-app-main{grid-column:1!important;grid-row:3!important;width:100%!important;padding:0 clamp(12px,3vw,38px) 34px!important}
+.rk-app-launcher-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important}
+.rk-app-tile{min-height:142px!important}
+.rk-app-tile-icon{width:54px!important;height:54px!important}
+.rk-app-tile b{font-size:14px!important}
+@media(max-width:760px){
+  .rk-app-sidebar{padding:8px 10px!important;gap:7px!important}
+  .rk-sidebar-brand{padding-inline:4px 10px!important;font-size:15px!important}
+  .rk-sidebar-brand img{width:28px!important;height:28px!important}
+  .rk-side-link{padding:7px 10px!important}
+  .rk-side-link b{font-size:11px!important}
+  .rk-home>.rk-header{min-height:58px!important;padding-inline:12px!important}
+  .rk-home>.rk-header .rk-nav{display:flex!important;gap:17px!important;overflow-x:auto!important}
+  .rk-app-main{padding-inline:12px!important}
+  .rk-app-launcher-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important}
+  .rk-app-tile{min-height:112px!important;padding:10px 5px!important;border-radius:16px!important}
+  .rk-app-tile-icon{width:43px!important;height:43px!important;border-radius:14px!important}
+  .rk-app-tile-icon svg{width:23px!important;height:23px!important}
+  .rk-app-tile b{font-size:11px!important;line-height:1.45!important}
+  .rk-app-tile small{font-size:9px!important}
+}
+@media(max-width:390px){
+  .rk-app-launcher-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .rk-app-tile{min-height:108px!important}
+}
