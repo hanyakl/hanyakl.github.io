@@ -74,7 +74,7 @@ const AudioPlayer = forwardRef<HTMLAudioElement, AudioPlayerProps>(function Audi
         onEnded={() => { setPlaying(false); onEnded?.(); }}
         onError={() => { setPlaying(false); setPlayError(true); onError?.(); }}
       />
-      <button type="button" className="rk-unified-audio-toggle" onClick={toggle} disabled={!src} aria-label={playing ? "إيقاف مؤقت" : "تشغيل"}>
+      <button type="button" className="rk-fixed-radio-toggle rk-unified-audio-toggle" onClick={toggle} disabled={!src} aria-label={playing ? "إيقاف مؤقت" : "تشغيل"}>
         <span aria-hidden="true">{playing ? "Ⅱ" : "▶"}</span>
       </button>
       <div className="rk-unified-audio-main">
