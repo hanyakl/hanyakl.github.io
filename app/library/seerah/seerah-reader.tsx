@@ -777,6 +777,10 @@ const seerahCategories=[
 function getSeerahCategory(item){
  const title=item.title||"";
  const combined=title+" "+(item.period||"");
+ // الفصول الأساسية مرتبة زمنيًا: الفصول 1–8 من العهد المكي.
+ if(/^الفصل (الأول|الثاني|الثالث|الرابع|الخامس|السادس|السابع|الثامن):/.test(title))return "mecca";
+ if(/^الفصل (التاسع|العاشر|الحادي عشر|الثاني عشر|الثالث عشر|الرابع عشر|الخامس عشر):/.test(title))return "medina";
+ if(/^الفصل السادس عشر:/.test(title))return "character";
  if(/غزوة|بدر|أحد|الخندق|حنين|تبوك|خيبر|فتح مكة/.test(title))return "battles";
  if(/سرية|السرايا|البعوث|الرجيع|بئر معونة|ذات السلاسل|رسائل النبي|كتاب النبي/.test(title))return "missions";
  if(/أمهات المؤمنين|خديجة|سودة|حفصة|جويرية|صفية|ميمونة|مارية|أبناء النبي|بناته|الأسرة|الزوجية/.test(title))return "family";
