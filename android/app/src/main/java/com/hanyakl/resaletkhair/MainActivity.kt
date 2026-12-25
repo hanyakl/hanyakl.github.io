@@ -83,6 +83,7 @@ class MainActivity : Activity() {
                         }
                         "pause" -> RadioPlaybackService.command(this, RadioPlaybackService.ACTION_PAUSE)
                         "stop" -> RadioPlaybackService.command(this, RadioPlaybackService.ACTION_STOP)
+                        "state" -> Unit
                         "speakWelcome" -> speakWelcome()
                     }
                 } catch (_: Exception) {
