@@ -26,12 +26,29 @@ export default function GlobalAudioControl(){
  useEffect(()=>{
   const bridge=window.AndroidRadio;
   if(!bridge)return;
+  const allowed=new Set(["qurango.net","backup.qurango.net","usa3.fastcast4u.com","cdn.islamic.network","alquran.cloud","everyayah.com","mp3quran.net","www.mp3quran.net","server.mp3quran.net"]);
+  const originalPlay=HTMLMediaElement.prototype.play;
+  const originalPause=HTMLMediaElement.prototype.pause;
+  const routed=new WeakSet<HTMLMediaElement>();
+  HTMLMediaElement.prototype.play=function(){
+   if(this instanceof HTMLAudioElement){
+    const source=this.currentSrc||this.src;
+    try{const host=new URL(source).hostname.toLowerCase();if(allowed.has(host)){routed.add(this);bridge.postMessage(JSON.stringify({action:"play",url:source,title:this.getAttribute("aria-label")||this.getAttribute("title")||document.title||"صوتيات رسالة خير"}));return Promise.resolve();}}catch{}
+   }
+   return originalPlay.call(this);
+  };
+  HTMLMediaElement.prototype.pause=function(){
+   if(this instanceof HTMLAudioElement&&routed.has(this)){bridge.postMessage(JSON.stringify({action:"pause"}));return;}
+   return originalPause.call(this);
+  };
+  const receiveState=()=>bridge.postMessage(JSON.stringify({action:"state"}));
+  receiveState();
   setNative(true);
   const receive=(event:MessageEvent)=>{try{const state=JSON.parse(String(event.data));if(state.type==="state"){setPlaying(Boolean(state.playing));if(state.title)setTitle(String(state.title));if(state.error)setError(String(state.error));}}catch{}};
   bridge.onmessage=receive;
   const poll=()=>bridge.postMessage(JSON.stringify({action:"state"}));
   poll();const timer=window.setInterval(poll,1200);
-  return ()=>{window.clearInterval(timer);if(bridge.onmessage===receive)bridge.onmessage=null;};
+  return ()=>{window.clearInterval(timer);if(bridge.onmessage===receive)bridge.onmessage=null;HTMLMediaElement.prototype.play=originalPlay;HTMLMediaElement.prototype.pause=originalPause;};
  },[]);
  function send(action:"play"|"pause"|"stop",station=active){window.AndroidRadio?.postMessage(JSON.stringify({action,url:station.url,title:station.name}));}
  async function choose(index:number){
