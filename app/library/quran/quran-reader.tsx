@@ -30,6 +30,18 @@ export default function QuranReader(){
  const [nativeAvailable,setNativeAvailable]=useState(false);
 
  useEffect(()=>{
+  const bridge=window.AndroidRadio;
+  if(!bridge)return;
+  setNativeAvailable(true);
+  const receive=(event:MessageEvent)=>{try{const state=JSON.parse(String(event.data));if(state.type==="state"){setIsPlaying(Boolean(state.playing));if(state.error)setError(String(state.error));}}catch{}};
+  bridge.onmessage=receive;
+  const request=()=>bridge.postMessage(JSON.stringify({action:"state"}));
+  request();
+  const timer=window.setInterval(request,1000);
+  return ()=>{window.clearInterval(timer);if(bridge.onmessage===receive)bridge.onmessage=null;};
+ },[]);
+
+ useEffect(()=>{
   try{
    const raw=localStorage.getItem(POSITION_KEY);
    if(raw){
