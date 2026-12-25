@@ -1019,3 +1019,36 @@
   .rk-app-main>.rk-app-launcher .rk-app-tile b{font-size:10px!important}
   .rk-app-main>.rk-app-launcher .rk-app-tile small{font-size:8px!important}
 }
+
+
+/* Three-axis visual navigation — single home for every section, no duplicated branches */
+.rk-three-axes{margin:22px auto 30px!important}
+.rk-three-axes .rk-app-launcher-heading{margin-bottom:15px!important}
+.rk-axis-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 15px}
+.rk-axis-tabs>button{position:relative;display:flex;align-items:center;gap:14px;min-width:0;min-height:116px;padding:13px 16px;text-align:right;direction:rtl;color:#f6ead2;border:1px solid #8f6c37;border-radius:17px;overflow:hidden;background:#11100d;cursor:pointer;box-shadow:0 8px 24px #0006;transition:border-color .2s,transform .2s,box-shadow .2s}
+.rk-axis-tabs>button:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,7,.95),rgba(8,8,7,.48));pointer-events:none}
+.rk-axis-tabs>button>*{position:relative;z-index:1}
+.rk-axis-tabs>button:hover,.rk-axis-tabs>button.is-active{border-color:#f0c66e;box-shadow:0 0 0 2px #d5ad6233,0 12px 28px #0009;transform:translateY(-2px)}
+.rk-axis-photo{display:grid;place-items:center;flex:0 0 72px;width:72px;height:82px;border:1px solid #d6ad62;border-radius:12px;background-position:center;background-size:cover;box-shadow:inset 0 0 0 100px #07070666}
+.rk-axis-photo svg{width:43px;height:43px;filter:drop-shadow(0 2px 5px #000)}
+.rk-axis-photo-worship{background-image:url('https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=400&q=80')}
+.rk-axis-photo-knowledge{background-image:url('https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?auto=format&fit=crop&w=400&q=80')}
+.rk-axis-photo-media{background-image:url('https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=400&q=80')}
+.rk-axis-tabs b{display:block;font:700 19px Amiri,serif;color:#f4d99d}
+.rk-axis-tabs small{display:block;margin-top:4px;color:#d0c2a8;font-size:10px}
+.rk-axis-branches{display:flex;flex-flow:row nowrap;gap:11px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;padding:5px 3px 13px;scrollbar-width:thin;scrollbar-color:#8b6c39 transparent}
+.rk-branch-tile{flex:0 0 132px;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:12px 8px;border:1px solid #70552e;border-radius:14px;background:linear-gradient(145deg,#1b1710,#0b0b09);text-align:center;scroll-snap-align:start;transition:.2s}
+.rk-branch-tile:hover,.rk-branch-radio{border-color:#e6bd69;box-shadow:0 0 0 2px #d5ad6220,inset 0 0 24px #d5ad6210}
+.rk-branch-tile>span{display:grid;place-items:center;width:48px;height:48px;border:1px solid #c69d54;border-radius:11px;background:linear-gradient(145deg,#493719,#17120a)}
+.rk-branch-tile svg{width:29px;height:29px}
+.rk-branch-tile b{font-size:11px;line-height:1.5;color:#f3e6ca}
+.rk-branch-radio{background:linear-gradient(145deg,#3a2a12,#12100b)}
+@media(max-width:760px){
+ .rk-axis-tabs{grid-template-columns:repeat(3,minmax(205px,1fr));gap:9px;overflow-x:auto;padding:3px 2px 9px;scroll-snap-type:x mandatory}
+ .rk-axis-tabs>button{min-height:100px;padding:9px;gap:9px;scroll-snap-align:start}
+ .rk-axis-photo{flex-basis:54px;width:54px;height:66px}
+ .rk-axis-photo svg{width:34px;height:34px}
+ .rk-axis-tabs b{font-size:15px}
+ .rk-axis-tabs small{font-size:9px}
+ .rk-branch-tile{flex-basis:112px;min-height:100px}
+}
