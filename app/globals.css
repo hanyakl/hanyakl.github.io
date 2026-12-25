@@ -606,3 +606,45 @@ a{color:inherit;text-decoration:none}
 .seerah-premium .seerah-group-heading>i{color:#b89a62;font-size:10px;font-style:normal}
 .seerah-premium .seerah-topic-list{border-top:0}
 @media(max-width:600px){.seerah-premium .seerah-group-heading{margin-top:22px;padding:11px 8px}.seerah-premium .seerah-group-heading>span{width:30px;height:30px}}
+
+
+/* Resalet Khair — unified VIP-free design system across every route */
+:root{
+  --rk-vip-bg:#090907;--rk-vip-panel:#14120e;--rk-vip-panel-2:#1b1710;
+  --rk-vip-gold:#d2ad67;--rk-vip-gold-bright:#f0d99f;--rk-vip-text:#f4eee2;
+  --rk-vip-muted:#b7ad9b;--rk-vip-line:rgba(210,173,103,.28);
+}
+html{background:var(--rk-vip-bg);scroll-padding-top:90px}
+body{background:var(--rk-vip-bg);color:var(--rk-vip-text)}
+:where(main,header,footer,section,article,nav,aside){scroll-margin-top:90px}
+:where(button,input,select,textarea){font:inherit}
+:where(button,a,input,select,textarea):focus-visible{outline:2px solid var(--rk-vip-gold-bright);outline-offset:3px}
+:where(.library-experience,.seerah-library,.content-shell,.english-page){
+  --gold:#d2ad67;--gold-soft:#f0d99f;--bg:#090907;--panel:#14120e;
+  color:var(--rk-vip-text);
+}
+:where(.library-experience,.seerah-library) :where(.library-topbar,.library-section-head,.library-note,.library-feature-card,.content-item){
+  border-color:var(--rk-vip-line);
+}
+:where(.library-experience,.seerah-library) :where(.library-feature-card,.library-note,.content-item){
+  box-shadow:0 14px 38px rgba(0,0,0,.22);
+}
+:where(.library-experience,.seerah-library) :where(button,.library-filter,.library-search-input){
+  transition:background .2s,border-color .2s,color .2s,transform .2s;
+}
+:where(.library-experience,.seerah-library) :where(button:hover,.library-filter:hover){
+  border-color:var(--rk-vip-gold-bright);
+}
+:where(.content-shell) :where(h1,h2,h3){color:var(--rk-vip-gold-bright)}
+:where(.content-shell) :where(.content-item,.content-section){border-color:var(--rk-vip-line)}
+:where(.content-shell) .content-item{background:linear-gradient(145deg,#19160f,#100f0c);border-radius:16px}
+:where(.content-shell) .content-item p{line-height:2}
+:where(.library-experience) .gold-cta,
+:where(.content-shell) .button-gold{
+  background:linear-gradient(120deg,#f0d99f,#bd914a);color:#17130b;
+  box-shadow:0 8px 24px rgba(0,0,0,.25);
+}
+::selection{background:rgba(210,173,103,.35);color:#fff}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
