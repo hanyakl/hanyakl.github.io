@@ -155,7 +155,7 @@ class RadioPlaybackService : Service() {
     private fun isAllowedStream(url: String): Boolean {
         return try {
             val uri = Uri.parse(url)
-            uri.scheme == "https" && uri.host?.lowercase() in ALLOWED_HOSTS
+            uri.scheme == "https" && uri.userInfo == null && uri.host?.lowercase()?.let { host -> ALLOWED_HOSTS.contains(host) || host.endsWith(".mp3quran.net") || host.endsWith(".qurango.net") } == true
         } catch (_: Exception) {
             false
         }
