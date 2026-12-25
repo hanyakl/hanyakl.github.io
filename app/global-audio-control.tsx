@@ -27,13 +27,14 @@ export default function GlobalAudioControl(){
   const bridge=window.AndroidRadio;
   if(!bridge)return;
   const allowed=new Set(["qurango.net","backup.qurango.net","usa3.fastcast4u.com","cdn.islamic.network","alquran.cloud","everyayah.com","mp3quran.net","www.mp3quran.net","server.mp3quran.net"]);
+  const isTrustedAudioHost=(host:string)=>allowed.has(host)||host.endsWith(".mp3quran.net")||host.endsWith(".qurango.net");
   const originalPlay=HTMLMediaElement.prototype.play;
   const originalPause=HTMLMediaElement.prototype.pause;
   const routed=new WeakSet<HTMLMediaElement>();
   HTMLMediaElement.prototype.play=function(){
    if(this instanceof HTMLAudioElement){
     const source=this.currentSrc||this.src;
-    try{const host=new URL(source).hostname.toLowerCase();if(allowed.has(host)){routed.add(this);bridge.postMessage(JSON.stringify({action:"play",url:source,title:this.getAttribute("aria-label")||this.getAttribute("title")||document.title||"صوتيات رسالة خير"}));return Promise.resolve();}}catch{}
+    try{const host=new URL(source).hostname.toLowerCase();if(isTrustedAudioHost(host)){routed.add(this);bridge.postMessage(JSON.stringify({action:"play",url:source,title:this.getAttribute("aria-label")||this.getAttribute("title")||document.title||"صوتيات رسالة خير"}));return Promise.resolve();}}catch{}
    }
    return originalPlay.call(this);
   };
