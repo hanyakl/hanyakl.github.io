@@ -828,8 +828,9 @@ const seerahUniqueIcons={
  lessons:<><path d="M12 2v20M12 6h7M5 12h14M12 18h7"/><circle cx="12" cy="6" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="18" r="2"/></>,
  all:<><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></>
 };
-function SeerahIcon({name}:{name:keyof typeof seerahUniqueIcons}){
- return <svg className="seerah-custom-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="url(#goldGrad)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{seerahUniqueIcons[name]||seerahUniqueIcons.lessons}</svg>;
+function SeerahIcon({name}:{name:string}){
+ const icon=seerahUniqueIcons[name as keyof typeof seerahUniqueIcons]||seerahUniqueIcons.lessons;
+ return <svg className="seerah-custom-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="url(#goldGrad)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{icon}</svg>;
 }
 function getSeerahCategory(item:{title:string;period?:string;body:string[];source:string}){
  const title=item.title||"";
