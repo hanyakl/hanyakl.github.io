@@ -276,7 +276,7 @@ class RadioPlaybackService : Service() {
 
     private fun createNotificationChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(CHANNEL_ID, "إذاعة رسالة خير", NotificationManager.IMPORTANCE_LOW).apply {
+            val channel = NotificationChannel(CHANNEL_ID, "مشغل الصوتيات — رسالة خير", NotificationManager.IMPORTANCE_LOW).apply {
                 description = "عناصر التحكم في بث إذاعات القرآن"
                 setShowBadge(false)
             }
@@ -302,7 +302,7 @@ class RadioPlaybackService : Service() {
         val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) Notification.Builder(this, CHANNEL_ID) else Notification.Builder(this)
 
         builder.setSmallIcon(icon)
-            .setContentTitle("إذاعة رسالة خير")
+            .setContentTitle("مشغل الصوتيات — رسالة خير")
             .setContentText(currentTitle.ifBlank { "البث القرآني" })
             .setContentIntent(openPending)
             .setCategory(Notification.CATEGORY_TRANSPORT)
@@ -340,7 +340,7 @@ class RadioPlaybackService : Service() {
         const val EXTRA_TITLE = "station_title"
         private const val CHANNEL_ID = "risala_radio_playback"
         private const val NOTIFICATION_ID = 4201
-        private val ALLOWED_HOSTS = setOf("qurango.net", "backup.qurango.net", "usa3.fastcast4u.com")
+        private val ALLOWED_HOSTS = setOf("qurango.net", "backup.qurango.net", "usa3.fastcast4u.com", "cdn.islamic.network", "alquran.cloud", "everyayah.com", "mp3quran.net", "www.mp3quran.net", "server.mp3quran.net")
 
         @Volatile private var currentUrl: String? = null
         @Volatile private var currentTitle: String = ""
