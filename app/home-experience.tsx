@@ -32,7 +32,7 @@ const iconPaths: Record<string,string> = {
   heart:"M12 20s-8-4.7-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.3-8 10-8 10z"
 };
 function BrandIcon({name,className=""}:{name:string;className?:string}) {
-  return <svg className={className} viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={iconPaths[name]||iconPaths.about}/><circle cx="12" cy="12" r="10.2" className="rk-icon-orbit"/></svg>;
+  return <svg className={className} viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.7" className="rk-icon-ring rk-icon-ring-outer"/><circle cx="12" cy="12" r="8.7" className="rk-icon-ring rk-icon-ring-inner"/><circle cx="12" cy="12" r="6.9" className="rk-icon-medallion"/><path d={iconPaths[name]||iconPaths.about} className="rk-icon-glyph" transform="translate(5.4 5.4) scale(.55)"/><path d="M12 1.3v2M12 20.7v2M1.3 12h2M20.7 12h2" className="rk-icon-rays"/></svg>;
 }
 
 export default function HomeExperience() {
