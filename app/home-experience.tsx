@@ -39,6 +39,7 @@ export default function HomeExperience() {
   const [dailyArticle,setDailyArticle]=useState<{title:string;body:string;category:string}|null>(null);
   const [count,setCount]=useState(0);
   const [countLoaded,setCountLoaded]=useState(false);
+  const [activeAxis,setActiveAxis]=useState("worship");
   useEffect(()=>{
     let active=true;
     fetch("/api/daily-articles?edition=morning",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(data=>{if(active&&data?.articles?.length)setDailyArticle(data.articles[0]);}).catch(()=>{});
@@ -91,25 +92,35 @@ export default function HomeExperience() {
       <a className="rk-app-welcome-quran" href="/library/quran"><span><BrandIcon name="quran"/></span><b>ابدأ بالقرآن الكريم</b><i>←</i></a>
     </section>
 
-    <section className="rk-app-launcher" aria-labelledby="rk-hub-title">
-      <div className="rk-app-launcher-heading"><div><span className="rk-eyebrow">مساحتك الإيمانية</span><h2 id="rk-hub-title">ماذا تريد أن تفتح اليوم؟</h2></div><a href="/library">كل الأقسام ←</a></div>
-      <div className="rk-app-launcher-grid">
-        <a href="/library/quran" className="rk-app-tile rk-app-tile-featured"><span className="rk-app-tile-icon"><BrandIcon name="quran"/></span><b>القرآن الكريم</b><small>تلاوة وتدبّر</small></a>
-        <a href="/radio" className="rk-app-tile"><span className="rk-app-tile-icon"><BrandIcon name="radio"/></span><b>الإذاعات</b><small>استمع مباشرة</small></a>
-        <a href="/library" className="rk-app-tile"><span className="rk-app-tile-icon"><BrandIcon name="library"/></span><b>المكتبة</b><small>كتب ومعرفة</small></a>
-        <a href="/library/tafsir" className="rk-app-tile"><span className="rk-app-tile-icon"><BrandIcon name="tafsir"/></span><b>التفسير</b><small>فهم وتدبّر</small></a>
-        <a href="/library/adhkar" className="rk-app-tile"><span className="rk-app-tile-icon"><BrandIcon name="adhkar"/></span><b>الأذكار</b><small>زاد يومك</small></a>
-        <a href="/library/hadith" className="rk-app-tile"><span className="rk-app-tile-icon"><BrandIcon name="hadith"/></span><b>الحديث الشريف</b><small>السنة النبوية</small></a>
-        <a href="/library/seerah" className="rk-app-tile"><span className="rk-app-tile-icon"><BrandIcon name="journey"/></span><b>السيرة النبوية</b><small>هدي المصطفى</small></a>
-        <a href="/library/prophets" className="rk-app-tile"><span className="rk-app-tile-icon"><BrandIcon name="about"/></span><b>قصص الأنبياء</b><small>عبر وقدوات</small></a>
-        <a href="/library/companions" className="rk-app-tile"><span className="rk-app-tile-icon"><BrandIcon name="heart"/></span><b>قصص الصحابة</b><small>نماذج ملهمة</small></a>
-        <a href="/studio" className="rk-app-tile"><span className="rk-app-tile-icon"><BrandIcon name="studio"/></span><b>الاستوديو</b><small>اصنع محتواك</small></a>
-        <a href="/daily-articles" className="rk-app-tile"><span className="rk-app-tile-icon"><BrandIcon name="articles"/></span><b>مقالات اليوم</b><small>كلمة وأثر</small></a>
-        <a href="/journey" className="rk-app-tile"><span className="rk-app-tile-icon"><BrandIcon name="journey"/></span><b>رحلتي مع الخير</b><small>تابع وردك</small></a>
-        <a href="/prayer-times" className="rk-app-tile"><span className="rk-app-tile-icon"><BrandIcon name="clock"/></span><b>مواقيت الصلاة</b><small>صلاتك أولاً</small></a>
-        <a href="/radio" className="rk-app-tile"><span className="rk-app-tile-icon"><BrandIcon name="recitation"/></span><b>التلاوات والقرّاء</b><small>أصوات ندية</small></a>
-        <a href="/articles" className="rk-app-tile"><span className="rk-app-tile-icon"><BrandIcon name="archive"/></span><b>أرشيف المقالات</b><small>اقرأ المزيد</small></a>
-        <a href="/about" className="rk-app-tile"><span className="rk-app-tile-icon"><BrandIcon name="about"/></span><b>عن رسالة خير</b><small>رسالتنا وأثرنا</small></a>
+    <section className="rk-app-launcher rk-three-axes" aria-labelledby="rk-hub-title">
+      <div className="rk-app-launcher-heading"><div><span className="rk-eyebrow">مساحتك الإيمانية</span><h2 id="rk-hub-title">أبواب رسالة خير</h2></div></div>
+      <div className="rk-axis-tabs" role="tablist" aria-label="المحاور الرئيسية">
+        <button type="button" role="tab" aria-selected={activeAxis==="worship"} className={activeAxis==="worship"?"is-active":""} onClick={()=>setActiveAxis("worship")}><span className="rk-axis-photo rk-axis-photo-worship"><BrandIcon name="quran"/></span><b>العبادة والقرآن</b><small>القرآن · السنة · الذكر</small></button>
+        <button type="button" role="tab" aria-selected={activeAxis==="knowledge"} className={activeAxis==="knowledge"?"is-active":""} onClick={()=>setActiveAxis("knowledge")}><span className="rk-axis-photo rk-axis-photo-knowledge"><BrandIcon name="library"/></span><b>المعرفة والسيرة</b><small>سيرة · قصص · مكتبة</small></button>
+        <button type="button" role="tab" aria-selected={activeAxis==="media"} className={activeAxis==="media"?"is-active":""} onClick={()=>setActiveAxis("media")}><span className="rk-axis-photo rk-axis-photo-media"><BrandIcon name="radio"/></span><b>الصوتيات والإبداع</b><small>راديو · استوديو · رحلتي</small></button>
+      </div>
+      <div className="rk-axis-branches" role="tabpanel">
+        {activeAxis==="worship" && <>
+          <a className="rk-branch-tile" href="/library/quran"><span><BrandIcon name="quran"/></span><b>القرآن الكريم</b></a>
+          <a className="rk-branch-tile" href="/library/tafsir"><span><BrandIcon name="tafsir"/></span><b>التفسير</b></a>
+          <a className="rk-branch-tile" href="/library/hadith"><span><BrandIcon name="hadith"/></span><b>الحديث الشريف</b></a>
+          <a className="rk-branch-tile" href="/library/adhkar"><span><BrandIcon name="adhkar"/></span><b>الأذكار</b></a>
+          <a className="rk-branch-tile" href="/prayer-times"><span><BrandIcon name="clock"/></span><b>مواقيت الصلاة</b></a>
+          <a className="rk-branch-tile" href="/library/quran#recitations"><span><BrandIcon name="recitation"/></span><b>التلاوات والقرّاء</b></a>
+        </>}
+        {activeAxis==="knowledge" && <>
+          <a className="rk-branch-tile" href="/library"><span><BrandIcon name="library"/></span><b>المكتبة الإسلامية</b></a>
+          <a className="rk-branch-tile" href="/library/seerah"><span><BrandIcon name="journey"/></span><b>السيرة النبوية</b></a>
+          <a className="rk-branch-tile" href="/library/prophets"><span><BrandIcon name="about"/></span><b>قصص الأنبياء</b></a>
+          <a className="rk-branch-tile" href="/library/companions"><span><BrandIcon name="heart"/></span><b>قصص الصحابة</b></a>
+          <a className="rk-branch-tile" href="/daily-articles"><span><BrandIcon name="articles"/></span><b>مقالات اليوم</b></a>
+          <a className="rk-branch-tile" href="/articles"><span><BrandIcon name="archive"/></span><b>أرشيف المقالات</b></a>
+        </>}
+        {activeAxis==="media" && <>
+          <a className="rk-branch-tile rk-branch-radio" href="/radio"><span><BrandIcon name="radio"/></span><b>راديو رسالة خير</b></a>
+          <a className="rk-branch-tile" href="/studio"><span><BrandIcon name="studio"/></span><b>الاستوديو</b></a>
+          <a className="rk-branch-tile" href="/journey"><span><BrandIcon name="journey"/></span><b>رحلتي مع الخير</b></a>
+        </>}
       </div>
     </section>
 
