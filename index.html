@@ -72,7 +72,8 @@ main{padding:5px 15px 24px}.page{display:none;animation:fade .22s ease}.page.act
 <section class="page" id="adhkar"><div class="section-head"><h3>الأذكار اليومية</h3></div><div class="tiles"><div class="tile" onclick="counter('أذكار الصباح')"><div class="photo" style="background:linear-gradient(140deg,#4b3c61,#211b32);display:grid;place-items:center;font-size:42px;color:#e9c46f">☀</div><div class="tile-name">أذكار الصباح</div></div><div class="tile" onclick="counter('أذكار المساء')"><div class="photo" style="background:linear-gradient(140deg,#3b345c,#171326);display:grid;place-items:center;font-size:42px;color:#e9c46f">☾</div><div class="tile-name">أذكار المساء</div></div></div><div class="content-card counter" id="counterCard"><span>سبحان الله وبحمده</span><strong id="count">٠</strong><button onclick="increment()">اذكر الله</button><small style="color:#aaa1b9">اضغط للتسبيح</small></div></section>
 <section class="page" id="prayer"><div class="section-head"><h3>الصلاة ومواقيتها</h3></div><div class="hero" style="height:150px"><div class="hero-content"><div class="eyebrow">مواقيت الصلاة</div><h1>الصلاة نور وطمأنينة</h1><p>المواقيت المعروضة نموذجية وتحتاج ربطًا بالموقع</p></div></div><div class="list" id="prayerList"></div></section>
 </main>
-<div class="mini-player"><button class="play" id="playBtn">▶</button><div class="track">إذاعة القرآن الكريم<small id="trackState">جاهز للاستماع • نموذج واجهة</small></div><div class="player-actions"><button id="prev">‹</button><button id="heart">♡</button><button id="next">›</button></div></div>
+<audio id="radioAudio" preload="none" playsinline></audio>
+<div class="mini-player"><button class="play" id="playBtn" aria-label="تشغيل القرآن">▶</button><div class="track">إذاعة القرآن الكريم من القاهرة<small id="trackState">جاهز للاستماع • اضغط تشغيل</small></div><div class="player-actions"><button id="prev" aria-label="المحطة السابقة">‹</button><button id="heart" aria-label="المفضلة">♡</button><button id="next" aria-label="المحطة التالية">›</button></div></div>
 <nav class="nav"><button onclick="go('quran')" data-page="quran"><span class="ico">۞</span>القرآن</button><button onclick="go('library')" data-page="library"><span class="ico">▤</span>المكتبة</button><button class="home active" onclick="go('home')" data-page="home"><span class="ico">⌂</span>الرئيسية</button><button onclick="go('audio')" data-page="audio"><span class="ico">♫</span>الصوتيات</button><button onclick="go('adhkar')" data-page="adhkar"><span class="ico">❋</span>الأذكار</button></nav>
 <div class="menu-panel" id="menuPanel" onclick="this.classList.remove('open')"><div class="drawer" onclick="event.stopPropagation()"><h2>رسالة خير</h2><button onclick="go('prayer');menuPanel.classList.remove('open')">مواقيت الصلاة والقبلة</button><button onclick="go('adhkar');menuPanel.classList.remove('open')">الأذكار والأدعية</button><button onclick="go('library');menuPanel.classList.remove('open')">التفسير والحديث والسيرة</button><button onclick="menuPanel.classList.remove('open')">إغلاق القائمة ×</button></div></div>
 </div>
@@ -85,10 +86,25 @@ const surahs=['الفاتحة','البقرة','آل عمران','النساء','
 const surahList=document.getElementById('surahList');surahs.forEach((s,i)=>{let e=document.createElement('div');e.className='listrow';e.innerHTML='<span class="num">'+(i+1)+'</span><div style="flex:1">'+s+'<small>سورة من القرآن الكريم</small></div><span style="color:#e9c46f">۞</span>';e.onclick=()=>alert('صفحة '+s+' — سيتم ربط نص المصحف الكامل في النسخة المتصلة.');surahList.append(e)});
 function filterRows(q,id){[...document.getElementById(id).children].forEach(e=>e.style.display=e.textContent.includes(q)?'flex':'none')}
 const libs=['التفسير وعلوم القرآن','الحديث الشريف','السيرة النبوية','قصص الأنبياء','قصص الصحابة','خواطر ودروس'];const libraryTiles=document.getElementById('libraryTiles');libs.forEach((s,i)=>{let e=document.createElement('div');e.className='tile';e.innerHTML='<div class="photo" style="background:linear-gradient(145deg,#66547b,#27213d);display:grid;place-items:center;color:#e9c46f;font-size:42px">'+['۞','▤','☾','✧','♜','✦'][i]+'</div><div class="tile-name">'+s+' <span>‹</span></div>';libraryTiles.append(e)});
-function rows(id,arr){let el=document.getElementById(id);arr.forEach((s,i)=>{let e=document.createElement('div');e.className='listrow';e.innerHTML='<span class="num">'+(i+1)+'</span><div style="flex:1">'+s+'<small>اضغط لاختيار المحتوى</small></div><span style="color:#e9c46f">▶</span>';e.onclick=()=>{document.getElementById('trackState').textContent=s+' • اختر تشغيل المصدر عند ربط البث';document.querySelector('.track').firstChild.textContent=s};el.append(e)})}
-rows('radioList',['إذاعة القرآن الكريم','إذاعة القرآن — تلاوات خاشعة','إذاعة التفسير']);rows('reciterList',['مشاري العفاسي','عبدالرحمن السديس','ماهر المعيقلي']);
+function rows(id,arr){let el=document.getElementById(id);arr.forEach((s,i)=>{let e=document.createElement('div');e.className='listrow';e.innerHTML='<span class="num">'+(i+1)+'</span><div style="flex:1">'+s+'<small>'+(id==='radioList'?'اضغط للاستماع المباشر':'اضغط لاختيار المحتوى')+'</small></div><span style="color:#e9c46f">▶</span>';e.onclick=()=>{if(id==='radioList'){document.querySelector('.track').firstChild.textContent=s;startRadio();}else{document.getElementById('trackState').textContent=s+' • غير مربوط ببث مستقل بعد';document.querySelector('.track').firstChild.textContent=s;}};el.append(e)})}
+rows('radioList',['إذاعة القرآن الكريم من القاهرة']);rows('reciterList',['مشاري العفاسي','عبدالرحمن السديس','ماهر المعيقلي']);
 rows('prayerList',['الفجر — 05:20','الشروق — 06:42','الظهر — 12:35','العصر — 15:45','المغرب — 18:10','العشاء — 19:30']);
-let playing=false;document.getElementById('playBtn').onclick=()=>{playing=!playing;document.getElementById('playBtn').textContent=playing?'Ⅱ':'▶';document.getElementById('trackState').textContent=playing?'واجهة التشغيل التجريبية — لا يوجد بث موصول':'متوقف • نموذج واجهة'};document.getElementById('heart').onclick=e=>e.target.textContent=e.target.textContent==='♡'?'♥':'♡';
+const radioAudio=document.getElementById('radioAudio');
+const radioStream='https://stream.radiojar.com/8s5u5tpdtwzuv';
+radioAudio.src=radioStream;
+let playing=false;
+async function startRadio(){
+ const btn=document.getElementById('playBtn'),state=document.getElementById('trackState');
+ if(playing){radioAudio.pause();return;}
+ state.textContent='جارٍ الاتصال بالبث المباشر…';
+ try{await radioAudio.play();playing=true;btn.textContent='Ⅱ';state.textContent='يعمل الآن • بث مباشر من القاهرة';}
+ catch(err){playing=false;btn.textContent='▶';state.textContent='تعذّر بدء البث؛ اضغط للمحاولة مجددًا';}
+}
+document.getElementById('playBtn').onclick=startRadio;
+radioAudio.addEventListener('playing',()=>{playing=true;document.getElementById('playBtn').textContent='Ⅱ';document.getElementById('trackState').textContent='يعمل الآن • بث مباشر';});
+radioAudio.addEventListener('pause',()=>{playing=false;document.getElementById('playBtn').textContent='▶';});
+radioAudio.addEventListener('error',()=>{playing=false;document.getElementById('playBtn').textContent='▶';document.getElementById('trackState').textContent='تعذّر الوصول إلى مصدر البث؛ جرّب لاحقًا';});
+document.getElementById('heart').onclick=e=>e.target.textContent=e.target.textContent==='♡'?'♥':'♡';
 let n=0;function increment(){n++;document.getElementById('count').textContent=n.toLocaleString('ar-EG')}function counter(name){n=0;document.querySelector('#counterCard span').textContent=name;document.getElementById('count').textContent='٠'}
 document.getElementById('dateLine').textContent=new Intl.DateTimeFormat('ar-JO',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
 </script></body></html>

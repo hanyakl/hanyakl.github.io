@@ -2,6 +2,7 @@
 
 import {useEffect,useMemo,useState} from "react";
 import Link from "next/link";
+import AudioPlayer from "../../audio-player";
 
 type Surah={number:number;name:string;englishName:string;numberOfAyahs:number;revelationType:string};
 type Ayah={number:number;numberInSurah:number;text:string;juz:number;page:number};
@@ -108,7 +109,7 @@ export default function QuranReader(){
    {notice&&<p className="quran-notice" role="status">{notice}</p>}
    {error&&<p className="quran-error" role="alert">{error}</p>}
    {loading?<div className="quran-loading">جارٍ تحميل آيات السورة…</div>:surah&&<><section className="quran-surah-heading"><span>سورة {surah.name}</span><h2>{surah.name}</h2><p>{surah.revelationType==="Meccan"?"مكية":"مدنية"} · {surah.numberOfAyahs} آية</p></section>
-    <section className="quran-verses" aria-label={"آيات سورة "+surah.name}>{surah.ayahs.map(ayah=><article className="quran-verse" id={"ayah-"+ayah.numberInSurah} key={ayah.number}><span className="quran-verse-number">{ayah.numberInSurah}</span><p>{ayah.text}</p><div className="quran-verse-meta"><small>الجزء {ayah.juz} · الصفحة {ayah.page}</small><div className="quran-verse-actions"><button type="button" onClick={()=>savePosition(ayah.numberInSurah)}>احفظ موضعك</button><button type="button" onClick={()=>copyAyah(ayah.text)}>انسخ الآية</button><button type="button" onClick={()=>shareAyah(ayah.numberInSurah)}>شارك</button><button type="button" onClick={()=>playAyah(ayah.number)} disabled={audioLoading===ayah.number}>{audioLoading===ayah.number?"جارٍ التحميل…":"استمع"}</button></div></div>{audioVerse===ayah.number&&audioUrl&&<audio className="quran-audio" controls autoPlay src={audioUrl}>المتصفح لا يدعم تشغيل الصوت.</audio>}</article>)}</section>
+    <section className="quran-verses" aria-label={"آيات سورة "+surah.name}>{surah.ayahs.map(ayah=><article className="quran-verse" id={"ayah-"+ayah.numberInSurah} key={ayah.number}><span className="quran-verse-number">{ayah.numberInSurah}</span><p>{ayah.text}</p><div className="quran-verse-meta"><small>الجزء {ayah.juz} · الصفحة {ayah.page}</small><div className="quran-verse-actions"><button type="button" onClick={()=>savePosition(ayah.numberInSurah)}>احفظ موضعك</button><button type="button" onClick={()=>copyAyah(ayah.text)}>انسخ الآية</button><button type="button" onClick={()=>shareAyah(ayah.numberInSurah)}>شارك</button><button type="button" onClick={()=>playAyah(ayah.number)} disabled={audioLoading===ayah.number}>{audioLoading===ayah.number?"جارٍ التحميل…":"استمع"}</button></div></div>{audioVerse===ayah.number&&audioUrl&&<AudioPlayer key={audioUrl} src={audioUrl} title={"تلاوة الآية " + ayah.numberInSurah + " · " + surah.name} autoPlay />}</article>)}</section>
     <div className="quran-surah-nav"><button type="button" disabled={surahNumber===1} onClick={()=>setSurahNumber(n=>Math.max(1,n-1))}>السورة السابقة</button><button type="button" disabled={surahNumber===114} onClick={()=>setSurahNumber(n=>Math.min(114,n+1))}>السورة التالية</button></div>
    </>}
    <footer className="quran-reader-source">مصدر النص والتلاوة: AlQuran Cloud API · النص العربي: quran-uthmani · التلاوة: مشاري العفاسي (ar.alafasy). <a href="https://alquran.cloud/api" target="_blank" rel="noreferrer">توثيق المصدر</a></footer>
