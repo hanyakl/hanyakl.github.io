@@ -59,7 +59,7 @@ export default function HomeExperience() {
       <a className="rk-side-link is-active" href="/"><span className="rk-side-icon"><BrandIcon name="home"/></span><b>الرئيسية</b></a>
       <a className="rk-side-link" href="/library/quran"><span className="rk-side-icon"><BrandIcon name="quran"/></span><b>القرآن الكريم</b></a>
       <a className="rk-side-link" href="/radio"><span className="rk-side-icon"><BrandIcon name="radio"/></span><b>الإذاعات والتلاوات</b></a>
-      <a className="rk-side-link" href="https://quranradio.grok.me" target="_blank" rel="noopener noreferrer"><span className="rk-side-icon"><BrandIcon name="recitation"/></span><b>راديو القرآن</b></a>
+      <a className="rk-side-link" href="https://quranradio.grok.me" target="_blank" rel="noopener noreferrer"><span className="rk-side-icon"><BrandIcon name="recitation"/></span><b>راديو رسالة خير</b></a>
       <a className="rk-side-link" href="/library"><span className="rk-side-icon"><BrandIcon name="library"/></span><b>المكتبة</b></a>
       <a className="rk-side-link" href="/library/tafsir"><span className="rk-side-icon"><BrandIcon name="tafsir"/></span><b>التفسير</b></a>
       <a className="rk-side-link" href="/library/adhkar"><span className="rk-side-icon"><BrandIcon name="adhkar"/></span><b>الأذكار</b></a>
@@ -97,7 +97,7 @@ export default function HomeExperience() {
       <div className="rk-app-launcher-grid">
         <a href="/library/quran" className="rk-app-tile rk-app-tile-featured"><span className="rk-app-tile-icon"><BrandIcon name="quran"/></span><b>القرآن الكريم</b><small>تلاوة وتدبّر</small></a>
         <a href="/radio" className="rk-app-tile"><span className="rk-app-tile-icon"><BrandIcon name="radio"/></span><b>الإذاعات</b><small>استمع مباشرة</small></a>
-        <a href="https://quranradio.grok.me" target="_blank" rel="noopener noreferrer" className="rk-app-tile"><span className="rk-app-tile-icon"><BrandIcon name="recitation"/></span><b>راديو القرآن</b><small>إذاعة قرآنية مباشرة</small></a>
+        <a href="https://quranradio.grok.me" target="_blank" rel="noopener noreferrer" className="rk-app-tile"><span className="rk-app-tile-icon"><BrandIcon name="recitation"/></span><b>راديو رسالة خير</b><small>إذاعة قرآنية مباشرة</small></a>
         <a href="/library" className="rk-app-tile"><span className="rk-app-tile-icon"><BrandIcon name="library"/></span><b>المكتبة</b><small>كتب ومعرفة</small></a>
         <a href="/library/tafsir" className="rk-app-tile"><span className="rk-app-tile-icon"><BrandIcon name="tafsir"/></span><b>التفسير</b><small>فهم وتدبّر</small></a>
         <a href="/library/adhkar" className="rk-app-tile"><span className="rk-app-tile-icon"><BrandIcon name="adhkar"/></span><b>الأذكار</b><small>زاد يومك</small></a>
@@ -117,23 +117,7 @@ export default function HomeExperience() {
 
     <section className="rk-home-radio"><div className="rk-section-heading"><span className="rk-eyebrow">صوت يطمئن القلب</span><h2>استمع إلى إذاعة رسالة خير</h2><p>اختر محطة من المشغل الداخلي واستمع مباشرة.</p></div><ReliableRadioPlayer /><a className="rk-home-radio-more" href="/radio">جميع الإذاعات والتلاوات ←</a></section>
 
-    <section className="rk-home-radio rk-quran-radio-embed" aria-label="راديو القرآن المباشر">
-      <div className="rk-section-heading">
-        <span className="rk-eyebrow">استماع مباشر</span>
-        <h2>راديو القرآن الكريم</h2>
-        <p>شغّل إذاعة القرآن من داخل منصة رسالة خير.</p>
-      </div>
-      <div className="rk-quran-radio-frame">
-        <iframe
-          src="https://quranradio.grok.me"
-          title="مشغل راديو القرآن الكريم"
-          loading="lazy"
-          allow="autoplay; encrypted-media"
-          referrerPolicy="strict-origin-when-cross-origin"
-        />
-      </div>
-      <a className="rk-home-radio-more" href="https://quranradio.grok.me" target="_blank" rel="noopener noreferrer">فتح راديو القرآن في صفحة مستقلة ←</a>
-    </section>\n
+
     <PrayerTools />
 
     <section className="rk-article">
