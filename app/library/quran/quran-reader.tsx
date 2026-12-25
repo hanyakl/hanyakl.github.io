@@ -99,6 +99,49 @@ export default function QuranReader(){
   finally{setAudioLoading(null);}
  }
 
+
+ function formatTime(value:number){
+  if(!Number.isFinite(value)||value<0)return "0:00";
+  const minutes=Math.floor(value/60);
+  const seconds=Math.floor(value%60);
+  return minutes+":"+String(seconds).padStart(2,"0");
+ }
+ async function toggleAudio(){
+  const audio=audioRef.current;
+  if(!audio)return;
+  try{
+   if(audio.paused){
+    if(!audio.src&&audioUrl)audio.src=audioUrl;
+    await audio.play();
+   }else audio.pause();
+  }catch{
+   setIsPlaying(false);
+   setError("تعذر تشغيل التلاوة. اضغط تشغيل مرة أخرى أو تحقق من اتصال الإنترنت.");
+  }
+ }
+ function seekAudio(value:number){
+  const audio=audioRef.current;
+  if(!audio||!Number.isFinite(value))return;
+  audio.currentTime=Math.max(0,Math.min(value,audio.duration||0));
+  setCurrentTime(audio.currentTime);
+ }
+ function moveAudio(direction:number){
+  if(!surah||audioVerse===null)return;
+  const index=surah.ayahs.findIndex(a=>a.number===audioVerse);
+  const next=surah.ayahs[index+direction];
+  if(next)void playAyah(next.number);
+ }
+ useEffect(()=>{
+  const audio=audioRef.current;
+  if(!audio||!audioUrl)return;
+  audio.src=audioUrl;
+  audio.load();
+  audio.play().then(()=>setIsPlaying(true)).catch(()=>{
+   setIsPlaying(false);
+   setError("تم تحميل التلاوة. اضغط زر التشغيل لبدئها.");
+  });
+ },[audioUrl]);
+
  return <main className="quran-reader-page" dir="rtl">
   <div className="quran-reader-wrap">
    <header className="quran-reader-top"><Link href="/library">← المكتبة</Link><span>رسالة خير · المصحف الشريف</span></header>
