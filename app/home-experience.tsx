@@ -115,7 +115,25 @@ export default function HomeExperience() {
       </div>
     </section>
 
-    <section className="rk-home-radio"><div className="rk-section-heading"><span className="rk-eyebrow">صوت يطمئن القلب</span><h2>استمع إلى إذاعة رسالة خير</h2><p>اختر محطة من المشغل الداخلي واستمع مباشرة.</p></div><ReliableRadioPlayer /><a className="rk-home-radio-more" href="/radio">جميع الإذاعات والتلاوات ←</a></section>\n
+    <section className="rk-home-radio"><div className="rk-section-heading"><span className="rk-eyebrow">صوت يطمئن القلب</span><h2>استمع إلى إذاعة رسالة خير</h2><p>اختر محطة من المشغل الداخلي واستمع مباشرة.</p></div><ReliableRadioPlayer /><a className="rk-home-radio-more" href="/radio">جميع الإذاعات والتلاوات ←</a></section>
+
+    <section className="rk-home-radio rk-quran-radio-embed" aria-label="راديو القرآن المباشر">
+      <div className="rk-section-heading">
+        <span className="rk-eyebrow">استماع مباشر</span>
+        <h2>راديو القرآن الكريم</h2>
+        <p>شغّل إذاعة القرآن من داخل منصة رسالة خير.</p>
+      </div>
+      <div className="rk-quran-radio-frame">
+        <iframe
+          src="https://quranradio.grok.me"
+          title="مشغل راديو القرآن الكريم"
+          loading="lazy"
+          allow="autoplay; encrypted-media"
+          referrerPolicy="strict-origin-when-cross-origin"
+        />
+      </div>
+      <a className="rk-home-radio-more" href="https://quranradio.grok.me" target="_blank" rel="noopener noreferrer">فتح راديو القرآن في صفحة مستقلة ←</a>
+    </section>\n
     <PrayerTools />
 
     <section className="rk-article">
