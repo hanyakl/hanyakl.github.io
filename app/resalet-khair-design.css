@@ -367,3 +367,33 @@
 @media(max-width:390px){
   .rk-app-main>.rk-app-launcher .rk-app-launcher-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
+
+
+/* Seerah encyclopedia: editorial image system and bespoke SVG iconography */
+.seerah-library .seerah-custom-icon{width:27px;height:27px;display:block;color:#e0bd78;filter:drop-shadow(0 3px 9px #c49a4b22)}
+.seerah-library .seerah-category-grid{align-items:stretch}
+.seerah-library .seerah-category-card{position:relative;isolation:isolate;overflow:hidden;min-height:132px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:7px;padding:18px;background:linear-gradient(145deg,#201b12,#100f0c);border:1px solid rgba(205,169,100,.25);text-align:right}
+.seerah-library .seerah-category-card:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 80% 12%,rgba(216,181,111,.17),transparent 52%),linear-gradient(135deg,transparent 35%,rgba(0,0,0,.35));pointer-events:none}
+.seerah-library .seerah-category-card:hover,.seerah-library .seerah-category-card.active{border-color:#d6b36f;box-shadow:inset 0 0 0 1px #d6b36f33,0 12px 30px #0006;transform:translateY(-2px)}
+.seerah-library .seerah-cat-icon{width:45px;height:45px;display:grid;place-items:center;border:1px solid #c9a45d88;border-radius:15px;background:linear-gradient(145deg,#40321d,#17130d);box-shadow:0 0 0 4px #c9a45d0b,0 8px 22px #0006}
+.seerah-library .seerah-cat-icon .seerah-custom-icon{width:25px;height:25px}
+.seerah-library .seerah-cat-name{font-size:14px;font-weight:800;color:#f0dfb9}
+.seerah-library .seerah-category-card small{color:#b9ad96;font-size:11px}
+.seerah-library .seerah-topic-trigger{display:grid;grid-template-columns:74px minmax(0,1fr) 34px;align-items:center;gap:15px;padding:12px 14px}
+.seerah-library .seerah-topic-thumb{width:74px;height:62px;display:block;overflow:hidden;border-radius:10px;border:1px solid #b9965b66;background:#1c1811}
+.seerah-library .seerah-topic-thumb img{width:100%;height:100%;display:block;object-fit:cover;filter:saturate(.72) contrast(1.04);transition:transform .35s}
+.seerah-library .seerah-topic-trigger:hover .seerah-topic-thumb img{transform:scale(1.08)}
+.seerah-library .seerah-topic-title b{line-height:1.7}
+.seerah-library .seerah-topic-content{padding-top:16px}
+.seerah-library .seerah-topic-hero{position:relative;margin:0 0 22px;overflow:hidden;border:1px solid #b9965b77;border-radius:14px;background:#15120d}
+.seerah-library .seerah-topic-hero img{width:100%;height:clamp(170px,28vw,300px);display:block;object-fit:cover;filter:saturate(.72) contrast(1.04)}
+.seerah-library .seerah-topic-hero figcaption{padding:10px 14px;color:#e7d3a8;font-size:12px;background:linear-gradient(90deg,#17130eeF,#242017)}
+.seerah-library .seerah-topic-hero figcaption span{color:#a99a7b;font-size:10px}
+.seerah-library .seerah-aside-symbol .seerah-custom-icon{width:30px;height:30px}
+@media(max-width:560px){
+ .seerah-library .seerah-topic-trigger{grid-template-columns:60px minmax(0,1fr) 28px;gap:10px;padding:10px}
+ .seerah-library .seerah-topic-thumb{width:60px;height:56px}
+ .seerah-library .seerah-topic-title b{font-size:13px}
+ .seerah-library .seerah-category-card{min-height:118px;padding:13px}
+ .seerah-library .seerah-cat-icon{width:40px;height:40px}
+}
