@@ -859,7 +859,7 @@ export default function SeerahReader(){
   const matchesCategory=activeCategory==="all"||getSeerahCategory(item)===activeCategory;
   return matchesQuery&&matchesCategory;
  }).sort((a,b)=>activeCategory==="all"?categoryOrder.indexOf(getSeerahCategory(a))-categoryOrder.indexOf(getSeerahCategory(b)):0);
- const countFor=(id: SeerahCategoryId)=>allItems.filter(item=>getSeerahCategory(item)===id).length;
+ const countFor=(id: string)=>allItems.filter(item=>getSeerahCategory(item)===id).length;
  const activeTitle=activeCategory==="all"?"موسوعة السيرة كاملة":seerahCategories.find(x=>x.id===activeCategory)?.title;
  return <main className="library-experience seerah-library seerah-premium"><div className="library-wrap"><svg className="seerah-gradient-defs" aria-hidden="true"><defs><linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stopColor="#F6E27A"/><stop offset="50%" stopColor="#D4AF37"/><stop offset="100%" stopColor="#9A7209"/></linearGradient></defs></svg>
   <LibraryHeader/>
