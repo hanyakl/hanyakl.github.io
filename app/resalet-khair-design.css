@@ -1175,3 +1175,46 @@
  .rk-home .rk-about-social a{padding:7px 11px!important}
  .rk-home .rk-axis-tabs{gap:8px!important}
 }
+
+
+
+/* Unified full-page golden feather watermark — no personal portrait */
+.rk-home{
+  position:relative!important;
+  isolation:isolate;
+  background-color:#090807!important;
+  background-image:
+    linear-gradient(180deg,rgba(8,7,6,.78),rgba(8,7,6,.68) 48%,rgba(8,7,6,.82)),
+    url("/feather-gold.svg")!important;
+  background-position:center center,center 44%!important;
+  background-size:cover,min(94vw,980px) auto!important;
+  background-repeat:no-repeat,no-repeat!important;
+  background-attachment:fixed,fixed!important;
+}
+.rk-home .rk-header,
+.rk-home .rk-parent-dua,
+.rk-home .rk-app-welcome,
+.rk-home .rk-about-platform,
+.rk-home .rk-app-launcher,
+.rk-home .rk-home-radio,
+.rk-home .rk-article,
+.rk-home .rk-daily,
+.rk-home .rk-footer{
+  background-color:rgba(12,10,9,.70)!important;
+}
+.rk-home .rk-about-platform{
+  background:linear-gradient(135deg,rgba(26,21,31,.78),rgba(17,15,18,.82))!important;
+  backdrop-filter:blur(2px);
+}
+.rk-home .rk-axis-tabs>button,
+.rk-home .rk-branch-tile{
+  background-color:rgba(17,14,12,.76)!important;
+  backdrop-filter:blur(3px);
+}
+@media(max-width:760px){
+ .rk-home{
+   background-position:center center,center 38%!important;
+   background-size:cover,min(118vw,760px) auto!important;
+   background-attachment:scroll,scroll!important;
+ }
+}
