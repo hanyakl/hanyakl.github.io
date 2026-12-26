@@ -2,7 +2,7 @@
 
 ## التخزين المعتمد
 
-المصدر الأساسي هو Cloudflare R2 عبر Bucket باسم `resalet-khair-media` وربط Worker داخلي باسم `RESALAT_MEDIA`. يحاول GitHub Actions إنشاء الـBucket تلقائيًا إذا كان رمز Cloudflare المضاف إلى Secrets يملك صلاحية R2. إذا لم تكن الصلاحية موجودة، يستمر النشر على التخزين القديم ولا يُفعّل R2.
+مسار R2 والكود الخاص بالبث الداخلي جاهزان، لكن فحص النشر الأخير أظهر أن تهيئة الـBucket لم تُفعّل لأن رمز Cloudflare الحالي لا يملك صلاحية R2. لذلك لا تعتبر R2 متصلًا فعليًا ولا ترفع ملفات قبل إنشاء Bucket باسم `resalet-khair-media` ونجاح خطوة التحقق. يحاول GitHub Actions إنشاء الـBucket تلقائيًا بعد منح رمز Cloudflare صلاحية R2 Storage Read & Edit؛ وإذا لم تتوفر الصلاحية يستمر النشر على التخزين القديم.
 
 خطة R2 المجانية القياسية تشمل 10 GB-month تخزين، ومليون عملية Class A، و10 ملايين عملية Class B شهريًا، مع نقل بيانات خارجية بلا رسوم. الاستخدام الذي يتجاوز الحدود المجانية قد يُحاسب وفق أسعار Cloudflare؛ راقب الاستهلاك قبل رفع مكتبة كبيرة.
 
@@ -56,6 +56,10 @@ Resalet-Khair-Media/
 - `media/yusuf/video.mp4`
 - `media/qamar/video.mp4`
 
+### تفعيل R2 قبل أول مزامنة
+
+افتح لوحة Cloudflare R2 وأنشئ Bucket باسم `resalet-khair-media` في منطقة APAC، أو امنح سر `CLOUDFLARE_API_TOKEN` الحالي صلاحية R2 Storage Read & Edit ثم أعد تشغيل نشر Cloudflare. يجب أن تظهر خطوة **Verify R2 binding is active** بنتيجة success لا skipped. بعد ذلك أنشئ S3 API credentials للـBucket بصلاحية Object Read & Write، وستستخدمها في السرّين التاليين.
+
 ### أسرار GitHub المطلوبة مرة واحدة
 
 في المستودع `hanyakl/hanyakl.github.io` افتح **Settings → Secrets and variables → Actions → New repository secret** وأضف:
@@ -68,7 +72,7 @@ Resalet-Khair-Media/
 - `R2_SECRET_ACCESS_KEY`: السر المقابل لمفتاح R2.
 - `CLOUDFLARE_ACCOUNT_ID`: الموجود مسبقًا ضمن أسرار النشر.
 
-أنشئ OAuth Client من نوع Desktop في Google Cloud، فعّل Google Drive API، وامنح الصلاحية للقراءة فقط. استخرج Refresh Token باستخدام rclone OAuth على جهازك؛ لا ترسل كلمة مرور Google أو رموز OAuth في المحادثة. أنشئ R2 API Token / S3 credentials بصلاحية Object Read & Write على Bucket `resalet-khair-media` فقط.
+أنشئ OAuth Client من نوع Desktop في Google Cloud، فعّل Google Drive API، وامنح الصلاحية للقراءة فقط. استخرج Refresh Token باستخدام rclone OAuth على جهازك؛ لا ترسل كلمة مرور Google أو رموز OAuth في المحادثة. أنشئ R2 S3 credentials بصلاحية Object Read & Write على Bucket `resalet-khair-media` فقط. يجب أن يكون الـBucket موجودًا قبل تشغيل المزامنة.
 
 بعد إضافة الأسرار، افتح **Actions → Sync Google Drive media to Resalet Khair R2 → Run workflow**. لا يمكن تنفيذ أول نقل قبل إضافة هذه الأسرار من حسابك؛ لا يتيح اتصال GitHub الحالي قراءة أسرار المستودع أو إنشاء OAuth نيابةً عنك.
 
