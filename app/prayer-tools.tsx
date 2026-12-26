@@ -14,7 +14,7 @@ const PRAYERS: Prayer[] = [
 const DEFAULT_LOCATION = { lat: 32.5556, lon: 35.8500, name: "إربد، الأردن" };
 const MUEZZINS = [
   { id: "sudais", name: "الشيخ عبدالرحمن السديس", src: "https://www.islamcan.com/audio/adhan/azan1.mp3" },
-  { id: "madinah", name: "أذان المدينة المنورة", src: "https://www.islamcan.com/audio/adhan/azan2.mp3" },
+  { id: "madinah", name: "الشيخ علي ملا – أذان المدينة المنورة", src: "https://www.islamcan.com/audio/adhan/azan2.mp3" },
   { id: "alafasy", name: "الشيخ مشاري العفاسي", src: "https://www.islamcan.com/audio/adhan/azan8.mp3" }
 ];
 const STORAGE_KEY = "rk-prayer-calendar-settings-v1";
