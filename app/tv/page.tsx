@@ -5,6 +5,33 @@ import { TV_CHANNELS, loadTVChannels, type TVChannel } from "../tv-channels";
 
 const categories = ["الكل", "قرآن وحرم مكة", "السنة والحرم النبوي", "دعوة وعلوم شرعية", "وثائقيات عربية", "وثائقيات عالمية", "وثائقيات وطبيعة وعلوم", "الحياة البرية والطبيعة"];
 
+const featuredMedia = [
+  {
+    id: "film-alresalah",
+    type: "فيلم ديني",
+    title: "الرسالة",
+    description: "الفيلم التاريخي للمخرج مصطفى العقاد عن بدايات الدعوة الإسلامية.",
+    url: "https://www.youtube.com/watch?v=daQadDM6kPg",
+    source: "قناة الشرق على يوتيوب",
+  },
+  {
+    id: "series-yusuf",
+    type: "مسلسل تاريخي",
+    title: "يوسف الصديق",
+    description: "عمل درامي تاريخي يتناول قصة نبي الله يوسف عليه السلام.",
+    url: "https://www.youtube.com/watch?v=ua_Xv-ahQMg",
+    source: "سلام ميديا – الحلقة الأولى",
+  },
+  {
+    id: "series-khalid",
+    type: "مسلسل تاريخي",
+    title: "خالد بن الوليد",
+    description: "مسلسل تاريخي عن سيرة القائد الإسلامي خالد بن الوليد رضي الله عنه.",
+    url: "https://www.youtube.com/watch?v=0HhIN6k3Ytc",
+    source: "Almaha TV – الحلقة الأولى",
+  },
+];
+
 export default function TVPage() {
   const [channels, setChannels] = useState<TVChannel[]>(TV_CHANNELS);
   const [selectedId, setSelectedId] = useState(TV_CHANNELS[0]?.id ?? "");
@@ -101,6 +128,20 @@ export default function TVPage() {
         </div>
         {!filtered.length && <p className="rk-tv-empty">لا توجد قناة تطابق البحث أو التصنيف.</p>}
       </section>
+      <section className="rk-media-library" aria-label="الأفلام والمسلسلات الدينية والتاريخية">
+        <div className="rk-tv-directory-head"><div><p className="eyebrow">ISLAMIC CINEMA & SERIES</p><h2>أفلام ومسلسلات هادفة</h2><p className="rk-media-intro">مكتبة مشاهدة للأفلام الدينية والمسلسلات التاريخية؛ هذه أعمال مرئية وليست قنوات تلفزيونية.</p></div><span>{featuredMedia.length} أعمال</span></div>
+        <div className="rk-media-grid">
+          {featuredMedia.map((item) => (
+            <article className="rk-media-card" key={item.id}>
+              <span className="rk-media-type">{item.type}</span>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+              <small>{item.source}</small>
+              <a href={item.url} target="_blank" rel="noreferrer">شاهد العمل <span>↗</span></a>
+            </article>
+          ))}
+        </div>
+      </section>
       <p role="status" aria-live="polite" className="rk-tv-status">{loading ? "جارٍ تحميل دليل القنوات…" : notice}</p>
       <p className="rk-tv-disclaimer">تنبيه: القنوات التي لا توفر تضمينًا مباشرًا تفتح من مصدرها الرسمي. بعض الخدمات تحتاج اشتراكًا أو قد تختلف إتاحتها حسب البلد. لا نضيف روابط بث مجهولة أو مقرصنة، وإدراج القناة لا يعني ضمان استمرار بثها على مدار الساعة.</p>
       <footer className="footer"><a href="/">رسالة خير</a><span>نورٌ يُهدى وأثرٌ يبقى</span></footer>
@@ -151,6 +192,17 @@ export default function TVPage() {
         .rk-tv-card-arrow{margin-inline-start:auto;color:#d7b96d;font-size:23px}
         .rk-tv-empty,.rk-tv-status{color:#b7ad9b;font-size:12px}
         .rk-tv-disclaimer{margin-top:20px;color:#888;font-size:11px;line-height:1.9}
+        .rk-media-library{margin-top:38px;padding-top:26px;border-top:1px solid #51432b}
+        .rk-media-intro{margin:7px 0 0;color:#aaa18f;font-size:12px}
+        .rk-media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px;margin-top:16px}
+        .rk-media-card{display:flex;flex-direction:column;align-items:flex-start;min-height:205px;padding:18px;border:1px solid #5b4829;border-radius:15px;background:linear-gradient(145deg,#211a10,#11110f);box-shadow:inset 0 1px #f0d99f12}
+        .rk-media-type{padding:5px 10px;border:1px solid #8c7040;border-radius:20px;color:#e4c982;font-size:10px}
+        .rk-media-card h3{margin:13px 0 5px;color:#f0d99f;font-size:18px}
+        .rk-media-card p{margin:0;color:#b7ad9b;font-size:12px;line-height:1.8}
+        .rk-media-card small{margin-top:9px;color:#8f846e;font-size:10px}
+        .rk-media-card a{margin-top:auto;padding-top:14px;color:#e4c982;text-decoration:none;font-size:12px;font-weight:700}
+        .rk-media-card a:hover{text-decoration:underline}
+
         .rk-tv-bezel:fullscreen{display:flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:0;background:#000}
         .rk-tv-bezel:fullscreen .rk-tv-screen{width:100vw;height:100vh;aspect-ratio:auto;border-radius:0}
         @media(orientation:portrait){.rk-tv-screen{aspect-ratio:9/16;max-height:72vh}.rk-tv-bezel{max-width:520px;margin-inline:auto}.rk-tv-screen iframe{object-fit:contain}}
