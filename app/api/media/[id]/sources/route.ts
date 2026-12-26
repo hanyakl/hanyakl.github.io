@@ -1,10 +1,12 @@
 import { NextResponse } from "next/server";
+import { env } from "cloudflare:workers";
 
 export const runtime = "edge";
 
 const allowedIds = new Set(["cave", "mary", "egypt", "yusuf", "qamar"]);
 
 type Origin = { label: string; base: string };
+type MediaBucket = { head: (key: string) => Promise<unknown | null> };
 
 function getOrigins(): Origin[] {
   return [
@@ -28,6 +30,21 @@ export async function GET(
   const { id } = await context.params;
   if (!allowedIds.has(id)) {
     return NextResponse.json({ error: "عمل غير معروف" }, { status: 404 });
+  }
+
+  const bucket = (env as unknown as { RESALAT_MEDIA?: MediaBucket }).RESALAT_MEDIA;
+  if (bucket) {
+    try {
+      const object = await bucket.head(`media/${id}/video.mp4`);
+      if (object) {
+        return NextResponse.json(
+          { id, sources: [{ label: "Cloudflare R2 · التخزين الرئيسي", url: `/api/media/${id}/stream`, kind: "file" }], status: "ready" },
+          { headers: { "Cache-Control": "no-store" } }
+        );
+      }
+    } catch {
+      // Fall through to the configured legacy origins.
+    }
   }
 
   const origins = getOrigins();
