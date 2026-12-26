@@ -26,7 +26,8 @@ export default function MoviesPage() {
   const [selected, setSelected] = useState<MediaItem>(items[0]);
   const [filter, setFilter] = useState("الكل");
   const [sourceIndex, setSourceIndex] = useState(0);
-  const [playerMessage, setPlayerMessage] = useState("هذه النسخة لم تُربط بمصدر فيديو مرخّص بعد.");
+  const [sourcesById, setSourcesById] = useState<Record<string, MediaSource[]>>({});
+  const [playerMessage, setPlayerMessage] = useState("يجري فحص مصادر الفيديو المتاحة...");
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const visible = useMemo(() => items.filter((item) => {
@@ -39,7 +40,8 @@ export default function MoviesPage() {
   const selectItem = (item: MediaItem) => {
     setSelected(item);
     setSourceIndex(0);
-    setPlayerMessage(item.sources.length ? "جارٍ تجهيز المشغّل..." : "هذه النسخة لم تُربط بمصدر فيديو مرخّص بعد.");
+    setPlayerMessage("يجري فحص مصادر الفيديو المتاحة...");
+    void loadSources(item);
     if (videoRef.current) {
       videoRef.current.pause();
       videoRef.current.removeAttribute("src");
@@ -47,10 +49,27 @@ export default function MoviesPage() {
     }
   };
 
-  const currentSource = selected.sources[sourceIndex];
+  const currentSources = sourcesById[selected.id] ?? [];
+  const currentSource = currentSources[sourceIndex];
+
+  const loadSources = async (item: MediaItem) => {
+    setPlayerMessage("يجري فحص السيرفر الأساسي والاحتياطية...");
+    try {
+      const response = await fetch(`/api/media/${item.id}/sources`, { cache: "no-store" });
+      const result = await response.json();
+      const sources: MediaSource[] = Array.isArray(result.sources) ? result.sources : [];
+      setSourcesById((previous) => ({ ...previous, [item.id]: sources }));
+      setSourceIndex(0);
+      setPlayerMessage(sources.length ? "تم العثور على مصدر فيديو متاح." : "لا يوجد ملف فيديو مرفوع ومتاح لهذا العمل حتى الآن.");
+    } catch {
+      setPlayerMessage("تعذّر الوصول إلى خدمة فحص مصادر الفيديو.");
+    }
+  };
+
+  useState(() => { void loadSources(items[0]); return undefined; });
 
   const handleSourceError = () => {
-    if (sourceIndex + 1 < selected.sources.length) {
+    if (sourceIndex + 1 < currentSources.length) {
       setSourceIndex((index) => index + 1);
       setPlayerMessage("تعذّر تشغيل المصدر الحالي؛ جارٍ تجربة السيرفر الاحتياطي...");
     } else {
@@ -99,10 +118,10 @@ export default function MoviesPage() {
           <div className="watermark">رسالة خير <span>✦</span></div>
         </div>
         <p className="description">{selected.description}</p>
-        {selected.sources.length > 1 && <div className="source-note">المصدر {sourceIndex + 1} من {selected.sources.length} · يتم الانتقال للمصدر التالي عند تعذّر التشغيل.</div>}
+        {currentSources.length > 1 && <div className="source-note">المصدر {sourceIndex + 1} من {currentSources.length} · يتم الانتقال للمصدر التالي عند تعذّر التشغيل.</div>}
       </section>
 
-      <div className="library-title"><div><span className="eyebrow">LIBRARY</span><h2>مكتبة المشاهدة</h2></div><span className="count">{items.length} أعمال مسجّلة · غير جاهزة للبث بعد</span></div>
+      <div className="library-title"><div><span className="eyebrow">LIBRARY</span><h2>مكتبة المشاهدة</h2></div><span className="count">{items.length} أعمال مفهرسة · حالة الفيديو تُفحص تلقائيًا</span></div>
       <nav className="filters" aria-label="تصنيف المكتبة">
         {filters.map((name) => <button key={name} type="button" className={filter === name ? "active" : ""} onClick={() => setFilter(name)}>{name}</button>)}
       </nav>
@@ -111,7 +130,7 @@ export default function MoviesPage() {
         {visible.map((item) => (
           <button key={item.id} type="button" onClick={() => selectItem(item)} className={selected.id === item.id ? "work active" : "work"}>
             <span className="poster"><span>▶</span></span>
-            <span className="work-copy"><b>{item.title}</b><small>{item.category}</small><em>{item.sources.length ? "متاح للتشغيل" : "قيد تجهيز النسخة المرخّصة"}</em></span>
+            <span className="work-copy"><b>{item.title}</b><small>{item.category}</small><em>{(sourcesById[item.id]?.length ?? 0) ? "مصدر فيديو متاح" : "بانتظار رفع النسخة المرخّصة"}</em></span>
             <span className="work-arrow">←</span>
           </button>
         ))}
