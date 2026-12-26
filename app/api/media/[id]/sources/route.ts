@@ -32,29 +32,24 @@ export async function GET(
     return NextResponse.json({ error: "عمل غير معروف" }, { status: 404 });
   }
 
+  const sources: { label: string; url: string; kind: "file" }[] = [];
   const bucket = (env as unknown as { RESALAT_MEDIA?: MediaBucket }).RESALAT_MEDIA;
   if (bucket) {
     try {
       const object = await bucket.head(`media/${id}/video.mp4`);
       if (object) {
-        return NextResponse.json(
-          { id, sources: [{ label: "Cloudflare R2 · التخزين الرئيسي", url: `/api/media/${id}/stream`, kind: "file" }], status: "ready" },
-          { headers: { "Cache-Control": "no-store" } }
-        );
+        sources.push({
+          label: "Cloudflare R2 · التخزين الرئيسي",
+          url: `/api/media/${id}/stream`,
+          kind: "file",
+        });
       }
     } catch {
-      // Fall through to the configured legacy origins.
+      // Continue to the independent Supabase fallback.
     }
   }
 
   const origins = getOrigins();
-  if (origins.length === 0) {
-    return NextResponse.json(
-      { id, sources: [], status: "storage_not_configured" },
-      { headers: { "Cache-Control": "no-store" } }
-    );
-  }
-
   const checks = await Promise.all(origins.map(async (origin) => {
     const url = new URL(`media/${id}/video.mp4`, origin.base.endsWith("/") ? origin.base : origin.base + "/");
     try {
@@ -70,9 +65,9 @@ export async function GET(
     }
   }));
 
-  const sources = checks.filter((source): source is NonNullable<typeof source> => source !== null);
+  sources.push(...checks.filter((source): source is NonNullable<typeof source> => source !== null));
   return NextResponse.json(
-    { id, sources, status: sources.length ? "ready" : "media_not_found" },
+    { id, sources, status: sources.length ? "ready" : origins.length ? "media_not_found" : "storage_not_configured" },
     { headers: { "Cache-Control": "no-store" } }
   );
 }
