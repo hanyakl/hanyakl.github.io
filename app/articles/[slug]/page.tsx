@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { createClient } from "@supabase/supabase-js";
 import { articles as localArticles } from "../../../content/articles";
 import "../articles.css";
+import SacredText from "../../sacred-text";
 
 export const dynamic = "force-dynamic";
 
@@ -27,7 +28,7 @@ export default async function ArticleDetail({ params }: { params: Promise<{ slug
           <div className="meta">مادة افتتاحية <i>•</i> {editorial.category}</div>
           <h1>{editorial.title}</h1>
           <p className="detail-excerpt">{editorial.excerpt}</p>
-          <div className="body">{editorial.body.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
+          <div className="body">{editorial.body.map((paragraph, index) => <p key={index}><SacredText text={paragraph}/></p>)}</div>
           <footer>مادة تحريرية افتتاحية <strong>Hany Akl | هاني عقل</strong></footer>
           <Link className="back-articles" href="/articles">← العودة إلى المقالات</Link>
         </article>
