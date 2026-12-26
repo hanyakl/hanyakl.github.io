@@ -340,7 +340,7 @@ class RadioPlaybackService : Service() {
         const val EXTRA_TITLE = "station_title"
         private const val CHANNEL_ID = "risala_radio_playback"
         private const val NOTIFICATION_ID = 4201
-        private val ALLOWED_HOSTS = setOf("qurango.net", "backup.qurango.net", "usa3.fastcast4u.com", "cdn.islamic.network", "alquran.cloud", "everyayah.com", "mp3quran.net", "www.mp3quran.net", "server.mp3quran.net")
+        private val ALLOWED_HOSTS = setOf("qurango.net", "backup.qurango.net", "usa3.fastcast4u.com", "cdn.islamic.network", "alquran.cloud", "everyayah.com", "mp3quran.net", "www.mp3quran.net", "server.mp3quran.net", "radioislam.org.za")
 
         @Volatile private var currentUrl: String? = null
         @Volatile private var currentTitle: String = ""
