@@ -1,15 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { RADIO_STATIONS } from "./radio-stations";
+import { RADIO_STATIONS, loadRadioStations } from "./radio-stations";
 
 type Station = (typeof RADIO_STATIONS)[number] & { number: string };
-const stations: Station[] = RADIO_STATIONS.map((station, index) => ({ ...station, number: String(index + 1).padStart(2, "0") }));
+const initialStations: Station[] = RADIO_STATIONS.map((station, index) => ({ ...station, number: String(index + 1).padStart(2, "0") }));
 
 export default function ReliableRadioPlayer() {
   const audioRef = useRef<HTMLAudioElement>(null);
   const initializedNativeStation = useRef(false);
   const resumeAfterStationChange = useRef(false);
+  const [stations, setStations] = useState<Station[]>(initialStations);
   const [stationId, setStationId] = useState("huthaifi");
   const [nativeAvailable, setNativeAvailable] = useState(false);
   const [nativeTitle, setNativeTitle] = useState("");
