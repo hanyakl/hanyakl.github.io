@@ -17,7 +17,8 @@ const sections = [
 const iconPaths: Record<string,string> = {
   home:"M3 10.8 12 3l9 7.8M5.5 9.5V21h13V9.5M9 21v-6h6v6",
   quran:"M4 4.5c3.2-.9 5.8-.2 8 1.5v15c-2.2-1.7-4.8-2.4-8-1.5zM20 4.5c-3.2-.9-5.8-.2-8 1.5v15c2.2-1.7 4.8-2.4 8-1.5zM7 9h2M15 9h2M7 13h2M15 13h2",
-  radio:"M4 8.5h16v11H4zM7 5l10-2M8 12v4M11 11v6M14 12v4M17 11v6",\n  tv:"M3 7h18v13H3zM8 3l4 4 4-4M7 11h10v6H7zM10 13v2",
+  radio:"M4 8.5h16v11H4zM7 5l10-2M8 12v4M11 11v6M14 12v4M17 11v6",
+  tv:"M3 7h18v13H3zM8 3l4 4 4-4M7 11h10v6H7zM10 13v2",
   media:"M4 8h16v12H4zM8 4l4 4 4-4M8 12h.01M12 12h.01M16 12h.01M8 16h8",
   films:"M3 5h18v14H3zM3 9h18M3 15h18M8 5v4M16 5v4M8 15v4M16 15v4",
   library:"M4 4h16v17H4zM8 8h8M8 12h8M8 16h5",
