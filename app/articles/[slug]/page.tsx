@@ -56,7 +56,7 @@ export default async function ArticleDetail({ params }: { params: Promise<{ slug
         <div className="meta">{kindLabels[article.kind] ?? "مقال"} <i>•</i> {article.published_at ? new Date(article.published_at).toLocaleDateString("ar") : "منشور"}</div>
         <h1>{article.title_ar}</h1>
         {article.summary_ar && <p className="detail-excerpt">{article.summary_ar}</p>}
-        <div className="body">{paragraphs.map((paragraph: string, index: number) => <p key={index}>{paragraph}</p>)}</div>
+        <div className="body">{paragraphs.map((paragraph: string, index: number) => <p key={index}><SacredText text={paragraph}/></p>)}</div>
         <footer>بقلمي <strong>Hany Akl | هاني عقل</strong></footer>
         <Link className="back-articles" href="/articles">← العودة إلى المقالات</Link>
       </article>
