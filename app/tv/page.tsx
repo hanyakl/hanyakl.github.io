@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { TV_CHANNELS, loadTVChannels, type TVChannel } from "../tv-channels";
 
-const categories = ["الكل", "قرآن وحرم مكة", "السنة والحرم النبوي", "دعوة وعلوم شرعية", "وثائقيات عربية", "وثائقيات عالمية", "وثائقيات وطبيعة وعلوم", "الحياة البرية والطبيعة"];
+const categories = ["الكل", "قرآن كريم", "السنة النبوية", "علوم شرعية", "قرآن وسنة ودعوة", "دعوة وعلوم شرعية"];
 
 const featuredMedia = [
   {
@@ -34,7 +34,7 @@ const featuredMedia = [
 
 export default function TVPage() {
   const [channels, setChannels] = useState<TVChannel[]>(TV_CHANNELS);
-  const [selectedId, setSelectedId] = useState(TV_CHANNELS[0]?.id ?? "");
+  const [selectedId, setSelectedId] = useState("saudi-quran");
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("الكل");
   const [loading, setLoading] = useState(true);
@@ -54,9 +54,9 @@ export default function TVPage() {
       if (!active) return;
       setChannels(items);
       setSelectedId((current) => items.some((item) => item.id === current) ? current : items[0]?.id ?? "");
-      setNotice("القنوات مرتبة حسب التصنيف والمصدر.");
+      setNotice("قنوات سنية من مصادرها الرسمية؛ التشغيل داخل شاشة رسالة خير.");
     }).catch(() => {
-      if (active) setNotice("تعذر تحديث القائمة الآن؛ تظهر القنوات المحفوظة.");
+      if (active) setNotice("تظهر القنوات الرسمية المحفوظة للتشغيل داخل المنصة.");
     }).finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, []);
@@ -80,7 +80,7 @@ export default function TVPage() {
         <div className="rk-tv-brand-icon" aria-hidden="true">
           <svg viewBox="0 0 64 64"><path d="M20 8 32 19 44 8M32 19v7M10 26h44v29H10z" /><path d="M16 32h32v17H16z" /><path d="m25 37 13 4-13 4z" /></svg>
         </div>
-        <div><p className="eyebrow">RESALAT KHAIR · TELEVISION</p><h1>تلفزيون رسالة خير</h1><p className="lead">قنوات إسلامية سنية ووثائقية عربية وعالمية في شاشة واحدة.</p></div>
+        <div><p className="eyebrow">RESALAT KHAIR · TELEVISION</p><h1>تلفزيون رسالة خير</h1><p className="lead">قنوات إسلامية سنية موثوقة؛ اختر القناة وسيبدأ بثها داخل شاشة المنصة.</p></div>
       </header>
 
       <section className="rk-tv-theater" aria-label="مشغل التلفزيون">
@@ -88,14 +88,13 @@ export default function TVPage() {
         <div className="rk-tv-bezel" ref={screenRef}>
           <div className="rk-tv-screen">
             {selected?.embedUrl ? (
-              <iframe key={selected.id} src={selected.embedUrl} title={selected.name} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+              <iframe key={selected.id} src={selected.embedUrl} title={selected.name} allow="autoplay; encrypted-media; picture-in-picture; web-share" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" loading="eager" />
             ) : (
               <div className="rk-tv-placeholder">
                 <div className="rk-tv-play-mark">▶</div>
                 <span className="rk-tv-overline">RESALAT KHAIR TV</span>
                 <b>{selected?.name ?? "اختر قناة من الدليل"}</b>
-                <p>{selected?.note ?? "اختر قناة لبدء المشاهدة."}</p>
-                {selected && <a href={selected.watchUrl} target="_blank" rel="noreferrer">مشاهدة البث الرسمي <span>↗</span></a>}
+                <p>اختر قناة من القائمة لعرض البث داخل هذه الشاشة.</p>
               </div>
             )}
           </div>
@@ -104,7 +103,6 @@ export default function TVPage() {
         <div className="rk-tv-controls">
           <div className="rk-tv-now"><small>يُعرض الآن</small><strong>{selected?.name ?? "لا توجد قناة محددة"}</strong><span>{selected?.country} · {selected?.language}</span></div>
           <div className="rk-tv-actions">
-            {selected?.embedUrl && <a href={selected.watchUrl} target="_blank" rel="noreferrer">فتح المصدر ↗</a>}
             <button type="button" onClick={openFullscreen}>{typeof document !== "undefined" && document.fullscreenElement ? "إنهاء ملء الشاشة" : "⛶ ملء الشاشة"}</button>
           </div>
         </div>
