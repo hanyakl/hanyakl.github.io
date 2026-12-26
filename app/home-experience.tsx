@@ -111,6 +111,11 @@ export default function HomeExperience() {
         <div><b>هدفنا</b><span>تقريب المحتوى الإيماني الموثوق إلى الجميع.</span></div>
         <div><b>أبوابنا</b><span>قرآن · سنة · ذكر · معرفة · ميديا هادفة.</span></div>
       </div>
+      <div className="rk-about-social" aria-label="وسائل التواصل الاجتماعي">
+        <span className="rk-about-social-label">تابع رسالة خير</span>
+        <a href="https://www.facebook.com/share/1AE34i5yzC/" target="_blank" rel="noreferrer" aria-label="صفحة رسالة خير على فيسبوك"><span aria-hidden="true">f</span> فيسبوك</a>
+        <a href="https://www.instagram.com/hani_aqel/" target="_blank" rel="noreferrer" aria-label="حساب رسالة خير على إنستغرام"><span aria-hidden="true">◎</span> إنستغرام</a>
+      </div>
       <a className="rk-about-more" href="/about">اقرأ عن رسالة خير وميثاقها <span>←</span></a>
     </section>
 
