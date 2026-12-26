@@ -104,9 +104,9 @@ class MainActivity : Activity() {
                     PrayerAlarmScheduler.saveAndSchedule(this, data.optJSONObject("times") ?: JSONObject(), data.optJSONObject("enabled") ?: JSONObject())
                     requestNotificationPermissionIfNeeded()
                     requestPrayerAlarmPermissionIfNeeded()
-                    replyProxy.postMessage("{\\"ok\\":true}")
+                    replyProxy.postMessage("""{"ok":true}""")
                 } catch (_: Exception) {
-                    replyProxy.postMessage("{\\"ok\\":false}")
+                    replyProxy.postMessage("""{"ok":false}""")
                 }
             }
 
