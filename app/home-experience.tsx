@@ -95,6 +95,25 @@ export default function HomeExperience() {
       <a className="rk-app-welcome-quran" href="/library/quran"><span><BrandIcon name="quran"/></span><b>ابدأ بالقرآن الكريم</b><i>←</i></a>
     </section>
 
+    <section className="rk-about-platform" aria-labelledby="rk-about-title">
+      <div className="rk-about-kicker">هُوِيَّةُ الْمَنْصَّة</div>
+      <div className="rk-about-main">
+        <div className="rk-about-emblem"><img src="/feather-gold.svg" alt="شعار رسالة خير" /></div>
+        <div className="rk-about-copy">
+          <h2 id="rk-about-title">رسالة خير</h2>
+          <p className="rk-about-tagline">نورٌ يُهدى… وأثرٌ يبقى</p>
+          <p>منصة إسلامية ومعرفية مستقلة، تجمع القرآن الكريم والتفسير والحديث والأذكار والسيرة النبوية والمقالات والمحتوى الإعلامي الهادف، في مساحة واحدة يسهل الوصول إليها.</p>
+          <div className="rk-about-founder"><span>إعداد وإشراف</span><strong>هاني عقل</strong><small>Hany Akl</small></div>
+        </div>
+      </div>
+      <div className="rk-about-values">
+        <div><b>رسالتنا</b><span>نشر الكلمة الطيبة والمعرفة النافعة.</span></div>
+        <div><b>هدفنا</b><span>تقريب المحتوى الإيماني الموثوق إلى الجميع.</span></div>
+        <div><b>أبوابنا</b><span>قرآن · سنة · ذكر · معرفة · ميديا هادفة.</span></div>
+      </div>
+      <a className="rk-about-more" href="/about">اقرأ عن رسالة خير وميثاقها <span>←</span></a>
+    </section>
+
     <section className="rk-app-launcher rk-three-axes" aria-labelledby="rk-hub-title">
       <div className="rk-app-launcher-heading"><div><span className="rk-eyebrow">مساحتك الإيمانية</span><h2 id="rk-hub-title">أبواب رسالة خير</h2></div></div>
       <div className="rk-axis-tabs" role="tablist" aria-label="المحاور الرئيسية">
