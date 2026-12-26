@@ -9,12 +9,22 @@ const initialStations = RADIO_STATIONS;
 export default function GlobalAudioControl(){
  const audio=useRef<HTMLAudioElement>(null);
  const [open,setOpen]=useState(false);
- const [stations,setStations]=useState(initialStations);\n const [selected,setSelected]=useState(0);
+ const [stations,setStations]=useState(initialStations);
+ const [selected,setSelected]=useState(0);
  const [playing,setPlaying]=useState(false);
  const [native,setNative]=useState(false);
  const [title,setTitle]=useState("الصوتيات");
  const [error,setError]=useState("");
  const active=stations[selected] ?? stations[0];
+ useEffect(()=>{
+  let cancelled=false;
+  loadRadioStations().then((loaded)=>{
+   if(cancelled||!loaded.length)return;
+   setStations(loaded);
+   setSelected((current)=>Math.min(current,loaded.length-1));
+  }).catch(()=>{});
+  return ()=>{cancelled=true;};
+ },[]);
  useEffect(()=>{
   const bridge=window.AndroidRadio;
   if(!bridge)return;
