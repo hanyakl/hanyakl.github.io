@@ -17,6 +17,16 @@ export default function ReliableRadioPlayer() {
   const [status, setStatus] = useState("اختر إذاعة واضغط تشغيل للاستماع.");
   const [isPlaying, setIsPlaying] = useState(false);
   const [hasError, setHasError] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    loadRadioStations().then((loaded) => {
+      if (cancelled || !loaded.length) return;
+      const numbered = loaded.map((item, index) => ({ ...item, number: String(index + 1).padStart(2, "0") }));
+      setStations(numbered);
+      setStationId((current) => numbered.some((item) => item.id === current) ? current : numbered[0].id);
+    }).catch(() => {});
+    return () => { cancelled = true; };
+  }, []);
   const station = stations.find((item) => item.id === stationId) ?? stations[0];
   const displayedStation = nativeAvailable && nativeTitle
     ? stations.find((item) => item.name === nativeTitle) ?? station
