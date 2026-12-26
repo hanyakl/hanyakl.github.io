@@ -8,7 +8,7 @@ type Origin = { label: string; base: string };
 
 function getOrigins(): Origin[] {
   return [
-    { label: "السيرفر الأساسي", base: process.env.MEDIA_ORIGIN_1 ?? "" },
+    { label: "التخزين الأساسي · رسالة خير", base: process.env.MEDIA_ORIGIN_1 ?? "https://gqamsuwyxstxeiimwsab.supabase.co/storage/v1/object/public/media-videos/" },
     { label: "السيرفر الاحتياطي 1", base: process.env.MEDIA_ORIGIN_2 ?? "" },
     { label: "السيرفر الاحتياطي 2", base: process.env.MEDIA_ORIGIN_3 ?? "" },
   ].filter((origin) => {
