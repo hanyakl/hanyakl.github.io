@@ -1,18 +1,24 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { TV_CHANNELS, loadTVChannels, type TVChannel } from "../tv-channels";
+
+const categories = ["الكل", "قرآن وحرم مكة", "السنة والحرم النبوي", "دعوة وعلوم شرعية", "وثائقيات عربية", "وثائقيات عالمية", "وثائقيات وطبيعة وعلوم", "الحياة البرية والطبيعة"];
 
 export default function TVPage() {
   const [channels, setChannels] = useState<TVChannel[]>(TV_CHANNELS);
-  const [selectedId, setSelectedId] = useState(TV_CHANNELS[0].id);
+  const [selectedId, setSelectedId] = useState(TV_CHANNELS[0]?.id ?? "");
   const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("الكل");
   const [loading, setLoading] = useState(true);
-  const [notice, setNotice] = useState("يتم تجهيز قائمة القنوات…");
+  const [notice, setNotice] = useState("يتم تجهيز دليل القنوات…");
+  const screenRef = useRef<HTMLDivElement>(null);
   const selected = channels.find((channel) => channel.id === selectedId) ?? channels[0];
-  const filtered = useMemo(() => channels.filter((channel) =>
-    [channel.name, channel.country, channel.language, channel.category].join(" ").toLowerCase().includes(query.toLowerCase())
-  ), [channels, query]);
+  const filtered = useMemo(() => channels.filter((channel) => {
+    const matchesQuery = [channel.name, channel.country, channel.language, channel.category, channel.provider].join(" ").toLowerCase().includes(query.toLowerCase());
+    const matchesCategory = category === "الكل" || channel.category.includes(category) || (category === "وثائقيات عالمية" && /وثائقي|documentary/i.test(channel.category));
+    return matchesQuery && matchesCategory;
+  }), [channels, query, category]);
 
   useEffect(() => {
     let active = true;
@@ -20,54 +26,138 @@ export default function TVPage() {
       if (!active) return;
       setChannels(items);
       setSelectedId((current) => items.some((item) => item.id === current) ? current : items[0]?.id ?? "");
-      setNotice("تم تحميل القنوات المتاحة من المصادر المضافة.");
+      setNotice("القنوات مرتبة حسب التصنيف والمصدر.");
     }).catch(() => {
-      if (active) setNotice("تعذر تحديث القائمة الآن؛ تظهر القنوات الأساسية المحفوظة.");
+      if (active) setNotice("تعذر تحديث القائمة الآن؛ تظهر القنوات المحفوظة.");
     }).finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, []);
 
+  const openFullscreen = async () => {
+    try {
+      if (screenRef.current && !document.fullscreenElement) {
+        await screenRef.current.requestFullscreen();
+      } else if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      }
+    } catch {
+      setNotice("وضع ملء الشاشة غير مدعوم في هذا المتصفح.");
+    }
+  };
+
   return (
-    <main className="content-shell radio-page" dir="rtl">
+    <main className="content-shell radio-page rk-tv-page" dir="rtl">
       <a className="back-link" href="/">← الرئيسية</a>
-      <p className="eyebrow">RESALAT KHAIR · ISLAMIC TV</p>
-      <h1>تلفزيون رسالة خير</h1>
-      <p className="lead">قنوات إسلامية عربية وعالمية من صفحات البث الرسمية ومصادرها الأصلية.</p>
-      <section style={{background:"#111",border:"1px solid #80652e",borderRadius:20,padding:16,margin:"24px 0"}}>
-        <div style={{display:"flex",justifyContent:"space-between",gap:12,flexWrap:"wrap",alignItems:"center",marginBottom:14}}>
-          <div><span className="eyebrow">يُعرض الآن</span><h2 style={{margin:"6px 0",color:"#e7c77b"}}>{selected?.name ?? "اختر قناة"}</h2><small style={{color:"#bbb"}}>{selected?.provider} · {selected?.language}</small></div>
-          <span style={{color:"#d7b96d",fontSize:13}}>قنوات موثقة المصدر</span>
+      <header className="rk-tv-heading">
+        <div className="rk-tv-brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M20 8 32 19 44 8M32 19v7M10 26h44v29H10z" /><path d="M16 32h32v17H16z" /><path d="m25 37 13 4-13 4z" /></svg>
         </div>
-        {selected?.embedUrl ? (
-          <div style={{position:"relative",width:"100%",aspectRatio:"16/9",background:"#000",borderRadius:14,overflow:"hidden"}}>
-            <iframe key={selected.id} src={selected.embedUrl} title={selected.name} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" style={{position:"absolute",inset:0,width:"100%",height:"100%",border:0}} />
+        <div><p className="eyebrow">RESALAT KHAIR · TELEVISION</p><h1>تلفزيون رسالة خير</h1><p className="lead">قنوات إسلامية سنية ووثائقية عربية وعالمية في شاشة واحدة.</p></div>
+      </header>
+
+      <section className="rk-tv-theater" aria-label="مشغل التلفزيون">
+        <div className="rk-tv-topline"><span className="rk-tv-live-dot" /> <span>شاشة العرض</span><span className="rk-tv-channel-count">{channels.length} قناة</span></div>
+        <div className="rk-tv-bezel" ref={screenRef}>
+          <div className="rk-tv-screen">
+            {selected?.embedUrl ? (
+              <iframe key={selected.id} src={selected.embedUrl} title={selected.name} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+            ) : (
+              <div className="rk-tv-placeholder">
+                <div className="rk-tv-play-mark">▶</div>
+                <span className="rk-tv-overline">RESALAT KHAIR TV</span>
+                <b>{selected?.name ?? "اختر قناة من الدليل"}</b>
+                <p>{selected?.note ?? "اختر قناة لبدء المشاهدة."}</p>
+                {selected && <a href={selected.watchUrl} target="_blank" rel="noreferrer">مشاهدة البث الرسمي <span>↗</span></a>}
+              </div>
+            )}
           </div>
-        ) : (
-          <div style={{background:"#080808",borderRadius:14,minHeight:190,display:"grid",placeItems:"center",padding:24,textAlign:"center"}}>
-            <div><div style={{fontSize:42,color:"#d7b96d",marginBottom:10}}>▶</div><b style={{color:"#f4e5bd"}}>البث الرسمي لهذه القناة</b><p style={{color:"#bbb",fontSize:13,lineHeight:1.8}}>{selected?.note ?? "افتح البث من الموقع الرسمي للقناة."}</p><a href={selected?.watchUrl} target="_blank" rel="noreferrer" style={{display:"inline-block",marginTop:8,padding:"11px 22px",borderRadius:30,background:"#c6a45a",color:"#17120a",fontWeight:700}}>مشاهدة القناة مباشرة ↗</a></div>
+        </div>
+        <div className="rk-tv-stand"><span /></div>
+        <div className="rk-tv-controls">
+          <div className="rk-tv-now"><small>يُعرض الآن</small><strong>{selected?.name ?? "لا توجد قناة محددة"}</strong><span>{selected?.country} · {selected?.language}</span></div>
+          <div className="rk-tv-actions">
+            {selected?.embedUrl && <a href={selected.watchUrl} target="_blank" rel="noreferrer">فتح المصدر ↗</a>}
+            <button type="button" onClick={openFullscreen}>{typeof document !== "undefined" && document.fullscreenElement ? "إنهاء ملء الشاشة" : "⛶ ملء الشاشة"}</button>
           </div>
-        )}
-        {selected?.embedUrl && <div style={{display:"flex",justifyContent:"flex-end",marginTop:10}}><a href={selected.watchUrl} target="_blank" rel="noreferrer" style={{color:"#d7b96d",fontSize:13}}>فتح البث الرسمي ↗</a></div>}
+        </div>
       </section>
-      <section style={{marginTop:28}}>
-        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,flexWrap:"wrap"}}>
-          <h2 style={{color:"#e7c77b",margin:0}}>دليل القنوات</h2><span style={{color:"#bbb",fontSize:13}}>{channels.length} قناة في القائمة</span>
+
+      <section className="rk-tv-directory">
+        <div className="rk-tv-directory-head"><div><p className="eyebrow">CHANNEL GUIDE</p><h2>دليل القنوات</h2></div><span>{filtered.length} نتيجة</span></div>
+        <div className="rk-tv-filters">
+          <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="ابحث باسم القناة أو الدولة أو اللغة…" aria-label="البحث في القنوات" />
+          <select value={category} onChange={(event) => setCategory(event.target.value)} aria-label="تصنيف القنوات">
+            {categories.map((item) => <option key={item} value={item}>{item}</option>)}
+          </select>
         </div>
-        <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="ابحث باسم القناة أو الدولة أو اللغة…" aria-label="البحث في القنوات" style={{width:"100%",margin:"14px 0",padding:13,borderRadius:12,border:"1px solid #65532e",background:"#151515",color:"#fff"}} />
-        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(230px,1fr))",gap:12}}>
+        <div className="rk-tv-grid">
           {filtered.map((channel) => (
-            <button key={channel.id} type="button" onClick={() => setSelectedId(channel.id)} aria-pressed={selectedId === channel.id} style={{textAlign:"right",padding:15,borderRadius:14,border:selectedId===channel.id?"1px solid #d7b96d":"1px solid #39332a",background:selectedId===channel.id?"#292216":"#141414",color:"#fff",cursor:"pointer"}}>
-              <b style={{display:"block",color:"#ead39a",marginBottom:7}}>{channel.name}</b>
-              <small style={{display:"block",color:"#bbb",lineHeight:1.8}}>{channel.country} · {channel.language}</small>
-              <small style={{display:"block",color:"#a99a79",marginTop:5}}>{channel.category}</small>
+            <button key={channel.id} type="button" onClick={() => setSelectedId(channel.id)} aria-pressed={selectedId === channel.id} className={selectedId === channel.id ? "rk-tv-card active" : "rk-tv-card"}>
+              <span className="rk-tv-card-icon" aria-hidden="true">▣</span>
+              <span className="rk-tv-card-copy"><b>{channel.name}</b><small>{channel.country} · {channel.language}</small><em>{channel.category}</em></span>
+              <span className="rk-tv-card-arrow">‹</span>
             </button>
           ))}
         </div>
-        {!filtered.length && <p style={{color:"#bbb"}}>لا توجد قناة تطابق البحث.</p>}
+        {!filtered.length && <p className="rk-tv-empty">لا توجد قناة تطابق البحث أو التصنيف.</p>}
       </section>
-      <p role="status" aria-live="polite" style={{color:"#aaa",fontSize:13,marginTop:20}}>{loading ? "جارٍ تحديث القنوات…" : notice}</p>
-      <p style={{color:"#888",fontSize:12,lineHeight:1.9}}>تنبيه: إدراج القناة لا يعني ضمان استمرار بثها في كل بلد أو متصفح. بعض الجهات تسمح بالمشاهدة عبر موقعها الرسمي فقط، وقد تمنع تضمين الفيديو داخل المنصات الأخرى. لم ندرج روابط بث مجهولة أو مقرصنة.</p>
+      <p role="status" aria-live="polite" className="rk-tv-status">{loading ? "جارٍ تحميل دليل القنوات…" : notice}</p>
+      <p className="rk-tv-disclaimer">تنبيه: القنوات التي لا توفر تضمينًا مباشرًا تفتح من مصدرها الرسمي. بعض الخدمات تحتاج اشتراكًا أو قد تختلف إتاحتها حسب البلد. لا نضيف روابط بث مجهولة أو مقرصنة، وإدراج القناة لا يعني ضمان استمرار بثها على مدار الساعة.</p>
       <footer className="footer"><a href="/">رسالة خير</a><span>نورٌ يُهدى وأثرٌ يبقى</span></footer>
+      <style jsx>{`
+        .rk-tv-page{max-width:1240px}
+        .rk-tv-heading{display:flex;align-items:center;gap:18px;margin:20px 0 28px}
+        .rk-tv-heading h1{margin:4px 0;color:#f0d99f;font-size:clamp(27px,4vw,42px)}
+        .rk-tv-heading .lead{margin:0;color:#b7ad9b}
+        .rk-tv-brand-icon{width:76px;height:76px;flex:none;display:grid;place-items:center;border:1px solid #c7a15b;border-radius:22px;background:radial-gradient(circle at 30% 20%,#4a3820,#11100d 72%);box-shadow:0 0 35px #c39a4b22,inset 0 0 0 5px #d5b36a12}
+        .rk-tv-brand-icon svg{width:48px;fill:none;stroke:#e7c77b;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+        .rk-tv-theater{padding:17px;border:1px solid #8f713d;border-radius:22px;background:linear-gradient(145deg,#211b11,#0b0b09 72%);box-shadow:0 22px 65px #0008,inset 0 1px #f0d99f24}
+        .rk-tv-topline{display:flex;align-items:center;gap:9px;color:#e4ca8e;font-size:12px;margin:0 4px 13px}
+        .rk-tv-live-dot{width:8px;height:8px;border-radius:50%;background:#d7b96d;box-shadow:0 0 10px #d7b96d}
+        .rk-tv-channel-count{margin-inline-start:auto;color:#a99a79}
+        .rk-tv-bezel{padding:10px;border:2px solid #4b463b;border-radius:17px;background:linear-gradient(145deg,#292929,#080808 50%,#24211b);box-shadow:0 12px 30px #000,inset 0 1px #ffffff22}
+        .rk-tv-screen{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:#020202;display:grid;place-items:center}
+        .rk-tv-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+        .rk-tv-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;background:radial-gradient(ellipse at center,#292216 0,#10100e 45%,#030303 100%);color:#f2e6ca}
+        .rk-tv-play-mark{display:grid;place-items:center;width:58px;height:58px;margin-bottom:13px;padding-inline-start:4px;border:1px solid #d7b96d;border-radius:50%;color:#e8ca83;font-size:22px;box-shadow:0 0 30px #d7b96d2b}
+        .rk-tv-overline{color:#b99a5c;font-size:9px;letter-spacing:.28em}
+        .rk-tv-placeholder b{margin:8px 0;font-size:clamp(16px,2.5vw,25px)}
+        .rk-tv-placeholder p{max-width:520px;margin:0;color:#b7ad9b;font-size:12px;line-height:1.8}
+        .rk-tv-placeholder a,.rk-tv-actions a{display:inline-block;margin-top:13px;padding:9px 18px;border:1px solid #c9a45f;border-radius:30px;color:#f0d99f;text-decoration:none;font-size:12px}
+        .rk-tv-stand{height:13px;display:flex;justify-content:center}
+        .rk-tv-stand span{width:18%;height:100%;border-inline:14px solid transparent;border-bottom:9px solid #29251d;filter:drop-shadow(0 5px 3px #000)}
+        .rk-tv-controls{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:12px 5px 0}
+        .rk-tv-now{display:grid;gap:4px;min-width:0}
+        .rk-tv-now small{color:#b99a5c;font-size:10px}
+        .rk-tv-now strong{color:#f0d99f;font-size:15px}
+        .rk-tv-now span{color:#aaa18f;font-size:11px}
+        .rk-tv-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+        .rk-tv-actions a{margin:0}
+        .rk-tv-actions button{padding:10px 15px;border:1px solid #c9a45f;border-radius:30px;background:#c9a45f;color:#17120a;font-weight:800;cursor:pointer}
+        .rk-tv-directory{margin-top:34px}
+        .rk-tv-directory-head{display:flex;justify-content:space-between;align-items:end;gap:12px}
+        .rk-tv-directory-head h2{margin:3px 0;color:#f0d99f}
+        .rk-tv-directory-head>span{color:#b7ad9b;font-size:12px}
+        .rk-tv-filters{display:grid;grid-template-columns:1fr 230px;gap:10px;margin:15px 0}
+        .rk-tv-filters input,.rk-tv-filters select{width:100%;min-width:0;padding:13px;border:1px solid #65532e;border-radius:11px;background:#151515;color:#fff}
+        .rk-tv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:10px}
+        .rk-tv-card{display:flex;align-items:center;gap:12px;min-width:0;padding:14px;border:1px solid #39332a;border-radius:13px;background:linear-gradient(145deg,#191711,#11110f);color:#fff;text-align:right;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+        .rk-tv-card:hover{transform:translateY(-2px);border-color:#b99a5c}
+        .rk-tv-card.active{border-color:#d7b96d;background:linear-gradient(145deg,#302515,#17140f);box-shadow:inset 0 0 0 1px #d7b96d22}
+        .rk-tv-card-icon{display:grid;place-items:center;width:39px;height:39px;flex:none;border:1px solid #8c7040;border-radius:11px;color:#e3c27d;background:#2a2114;font-size:20px}
+        .rk-tv-card-copy{display:grid;gap:4px;min-width:0}
+        .rk-tv-card-copy b{color:#ead39a;font-size:13px}
+        .rk-tv-card-copy small,.rk-tv-card-copy em{color:#aaa18f;font-size:10px;font-style:normal}
+        .rk-tv-card-arrow{margin-inline-start:auto;color:#d7b96d;font-size:23px}
+        .rk-tv-empty,.rk-tv-status{color:#b7ad9b;font-size:12px}
+        .rk-tv-disclaimer{margin-top:20px;color:#888;font-size:11px;line-height:1.9}
+        .rk-tv-bezel:fullscreen{display:flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:0;background:#000}
+        .rk-tv-bezel:fullscreen .rk-tv-screen{width:100vw;height:100vh;aspect-ratio:auto;border-radius:0}
+        @media(orientation:portrait){.rk-tv-screen{aspect-ratio:9/16;max-height:72vh}.rk-tv-bezel{max-width:520px;margin-inline:auto}.rk-tv-screen iframe{object-fit:contain}}
+        @media(orientation:landscape){.rk-tv-screen{aspect-ratio:16/9;max-height:72vh}}
+        @media(max-width:620px){.rk-tv-heading{align-items:flex-start;gap:12px}.rk-tv-brand-icon{width:57px;height:57px;border-radius:16px}.rk-tv-brand-icon svg{width:37px}.rk-tv-theater{padding:10px;border-radius:17px}.rk-tv-bezel{padding:6px;border-radius:12px}.rk-tv-screen{border-radius:6px}.rk-tv-controls{align-items:flex-start;flex-direction:column}.rk-tv-actions{width:100%}.rk-tv-actions button,.rk-tv-actions a{flex:1;text-align:center}.rk-tv-filters{grid-template-columns:1fr}.rk-tv-grid{grid-template-columns:1fr}}
+        @media(prefers-reduced-motion:reduce){.rk-tv-card{transition:none}}
+      `}</style>
     </main>
   );
 }
