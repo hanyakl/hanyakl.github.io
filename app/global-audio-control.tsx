@@ -60,17 +60,17 @@ export default function GlobalAudioControl(){
  function stop(){
   if(window.AndroidRadio){send("stop");setNative(true);}
   else if(audio.current){audio.current.pause();audio.current.removeAttribute("src");audio.current.load();}
-  setPlaying(false);setTitle("الصوتيات");
+  setPlaying(false);setTitle("الراديو");
  }
  return <div className="rk-global-audio" dir="rtl">
   <section className={"rk-global-audio-panel "+(open?"open":"")} aria-hidden={!open}>
-   <header><b>الصوتيات والإذاعات</b><button type="button" onClick={()=>setOpen(false)} aria-label="إغلاق">×</button></header>
+   <header><b>راديو رسالة خير</b><button type="button" onClick={()=>setOpen(false)} aria-label="إغلاق">×</button></header>
    <div className="rk-global-stations">{stations.map((station,index)=><button type="button" key={station.url} className={selected===index?"active":""} onClick={()=>void choose(index)}><span>{String(index+1).padStart(2,"0")}</span>{station.name}{selected===index&&playing?<i>يعمل الآن</i>:null}</button>)}</div>
    {error&&<p role="status">{error}</p>}
    <div className="rk-global-controls"><button type="button" onClick={()=>void toggle()}>{playing?"إيقاف مؤقت":"تشغيل"}</button><button type="button" onClick={stop}>إيقاف</button></div>
    <small>{native?"يستمر التشغيل في الخلفية على تطبيق أندرويد":"التشغيل داخل المتصفح"}</small>
   </section>
-  <button type="button" className={"rk-global-audio-fab "+(playing?"playing":"")} onClick={()=>setOpen(v=>!v)} aria-expanded={open}><span className="dot"/><span aria-hidden="true">♫</span><b>{playing?title:"الصوتيات"}</b><span className="chevron">{open?"⌄":"⌃"}</span></button>
+  <button type="button" className={"rk-global-audio-fab "+(playing?"playing":"")} onClick={()=>setOpen(v=>!v)} aria-expanded={open}><span className="dot"/><span aria-hidden="true">♫</span><b>{playing?title:"الراديو"}</b><span className="chevron">{open?"⌄":"⌃"}</span></button>
   <audio ref={audio} preload="none" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)}/>
  </div>;
 }
