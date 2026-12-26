@@ -139,3 +139,23 @@ jobs:
           NEXT_PUBLIC_SUPABASE_URL: "https://gqamsuwyxstxeiimwsab.supabase.co"
           NEXT_PUBLIC_SUPABASE_ANON_KEY: "sb_publishable_v30tyeM91DEjRRPkFW1_wQ_iBvQbLqr"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Verify R2 binding is active
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.r2.outputs.ready == 'true'
+        shell: bash
+        run: |
+          status="$(curl -sS -o /tmp/r2-check.txt -w '%{http_code}' --retry 5 --retry-delay 3 "${PUBLIC_SITE_URL}/api/media/cave/stream")"
+          if [[ "$status" != "404" ]]; then
+            echo "::error::R2 binding verification expected HTTP 404 for an empty media key, received $status."
+            cat /tmp/r2-check.txt
+            exit 1
+          fi
+          echo "R2 binding verified: Worker can access the bucket; no video file is uploaded yet."
+          echo "### Cloudflare R2: connected" >> "$GITHUB_STEP_SUMMARY"
+          echo "The R2 bucket is reachable from the production Worker. Upload licensed videos to the documented media keys." >> "$GITHUB_STEP_SUMMARY"
+        env:
+          PUBLIC_SITE_URL: https://hany-akl-platform.hany73akl.workers.dev
+      - name: Report R2 setup permissions
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.r2.outputs.ready != 'true'
+        run: |
+          echo "### Cloudflare R2: not activated" >> "$GITHUB_STEP_SUMMARY"
+          echo "The current Cloudflare API token could not create or list R2 buckets. Grant R2 Storage Read and Edit permissions, then rerun this workflow." >> "$GITHUB_STEP_SUMMARY"
