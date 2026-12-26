@@ -714,3 +714,7 @@ body{background:var(--rk-vip-bg);color:var(--rk-vip-text)}
 /* Shared sacred-source typography for article and editorial content. */
 .sacred-quran-quote{display:inline;color:#e9c875;font-family:"Amiri","Noto Naskh Arabic",serif;font-size:1.14em;font-weight:700;line-height:2.1;padding:0 .12em;text-decoration:none}
 .sacred-hadith-quote{display:inline;color:#e6c77f;font-family:"Amiri","Noto Naskh Arabic",serif;font-size:1.1em;font-weight:700;line-height:2.1;border-bottom:1px solid rgba(216,185,110,.4);padding:0 .12em}
+
+/* Quran reader: preserve Uthmani text and make verses visually distinct from commentary. */
+.quran-verse>p{font-family:"Amiri","Noto Naskh Arabic",serif!important;font-size:clamp(25px,3.4vw,34px)!important;line-height:2.35!important;font-weight:700!important;color:#edcf83!important;text-align:justify!important;letter-spacing:0!important}
+.quran-verse-number{color:#f1d99e!important;border-color:rgba(216,185,110,.55)!important;background:rgba(216,185,110,.08)!important}
