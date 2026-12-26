@@ -136,6 +136,20 @@ export default function MoviesPage() {
         ))}
       </section>
 
+      <section className="drive-library" aria-label="مكتبة Google Drive">
+        <div className="drive-heading">
+          <div><span className="eyebrow">GOOGLE DRIVE · PUBLIC LIBRARY</span><h2>مكتبة الفيديو من Google Drive</h2></div>
+          <a href="https://drive.google.com/drive/folders/1g-J2zZ4u6Rbi85rl6ORBP6NTqtplc2np" target="_blank" rel="noreferrer">فتح المجلد الأصلي ↗</a>
+        </div>
+        <p>تظهر الملفات هنا بعد رفعها إلى المجلد المشترك. اختر الفيديو من المكتبة لفتحه في معاينة Google Drive.</p>
+        <iframe
+          title="مكتبة رسالة خير على Google Drive"
+          src="https://drive.google.com/embeddedfolderview?id=1g-J2zZ4u6Rbi85rl6ORBP6NTqtplc2np#grid"
+          loading="lazy"
+          allow="autoplay"
+        />
+      </section>
+
       <section className="roadmap">
         <h2>أقسام المكتبة</h2>
         <div className="categories">
@@ -165,6 +179,12 @@ export default function MoviesPage() {
         .catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:11px}.work{display:flex;align-items:center;gap:12px;text-align:right;padding:12px;border:1px solid #493b25;border-radius:14px;background:#15120e;color:inherit;cursor:pointer}.work.active{border-color:#d7b96d;background:#2a2113}
         .poster{display:grid;place-items:center;flex:none;width:62px;height:72px;border:1px solid #987744;border-radius:10px;background:radial-gradient(circle,#4b3920,#10100e 72%);color:#e7c77b}.poster span{font-size:20px}
         .work-copy{display:grid;gap:6px;flex:1}.work-copy b{color:#f0d99f}.work-copy small{color:#c8a45e;font-size:11px}.work-copy em{color:#9e927c;font-size:10px;font-style:normal}.work-arrow{color:#d7b96d}
+        .drive-library{margin-top:28px;padding:17px;border:1px solid #5b4828;border-radius:17px;background:#12100c}
+        .drive-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+        .drive-heading h2{font-size:21px;color:#e7c77b;margin:6px 0}
+        .drive-heading a{color:#d7b96d;text-decoration:none;font-size:12px}
+        .drive-library>p{color:#b8ad9a;font-size:12px;line-height:1.8}
+        .drive-library iframe{display:block;width:100%;height:560px;border:1px solid #453820;border-radius:12px;background:#090908}
         .roadmap{margin-top:30px;padding:18px;border:1px solid #4b3c25;border-radius:16px;background:#11100d}.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:9px}.categories span{padding:12px;border:1px solid #3e3322;border-radius:10px;color:#e3d1a7;background:#17140f;font-size:12px}.roadmap p{font-size:11px;margin-bottom:0}
         footer{display:flex;gap:20px;flex-wrap:wrap;margin:30px 0;font-size:13px}
         @media(max-width:640px){.cinema{padding:17px}.hero{padding:32px 3px 20px}.watch{padding:10px}.screen{min-height:190px}.watch-head h2{font-size:17px}.count{max-width:120px;text-align:left;line-height:1.6}.library-title h2{font-size:20px}}
