@@ -22,6 +22,7 @@ type Surah = {
   revelationType: string;
 };
 type Ayah = { numberInSurah: number; text: string; number: number };
+type QuranAyah = { numberInSurah: number; text: string; number: number };
 type ApiResponse<T> = { code: number; status: string; data: T };
 
 const API = "https://api.alquran.cloud/v1";
@@ -32,6 +33,7 @@ export default function TafsirReader() {
   const [editionId, setEditionId] = useState("");
   const [surahNumber, setSurahNumber] = useState("1");
   const [ayahs, setAyahs] = useState<Ayah[]>([]);
+  const [quranAyahs, setQuranAyahs] = useState<QuranAyah[]>([]);
   const [loadingBooks, setLoadingBooks] = useState(true);
   const [loadingText, setLoadingText] = useState(false);
   const [error, setError] = useState("");
@@ -67,18 +69,24 @@ export default function TafsirReader() {
     setLoadingText(true);
     setError("");
     setAyahs([]);
-    fetch(`${API}/surah/${surahNumber}/${encodeURIComponent(editionId)}`)
-      .then(r => {
+    setQuranAyahs([]);
+    Promise.all([
+      fetch(`${API}/surah/${surahNumber}/${encodeURIComponent(editionId)}`).then(r => {
         if (!r.ok) throw new Error("تعذر تحميل نص التفسير لهذه السورة.");
         return r.json() as Promise<ApiResponse<{ ayahs: Ayah[] }>>;
+      }),
+      fetch(`${API}/surah/${surahNumber}/quran-uthmani`).then(r => {
+        if (!r.ok) throw new Error("تعذر تحميل نص الآيات القرآنية.");
+        return r.json() as Promise<ApiResponse<{ ayahs: QuranAyah[] }>>;
       })
-      .then(result => {
-        if (!active) return;
-        const rows = result.data?.ayahs || [];
-        setAyahs(rows);
-        if (!rows.length) setError("لم يتوفر نص لهذه السورة في الطبعة المختارة.");
-      })
-      .catch(e => { if (active) setError(e instanceof Error ? e.message : "تعذر تحميل التفسير."); })
+    ]).then(([result, quranResult]) => {
+      if (!active) return;
+      const rows = result.data?.ayahs || [];
+      setAyahs(rows);
+      setQuranAyahs(quranResult.data?.ayahs || []);
+      if (!rows.length) setError("لم يتوفر نص لهذه السورة في الطبعة المختارة.");
+    })
+      .catch(e => { if (active) setError(e instanceof Error ? e.message : "تعذر تحميل التفسير أو الآيات."); })
       .finally(() => { if (active) setLoadingText(false); });
     return () => { active = false; };
   }, [editionId, surahNumber]);
@@ -134,7 +142,7 @@ export default function TafsirReader() {
           {!loadingText && ayahs.length > 0 && <div className="tafsir-ayah-list">
             {ayahs.map(ayah=><article className="tafsir-ayah" key={ayah.number}>
               <div className="tafsir-ayah-number">الآية {ayah.numberInSurah}</div>
-              <p>{ayah.text}</p>
+              <div className="tafsir-verse-text" lang="ar" dir="rtl">﴿{quranAyahs.find(v => v.numberInSurah === ayah.numberInSurah)?.text || "تعذر تحميل نص الآية"}﴾ <span className="tafsir-verse-number-inline">({ayah.numberInSurah})</span></div><div className="tafsir-explanation-label">التفسير</div><p className="tafsir-explanation">{ayah.text}</p>
             </article>)}
           </div>}
           <div className="tafsir-attribution">
