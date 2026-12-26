@@ -31,3 +31,50 @@
 - لا ترفع إلا محتوى تملك حق استضافته أو لديك ترخيص واضح لتوزيعه.
 - لا تضع مفاتيح R2 السرية في المتصفح أو متغيرات `NEXT_PUBLIC_`.
 - لا تعتبر أي عنوان متاحًا للمشاهدة قبل نجاح فحص المصدر وتجربة التشغيل من الهاتف.
+
+## النسخ التلقائي من Google Drive إلى R2
+
+أُضيف سير عمل GitHub Actions باسم **Sync Google Drive media to Resalet Khair R2**. يعمل يدويًا عند الطلب، ومجدولًا يوميًا الساعة 03:30 UTC. يستخدم وضع `copy` فقط؛ لا يحذف ملفات Drive ولا يحذف ملفات R2 الموجودة.
+
+### تنظيم مجلد Google Drive
+
+أنشئ مجلدًا مخصصًا باسم `Resalet-Khair-Media` واجعل داخله المجلدات التالية، مع وضع الملفات التي تملك حق توزيعها فقط:
+
+```text
+Resalet-Khair-Media/
+  cave/video.mp4
+  mary/video.mp4
+  egypt/video.mp4
+  yusuf/video.mp4
+  qamar/video.mp4
+```
+
+عند النسخ تصبح مفاتيح R2:
+- `media/cave/video.mp4`
+- `media/mary/video.mp4`
+- `media/egypt/video.mp4`
+- `media/yusuf/video.mp4`
+- `media/qamar/video.mp4`
+
+### أسرار GitHub المطلوبة مرة واحدة
+
+في المستودع `hanyakl/hanyakl.github.io` افتح **Settings → Secrets and variables → Actions → New repository secret** وأضف:
+
+- `GOOGLE_DRIVE_CLIENT_ID`: معرّف OAuth Client من Google Cloud.
+- `GOOGLE_DRIVE_CLIENT_SECRET`: سر OAuth Client.
+- `GOOGLE_DRIVE_REFRESH_TOKEN`: رمز تحديث OAuth لحساب Google الذي يملك المجلد.
+- `GOOGLE_DRIVE_FOLDER_ID`: معرّف مجلد `Resalet-Khair-Media) من رابط Drive.
+- `R2_ACCESS_KEY_ID): معرّف مفتاح R2 S3.
+- `R2_SECRET_ACCESS_KEY): السر المقابل لمفتاح R2.
+- `CLOUDFLARE_ACCOUNT_ID): الموجود مسبقًا ضمن أسرار النشر.
+
+أنشئ OAuth Client من نوع Desktop في Google Cloud، فعّل Google Drive API، وامنح الصلاحية للقراءة فقط. استخرج Refresh Token باستخدام rclone OAuth على جهازك؛ لا ترسل كلمة مرور Google أو رموز OAuth في المحادثة. أنشئ R2 API Token / S3 credentials بصلاحية Object Read & Write على Bucket `resalet-khair-media` فقط.
+
+بعد إضافة الأسرار، افتح **Actions → Sync Google Drive media to Resalet Khair R2 → Run workflow**. لا يمكن تنفيذ أول نقل قبل إضافة هذه الأسرار من حسابك؛ لا يتيح اتصال GitHub الحالي قراءة أسرار المستودع أو إنشاء OAuth نيابةً عنك.
+
+### ملاحظات مهمة
+
+- الملفات تُنسخ من Drive إلى R2 ولا تُنقل أو تُحذف من Drive.
+- المزامنة لا تنشر أفلامًا تلقائيًا في التطبيق إلا إذا كانت أسماؤها ومساراتها تطابق مفاتيح المشغّل المسجلة في التطبيق.
+- رفع الملفات لا يمنح حقوق توزيعها؛ استخدم محتوى مملوكًا أو مرخّصًا.
+- سعة Google One البالغة 2 تيرابايت هي مساحة Drive الخاصة بك، وليست سعة R2 أو CDN. حدود R2 المجانية منفصلة.
