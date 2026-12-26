@@ -1086,3 +1086,18 @@
 .rk-home .rk-branch-tile>span{display:grid!important;place-items:center!important;flex:0 0 48px!important;width:48px!important;min-width:48px!important;max-width:48px!important;height:48px!important;min-height:48px!important;max-height:48px!important;border-radius:11px!important;overflow:hidden!important}
 .rk-home .rk-branch-tile>span svg{display:block!important;width:27px!important;height:27px!important;min-width:27px!important;max-width:27px!important;min-height:27px!important;max-height:27px!important;fill:none!important;stroke:#f0d38e!important;stroke-width:1.65!important}
 .rk-home .rk-branch-tile>span svg .rk-icon-glyph{fill:none!important;stroke:#f0d38e!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+
+
+/* UX fix: reserve space for the fixed bottom navigation so it never covers page content */
+@media(max-width:620px){
+  .rk-home{
+    padding-bottom:calc(104px + env(safe-area-inset-bottom))!important;
+  }
+  .rk-home .rk-bottom-links{
+    bottom:0!important;
+    padding-bottom:calc(9px + env(safe-area-inset-bottom))!important;
+  }
+  .rk-home .rk-footer{
+    margin-bottom:calc(16px + env(safe-area-inset-bottom))!important;
+  }
+}
