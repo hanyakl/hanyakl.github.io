@@ -462,8 +462,8 @@ a{color:inherit;text-decoration:none}
 /* Fixed radio controls on the Quran radio page */
 .radio-page{padding-bottom:132px}
 .rk-radio-live-player audio[hidden]{display:none!important}
-.rk-fixed-radio-player{position:fixed;z-index:1000;inset-inline: max(16px,calc((100vw - 900px)/2));bottom:calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:13px;max-width:900px;margin-inline:auto;padding:11px 14px;border:1px solid rgba(221,195,135,.32);border-radius:18px;background:linear-gradient(110deg,rgba(18,34,27,.96),rgba(29,43,32,.97));box-shadow:0 14px 40px rgba(0,0,0,.42),0 1px 0 rgba(255,255,255,.04) inset;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.rk-fixed-radio-toggle{display:grid;place-items:center;flex:none;width:46px;height:46px;border:1px solid rgba(221,195,135,.56);border-radius:50%;background:linear-gradient(145deg,#ddc58b,#b89a59);color:#17231b;font:700 20px/1 Arial,sans-serif;cursor:pointer;box-shadow:0 5px 18px rgba(0,0,0,.25);transition:transform .2s,filter .2s}
+.rk-fixed-radio-player{position:fixed;z-index:1000;inset-inline: max(16px,calc((100vw - 900px)/2));bottom:calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:13px;max-width:900px;margin-inline:auto;padding:11px 14px;border:1px solid rgba(212,175,55,.42);border-radius:18px;background:linear-gradient(110deg,rgba(12,11,9,.97),rgba(28,23,15,.98));box-shadow:0 14px 40px rgba(0,0,0,.55),0 1px 0 rgba(240,217,159,.07) inset;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.rk-fixed-radio-toggle{display:grid;place-items:center;flex:none;width:46px;height:46px;border:1px solid #f0d99f;border-radius:50%;background:linear-gradient(145deg,#f0d99f,#c49a4d);color:#17130b;font:700 20px/1 Arial,sans-serif;cursor:pointer;box-shadow:0 5px 18px rgba(0,0,0,.35),0 0 18px rgba(212,173,103,.18);transition:transform .2s,filter .2s}
 .rk-fixed-radio-toggle:hover{transform:scale(1.05);filter:brightness(1.08)}
 .rk-fixed-radio-toggle:focus-visible,.rk-fixed-radio-link:focus-visible{outline:2px solid #f1d997;outline-offset:3px}
 .rk-fixed-radio-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px}
