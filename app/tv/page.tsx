@@ -38,7 +38,7 @@ export default function TVPage() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("الكل");
   const [loading, setLoading] = useState(true);
-  const [notice, setNotice] = useState("يتم تجهيز دليل القنوات…");
+  const [notice, setNotice] = useState("اختر قناة من القائمة لتشغيل بثها داخل المنصة.");
   const [selectedMedia, setSelectedMedia] = useState(featuredMedia[0]);
   const screenRef = useRef<HTMLDivElement>(null);
   const selected = channels.find((channel) => channel.id === selectedId) ?? channels[0];
@@ -149,7 +149,7 @@ export default function TVPage() {
         </div>
       </section>
       <p role="status" aria-live="polite" className="rk-tv-status">{loading ? "جارٍ تحميل دليل القنوات…" : notice}</p>
-      <p className="rk-tv-disclaimer">تنبيه: القنوات التي لا توفر تضمينًا مباشرًا تفتح من مصدرها الرسمي. بعض الخدمات تحتاج اشتراكًا أو قد تختلف إتاحتها حسب البلد. لا نضيف روابط بث مجهولة أو مقرصنة، وإدراج القناة لا يعني ضمان استمرار بثها على مدار الساعة.</p>
+      <p className="rk-tv-disclaimer">القائمة مقتصرة على قنوات إسلامية سنية ومصادر رسمية أو موثقة. التشغيل يتم داخل المشغّل هنا دون فتح صفحات خارجية. قد يتوقف البث مؤقتًا من جهة القناة أو يُقيّد جغرافيًا؛ عندها اختر قناة أخرى.</p>
       <footer className="footer"><a href="/">رسالة خير</a><span>نورٌ يُهدى وأثرٌ يبقى</span></footer>
       <style jsx>{`
         .rk-tv-page{max-width:1240px}
