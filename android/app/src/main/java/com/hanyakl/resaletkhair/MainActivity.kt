@@ -227,6 +227,7 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         if (::webView.isInitialized) webView.onResume()
+        PrayerAlarmScheduler.scheduleNext(this)
     }
 
     @Deprecated("Deprecated in Java")
