@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 type MediaSource = { label: string; url: string; kind: "file" | "hls" };
 type MediaItem = {
@@ -66,7 +66,7 @@ export default function MoviesPage() {
     }
   };
 
-  useState(() => { void loadSources(items[0]); return undefined; });
+  useEffect(() => { void loadSources(items[0]); }, []);
 
   const handleSourceError = () => {
     if (sourceIndex + 1 < currentSources.length) {
