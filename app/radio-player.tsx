@@ -1,83 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { RADIO_STATIONS } from "./radio-stations";
 
-type Station = {
-  id: string;
-  number: string;
-  name: string;
-  detail: string;
-  url: string;
-  region: string;
-};
-
-type NativeRadioState = {
-  type?: string;
-  playing?: boolean;
-  buffering?: boolean;
-  title?: string;
-  error?: string | null;
-};
-
-declare global {
-  interface Window {
-    AndroidRadio?: {
-      postMessage: (message: string) => void;
-      onmessage: ((event: MessageEvent) => void) | null;
-    };
-  }
-}
-
-const stations: Station[] = [
-  {
-    id: "huthaifi",
-    number: "01",
-    name: "علي الحذيفي",
-    detail: "تلاوات خاشعة · رواية قالون",
-    url: "https://qurango.net/radio/ali_alhuthaifi_qalon",
-    region: "تلاوات"
-  },
-  {
-    id: "tarteel",
-    number: "02",
-    name: "ترتيل القرآن",
-    detail: "إذاعة قرآنية متواصلة",
-    url: "https://usa3.fastcast4u.com/proxy/trtelalquran/stream",
-    region: "إذاعة"
-  },
-  {
-    id: "maher",
-    number: "03",
-    name: "ماهر المعيقلي",
-    detail: "تلاوات مختارة على مدار الساعة",
-    url: "https://backup.qurango.net/radio/maher",
-    region: "تلاوات"
-  },
-  {
-    id: "afasy",
-    number: "04",
-    name: "مشاري العفاسي",
-    detail: "المصحف المرتل · صوت عذب",
-    url: "https://qurango.net/radio/mishary_alafasi",
-    region: "تلاوات"
-  },
-  {
-    id: "mustafa",
-    number: "05",
-    name: "مصطفى إسماعيل",
-    detail: "مدرسة التلاوة المصرية",
-    url: "https://qurango.net/radio/mustafa_ismail",
-    region: "تلاوات"
-  },
-  {
-    id: "abdulbasit",
-    number: "06",
-    name: "عبد الباسط عبد الصمد",
-    detail: "تلاوات مجوّدة خالدة",
-    url: "https://backup.qurango.net/radio/abdulbasit_abdulsamad_mojawwad",
-    region: "تلاوات"
-  }
-];
+type Station = (typeof RADIO_STATIONS)[number] & { number: string };
+const stations: Station[] = RADIO_STATIONS.map((station, index) => ({ ...station, number: String(index + 1).padStart(2, "0") }));
 
 export default function ReliableRadioPlayer() {
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -225,7 +152,7 @@ export default function ReliableRadioPlayer() {
 
       <div className="rk-vintage-radio-face">
         <div className="rk-vintage-brand"><span>رسالة خير</span><small>RADIO · LIVE</small></div>
-        <div className="rk-vintage-display"><small>المحطة الحالية</small><strong>{displayedStation.name}</strong><span>{displayedStation.number} / 06　·　{displayedStation.region}</span></div>
+        <div className="rk-vintage-display"><small>المحطة الحالية</small><strong>{displayedStation.name}</strong><span>{displayedStation.number} / ${stations.length}　·　{displayedStation.region}</span></div>
         <div className="rk-vintage-dial" aria-hidden="true"><i /><b>FM</b><span>88</span><span>96</span><span>104</span><span>108</span></div>
         <div className="rk-vintage-controls">
           <button type="button" onClick={() => moveStation(-1)} aria-label="المحطة السابقة">⏮</button>
