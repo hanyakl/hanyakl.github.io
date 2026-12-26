@@ -2,16 +2,10 @@
 
 import {useEffect,useRef,useState} from "react";
 import {usePathname} from "next/navigation";
+import { RADIO_STATIONS } from "./radio-stations";
 
 declare global { interface Window { AndroidRadio?: {postMessage:(message:string)=>void;onmessage:((event:MessageEvent)=>void)|null}; } }
-const stations=[
- {name:"إذاعة تراتيل قرآنية",url:"https://backup.qurango.net/radio/tarateel"},
- {name:"عبدالباسط عبدالصمد — مجود",url:"https://backup.qurango.net/radio/abdulbasit_abdulsamad_mojawwad"},
- {name:"مشاري العفاسي",url:"https://backup.qurango.net/radio/mishary_alafasi"},
- {name:"ماهر المعيقلي",url:"https://backup.qurango.net/radio/maher"},
- {name:"مصطفى إسماعيل",url:"https://qurango.net/radio/mustafa_ismail"},
- {name:"إذاعة القرآن الكريم — تلاوات",url:"https://usa3.fastcast4u.com/proxy/trtelalquran/stream"}
-];
+const stations = RADIO_STATIONS;
 
 export default function GlobalAudioControl(){
  const pathname=usePathname();
@@ -22,7 +16,7 @@ export default function GlobalAudioControl(){
  const [native,setNative]=useState(false);
  const [title,setTitle]=useState("الصوتيات");
  const [error,setError]=useState("");
- const active=stations[selected];
+ const active=stations[selected] ?? stations[0];
  useEffect(()=>{
   const bridge=window.AndroidRadio;
   if(!bridge)return;
