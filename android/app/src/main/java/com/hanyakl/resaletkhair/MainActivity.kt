@@ -102,6 +102,7 @@ class MainActivity : Activity() {
                 try {
                     val data = JSONObject(message.data ?: "{}")
                     PrayerAlarmScheduler.saveAndSchedule(this, data.optJSONObject("times") ?: JSONObject(), data.optJSONObject("enabled") ?: JSONObject())
+                    requestNotificationPermissionIfNeeded()
                     requestPrayerAlarmPermissionIfNeeded()
                     replyProxy.postMessage("{\\"ok\\":true}")
                 } catch (_: Exception) {
