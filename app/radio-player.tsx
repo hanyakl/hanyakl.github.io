@@ -17,6 +17,8 @@ export default function ReliableRadioPlayer() {
   const [status, setStatus] = useState("اختر إذاعة واضغط تشغيل للاستماع.");
   const [isPlaying, setIsPlaying] = useState(false);
   const [hasError, setHasError] = useState(false);
+  const [stationSearch, setStationSearch] = useState("");
+  const [stationGroup, setStationGroup] = useState("الكل");
   useEffect(() => {
     let cancelled = false;
     loadRadioStations().then((loaded) => {
@@ -31,6 +33,13 @@ export default function ReliableRadioPlayer() {
   const displayedStation = nativeAvailable && nativeTitle
     ? stations.find((item) => item.name === nativeTitle) ?? station
     : station;
+  const visibleStations = stations.filter((item) => {
+    const terms = [item.name, item.detail, item.region].join(" ");
+    const matchesSearch = terms.toLowerCase().includes(stationSearch.trim().toLowerCase());
+    const isQuran = /قرآن|قرآنية|تلاوات|quran|recit/i.test(terms);
+    const matchesGroup = stationGroup === "الكل" || (stationGroup === "إذاعات القرآن" ? isQuran : !isQuran);
+    return matchesSearch && matchesGroup;
+  });
 
   const sendNative = (payload: Record<string, string>) => {
     try {
@@ -172,8 +181,18 @@ export default function ReliableRadioPlayer() {
         </div>
         <div className="rk-vintage-status"><i />{isPlaying ? "على الهواء الآن" : "اختر محطتك واستمع"}</div>
       </div>
+      <div className="rk-radio-directory-head">
+        <div><span>دليل المحطات الصوتية</span><b>{stations.length} إذاعة ومحطة صوتية</b></div>
+        <span>بث صوتي حقيقي عبر الإنترنت</span>
+      </div>
+      <div className="rk-radio-directory-tools">
+        <input type="search" value={stationSearch} onChange={(event) => setStationSearch(event.target.value)} placeholder="ابحث باسم الإذاعة أو القارئ…" aria-label="البحث في الإذاعات" />
+        <div role="group" aria-label="تصنيف الإذاعات">
+          {["الكل", "إذاعات القرآن", "إذاعات أخرى"].map((group) => <button key={group} type="button" className={stationGroup === group ? "active" : ""} aria-pressed={stationGroup === group} onClick={() => setStationGroup(group)}>{group}</button>)}
+        </div>
+      </div>
       <div className="rk-radio-station-choices" role="group" aria-label="تغيير محطة الراديو">
-        {stations.map((item) => (
+        {visibleStations.map((item) => (
           <button
             key={item.id}
             type="button"
@@ -188,6 +207,7 @@ export default function ReliableRadioPlayer() {
         ))}
       </div>
 
+      {!visibleStations.length && <p className="rk-radio-empty">لا توجد محطة مطابقة لبحثك.</p>}
       <div className="rk-radio-now-playing">
         <div className="rk-now-playing-art" aria-hidden="true">
           <span className="rk-wave-mark"><i /><i /><i /><i /><i /><i /><i /></span>
@@ -227,6 +247,19 @@ export default function ReliableRadioPlayer() {
         <a href="https://radioplus.sba.sa/ar/live/4" target="_blank" rel="noreferrer">البث الرسمي السعودي ↗</a>
         <a href="https://quran.tv/radio/" target="_blank" rel="noreferrer">مزيد من الإذاعات ↗</a>
       </div>
+      <style jsx>{`
+        .rk-radio-directory-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 10px;color:#d9bd7d;font-size:12px}
+        .rk-radio-directory-head div{display:grid;gap:4px}
+        .rk-radio-directory-head b{font-size:15px;color:#f0d99f}
+        .rk-radio-directory-head>span{color:#a99d86;font-size:10px}
+        .rk-radio-directory-tools{display:grid;gap:9px;margin-bottom:12px}
+        .rk-radio-directory-tools input{width:100%;padding:12px 14px;border:1px solid #68532f;border-radius:11px;background:#11100e;color:#f5ead0}
+        .rk-radio-directory-tools>div{display:flex;gap:7px;flex-wrap:wrap}
+        .rk-radio-directory-tools button{padding:8px 13px;border:1px solid #5a482a;border-radius:20px;background:#17140f;color:#c9b88e;font-size:11px;cursor:pointer}
+        .rk-radio-directory-tools button.active{border-color:#d7b96d;background:#342817;color:#f4dda2}
+        .rk-radio-empty{padding:16px;color:#b7ad9b;text-align:center}
+        @media(max-width:520px){.rk-radio-directory-head{align-items:flex-start;flex-direction:column}}
+      `}</style>
       <p className="rk-player-source-note">قد يختلف توفر البث حسب البلد وشبكة الاتصال؛ المحطات تُشغّل من مصادرها الصوتية الأصلية.</p>
 
       <div className="rk-fixed-radio-player" role="region" aria-label="مشغل إذاعة ثابت">
