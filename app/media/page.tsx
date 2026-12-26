@@ -3,6 +3,7 @@ import Link from "next/link";
 
 const items = [
   {title:"راديو رسالة خير",desc:"إذاعات القرآن الكريم والبرامج الصوتية.",href:"/radio",symbol:"♫"},
+  {title:"راديو مشكاة",desc:"إذاعات مشكاة الإسلامية المباشرة في مساحة مستقلة.",href:"/radio/mishkat",symbol:"۞"},
   {title:"إذاعة مشكاة",desc:"استمع إلى إذاعة مشكاة مباشرة من مشغل رسالة خير.",href:"/radio?station=mishkat",symbol:"◉"},
   {title:"تلفزيون رسالة خير",desc:"القنوات الإسلامية والوثائقية العربية والعالمية.",href:"/tv",symbol:"▣"},
   {title:"أفلام ومسلسلات هادفة",desc:"أعمال تاريخية وإيمانية ووثائقية مختارة.",href:"/media/movies",symbol:"▶"},
