@@ -681,3 +681,32 @@ body{background:var(--rk-vip-bg);color:var(--rk-vip-text)}
 .rk-global-controls button{flex:1;padding:10px;border:1px solid rgba(212,175,55,.35);border-radius:9px;background:#28251b;color:#e5c96f;font-weight:700;cursor:pointer}
 .rk-global-audio-panel>small{display:block;margin-top:10px;color:#a9a39a;font-size:10px}
 @media(max-width:520px){.rk-global-audio{left:10px;bottom:calc(10px + env(safe-area-inset-bottom))}.rk-global-audio-fab{min-height:45px;padding:9px 13px}.rk-global-audio-panel{bottom:55px}}
+
+
+/* Daily calendar, live clock and per-prayer adhan alarms */
+.rk-daily-calendar{display:grid;gap:18px}
+.rk-daily-calendar .rk-section-heading h2{color:var(--rk-vip-gold-bright)}
+.rk-calendar-clock{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+.rk-calendar-date,.rk-live-clock,.rk-adhan-settings{padding:22px;border:1px solid var(--rk-vip-line);border-radius:16px;background:linear-gradient(145deg,#19160f,#100f0c);color:var(--rk-vip-text)}
+.rk-calendar-date{display:grid;gap:7px}
+.rk-calendar-date span,.rk-live-clock>span{color:#bfa36e;font-size:11px}
+.rk-calendar-date strong{font-size:16px;color:#f1e4ca}
+.rk-calendar-date small{margin-top:5px;color:#aaa18f}
+.rk-live-clock{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.rk-live-clock strong{font-variant-numeric:tabular-nums;direction:ltr;font-size:clamp(28px,5vw,48px);letter-spacing:1px;color:#e8ca83;white-space:nowrap}
+.rk-live-clock small{color:#aaa18f}
+.rk-calendar-prayers{width:100%;box-sizing:border-box}
+.rk-calendar-prayers .rk-prayer-list>div{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:14px}
+.rk-calendar-prayers .rk-prayer-list>div.is-next{border-color:#d6b879;background:rgba(214,184,121,.09)}
+.rk-adhan-toggle{display:flex;align-items:center;gap:7px;color:#c7b99e;font-size:11px;cursor:pointer}
+.rk-adhan-toggle input{width:17px;height:17px;accent-color:#d6b879}
+.rk-adhan-settings{display:grid;gap:12px}
+.rk-adhan-heading{display:flex;flex-direction:column;gap:5px}
+.rk-adhan-heading strong{color:#f0dfbd;font-size:17px}
+.rk-adhan-settings select{width:100%;padding:13px;border:1px solid rgba(214,184,121,.4);border-radius:10px;background:#11100d;color:#f1e4ca}
+.rk-adhan-actions{display:flex;flex-wrap:wrap;gap:9px}
+.rk-adhan-actions button{flex:1;min-width:125px;padding:11px 13px;border:1px solid rgba(214,184,121,.35);border-radius:10px;background:#211b11;color:#e8ca83;cursor:pointer}
+.rk-adhan-settings p{margin:0;color:#d5bd8d;font-size:12px;line-height:1.8}
+.rk-adhan-settings>small{color:#a79d8b;font-size:11px;line-height:1.9}
+.rk-adhan-selected{color:#c9ad73;font-size:11px}
+@media(max-width:620px){.rk-calendar-clock{grid-template-columns:1fr}.rk-calendar-date,.rk-live-clock,.rk-adhan-settings{padding:17px}.rk-calendar-prayers .rk-prayer-list>div{grid-template-columns:1fr auto;gap:8px}.rk-adhan-toggle{grid-column:1/-1;justify-self:start}.rk-adhan-actions{display:grid;grid-template-columns:1fr 1fr}.rk-adhan-actions button{min-width:0}}
