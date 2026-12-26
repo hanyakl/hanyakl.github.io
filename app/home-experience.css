@@ -80,3 +80,7 @@
 .rk-salawat-skip{margin-top:14px;padding:8px 14px;border:0;background:transparent;color:#bdb19b;font:inherit;font-size:12px;cursor:pointer}
 .rk-salawat-foot,.rk-salawat-note{display:block;margin-top:14px;color:#948a79;font-size:10px;line-height:1.8}
 .rk-salawat-note{margin:0 0 12px;color:#e4c47f}
+
+/* Dedicated radio shortcut in the main navigation */
+.rk-nav .rk-nav-radio{display:inline-flex;align-items:center;gap:6px;color:#e8c77f!important;border:1px solid rgba(201,164,93,.35);padding:6px 10px;border-radius:20px;white-space:nowrap}
+.rk-nav .rk-nav-radio svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
