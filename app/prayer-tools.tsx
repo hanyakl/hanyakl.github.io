@@ -62,6 +62,7 @@ export default function PrayerTools() {
   const [muezzinId, setMuezzinId] = useState("sudais");
   const [notice, setNotice] = useState("فعّل المنبه واسمح بالإشعارات لتلقي تنبيه الأذان أثناء فتح المنصة.");
   const [testPlaying, setTestPlaying] = useState(false);
+  const [nativeAlarmStatus, setNativeAlarmStatus] = useState("");
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const firedRef = useRef<string>("");
 
@@ -76,6 +77,18 @@ export default function PrayerTools() {
   useEffect(() => {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ enabled, muezzinId })); } catch {}
   }, [enabled, muezzinId]);
+
+  useEffect(() => {
+    if (!today) return;
+    const bridge = (window as Window & { AndroidPrayerAlarm?: { postMessage: (value: string) => void } }).AndroidPrayerAlarm;
+    if (!bridge) return;
+    try {
+      bridge.postMessage(JSON.stringify({ times: today, enabled }));
+      setNativeAlarmStatus("تم إرسال مواعيد الصلاة إلى منبّه الهاتف ليعمل عند إغلاق التطبيق.");
+    } catch {
+      setNativeAlarmStatus("تعذر إرسال المواعيد إلى منبّه الهاتف.");
+    }
+  }, [today, enabled]);
 
   useEffect(() => {
     let cancelled = false;
@@ -143,7 +156,7 @@ export default function PrayerTools() {
     if (!("Notification" in window)) { setNotice("هذا المتصفح لا يدعم الإشعارات."); return; }
     try {
       const permission = await Notification.requestPermission();
-      setNotice(permission === "granted" ? "تم السماح بالإشعارات. سيظهر تنبيه عند دخول وقت الصلاة ما دامت الصفحة مفتوحة." : "لم يتم السماح بالإشعارات. افتح إعدادات الموقع واسمح بها.");
+      setNotice(permission === "granted" ? "تم السماح بإشعارات الموقع. إذا كنت تستخدم تطبيق أندرويد فسيعمل المنبه المحلي حتى بعد إغلاقه." : "لم يتم السماح بالإشعارات. افتح إعدادات الموقع واسمح بها.");
     } catch {
       setNotice("تعذر طلب صلاحية الإشعارات من هذا المتصفح.");
     }
@@ -214,7 +227,7 @@ export default function PrayerTools() {
           <button type="button" onClick={enableNotifications}>تفعيل الإشعارات</button>
           <button type="button" onClick={() => { audioRef.current?.pause(); setTestPlaying(false); }}>إيقاف الصوت</button>
         </div>
-        <p role="status">{notice}</p>
+        <p role="status">{nativeAlarmStatus || notice}</p>
         <small>يعمل التنبيه الصوتي أثناء بقاء المنصة مفتوحة. إغلاق المتصفح أو تقييد عمله بالخلفية قد يمنع تشغيل الأذان؛ التنبيه المضمون عند إغلاق الموقع يحتاج تطبيق الهاتف.</small>
         <audio ref={audioRef} preload="none" onEnded={() => setTestPlaying(false)} onPause={() => setTestPlaying(false)} />
         <span className="rk-adhan-selected">الصوت المختار: {selectedMuezzin.name}</span>
