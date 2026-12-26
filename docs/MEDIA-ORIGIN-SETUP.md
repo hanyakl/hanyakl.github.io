@@ -63,10 +63,10 @@ Resalet-Khair-Media/
 - `GOOGLE_DRIVE_CLIENT_ID`: معرّف OAuth Client من Google Cloud.
 - `GOOGLE_DRIVE_CLIENT_SECRET`: سر OAuth Client.
 - `GOOGLE_DRIVE_REFRESH_TOKEN`: رمز تحديث OAuth لحساب Google الذي يملك المجلد.
-- `GOOGLE_DRIVE_FOLDER_ID`: معرّف مجلد `Resalet-Khair-Media) من رابط Drive.
-- `R2_ACCESS_KEY_ID): معرّف مفتاح R2 S3.
-- `R2_SECRET_ACCESS_KEY): السر المقابل لمفتاح R2.
-- `CLOUDFLARE_ACCOUNT_ID): الموجود مسبقًا ضمن أسرار النشر.
+- `GOOGLE_DRIVE_FOLDER_ID`: معرّف مجلد `Resalet-Khair-Media` من رابط Drive.
+- `R2_ACCESS_KEY_ID`: معرّف مفتاح R2 S3.
+- `R2_SECRET_ACCESS_KEY`: السر المقابل لمفتاح R2.
+- `CLOUDFLARE_ACCOUNT_ID`: الموجود مسبقًا ضمن أسرار النشر.
 
 أنشئ OAuth Client من نوع Desktop في Google Cloud، فعّل Google Drive API، وامنح الصلاحية للقراءة فقط. استخرج Refresh Token باستخدام rclone OAuth على جهازك؛ لا ترسل كلمة مرور Google أو رموز OAuth في المحادثة. أنشئ R2 API Token / S3 credentials بصلاحية Object Read & Write على Bucket `resalet-khair-media` فقط.
 
