@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 type PrayerTimes = Record<string, string>;
 type Prayer = { key: string; label: string };
-
 const PRAYERS: Prayer[] = [
   { key: "Fajr", label: "الفجر" },
   { key: "Dhuhr", label: "الظهر" },
@@ -12,28 +11,21 @@ const PRAYERS: Prayer[] = [
   { key: "Maghrib", label: "المغرب" },
   { key: "Isha", label: "العشاء" }
 ];
-const KAABA = { lat: 21.4225, lon: 39.8262 };
 const DEFAULT_LOCATION = { lat: 32.5556, lon: 35.8500, name: "إربد، الأردن" };
-
-function bearingToQibla(lat: number, lon: number) {
-  const toRad = (value: number) => value * Math.PI / 180;
-  const toDeg = (value: number) => value * 180 / Math.PI;
-  const phi1 = toRad(lat);
-  const phi2 = toRad(KAABA.lat);
-  const delta = toRad(KAABA.lon - lon);
-  const y = Math.sin(delta);
-  const x = Math.cos(phi1) * Math.tan(phi2) - Math.sin(phi1) * Math.cos(delta);
-  return (toDeg(Math.atan2(y, x)) + 360) % 360;
-}
+const MUEZZINS = [
+  { id: "sudais", name: "الشيخ عبدالرحمن السديس", src: "https://www.islamcan.com/audio/adhan/azan1.mp3" },
+  { id: "madinah", name: "أذان المدينة المنورة", src: "https://www.islamcan.com/audio/adhan/azan2.mp3" },
+  { id: "alafasy", name: "الشيخ مشاري العفاسي", src: "https://www.islamcan.com/audio/adhan/azan8.mp3" }
+];
+const STORAGE_KEY = "rk-prayer-calendar-settings-v1";
 
 function parsePrayerDate(value: string, base: Date) {
-  const match = value.match(/(\d{1,2}):(\d{2})/);
+  const match = value.match(/(\\d{1,2}):(\\d{2})/);
   if (!match) return null;
   const date = new Date(base);
   date.setHours(Number(match[1]), Number(match[2]), 0, 0);
   return date;
 }
-
 function formatCountdown(ms: number) {
   const total = Math.max(0, Math.floor(ms / 1000));
   const hours = Math.floor(total / 3600);
@@ -41,11 +33,16 @@ function formatCountdown(ms: number) {
   const seconds = total % 60;
   return [hours, minutes, seconds].map((n) => String(n).padStart(2, "0")).join(":");
 }
-
+function formatTime(value?: string) {
+  if (!value) return "—";
+  const match = value.match(/(\\d{1,2}):(\\d{2})/);
+  if (!match) return value;
+  const h = Number(match[1]);
+  return `${String(h % 12 || 12).padStart(2, "0")}:${match[2]} ${h >= 12 ? "م" : "ص"}`;
+}
 async function loadTimes(lat: number, lon: number, date: Date): Promise<PrayerTimes> {
   const timestamp = Math.floor(date.getTime() / 1000);
-  const url = `https://api.aladhan.com/v1/timings/${timestamp}?latitude=${lat}&longitude=${lon}&method=3`;
-  const response = await fetch(url, { cache: "no-store" });
+  const response = await fetch(`https://api.aladhan.com/v1/timings/${timestamp}?latitude=${lat}&longitude=${lon}&method=3`, { cache: "no-store" });
   if (!response.ok) throw new Error("تعذر جلب مواقيت الصلاة");
   const payload = await response.json();
   if (payload?.code !== 200 || !payload?.data?.timings) throw new Error("لم تصل بيانات المواقيت");
@@ -59,9 +56,25 @@ export default function PrayerTools() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [now, setNow] = useState(() => new Date());
-  const [heading, setHeading] = useState<number | null>(null);
-  const [compassMessage, setCompassMessage] = useState("اضغط لتفعيل بوصلة الهاتف");
   const [locating, setLocating] = useState(false);
+  const [enabled, setEnabled] = useState<Record<string, boolean>>({});
+  const [muezzinId, setMuezzinId] = useState("sudais");
+  const [notice, setNotice] = useState("فعّل المنبه واسمح بالإشعارات لتلقي تنبيه الأذان أثناء فتح المنصة.");
+  const [testPlaying, setTestPlaying] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const firedRef = useRef<string>("");
+
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      if (saved.enabled && typeof saved.enabled === "object") setEnabled(saved.enabled);
+      if (MUEZZINS.some((item) => item.id === saved.muezzinId)) setMuezzinId(saved.muezzinId);
+    } catch {}
+  }, []);
+
+  useEffect(() => {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ enabled, muezzinId })); } catch {}
+  }, [enabled, muezzinId]);
 
   useEffect(() => {
     let cancelled = false;
@@ -69,14 +82,9 @@ export default function PrayerTools() {
     setError("");
     const tomorrowDate = new Date();
     tomorrowDate.setDate(tomorrowDate.getDate() + 1);
-    Promise.all([
-      loadTimes(place.lat, place.lon, new Date()),
-      loadTimes(place.lat, place.lon, tomorrowDate)
-    ]).then(([current, next]) => {
-      if (!cancelled) { setToday(current); setTomorrow(next); setLoading(false); }
-    }).catch(() => {
-      if (!cancelled) { setError("تعذر تحميل المواقيت الآن. تحقق من الاتصال بالإنترنت ثم أعد المحاولة."); setLoading(false); }
-    });
+    Promise.all([loadTimes(place.lat, place.lon, new Date()), loadTimes(place.lat, place.lon, tomorrowDate)])
+      .then(([current, next]) => { if (!cancelled) { setToday(current); setTomorrow(next); setLoading(false); } })
+      .catch(() => { if (!cancelled) { setError("تعذر تحميل المواقيت الآن. تحقق من الاتصال بالإنترنت ثم أعد المحاولة."); setLoading(false); } });
     return () => { cancelled = true; };
   }, [place]);
 
@@ -85,7 +93,6 @@ export default function PrayerTools() {
     return () => window.clearInterval(timer);
   }, []);
 
-  const qibla = useMemo(() => bearingToQibla(place.lat, place.lon), [place]);
   const nextPrayer = useMemo(() => {
     if (!today) return null;
     for (const prayer of PRAYERS) {
@@ -93,88 +100,117 @@ export default function PrayerTools() {
       if (at && at.getTime() > now.getTime()) return { ...prayer, at };
     }
     if (!tomorrow) return null;
-    const at = parsePrayerDate(tomorrow.Fajr ?? "", new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
+    const tomorrowBase = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    const at = parsePrayerDate(tomorrow.Fajr ?? "", tomorrowBase);
     return at ? { key: "Fajr", label: "الفجر", at } : null;
   }, [today, tomorrow, now]);
+
+  useEffect(() => {
+    if (!today) return;
+    const currentMinute = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}-${now.getHours()}-${now.getMinutes()}`;
+    const due = PRAYERS.find((prayer) => {
+      if (!enabled[prayer.key]) return false;
+      const at = parsePrayerDate(today[prayer.key] ?? "", now);
+      return at && at.getHours() === now.getHours() && at.getMinutes() === now.getMinutes();
+    });
+    const marker = due ? `${currentMinute}-${due.key}` : "";
+    if (due && marker !== firedRef.current) {
+      firedRef.current = marker;
+      const selected = MUEZZINS.find((item) => item.id === muezzinId) || MUEZZINS[0];
+      if (audioRef.current) {
+        audioRef.current.src = selected.src;
+        audioRef.current.play().catch(() => setNotice("تعذر تشغيل الأذان تلقائيًا. افتح المنصة واضغط تشغيل الأذان."));
+      }
+      setNotice(`حان الآن وقت صلاة ${due.label}`);
+      if ("Notification" in window && Notification.permission === "granted") new Notification(`حان الآن وقت صلاة ${due.label}`, { body: "رسالة خير" });
+    }
+  }, [now, today, enabled, muezzinId]);
 
   const requestLocation = () => {
     if (!navigator.geolocation) { setError("المتصفح لا يدعم تحديد الموقع."); return; }
     setLocating(true);
     navigator.geolocation.getCurrentPosition(
-      (position) => {
-        setPlace({ lat: position.coords.latitude, lon: position.coords.longitude, name: "موقعك الحالي" });
-        setLocating(false);
-      },
-      () => {
-        setError("لم نتمكن من تحديد موقعك. اسمح للموقع باستخدام الموقع أو تابع بمواقيت إربد.");
-        setLocating(false);
-      },
+      (position) => { setPlace({ lat: position.coords.latitude, lon: position.coords.longitude, name: "موقعك الحالي" }); setLocating(false); },
+      () => { setError("تعذر تحديد موقعك. تابع بمواقيت إربد أو اسمح باستخدام الموقع."); setLocating(false); },
       { enableHighAccuracy: true, timeout: 12000, maximumAge: 300000 }
     );
   };
 
-  const enableCompass = async () => {
-    try {
-      const Orientation = DeviceOrientationEvent as typeof DeviceOrientationEvent & { requestPermission?: () => Promise<PermissionState> };
-      if (typeof Orientation.requestPermission === "function") {
-        const permission = await Orientation.requestPermission();
-        if (permission !== "granted") { setCompassMessage("لم يتم السماح باستخدام مستشعر الاتجاه."); return; }
-      }
-      const onOrientation = (event: DeviceOrientationEvent) => {
-        const iosHeading = (event as DeviceOrientationEvent & { webkitCompassHeading?: number }).webkitCompassHeading;
-        const value = typeof iosHeading === "number" ? iosHeading : (typeof event.alpha === "number" ? (360 - event.alpha) % 360 : null);
-        if (value !== null) { setHeading(value); setCompassMessage("حرّك الهاتف ببطء حتى تستقر البوصلة."); }
-      };
-      window.addEventListener("deviceorientation", onOrientation, true);
-      setCompassMessage("تم تفعيل المستشعر. إذا لم تتحرك البوصلة، تحقق من أذونات المستشعر.");
-    } catch {
-      setCompassMessage("تعذر تفعيل البوصلة على هذا الجهاز أو المتصفح.");
-    }
+  const enableNotifications = async () => {
+    if (!("Notification" in window)) { setNotice("هذا المتصفح لا يدعم الإشعارات."); return; }
+    const permission = await Notification.requestPermission();
+    setNotice(permission === "granted" ? "تم السماح بالإشعارات. اترك المنصة مفتوحة ليعمل منبه الأذان." : "لم يتم السماح بالإشعارات.");
   };
 
-  const compassRotation = heading === null ? qibla : qibla - heading;
+  const playTest = async () => {
+    const selected = MUEZZINS.find((item) => item.id === muezzinId) || MUEZZINS[0];
+    if (!audioRef.current) return;
+    audioRef.current.src = selected.src;
+    try { await audioRef.current.play(); setTestPlaying(true); setNotice(`يُشغّل الآن: ${selected.name}`); }
+    catch { setNotice("لم يبدأ الصوت. تحقق من الاتصال ثم جرّب مرة أخرى."); }
+  };
+
+  const todayGregorian = new Intl.DateTimeFormat("ar-JO", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(now);
+  const todayHijri = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", { day: "numeric", month: "long", year: "numeric" }).format(now);
+  const selectedMuezzin = MUEZZINS.find((item) => item.id === muezzinId) || MUEZZINS[0];
 
   return (
-    <section className="rk-prayer-tools" aria-labelledby="rk-prayer-title">
+    <section className="rk-prayer-tools rk-daily-calendar" aria-labelledby="rk-prayer-title">
       <div className="rk-section-heading">
-        <span className="rk-eyebrow">مواقيت وعبادة</span>
-        <h2 id="rk-prayer-title">صلاتك وقبلتك</h2>
-        <p>مواقيت الصلاة واتجاه القبلة حسب موقعك، دون الحاجة إلى إنشاء حساب.</p>
+        <span className="rk-eyebrow">تقويمك اليومي</span>
+        <h2 id="rk-prayer-title">اليوم والساعة ومواقيت الصلاة</h2>
+        <p>تقويم يومي كامل مع ساعة مباشرة ومنبه للأذان.</p>
       </div>
-      <div className="rk-prayer-grid">
-        <div className="rk-prayer-times">
-          <div className="rk-prayer-topline">
-            <div><span className="rk-prayer-caption">الموقع الحالي</span><strong>{place.name}</strong></div>
-            <button type="button" onClick={requestLocation} disabled={locating}>{locating ? "جارٍ التحديد…" : "استخدم موقعي"}</button>
-          </div>
-          <div className="rk-prayer-next">
-            <span>الصلاة القادمة</span>
-            <strong>{loading ? "…" : nextPrayer?.label ?? "—"}</strong>
-            <b>{loading ? "--:--:--" : nextPrayer ? formatCountdown(nextPrayer.at.getTime() - now.getTime()) : "--:--:--"}</b>
-            <small>{nextPrayer ? `متبقي على أذان ${nextPrayer.label}` : "تظهر المواقيت بعد التحميل"}</small>
-          </div>
-          <div className="rk-prayer-list">
-            {PRAYERS.map((prayer) => (
-              <div key={prayer.key}><span>{prayer.label}</span><b>{today?.[prayer.key] ?? (loading ? "…" : "—")}</b></div>
-            ))}
-          </div>
-          <p className="rk-prayer-note" role="status">{error || (loading ? "جارٍ تحميل المواقيت…" : "المواقيت محسوبة وفق طريقة رابطة العالم الإسلامي؛ قد تختلف دقائق قليلة عن التقويم المحلي الرسمي.")}</p>
+
+      <div className="rk-calendar-clock">
+        <div className="rk-calendar-date">
+          <span>التاريخ الميلادي</span><strong>{todayGregorian}</strong>
+          <span>التاريخ الهجري</span><strong>{todayHijri}</strong>
+          <small>{place.name}</small>
         </div>
-        <div className="rk-qibla-card">
-          <span className="rk-prayer-caption">اتجاه القبلة</span>
-          <div className="rk-compass" aria-label={`اتجاه القبلة ${Math.round(qibla)} درجة من الشمال`}>
-            <span className="rk-compass-north">ش</span>
-            <span className="rk-compass-east">ق</span>
-            <span className="rk-compass-south">ج</span>
-            <span className="rk-compass-west">غ</span>
-            <div className="rk-compass-needle" style={{ transform: `rotate(${compassRotation}deg)` }}><span>◆</span></div>
-            <div className="rk-compass-center">الكعبة</div>
-          </div>
-          <strong className="rk-qibla-degree">{Math.round(qibla)}°</strong>
-          <p>من اتجاه الشمال إلى مكة المكرمة</p>
-          <button type="button" onClick={enableCompass}>تفعيل بوصلة الهاتف</button>
-          <small role="status">{compassMessage}</small>
+        <div className="rk-live-clock" aria-live="off">
+          <span>الوقت الآن</span>
+          <strong>{now.toLocaleTimeString("ar-JO", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true })}</strong>
+          <small>{now.toLocaleDateString("ar-JO", { weekday: "long" })}</small>
         </div>
+      </div>
+
+      <div className="rk-prayer-times rk-calendar-prayers">
+        <div className="rk-prayer-topline">
+          <div><span className="rk-prayer-caption">مواقيت الصلاة في</span><strong>{place.name}</strong></div>
+          <button type="button" onClick={requestLocation} disabled={locating}>{locating ? "جارٍ التحديد…" : "استخدم موقعي"}</button>
+        </div>
+        <div className="rk-prayer-next">
+          <span>الصلاة القادمة</span>
+          <strong>{loading ? "…" : nextPrayer?.label ?? "—"}</strong>
+          <b>{loading ? "--:--:--" : nextPrayer ? formatCountdown(nextPrayer.at.getTime() - now.getTime()) : "--:--:--"}</b>
+          <small>{nextPrayer ? `متبقي على أذان ${nextPrayer.label}` : "تظهر المواقيت بعد التحميل"}</small>
+        </div>
+        <div className="rk-prayer-list">
+          {PRAYERS.map((prayer) => (
+            <div className={nextPrayer?.key === prayer.key ? "is-next" : ""} key={prayer.key}>
+              <span>{prayer.label}</span><b>{loading ? "…" : formatTime(today?.[prayer.key])}</b>
+              <label className="rk-adhan-toggle"><input type="checkbox" checked={!!enabled[prayer.key]} onChange={(event) => setEnabled((current) => ({ ...current, [prayer.key]: event.target.checked }))} /><span>منبه الأذان</span></label>
+            </div>
+          ))}
+        </div>
+        <p className="rk-prayer-note" role="status">{error || (loading ? "جارٍ تحميل المواقيت…" : "المواقيت وفق طريقة رابطة العالم الإسلامي وقد تختلف دقائق عن التقويم الرسمي المحلي.")}</p>
+      </div>
+
+      <div className="rk-adhan-settings">
+        <div className="rk-adhan-heading"><span className="rk-prayer-caption">صوت الأذان</span><strong>اختر المؤذن المفضل</strong></div>
+        <select aria-label="اختيار صوت الأذان" value={muezzinId} onChange={(event) => setMuezzinId(event.target.value)}>
+          {MUEZZINS.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+        </select>
+        <div className="rk-adhan-actions">
+          <button type="button" onClick={playTest}>▶ تجربة صوت الأذان</button>
+          <button type="button" onClick={enableNotifications}>تفعيل الإشعارات</button>
+          <button type="button" onClick={() => { audioRef.current?.pause(); setTestPlaying(false); }}>إيقاف الصوت</button>
+        </div>
+        <p role="status">{notice}</p>
+        <small>يعمل التنبيه الصوتي أثناء بقاء المنصة مفتوحة. إغلاق المتصفح أو تقييد عمله بالخلفية قد يمنع تشغيل الأذان؛ التنبيه المضمون عند إغلاق الموقع يحتاج تطبيق الهاتف.</small>
+        <audio ref={audioRef} preload="none" onEnded={() => setTestPlaying(false)} onPause={() => setTestPlaying(false)} />
+        <span className="rk-adhan-selected">الصوت المختار: {selectedMuezzin.name}</span>
       </div>
     </section>
   );
