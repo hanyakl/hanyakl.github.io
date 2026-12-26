@@ -64,15 +64,6 @@ export const TV_CHANNELS: TVChannel[] = [
     note: "البث الرسمي على قناة Islam Channel في يوتيوب.",
   },
   {
-    id: "mta-world",
-    name: "MTA International – World",
-    country: "دولي",
-    language: "متعدد اللغات",
-    category: "برامج دينية وثقافية",
-    provider: "MTA International",
-    watchUrl: "https://www.mta.tv/live",
-    note: "قناة ذات توجه ديني أحمدي؛ أُدرجت مع توضيح هويتها للمشاهد.",
-  },
 ];
 
 export async function loadTVChannels(): Promise<TVChannel[]> {
