@@ -92,17 +92,6 @@ export const TV_CHANNELS: TVChannel[] = [
     embedUrl: "https://www.youtube-nocookie.com/embed/CGZWEVaMsOI?rel=0",
     note: "بث منشور من قناة مدني الرسمية التابعة لمركز الدعوة الإسلامية.",
   },
-  {
-    id: "alrahma-live",
-    name: "قناة الرحمة – البث الرسمي",
-    country: "مصر",
-    language: "العربية",
-    category: "دعوة وعلوم شرعية",
-    provider: "قناة الرحمة الفضائية",
-    watchUrl: "https://new.alrahmh.tv/about",
-    embedUrl: "https://www.youtube-nocookie.com/embed/live_stream?channel=UCY9j0n2-prtlMHUnnLA9dTw",
-    note: "مشغل قناة الرحمة الرسمي؛ إذا لم يكن هناك بث جارٍ فستظهر شاشة الانتظار.",
-  },
 ];
 
 export async function loadTVChannels(): Promise<TVChannel[]> {
