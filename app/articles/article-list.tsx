@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import ShareActions from "../library/share-actions";
+import SacredText from "../sacred-text";
 import { getSupabaseBrowserClient } from "../../lib/supabase/browser";
 import { articles as localArticles } from "../../content/articles";
 
@@ -121,7 +122,7 @@ export default function ArticleList() {
               <article key={article.id}>
                 <div className="meta">{article.edition === "morning" ? "الإصدار الصباحي" : "الإصدار المسائي"} <i>•</i> {article.category}</div>
                 <h2>{article.title}</h2>
-                <p className="excerpt">{article.body}</p>
+                <p className="excerpt"><SacredText text={article.body}/></p>
                 <footer><span>رسالة خير · هاني عقل</span><Link href="/daily-articles">عرض مقالات اليوم ←</Link></footer>
                 <ShareActions title={article.title} text={article.body} url="/daily-articles" compact />
               </article>
@@ -136,7 +137,7 @@ export default function ArticleList() {
             <article key={article.slug}>
               <div className="meta">{article.editorial ? "مادة افتتاحية للمراجعة" : kindLabels[article.kind] ?? article.kind} <i>•</i> {article.editorial ? "قراءة أولية" : article.published_at ? new Date(article.published_at).toLocaleDateString("ar") : "منشور"}</div>
               <h2>{article.title_ar}</h2>
-              <p className="excerpt">{article.summary_ar ?? ""}</p>
+              <p className="excerpt"><SacredText text={article.summary_ar ?? ""}/></p>
               <footer><span>رسالة خير</span><Link href={"/articles/" + encodeURIComponent(article.slug)}>اقرأ المقال ←</Link></footer><ShareActions title={article.title_ar} text={article.summary_ar ?? article.title_ar} url={"/articles/" + encodeURIComponent(article.slug)} compact />
             </article>
           ))}
