@@ -152,7 +152,7 @@ export default function ReliableRadioPlayer() {
 
       <div className="rk-vintage-radio-face">
         <div className="rk-vintage-brand"><span>رسالة خير</span><small>RADIO · LIVE</small></div>
-        <div className="rk-vintage-display"><small>المحطة الحالية</small><strong>{displayedStation.name}</strong><span>{displayedStation.number} / ${stations.length}　·　{displayedStation.region}</span></div>
+        <div className="rk-vintage-display"><small>المحطة الحالية</small><strong>{displayedStation.name}</strong><span>{displayedStation.number} / {stations.length}　·　{displayedStation.region}</span></div>
         <div className="rk-vintage-dial" aria-hidden="true"><i /><b>FM</b><span>88</span><span>96</span><span>104</span><span>108</span></div>
         <div className="rk-vintage-controls">
           <button type="button" onClick={() => moveStation(-1)} aria-label="المحطة السابقة">⏮</button>
