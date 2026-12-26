@@ -18,6 +18,8 @@ const iconPaths: Record<string,string> = {
   home:"M3 10.8 12 3l9 7.8M5.5 9.5V21h13V9.5M9 21v-6h6v6",
   quran:"M4 4.5c3.2-.9 5.8-.2 8 1.5v15c-2.2-1.7-4.8-2.4-8-1.5zM20 4.5c-3.2-.9-5.8-.2-8 1.5v15c2.2-1.7 4.8-2.4 8-1.5zM7 9h2M15 9h2M7 13h2M15 13h2",
   radio:"M4 8.5h16v11H4zM7 5l10-2M8 12v4M11 11v6M14 12v4M17 11v6",\n  tv:"M3 7h18v13H3zM8 3l4 4 4-4M7 11h10v6H7zM10 13v2",
+  media:"M4 8h16v12H4zM8 4l4 4 4-4M8 12h.01M12 12h.01M16 12h.01M8 16h8",
+  films:"M3 5h18v14H3zM3 9h18M3 15h18M8 5v4M16 5v4M8 15v4M16 15v4",
   library:"M4 4h16v17H4zM8 8h8M8 12h8M8 16h5",
   tafsir:"M12 3v18M4 7c2.5-2 5.2-2 8 0 2.8-2 5.5-2 8 0v11c-2.5-2-5.2-2-8 0-2.8-2-5.5-2-8 0z",
   adhkar:"M12 3c-4.5 0-8 3.2-8 7.3 0 4.4 3.6 8.7 8 10.7 4.4-2 8-6.3 8-10.7C20 6.2 16.5 3 12 3zM8.5 11.5l2.2 2.2 4.8-5",
@@ -59,7 +61,7 @@ export default function HomeExperience() {
       <div className="rk-sidebar-caption">مساحتك الإيمانية</div>
       <a className="rk-side-link is-active" href="/"><span className="rk-side-icon"><BrandIcon name="home"/></span><b>الرئيسية</b></a>
       <a className="rk-side-link" href="/library/quran"><span className="rk-side-icon"><BrandIcon name="quran"/></span><b>القرآن الكريم</b></a>
-      <a className="rk-side-link" href="/tv"><span className="rk-side-icon"><BrandIcon name="tv"/></span><b>تلفزيون رسالة خير</b></a>
+      <a className="rk-side-link" href="/media"><span className="rk-side-icon"><BrandIcon name="media"/></span><b>الميديا</b></a>
       <a className="rk-side-link" href="/library"><span className="rk-side-icon"><BrandIcon name="library"/></span><b>المكتبة</b></a>
       <a className="rk-side-link" href="/library/tafsir"><span className="rk-side-icon"><BrandIcon name="tafsir"/></span><b>التفسير</b></a>
       <a className="rk-side-link" href="/library/adhkar"><span className="rk-side-icon"><BrandIcon name="adhkar"/></span><b>الأذكار</b></a>
@@ -75,7 +77,7 @@ export default function HomeExperience() {
         <span><b>رسالة خير</b><small>منصة إسلامية شاملة</small></span>
       </a>
       <nav className="rk-nav" aria-label="القائمة الرئيسية">
-        <a className="active" href="/">الرئيسية</a><a href="/library/quran">القرآن الكريم</a><a href="/library/tafsir">التفسير</a><a href="/library/seerah">السيرة النبوية</a><a href="/library/prophets">قصص الأنبياء</a><a href="/library">المكتبة</a><a href="/prayer-times">مواقيت الصلاة</a><a href="/radio" className="rk-nav-radio"><BrandIcon name="radio"/> الراديو</a><a href="/tv">التلفزيون</a><a href="/daily-articles">مقالات اليوم</a><a href="/journey">رحلتي</a>
+        <a className="active" href="/">الرئيسية</a><a href="/library/quran">القرآن الكريم</a><a href="/library/tafsir">التفسير</a><a href="/library/seerah">السيرة النبوية</a><a href="/library/prophets">قصص الأنبياء</a><a href="/library">المكتبة</a><a href="/prayer-times">مواقيت الصلاة</a><a href="/media"><BrandIcon name="media"/> الميديا</a><a href="/daily-articles">مقالات اليوم</a><a href="/journey">رحلتي</a>
       </nav>
       <a className="rk-language" href="/en">AR <span>⌄</span></a>
     </header>
@@ -97,7 +99,7 @@ export default function HomeExperience() {
       <div className="rk-axis-tabs" role="tablist" aria-label="المحاور الرئيسية">
         <button type="button" role="tab" aria-selected={activeAxis==="worship"} className={activeAxis==="worship"?"is-active":""} onClick={()=>setActiveAxis("worship")}><span className="rk-axis-photo rk-axis-photo-worship"><BrandIcon name="quran"/></span><b>العبادة والقرآن</b><small>القرآن · السنة · الذكر</small></button>
         <button type="button" role="tab" aria-selected={activeAxis==="knowledge"} className={activeAxis==="knowledge"?"is-active":""} onClick={()=>setActiveAxis("knowledge")}><span className="rk-axis-photo rk-axis-photo-knowledge"><BrandIcon name="library"/></span><b>المعرفة والسيرة</b><small>سيرة · قصص · مكتبة</small></button>
-        <button type="button" role="tab" aria-selected={activeAxis==="media"} className={activeAxis==="media"?"is-active":""} onClick={()=>setActiveAxis("media")}><span className="rk-axis-photo rk-axis-photo-media"><BrandIcon name="radio"/></span><b>الصوتيات والإبداع</b><small>راديو · استوديو · رحلتي</small></button>
+        <button type="button" role="tab" aria-selected={activeAxis==="media"} className={activeAxis==="media"?"is-active":""} onClick={()=>setActiveAxis("media")}><span className="rk-axis-photo rk-axis-photo-media"><BrandIcon name="media"/></span><b>الميديا</b><small>راديو · تلفزيون · أفلام ومسلسلات</small></button>
       </div>
       <div className="rk-axis-branches" role="tabpanel">
         {activeAxis==="worship" && <>
@@ -117,10 +119,7 @@ export default function HomeExperience() {
           <a className="rk-branch-tile" href="/articles"><span><BrandIcon name="archive"/></span><b>أرشيف المقالات</b></a>
         </>}
         {activeAxis==="media" && <>
-          <a className="rk-branch-tile rk-branch-radio" href="/radio"><span><BrandIcon name="radio"/></span><b>راديو رسالة خير</b></a>
-          <a className="rk-branch-tile" href="/tv"><span><BrandIcon name="radio"/></span><b>تلفزيون رسالة خير</b></a>
-          <a className="rk-branch-tile" href="/studio"><span><BrandIcon name="studio"/></span><b>الاستوديو</b></a>
-          <a className="rk-branch-tile" href="/journey"><span><BrandIcon name="journey"/></span><b>رحلتي مع الخير</b></a>
+          <a className="rk-branch-tile" href="/media"><span><BrandIcon name="media"/></span><b>بوابة الميديا</b></a>
         </>}
       </div>
     </section>
