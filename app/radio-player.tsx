@@ -192,8 +192,8 @@ export default function ReliableRadioPlayer() {
 
       <audio
         ref={audioRef}
-        controls={!nativeAvailable}
-        hidden={nativeAvailable}
+        controls={false}
+        hidden
         preload="none"
         playsInline
         onPlaying={() => { setIsPlaying(true); setHasError(false); setStatus("يعمل البث الآن. استمتع بالاستماع."); }}
