@@ -21,7 +21,7 @@ const MUEZZINS = [
 const STORAGE_KEY = "rk-prayer-calendar-settings-v1";
 
 function parsePrayerDate(value: string, base: Date) {
-  const match = value.match(/(\\d{1,2}):(\\d{2})/);
+  const match = value.match(/(\d{1,2}):(\d{2})/);
   if (!match) return null;
   const date = new Date(base);
   date.setHours(Number(match[1]), Number(match[2]), 0, 0);
@@ -36,7 +36,7 @@ function formatCountdown(ms: number) {
 }
 function formatTime(value?: string) {
   if (!value) return "—";
-  const match = value.match(/(\\d{1,2}):(\\d{2})/);
+  const match = value.match(/(\d{1,2}):(\d{2})/);
   if (!match) return value;
   const h = Number(match[1]);
   return `${String(h % 12 || 12).padStart(2, "0")}:${match[2]} ${h >= 12 ? "م" : "ص"}`;
