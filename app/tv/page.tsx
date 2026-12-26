@@ -11,7 +11,7 @@ const featuredMedia = [
     type: "فيلم ديني",
     title: "الرسالة",
     description: "الفيلم التاريخي للمخرج مصطفى العقاد عن بدايات الدعوة الإسلامية.",
-    url: "https://www.youtube.com/watch?v=daQadDM6kPg",
+    videoId: "daQadDM6kPg",
     source: "قناة الشرق على يوتيوب",
   },
   {
@@ -19,7 +19,7 @@ const featuredMedia = [
     type: "مسلسل تاريخي",
     title: "يوسف الصديق",
     description: "عمل درامي تاريخي يتناول قصة نبي الله يوسف عليه السلام.",
-    url: "https://www.youtube.com/watch?v=ua_Xv-ahQMg",
+    videoId: "ua_Xv-ahQMg",
     source: "سلام ميديا – الحلقة الأولى",
   },
   {
@@ -27,7 +27,7 @@ const featuredMedia = [
     type: "مسلسل تاريخي",
     title: "خالد بن الوليد",
     description: "مسلسل تاريخي عن سيرة القائد الإسلامي خالد بن الوليد رضي الله عنه.",
-    url: "https://www.youtube.com/watch?v=0HhIN6k3Ytc",
+    videoId: "0HhIN6k3Ytc",
     source: "Almaha TV – الحلقة الأولى",
   },
 ];
@@ -39,6 +39,7 @@ export default function TVPage() {
   const [category, setCategory] = useState("الكل");
   const [loading, setLoading] = useState(true);
   const [notice, setNotice] = useState("يتم تجهيز دليل القنوات…");
+  const [selectedMedia, setSelectedMedia] = useState(featuredMedia[0]);
   const screenRef = useRef<HTMLDivElement>(null);
   const selected = channels.find((channel) => channel.id === selectedId) ?? channels[0];
   const filtered = useMemo(() => channels.filter((channel) => {
@@ -129,16 +130,23 @@ export default function TVPage() {
         {!filtered.length && <p className="rk-tv-empty">لا توجد قناة تطابق البحث أو التصنيف.</p>}
       </section>
       <section className="rk-media-library" aria-label="الأفلام والمسلسلات الدينية والتاريخية">
-        <div className="rk-tv-directory-head"><div><p className="eyebrow">ISLAMIC CINEMA & SERIES</p><h2>أفلام ومسلسلات هادفة</h2><p className="rk-media-intro">مكتبة مشاهدة للأفلام الدينية والمسلسلات التاريخية؛ هذه أعمال مرئية وليست قنوات تلفزيونية.</p></div><span>{featuredMedia.length} أعمال</span></div>
+        <div className="rk-tv-directory-head"><div><p className="eyebrow">ISLAMIC CINEMA & SERIES</p><h2>أفلام ومسلسلات هادفة</h2><p className="rk-media-intro">اختر العمل وسيبدأ تشغيله هنا مباشرة داخل رسالة خير.</p></div><span>{featuredMedia.length} أعمال</span></div>
+        <div className="rk-media-player">
+          <div className="rk-media-player-title"><b>{selectedMedia.title}</b><small>{selectedMedia.type} · {selectedMedia.source}</small></div>
+          <div className="rk-media-video">
+            <iframe key={selectedMedia.videoId} src={`https://www.youtube-nocookie.com/embed/${selectedMedia.videoId}?autoplay=1&rel=0`} title={selectedMedia.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+          </div>
+          <p>{selectedMedia.description}</p>
+        </div>
         <div className="rk-media-grid">
           {featuredMedia.map((item) => (
-            <article className="rk-media-card" key={item.id}>
+            <button type="button" className={selectedMedia.id === item.id ? "rk-media-card active" : "rk-media-card"} key={item.id} onClick={() => setSelectedMedia(item)} aria-pressed={selectedMedia.id === item.id}>
               <span className="rk-media-type">{item.type}</span>
               <h3>{item.title}</h3>
               <p>{item.description}</p>
               <small>{item.source}</small>
-              <a href={item.url} target="_blank" rel="noreferrer">شاهد العمل <span>↗</span></a>
-            </article>
+              <em>▶ تشغيل داخل المنصة</em>
+            </button>
           ))}
         </div>
       </section>
@@ -147,6 +155,16 @@ export default function TVPage() {
       <footer className="footer"><a href="/">رسالة خير</a><span>نورٌ يُهدى وأثرٌ يبقى</span></footer>
       <style jsx>{`
         .rk-tv-page{max-width:1240px}
+        .rk-media-player{margin:14px 0 18px;padding:14px;border:1px solid #8f713d;border-radius:18px;background:linear-gradient(145deg,#211b11,#0b0b09)}
+        .rk-media-player-title{display:flex;justify-content:space-between;gap:10px;align-items:center;color:#f0d99f;margin-bottom:12px}
+        .rk-media-player-title small{color:#b99a5c}
+        .rk-media-video{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+        .rk-media-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+        .rk-media-player>p{color:#b7ad9b;font-size:12px;margin:10px 2px 0}
+        .rk-media-card{width:100%;text-align:right;cursor:pointer;color:inherit}
+        .rk-media-card.active{border-color:#d7b96d;background:linear-gradient(140deg,#302514,#12110e)}
+        .rk-media-card em{display:inline-block;margin-top:8px;color:#e7c77b;font-style:normal;font-size:12px}
+
         .rk-tv-heading{display:flex;align-items:center;gap:18px;margin:20px 0 28px}
         .rk-tv-heading h1{margin:4px 0;color:#f0d99f;font-size:clamp(27px,4vw,42px)}
         .rk-tv-heading .lead{margin:0;color:#b7ad9b}
