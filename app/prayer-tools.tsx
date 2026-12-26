@@ -123,7 +123,9 @@ export default function PrayerTools() {
         audioRef.current.play().catch(() => setNotice("تعذر تشغيل الأذان تلقائيًا. افتح المنصة واضغط تشغيل الأذان."));
       }
       setNotice(`حان الآن وقت صلاة ${due.label}`);
-      if ("Notification" in window && Notification.permission === "granted") new Notification(`حان الآن وقت صلاة ${due.label}`, { body: "رسالة خير" });
+      if ("Notification" in window && Notification.permission === "granted" && document.visibilityState === "visible") {
+        try { new Notification(`حان الآن وقت صلاة ${due.label}`, { body: "حان وقت الصلاة · رسالة خير", tag: `rk-prayer-${marker}` }); } catch { /* Browser may block notifications in embedded views. */ }
+      }
     }
   }, [now, today, enabled, muezzinId]);
 
@@ -139,8 +141,12 @@ export default function PrayerTools() {
 
   const enableNotifications = async () => {
     if (!("Notification" in window)) { setNotice("هذا المتصفح لا يدعم الإشعارات."); return; }
-    const permission = await Notification.requestPermission();
-    setNotice(permission === "granted" ? "تم السماح بالإشعارات. اترك المنصة مفتوحة ليعمل منبه الأذان." : "لم يتم السماح بالإشعارات.");
+    try {
+      const permission = await Notification.requestPermission();
+      setNotice(permission === "granted" ? "تم السماح بالإشعارات. سيظهر تنبيه عند دخول وقت الصلاة ما دامت الصفحة مفتوحة." : "لم يتم السماح بالإشعارات. افتح إعدادات الموقع واسمح بها.");
+    } catch {
+      setNotice("تعذر طلب صلاحية الإشعارات من هذا المتصفح.");
+    }
   };
 
   const playTest = async () => {
