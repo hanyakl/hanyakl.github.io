@@ -1,14 +1,12 @@
 "use client";
 
 import {useEffect,useRef,useState} from "react";
-import {usePathname} from "next/navigation";
 import { RADIO_STATIONS } from "./radio-stations";
 
 declare global { interface Window { AndroidRadio?: {postMessage:(message:string)=>void;onmessage:((event:MessageEvent)=>void)|null}; } }
 const stations = RADIO_STATIONS;
 
 export default function GlobalAudioControl(){
- const pathname=usePathname();
  const audio=useRef<HTMLAudioElement>(null);
  const [open,setOpen]=useState(false);
  const [selected,setSelected]=useState(0);
@@ -64,7 +62,6 @@ export default function GlobalAudioControl(){
   else if(audio.current){audio.current.pause();audio.current.removeAttribute("src");audio.current.load();}
   setPlaying(false);setTitle("الصوتيات");
  }
- if(pathname==="/radio"||pathname==="/en/radio")return null;
  return <div className="rk-global-audio" dir="rtl">
   <section className={"rk-global-audio-panel "+(open?"open":"")} aria-hidden={!open}>
    <header><b>الصوتيات والإذاعات</b><button type="button" onClick={()=>setOpen(false)} aria-label="إغلاق">×</button></header>
