@@ -18,22 +18,57 @@ export const RADIO_STATIONS: RadioStation[] = [
 
 type ApiRadio = { id?: number | string; name?: string; url?: string };
 
+const RADIO_LANGUAGES = [
+  "ar", "eng", "fr", "ru", "de", "es", "tr", "cn", "th", "ur", "bn",
+  "bs", "ug", "fa", "tg", "ml", "tl", "id", "pt", "ha", "sw"
+] as const;
+
+/**
+ * Loads the external MP3Quran radio directory in all documented languages.
+ * The local stations remain available if the external service is unavailable.
+ */
 export async function loadRadioStations(): Promise<RadioStation[]> {
-  const response = await fetch("https://mp3quran.net/api/v3/radios?language=ar", { cache: "no-store" });
-  if (!response.ok) throw new Error("تعذر تحميل قائمة الإذاعات");
-  const payload = await response.json();
-  const rows: ApiRadio[] = Array.isArray(payload?.radios) ? payload.radios : [];
-  const merged = [...RADIO_STATIONS, ...rows.map((radio) => ({
-    id: `mp3quran-${radio.id ?? radio.url ?? radio.name}`,
-    name: String(radio.name ?? "إذاعة قرآنية").replace(/^Radio\s+/i, "إذاعة "),
-    detail: "بث قرآني مباشر",
-    url: String(radio.url ?? ""),
-    region: "إذاعات القراء"
-  }))];
+  const responses = await Promise.allSettled(
+    RADIO_LANGUAGES.map(async (language) => {
+      const response = await fetch(
+        `https://mp3quran.net/api/v3/radios?language=${language}`,
+        { cache: "no-store" }
+      );
+      if (!response.ok) throw new Error(`RADIO_API_${language}_${response.status}`);
+      const payload = await response.json();
+      return Array.isArray(payload?.radios) ? payload.radios as ApiRadio[] : [];
+    })
+  );
+
+  const externalRows = responses.flatMap((result) =>
+    result.status === "fulfilled" ? result.value : []
+  );
+
+  const external: RadioStation[] = externalRows
+    .filter((radio) =>
+      typeof radio?.name === "string" &&
+      typeof radio?.url === "string" &&
+      /^https:\/\//i.test(radio.url)
+    )
+    .map((radio) => ({
+      id: `mp3quran-${String(radio.id ?? radio.url).replace(/[^a-z0-9-]/gi, "-").toLowerCase()}`,
+      name: String(radio.name).replace(/^Radio\s+/i, "إذاعة "),
+      detail: "بث خارجي مباشر",
+      url: String(radio.url),
+      region: "إذاعات خارجية"
+    }));
+
   const seen = new Set<string>();
-  return merged.filter((station) => {
-    if (!station.url.startsWith("https://") || seen.has(station.url.replace(/\/$/, "").toLowerCase())) return false;
-    seen.add(station.url.replace(/\/$/, "").toLowerCase());
+  const merged = [...RADIO_STATIONS, ...external];
+  const unique = merged.filter((station) => {
+    const normalizedUrl = station.url.trim().replace(/\/$/, "").toLowerCase();
+    if (!/^https:\/\//i.test(normalizedUrl) || seen.has(normalizedUrl)) return false;
+    seen.add(normalizedUrl);
     return true;
-  }).map((station) => ({ ...station, id: station.id.replace(/[^\w-]/g, "-") }));
+  });
+
+  return unique.map((station, index) => ({
+    ...station,
+    id: `${station.id.replace(/[^\w-]/g, "-")}-${index}`
+  }));
 }
