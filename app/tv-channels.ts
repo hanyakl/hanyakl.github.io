@@ -75,6 +75,36 @@ export const TV_CHANNELS: TVChannel[] = [
     note: "البث المباشر الرسمي للقناة.",
   },
   {
+    id: "alrahma-tv",
+    name: "قناة الرحمة الفضائية",
+    country: "مصر",
+    language: "العربية",
+    category: "دعوة وقرآن وسنة",
+    provider: "قناة الرحمة",
+    watchUrl: "https://alrahma.tv/livestream",
+    note: "صفحة البث المباشر الرسمية.",
+  },
+  {
+    id: "zad-tv",
+    name: "قناة زاد العلمية",
+    country: "السعودية",
+    language: "العربية",
+    category: "علوم شرعية وتعليم إسلامي",
+    provider: "ZAD TV",
+    watchUrl: "https://www.zad.tv/live-broadcast/",
+    note: "البث المباشر الرسمي للقناة.",
+  },
+  {
+    id: "alresalah-tv",
+    name: "قناة الرسالة",
+    country: "السعودية",
+    language: "العربية",
+    category: "برامج إسلامية وفتاوى",
+    provider: "الرسالة الفضائية",
+    watchUrl: "https://www.alresalah.com/",
+    note: "الموقع الرسمي وجدول البث والبرامج؛ افتح البث من الموقع.",
+  },
+  {
     id: "ary-qtv",
     name: "ARY QTV",
     country: "باكستان",
@@ -87,36 +117,6 @@ export const TV_CHANNELS: TVChannel[] = [
 ];
 
 export async function loadTVChannels(): Promise<TVChannel[]> {
-  let external: TVChannel[] = [];
-  try {
-    const response = await fetch("https://mp3quran.net/api/v3/live-tv?language=ar", { cache: "no-store" });
-    if (response.ok) {
-      const payload = await response.json();
-      const rows = Array.isArray(payload?.livetv) ? payload.livetv : [];
-      external = rows
-        .filter((item: { id?: number | string; name?: string; url?: string }) =>
-          typeof item?.name === "string" &&
-          typeof item?.url === "string" &&
-          /^https:\/\//i.test(item.url))
-        .map((item: { id?: number | string; name: string; url: string }) => ({
-          id: `mp3quran-tv-${String(item.id ?? item.name).replace(/[^a-z0-9-]/gi, "-").toLowerCase()}`,
-          name: item.name,
-          country: "بث إسلامي",
-          language: "العربية",
-          category: "قرآن وسنة",
-          provider: "MP3Quran",
-          watchUrl: item.url,
-        }));
-    }
-  } catch {
-    // Keep the verified official channel directory available if the external source is unavailable.
-  }
-
-  const seen = new Set<string>();
-  return [...TV_CHANNELS, ...external].filter((channel) => {
-    const key = channel.embedUrl ?? channel.watchUrl;
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
+  // Curated list only: do not import unreviewed third-party channel feeds.
+  return TV_CHANNELS;
 }
