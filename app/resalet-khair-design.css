@@ -1101,3 +1101,26 @@
     margin-bottom:calc(16px + env(safe-area-inset-bottom))!important;
   }
 }
+
+
+/* Visible platform identity and creator profile */
+.rk-about-platform{width:92%;max-width:1240px;margin:42px auto 58px;padding:clamp(22px,4vw,42px);border:1px solid rgba(219,184,112,.55);border-radius:24px;background:linear-gradient(125deg,rgba(55,43,69,.96),rgba(27,23,43,.98) 58%,rgba(43,34,49,.96));box-shadow:0 18px 48px #08061066;position:relative;overflow:hidden}
+.rk-about-platform:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#f1d99e,#9c7440,transparent)}
+.rk-about-kicker{color:#e8c982;font-size:13px;font-weight:800;letter-spacing:.5px;margin-bottom:20px}
+.rk-about-main{display:flex;align-items:center;gap:26px}
+.rk-about-emblem{width:116px;height:116px;flex:0 0 116px;border:1px solid #b99458;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#453650,#211b32);box-shadow:0 0 0 8px #d9b66c0d}
+.rk-about-emblem img{width:68px;height:68px;object-fit:contain}
+.rk-about-copy h2{font:800 clamp(32px,5vw,48px) Amiri,serif;color:#f4dfb1;margin:0;line-height:1.35}
+.rk-about-tagline{color:#e4c47e!important;font:700 19px Amiri,serif!important;margin:0 0 8px!important}
+.rk-about-copy>p:not(.rk-about-tagline){max-width:780px;color:#e2d9ca;font-size:15px;line-height:2.1;margin:0}
+.rk-about-founder{display:flex;align-items:baseline;gap:10px;margin-top:15px;flex-wrap:wrap}
+.rk-about-founder span{font-size:12px;color:#c3b4a0}
+.rk-about-founder strong{font:700 23px Amiri,serif;color:#f2d99e}
+.rk-about-founder small{font:11px Arial,sans-serif;letter-spacing:1px;color:#b6a68b}
+.rk-about-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.rk-about-values>div{padding:16px;border:1px solid #756184;border-radius:14px;background:#17142688;display:flex;flex-direction:column;gap:5px}
+.rk-about-values b{font-size:15px;color:#f0d69b}
+.rk-about-values span{font-size:13px;line-height:1.8;color:#d0c5d7}
+.rk-about-more{display:inline-flex;align-items:center;gap:18px;margin-top:22px;color:#f0d69b;font-size:14px;border-bottom:1px solid #b99458;padding-bottom:5px}
+.rk-about-more span{font-size:20px}
+@media(max-width:620px){.rk-about-platform{margin:28px auto 42px;padding:21px 17px;border-radius:19px}.rk-about-main{align-items:flex-start;gap:14px}.rk-about-emblem{width:72px;height:72px;flex-basis:72px}.rk-about-emblem img{width:45px;height:45px}.rk-about-copy h2{font-size:32px}.rk-about-tagline{font-size:16px!important}.rk-about-copy>p:not(.rk-about-tagline){font-size:13px;line-height:2}.rk-about-founder{gap:7px}.rk-about-founder strong{font-size:20px}.rk-about-values{grid-template-columns:1fr;gap:8px;margin-top:20px}.rk-about-values>div{padding:12px 14px}.rk-about-values span{font-size:12px}}
