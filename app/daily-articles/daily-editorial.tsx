@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import SacredText from "../sacred-text";
 
 type Edition = "morning" | "evening";
 type Entry = { id:string; category:string; title:string; text:string; image:string; verse?:string };
@@ -73,7 +74,7 @@ export default function DailyEditorial(){
   <section className="daily-switch" aria-label="اختيار إصدار المقالات"><div><span className="daily-kicker">إصدار اليوم</span><h2>{edition==="morning"?"الصباحي":"المسائي"}</h2><small>{edition==="morning"?"من 12:00 ليلاً حتى 11:59 صباحًا":"من 12:00 ظهرًا حتى نهاية اليوم"}</small></div><div className="daily-switch-buttons"><button className={edition==="morning"?"selected":""} onClick={()=>setManual("morning")}>الصباحي</button><button className={edition==="evening"?"selected":""} onClick={()=>setManual("evening")}>المسائي</button><button className="auto-button" onClick={()=>setManual(null)}>تلقائي</button></div></section>
   <section className="daily-grid">{articles.map((a,i)=><article className="daily-card" key={a.id}>
    <div className="daily-photo" style={{backgroundImage:"linear-gradient(0deg,rgba(0,0,0,.8),transparent 65%),url("+a.image+")"}}><span>{a.category}</span><small>0{i+1}</small></div>
-   <div className="daily-card-body"><h2>{a.title}</h2><p>{a.text}</p><div className="daily-signature">هاني عقل</div>
+   <div className="daily-card-body"><h2>{a.title}</h2><p><SacredText text={a.text}/></p><div className="daily-signature">هاني عقل</div>
     <div className="daily-actions"><button onClick={()=>void download(a)}>تحميل PNG</button><button onClick={()=>void copyText(shareText(a)).then(()=>setMessage("تم نسخ نص المقال."))}>نسخ النص</button></div>
     <div className="daily-share"><button onClick={()=>whatsapp(a)}>واتساب</button><button onClick={()=>facebook(a)}>فيسبوك</button><button onClick={()=>void instagram(a)}>إنستغرام</button></div>
    </div>
