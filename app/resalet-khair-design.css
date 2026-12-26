@@ -1218,3 +1218,92 @@
    background-attachment:scroll,scroll!important;
  }
 }
+
+
+
+/* Homepage visual redesign: compact identity, direct section grid and Quran feature */
+.rk-home .rk-about-compact{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto auto;
+  align-items:center;
+  gap:18px;
+  margin:18px auto 24px!important;
+  padding:16px 20px!important;
+  border:1px solid rgba(207,170,96,.48)!important;
+  border-radius:18px!important;
+  background:linear-gradient(105deg,rgba(18,15,13,.76),rgba(38,29,24,.68))!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.24)!important;
+  backdrop-filter:blur(3px);
+}
+.rk-home .rk-about-compact:before{display:none!important}
+.rk-home .rk-about-compact-brand{display:flex;align-items:center;gap:13px;min-width:0}
+.rk-home .rk-about-compact-brand img{width:64px;height:64px;object-fit:contain;flex:0 0 64px;filter:drop-shadow(0 2px 8px #d5ad6244)}
+.rk-home .rk-about-compact-brand span{font-size:11px;color:#c9b98f}
+.rk-home .rk-about-compact-brand h2{margin:0!important;color:#f0d79e!important;font:700 30px Amiri,serif!important;line-height:1.25}
+.rk-home .rk-about-compact-brand p{margin:0!important;color:#d5c7a9;font:16px Amiri,serif}
+.rk-home .rk-about-compact-founder{display:flex;flex-direction:column;align-items:flex-start;padding-inline:17px;border-inline-start:1px solid #806c49}
+.rk-home .rk-about-compact-founder span,.rk-home .rk-about-compact-founder small{font-size:10px;color:#b9ad99}
+.rk-home .rk-about-compact-founder strong{font:700 19px Amiri,serif;color:#f0d79e}
+.rk-home .rk-about-compact .rk-about-more{white-space:nowrap;margin:0!important;font-size:11px!important}
+.rk-home-sections{width:92%;max-width:1240px;margin:20px auto 26px}
+.rk-home-sections .rk-app-launcher-heading{margin:0 0 12px}
+.rk-home-sections .rk-app-launcher-heading h2{margin:2px 0;color:#f0d79e;font:700 24px Amiri,serif}
+.rk-home-section-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.rk-home-section-grid>a{min-height:108px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px 6px;border:1px solid rgba(197,158,88,.48);border-radius:15px;background:rgba(15,13,12,.72);backdrop-filter:blur(3px);box-shadow:0 7px 20px #0003;transition:transform .2s,border-color .2s,background .2s}
+.rk-home-section-grid>a:hover{transform:translateY(-2px);border-color:#e5c477;background:rgba(45,34,22,.8)}
+.rk-home-section-grid>a>span{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(179,133,55,.13);border:1px solid rgba(211,174,104,.38)}
+.rk-home-section-grid svg{width:28px;height:28px;fill:none;stroke:#e5c477;stroke-width:1.6}
+.rk-home-section-grid svg .rk-icon-glyph{fill:none;stroke:#e5c477;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.rk-home-section-grid b{font-size:12px;color:#eee3ce;text-align:center;line-height:1.4}
+.rk-home .rk-daily-calendar{width:92%;max-width:1240px;margin:20px auto 24px;padding:18px;border:1px solid rgba(197,158,88,.42);border-radius:18px;background:rgba(13,12,11,.72);backdrop-filter:blur(3px)}
+.rk-home .rk-daily-calendar>.rk-section-heading{margin-bottom:12px}
+.rk-home .rk-daily-calendar>.rk-section-heading h2{font-size:19px;margin:2px 0;color:#e7d4aa}
+.rk-home .rk-daily-calendar>.rk-section-heading p{font-size:11px;margin:0;color:#b8ad9b}
+.rk-home .rk-calendar-clock{grid-template-columns:1fr 1fr;gap:9px}
+.rk-home .rk-calendar-date,.rk-home .rk-live-clock{padding:12px 15px;border-radius:12px;background:rgba(28,24,20,.72);border-color:#5b4b32}
+.rk-home .rk-calendar-date strong{font-size:13px}
+.rk-home .rk-live-clock strong{font-size:clamp(23px,4vw,34px)}
+.rk-home .rk-prayer-times{margin-top:10px;padding:14px;border-radius:13px;background:rgba(28,24,20,.72);border-color:#5b4b32}
+.rk-home .rk-prayer-next{padding:10px;margin:10px 0;border-radius:10px;background:rgba(9,8,7,.36)}
+.rk-home .rk-prayer-next>b{font-size:22px}
+.rk-home .rk-prayer-list{gap:6px}
+.rk-home .rk-prayer-list>div{padding:8px 6px;border-radius:9px;background:rgba(8,8,8,.25)}
+.rk-home .rk-adhan-settings{padding:13px;border-radius:12px;background:rgba(28,24,20,.72);border-color:#5b4b32}
+.rk-home-ayah{width:92%;max-width:1240px;min-height:170px;margin:20px auto 18px;display:grid;grid-template-columns:180px minmax(0,1fr);align-items:center;overflow:hidden;border:1px solid rgba(205,164,91,.55);border-radius:20px;background:linear-gradient(100deg,rgba(12,10,9,.76),rgba(33,24,17,.82));box-shadow:0 12px 30px #0005}
+.rk-home-ayah-art{position:relative;height:100%;min-height:170px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at center,rgba(205,153,69,.22),transparent 68%)}
+.rk-home-ayah-art img{width:150px;height:150px;object-fit:contain;opacity:.25;transform:rotate(-18deg)}
+.rk-home-ayah-art span{position:absolute;z-index:1;font:70px Amiri,serif;color:#d8b56e;text-shadow:0 0 20px #d8b56e55}
+.rk-home-ayah-copy{padding:20px 24px;text-align:center}
+.rk-home-ayah-copy .rk-eyebrow{letter-spacing:0;font-family:Cairo,sans-serif}
+.rk-home-ayah-copy h2{margin:8px 0;color:#f3e3c0;font:700 clamp(24px,4vw,36px) Amiri,serif}
+.rk-home-ayah-copy small{color:#c3ae85}
+.rk-home-social{width:92%;max-width:900px;margin:16px auto 22px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.rk-home-social>span{color:#dfcfad;font-size:13px}
+.rk-home-social>a{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid #79623c;border-radius:999px;background:rgba(20,16,13,.78);color:#eee0c3;font-size:12px}
+.rk-home-social>a b{display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#c6a15c;color:#17120a;font:bold 14px Arial}
+@media(max-width:680px){
+ .rk-home .rk-about-compact{grid-template-columns:1fr auto;gap:10px;padding:13px!important}
+ .rk-home .rk-about-compact-brand img{width:49px;height:49px;flex-basis:49px}
+ .rk-home .rk-about-compact-brand h2{font-size:25px!important}
+ .rk-home .rk-about-compact-brand p{font-size:13px}
+ .rk-home .rk-about-compact-founder{display:none}
+ .rk-home .rk-about-compact .rk-about-more{font-size:10px!important}
+ .rk-home-section-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .rk-home-section-grid>a{min-height:91px}
+ .rk-home-section-grid>a>span{width:38px;height:38px}
+ .rk-home-section-grid svg{width:24px;height:24px}
+ .rk-home-section-grid b{font-size:11px}
+ .rk-home .rk-daily-calendar{padding:13px}
+ .rk-home .rk-calendar-clock{grid-template-columns:1fr 1fr}
+ .rk-home .rk-calendar-date,.rk-home .rk-live-clock{padding:10px}
+ .rk-home .rk-calendar-date strong{font-size:11px}
+ .rk-home .rk-live-clock strong{font-size:23px}
+ .rk-home .rk-prayer-list>div{grid-template-columns:1fr auto;gap:5px}
+ .rk-home .rk-adhan-toggle{grid-column:1/-1}
+ .rk-home-ayah{grid-template-columns:85px minmax(0,1fr);min-height:125px}
+ .rk-home-ayah-art{min-height:125px}
+ .rk-home-ayah-art img{width:95px;height:95px}
+ .rk-home-ayah-art span{font-size:48px}
+ .rk-home-ayah-copy{padding:12px 8px}
+ .rk-home-ayah-copy h2{font-size:23px}
+}
