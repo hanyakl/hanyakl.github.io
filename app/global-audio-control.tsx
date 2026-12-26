@@ -18,8 +18,8 @@ export default function GlobalAudioControl(){
  useEffect(()=>{
   const bridge=window.AndroidRadio;
   if(!bridge)return;
-  const allowed=new Set(["qurango.net","backup.qurango.net","usa3.fastcast4u.com","cdn.islamic.network","alquran.cloud","everyayah.com","mp3quran.net","www.mp3quran.net","server.mp3quran.net"]);
-  const isTrustedAudioHost=(host:string)=>allowed.has(host)||host.endsWith(".mp3quran.net")||host.endsWith(".qurango.net");
+  const allowed=new Set(["qurango.net","backup.qurango.net","usa3.fastcast4u.com","cdn.islamic.network","alquran.cloud","everyayah.com","mp3quran.net","www.mp3quran.net","server.mp3quran.net","radioislam.org.za"]);
+  const isTrustedAudioHost=(host:string)=>allowed.has(host)||host.endsWith(".mp3quran.net")||host.endsWith(".qurango.net")||host==="radioislam.org.za";
   const originalPlay=HTMLMediaElement.prototype.play;
   const originalPause=HTMLMediaElement.prototype.pause;
   const routed=new WeakSet<HTMLMediaElement>();
