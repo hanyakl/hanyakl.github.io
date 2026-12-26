@@ -1,0 +1,93 @@
+name: Sync Google Drive media to Resalet Khair R2
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 3 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  sync-media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Validate required connection secrets
+        shell: bash
+        env:
+          GOOGLE_DRIVE_CLIENT_ID: ${{ secrets.GOOGLE_DRIVE_CLIENT_ID }}
+          GOOGLE_DRIVE_CLIENT_SECRET: ${{ secrets.GOOGLE_DRIVE_CLIENT_SECRET }}
+          GOOGLE_DRIVE_REFRESH_TOKEN: ${{ secrets.GOOGLE_DRIVE_REFRESH_TOKEN }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          missing=()
+          for name in GOOGLE_DRIVE_CLIENT_ID GOOGLE_DRIVE_CLIENT_SECRET GOOGLE_DRIVE_REFRESH_TOKEN GOOGLE_DRIVE_FOLDER_ID R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY CLOUDFLARE_ACCOUNT_ID; do
+            if [[ -z "${!name}" ]]; then missing+=("$name"); fi
+          done
+          if (( ${#missing[@]} )); then
+            echo "::error::Missing repository Actions secrets: ${missing[*]}"
+            exit 1
+          fi
+
+      - name: Install rclone
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y rclone
+          rclone version
+
+      - name: Configure private Google Drive and Cloudflare R2 remotes
+        shell: bash
+        env:
+          GOOGLE_DRIVE_CLIENT_ID: ${{ secrets.GOOGLE_DRIVE_CLIENT_ID }}
+          GOOGLE_DRIVE_CLIENT_SECRET: ${{ secrets.GOOGLE_DRIVE_CLIENT_SECRET }}
+          GOOGLE_DRIVE_REFRESH_TOKEN: ${{ secrets.GOOGLE_DRIVE_REFRESH_TOKEN }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set +x
+          mkdir -p "$HOME/.config/rclone"
+          cat > "$HOME/.config/rclone/rclone.conf" <<EOF
+          [gdrive]
+          type = drive
+          client_id = ${GOOGLE_DRIVE_CLIENT_ID}
+          client_secret = ${GOOGLE_DRIVE_CLIENT_SECRET}
+          scope = drive.readonly
+          token = {"access_token":"","token_type":"Bearer","refresh_token":"${GOOGLE_DRIVE_REFRESH_TOKEN}","expiry":"2000-01-01T00:00:00.000000000Z"}
+          root_folder_id = ${GOOGLE_DRIVE_FOLDER_ID}
+          [r2]
+          type = s3
+          provider = Cloudflare
+          access_key_id = ${R2_ACCESS_KEY_ID}
+          secret_access_key = ${R2_SECRET_ACCESS_KEY}
+          endpoint = https://${CLOUDFLARE_ACCOUNT_ID}.r2.cloudflarestorage.com
+          region = auto
+          acl = private
+          no_check_bucket = true
+          EOF
+          chmod 600 "$HOME/.config/rclone/rclone.conf"
+
+      - name: Verify source folder and destination bucket
+        run: |
+          rclone lsd gdrive:
+          rclone lsd r2:resalet-khair-media
+
+      - name: Copy licensed media from Drive to R2
+        run: |
+          rclone copy gdrive: r2:resalet-khair-media/media             --include "*.mp4"             --include "*.m3u8"             --include "*.ts"             --include "*.mp3"             --include "*.m4a"             --include "*.aac"             --include "*.jpg"             --include "*.jpeg"             --include "*.png"             --include "*.webp"             --checksum             --transfers 4             --checkers 8             --fast-list             --retries 3             --low-level-retries 10             --log-level INFO
+
+      - name: Report sync result
+        if: always()
+        run: |
+          {
+            echo "### Google Drive → Cloudflare R2"
+            echo "- Source: configured Google Drive media folder"
+            echo "- Destination: `resalet-khair-media/media/`"
+            echo "- Mode: copy only; source and existing R2 files are not deleted"
+            echo "- Schedule: daily at 03:30 UTC, plus manual runs"
+          } >> "$GITHUB_STEP_SUMMARY"
