@@ -710,3 +710,7 @@ body{background:var(--rk-vip-bg);color:var(--rk-vip-text)}
 .rk-adhan-settings>small{color:#a79d8b;font-size:11px;line-height:1.9}
 .rk-adhan-selected{color:#c9ad73;font-size:11px}
 @media(max-width:620px){.rk-calendar-clock{grid-template-columns:1fr}.rk-calendar-date,.rk-live-clock,.rk-adhan-settings{padding:17px}.rk-calendar-prayers .rk-prayer-list>div{grid-template-columns:1fr auto;gap:8px}.rk-adhan-toggle{grid-column:1/-1;justify-self:start}.rk-adhan-actions{display:grid;grid-template-columns:1fr 1fr}.rk-adhan-actions button{min-width:0}}
+
+/* Shared sacred-source typography for article and editorial content. */
+.sacred-quran-quote{display:inline;color:#e9c875;font-family:"Amiri","Noto Naskh Arabic",serif;font-size:1.14em;font-weight:700;line-height:2.1;padding:0 .12em;text-decoration:none}
+.sacred-hadith-quote{display:inline;color:#e6c77f;font-family:"Amiri","Noto Naskh Arabic",serif;font-size:1.1em;font-weight:700;line-height:2.1;border-bottom:1px solid rgba(216,185,110,.4);padding:0 .12em}
