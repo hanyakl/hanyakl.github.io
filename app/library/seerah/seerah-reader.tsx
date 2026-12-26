@@ -805,7 +805,7 @@ const seerahCategories=[
  {id:"family",title:"أمهات المؤمنين والأسرة",subtitle:"البيت النبوي والأسرة",icon:"🌿",image:"https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=80",keywords:["أمهات المؤمنين","خديجة","سودة","حفصة","جويرية","صفية","ميمونة","زينب","مارية","أبناء النبي","بناته","الأسرة","الزوجية"]},
  {id:"character",title:"الشمائل والأخلاق",subtitle:"العبادة والرحمة والحياة اليومية",icon:"✨",image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80",keywords:["الشمائل","أخلاق","خلقه","عبادته","رحمته","الأطفال","طعام النبي","لباس النبي","بيته","معاملاته","دلائل النبوة","المعجزات"]},
  {id:"lessons",title:"الدروس والمواقف",subtitle:"العبر والسياق والمواقف",icon:"📖",image:"https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80",keywords:["الدروس","موقف","الثبات","الابتلاء","العهود","الصلح","عام الحزن","بداية الوحي"]}
-];
+] as const;
 const seerahIconPaths={
  mecca:<><path d="M12 3 3.5 10v10h17V10L12 3Z"/><path d="M9 20v-6h6v6M7 10h10"/></>,
  medina:<><path d="M4 20h16M6 20V9l6-5 6 5v11M9 12h6M12 12v8"/></>,
