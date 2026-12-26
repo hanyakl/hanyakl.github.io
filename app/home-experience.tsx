@@ -95,61 +95,43 @@ export default function HomeExperience() {
       <a className="rk-app-welcome-quran" href="/library/quran"><span><BrandIcon name="quran"/></span><b>ابدأ بالقرآن الكريم</b><i>←</i></a>
     </section>
 
-    <section className="rk-about-platform" aria-labelledby="rk-about-title">
-      <div className="rk-about-kicker">هُوِيَّةُ الْمَنْصَّة</div>
-      <div className="rk-about-main">
-        <div className="rk-about-emblem"><img src="/feather-gold.svg" alt="شعار رسالة خير" /></div>
-        <div className="rk-about-copy">
-          <h2 id="rk-about-title">رسالة خير</h2>
-          <p className="rk-about-tagline">نورٌ يُهدى… وأثرٌ يبقى</p>
-          <p>منصة إسلامية ومعرفية مستقلة، تجمع القرآن الكريم والتفسير والحديث والأذكار والسيرة النبوية والمقالات والمحتوى الإعلامي الهادف، في مساحة واحدة يسهل الوصول إليها.</p>
-          <div className="rk-about-founder"><span>إعداد وإشراف</span><strong>هاني عقل</strong><small>Hany Akl</small></div>
-        </div>
+    <section className="rk-about-platform rk-about-compact" aria-labelledby="rk-about-title">
+      <div className="rk-about-compact-brand">
+        <img src="/feather-gold.svg" alt="" />
+        <div><span>منصة إسلامية ومعرفية مستقلة</span><h2 id="rk-about-title">رسالة خير</h2><p>نورٌ يُهدى… وأثرٌ يبقى</p></div>
       </div>
-      <div className="rk-about-values">
-        <div><b>رسالتنا</b><span>نشر الكلمة الطيبة والمعرفة النافعة.</span></div>
-        <div><b>هدفنا</b><span>تقريب المحتوى الإيماني الموثوق إلى الجميع.</span></div>
-        <div><b>أبوابنا</b><span>قرآن · سنة · ذكر · معرفة · ميديا هادفة.</span></div>
-      </div>
-      <div className="rk-about-social" aria-label="وسائل التواصل الاجتماعي">
-        <span className="rk-about-social-label">تابع رسالة خير</span>
-        <a href="https://www.facebook.com/share/1AE34i5yzC/" target="_blank" rel="noreferrer" aria-label="صفحة رسالة خير على فيسبوك"><span aria-hidden="true">f</span> فيسبوك</a>
-        <a href="https://www.instagram.com/hani_aqel/" target="_blank" rel="noreferrer" aria-label="حساب رسالة خير على إنستغرام"><span aria-hidden="true">◎</span> إنستغرام</a>
-      </div>
-      <a className="rk-about-more" href="/about">اقرأ عن رسالة خير وميثاقها <span>←</span></a>
+      <div className="rk-about-compact-founder"><span>إعداد وإشراف</span><strong>هاني عقل</strong><small>Hany Akl</small></div>
+      <a className="rk-about-more" href="/about">عن المنصة وميثاقها <span>←</span></a>
     </section>
 
-    <section className="rk-app-launcher rk-three-axes" aria-labelledby="rk-hub-title">
-      <div className="rk-app-launcher-heading"><div><span className="rk-eyebrow">مساحتك الإيمانية</span><h2 id="rk-hub-title">أبواب رسالة خير</h2></div></div>
-      <div className="rk-axis-tabs" role="tablist" aria-label="المحاور الرئيسية">
-        <button type="button" role="tab" aria-selected={activeAxis==="worship"} className={activeAxis==="worship"?"is-active":""} onClick={()=>setActiveAxis("worship")}><span className="rk-axis-photo rk-axis-photo-worship"><BrandIcon name="quran"/></span><b>العبادة والقرآن</b><small>القرآن · السنة · الذكر</small></button>
-        <button type="button" role="tab" aria-selected={activeAxis==="knowledge"} className={activeAxis==="knowledge"?"is-active":""} onClick={()=>setActiveAxis("knowledge")}><span className="rk-axis-photo rk-axis-photo-knowledge"><BrandIcon name="library"/></span><b>المعرفة والسيرة</b><small>سيرة · قصص · مكتبة</small></button>
-        <button type="button" role="tab" aria-selected={activeAxis==="media"} className={activeAxis==="media"?"is-active":""} onClick={()=>setActiveAxis("media")}><span className="rk-axis-photo rk-axis-photo-media"><BrandIcon name="media"/></span><b>الميديا</b><small>راديو · تلفزيون · أفلام ومسلسلات</small></button>
-      </div>
-      <div className="rk-axis-branches" role="tabpanel">
-        {activeAxis==="worship" && <>
-          <a className="rk-branch-tile" href="/library/quran"><span><BrandIcon name="quran"/></span><b>القرآن الكريم</b></a>
-          <a className="rk-branch-tile" href="/library/tafsir"><span><BrandIcon name="tafsir"/></span><b>التفسير</b></a>
-          <a className="rk-branch-tile" href="/library/hadith"><span><BrandIcon name="hadith"/></span><b>الحديث الشريف</b></a>
-          <a className="rk-branch-tile" href="/library/adhkar"><span><BrandIcon name="adhkar"/></span><b>الأذكار</b></a>
-          <a className="rk-branch-tile" href="/prayer-times"><span><BrandIcon name="clock"/></span><b>مواقيت الصلاة</b></a>
-          <a className="rk-branch-tile" href="/library/quran#recitations"><span><BrandIcon name="recitation"/></span><b>التلاوات والقرّاء</b></a>
-        </>}
-        {activeAxis==="knowledge" && <>
-          <a className="rk-branch-tile" href="/library"><span><BrandIcon name="library"/></span><b>المكتبة الإسلامية</b></a>
-          <a className="rk-branch-tile" href="/library/seerah"><span><BrandIcon name="journey"/></span><b>السيرة النبوية</b></a>
-          <a className="rk-branch-tile" href="/library/prophets"><span><BrandIcon name="about"/></span><b>قصص الأنبياء</b></a>
-          <a className="rk-branch-tile" href="/library/companions"><span><BrandIcon name="heart"/></span><b>قصص الصحابة</b></a>
-          <a className="rk-branch-tile" href="/daily-articles"><span><BrandIcon name="articles"/></span><b>مقالات اليوم</b></a>
-          <a className="rk-branch-tile" href="/articles"><span><BrandIcon name="archive"/></span><b>أرشيف المقالات</b></a>
-        </>}
-        {activeAxis==="media" && <>
-          <a className="rk-branch-tile" href="/media"><span><BrandIcon name="media"/></span><b>بوابة الميديا</b></a>
-        </>}
+    <section className="rk-home-sections" aria-labelledby="rk-hub-title">
+      <div className="rk-app-launcher-heading"><div><span className="rk-eyebrow">اكتشف المنصة</span><h2 id="rk-hub-title">أقسام رسالة خير</h2></div></div>
+      <div className="rk-home-section-grid">
+        <a href="/library/quran"><span><BrandIcon name="quran"/></span><b>القرآن الكريم</b></a>
+        <a href="/library/tafsir"><span><BrandIcon name="tafsir"/></span><b>التفسير</b></a>
+        <a href="/library/hadith"><span><BrandIcon name="hadith"/></span><b>الحديث الشريف</b></a>
+        <a href="/library/adhkar"><span><BrandIcon name="adhkar"/></span><b>الأذكار</b></a>
+        <a href="/prayer-times"><span><BrandIcon name="clock"/></span><b>مواقيت الصلاة</b></a>
+        <a href="/library"><span><BrandIcon name="library"/></span><b>المكتبة</b></a>
+        <a href="/library/seerah"><span><BrandIcon name="journey"/></span><b>السيرة النبوية</b></a>
+        <a href="/daily-articles"><span><BrandIcon name="articles"/></span><b>مقالات اليوم</b></a>
+        <a href="/radio"><span><BrandIcon name="radio"/></span><b>الإذاعة</b></a>
+        <a href="/media"><span><BrandIcon name="media"/></span><b>الميديا</b></a>
       </div>
     </section>
 
     <PrayerTools />
+
+    <section className="rk-home-ayah" aria-label="آية اليوم">
+      <div className="rk-home-ayah-art"><span>۞</span><img src="/feather-gold.svg" alt="" /></div>
+      <div className="rk-home-ayah-copy"><span className="rk-eyebrow">آية اليوم</span><h2>﴿وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ﴾</h2><small>سورة هود · الآية ٨٨</small></div>
+    </section>
+
+    <div className="rk-home-social" aria-label="تابع رسالة خير">
+      <span>تابع رسالة خير</span>
+      <a href="https://www.facebook.com/share/1AE34i5yzC/" target="_blank" rel="noreferrer"><b>f</b> فيسبوك</a>
+      <a href="https://www.instagram.com/hani_aqel/" target="_blank" rel="noreferrer"><b>◎</b> إنستغرام</a>
+    </div>
 
     <section className="rk-home-radio"><div className="rk-section-heading"><span className="rk-eyebrow">صوت يطمئن القلب</span><h2>راديو رسالة خير</h2><p>اختر محطة واستمع مباشرة من المشغل.</p></div><ReliableRadioPlayer /></section>
 
