@@ -12,8 +12,14 @@ export default function MishkatRadioPage() {
         <div className="mark" aria-hidden="true">۞</div>
         <div><p>إذاعات إسلامية مباشرة</p><h1>راديو مشكاة</h1><small>استمع إلى الإذاعات والمحطات العلمية من داخل رسالة خير.</small></div>
       </header>
-      <section className="radio-frame" aria-label="إذاعات مشكاة">
-        <iframe src="https://app.mishkat.ly/radio" title="إذاعات مشكاة المباشرة" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+      <section className="radio-frame" aria-label="إذاعات مشكاة المباشرة">
+        <div className="launch-card">
+          <div className="launch-mark" aria-hidden="true">♫</div>
+          <h2>إذاعات مشكاة المباشرة</h2>
+          <p>١٧ إذاعة إسلامية مباشرة في المصدر الرسمي، تشمل القرآن الكريم والحديث والفتاوى والأذكار.</p>
+          <a className="launch-button" href="https://app.mishkat.ly/radio" target="_blank" rel="noopener noreferrer">افتح قائمة الإذاعات واستمع الآن <span aria-hidden="true">↗</span></a>
+          <small>يفتح مشغّل مشكاة الرسمي مباشرةً لأن المصدر لا يعرض المشغّل داخل الإطار المضمّن.</small>
+        </div>
       </section>
       <p className="note">يُعرض مشغل إذاعات مشكاة داخل هذه الصفحة. استمرار التشغيل يعتمد على سماح المصدر بالتضمين وعلى توفر البث.</p>
       <style jsx>{`
@@ -26,7 +32,7 @@ export default function MishkatRadioPage() {
         .radio-frame{height:calc(100vh - 235px);min-height:680px;overflow:hidden;border:1px solid #80653a;border-radius:18px;background:#10100e}
         iframe{width:100%;height:100%;border:0;background:#fff}
         .note{font-size:11px;line-height:1.8;color:#918773;margin:14px 3px}
-        @media(max-width:600px){.mishkat-page{padding:14px}.radio-frame{height:calc(100vh - 220px);min-height:620px}header{padding:28px 4px 18px}}
+        @media(max-width:600px){.mishkat-page{padding:14px}.radio-frame{min-height:390px;padding:18px}header{padding:28px 4px 18px}}
       `}</style>
     </main>
   );
