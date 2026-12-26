@@ -16,7 +16,7 @@ const MUEZZINS = [
   { id: "sudais", name: "الشيخ عبدالرحمن السديس", src: "https://www.islamcan.com/audio/adhan/azan1.mp3" },
   { id: "madinah", name: "الشيخ علي ملا – أذان المدينة المنورة", src: "https://www.islamcan.com/audio/adhan/azan2.mp3" },
   { id: "alafasy", name: "الشيخ مشاري العفاسي", src: "https://www.islamcan.com/audio/adhan/azan8.mp3" },
-  { id: "rifaat", name: "الشيخ محمد رفعت – أذان القاهرة المصري", src: "https://www.7m1.com/abokhaled/ref3t/4.mp3" }
+  { id: "rifaat", name: "الشيخ محمد رفعت – أذان القاهرة المصري", src: "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Muhammad_Refaat_-_Cairo_%28%D9%85%D8%AD%D9%85%D8%AF_%D8%B1%D9%81%D8%B9%D8%AA_-_%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%29.mp3" }
 ];
 const STORAGE_KEY = "rk-prayer-calendar-settings-v1";
 
