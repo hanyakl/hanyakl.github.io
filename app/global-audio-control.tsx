@@ -1,15 +1,15 @@
 "use client";
 
 import {useEffect,useRef,useState} from "react";
-import { RADIO_STATIONS } from "./radio-stations";
+import { RADIO_STATIONS, loadRadioStations } from "./radio-stations";
 
 declare global { interface Window { AndroidRadio?: {postMessage:(message:string)=>void;onmessage:((event:MessageEvent)=>void)|null}; } }
-const stations = RADIO_STATIONS;
+const initialStations = RADIO_STATIONS;
 
 export default function GlobalAudioControl(){
  const audio=useRef<HTMLAudioElement>(null);
  const [open,setOpen]=useState(false);
- const [selected,setSelected]=useState(0);
+ const [stations,setStations]=useState(initialStations);\n const [selected,setSelected]=useState(0);
  const [playing,setPlaying]=useState(false);
  const [native,setNative]=useState(false);
  const [title,setTitle]=useState("الصوتيات");
