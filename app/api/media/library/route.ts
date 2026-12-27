@@ -10,7 +10,7 @@ type ArchiveMetadata = {
 };
 
 const SEARCH = "https://archive.org/advancedsearch.php?q=";
-const query = 'mediatype:movies AND (title:(Islam OR Quran OR Muslim OR Prophet) OR subject:(Islam OR Quran OR Muslim))';
+const query = 'mediatype:movies AND (title:(Islam OR Quran OR Muslim OR Prophet OR الإسلام OR القرآن OR السيرة OR المسلمون OR الأنبياء) OR subject:(Islam OR Quran OR Muslim OR الإسلام OR القرآن))';
 const fields = "identifier,title,year";
 
 async function readItem(item: ArchiveDoc) {
