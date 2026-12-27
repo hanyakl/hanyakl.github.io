@@ -191,7 +191,6 @@ export default function MoviesPage() {
             <label className="volume">الصوت <input aria-label="مستوى الصوت" type="range" min="0" max="1" step="0.05" value={volume} onChange={(event) => { const value = Number(event.target.value); setVolume(value); if (videoRef.current) videoRef.current.volume = value; }} /></label>
             <button className="fullscreen" onClick={fullscreen}>⛶</button>
           </div>
-        </div>
         </div>}
         <div className="source-tools">
           <div className="source-title">إضافة فيديو للمشاهدة</div>
