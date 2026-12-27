@@ -62,6 +62,66 @@ export default function TVPage() {
     return () => { active = false; };
   }, []);
 
+  useEffect(() => {
+    const video = videoRef.current;
+    const streamUrl = selected?.embedUrl;
+    if (!video || !streamUrl) return;
+    let hls: any = null;
+    let cancelled = false;
+    setNotice("جارٍ الاتصال ببث القناة داخل المشغل…");
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+    const startHls = () => {
+      if (cancelled) return;
+      const HlsConstructor = (window as any).Hls;
+      if (HlsConstructor && HlsConstructor.isSupported()) {
+        hls = new HlsConstructor({ enableWorker: true, lowLatencyMode: false, maxBufferLength: 30, backBufferLength: 30, manifestLoadingMaxRetry: 4, levelLoadingMaxRetry: 4, fragLoadingMaxRetry: 6 });
+        hls.loadSource(streamUrl);
+        hls.attachMedia(video);
+        hls.on(HlsConstructor.Events.MANIFEST_PARSED, () => {
+          if (!cancelled) setNotice("تم تحميل بث القناة. اضغط تشغيل إذا لم يبدأ تلقائيًا.");
+        });
+        hls.on(HlsConstructor.Events.ERROR, (_event: unknown, data: any) => {
+          if (data?.fatal && !cancelled) {
+            setNotice("تعذر تحميل البث داخل المشغل من هذا المصدر. جرّب القناة الأخرى.");
+            hls?.destroy();
+            hls = null;
+          }
+        });
+      } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+        video.src = streamUrl;
+        video.addEventListener("loadedmetadata", () => {
+          if (!cancelled) setNotice("البث جاهز داخل مشغل رسالة خير.");
+        }, { once: true });
+      } else {
+        setNotice("هذا المتصفح لا يدعم تشغيل بث HLS.");
+      }
+    };
+    if ((window as any).Hls) startHls();
+    else {
+      let script = document.querySelector<HTMLScriptElement>('script[data-rk-hls="true"]');
+      if (!script) {
+        script = document.createElement("script");
+        script.src = "https://cdn.jsdelivr.net/npm/hls.js@1.6.15/dist/hls.min.js";
+        script.async = true;
+        script.dataset.rkHls = "true";
+        document.head.appendChild(script);
+      }
+      script.addEventListener("load", startHls, { once: true });
+      script.addEventListener("error", () => {
+        if (!cancelled) setNotice("تعذر تحميل مكتبة تشغيل البث. تحقق من اتصال الإنترنت.");
+      }, { once: true });
+    }
+    return () => {
+      cancelled = true;
+      if (hls) hls.destroy();
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+    };
+  }, [selected?.embedUrl]);
+
   const openFullscreen = async () => {
     try {
       if (screenRef.current && !document.fullscreenElement) {
