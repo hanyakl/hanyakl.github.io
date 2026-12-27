@@ -3,10 +3,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { TV_CHANNELS, loadTVChannels, type TVChannel } from "../tv-channels";
 
-const categories = ["الكل", "القرآن الكريم", "السنة النبوية والحديث", "الدعوة والدروس الشرعية", "قنوات الأطفال", "قنوات إسلامية عالمية", "أخبار عربية", "أخبار عالمية", "وثائقيات"];
+const categories = ["الكل", "القرآن الكريم", "السنة النبوية والحديث", "الدعوة والدروس الشرعية", "قنوات الأطفال", "قنوات إسلامية عالمية"];
+const islamicChannels = TV_CHANNELS.filter((channel) => categories.slice(1).includes(channel.category));
 
 export default function TVPage() {
-  const [channels, setChannels] = useState<TVChannel[]>(TV_CHANNELS);
+  const [channels, setChannels] = useState<TVChannel[]>(islamicChannels);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [volume, setVolume] = useState(0.85);
   const [selectedId, setSelectedId] = useState("saudi-quran");
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("الكل");
@@ -31,8 +34,9 @@ export default function TVPage() {
     let active = true;
     loadTVChannels().then((items) => {
       if (!active) return;
-      setChannels(items);
-      setSelectedId((current) => items.some((item) => item.id === current) ? current : items[0]?.id ?? "");
+      const available = items.filter((item) => categories.slice(1).includes(item.category));
+      setChannels(available);
+      setSelectedId((current) => available.some((item) => item.id === current) ? current : available[0]?.id ?? "");
       setNotice("تم تحميل دليل القنوات؛ يعتمد التشغيل على استمرار توفر مصدر البث.");
     }).catch(() => {
       if (active) setNotice("تظهر القنوات الرسمية المحفوظة للتشغيل داخل المنصة.");
@@ -48,6 +52,8 @@ export default function TVPage() {
     let cancelled = false;
     setNotice("جارٍ الاتصال ببث القناة داخل المشغل…");
     video.pause();
+    setIsPlaying(false);
+    video.volume = volume;
     video.removeAttribute("src");
     video.load();
     const startHls = () => {
@@ -127,7 +133,7 @@ export default function TVPage() {
         <div className="rk-tv-bezel" ref={screenRef}>
           <div className="rk-tv-screen">
             {selected?.embedUrl ? (
-              <video ref={videoRef} key={selected.id} controls playsInline preload="none" autoPlay aria-label={selected.name} />
+              <video ref={videoRef} key={selected.id} controls={false} playsInline preload="none" aria-label={selected.name} onPlay={() => setIsPlaying(true)} onPause={() => setIsPlaying(false)} />
             ) : (
               <div className="rk-tv-placeholder">
                 <div className="rk-tv-play-mark">▶</div>
@@ -147,8 +153,10 @@ export default function TVPage() {
         <div className="rk-tv-controls">
           <div className="rk-tv-actions rk-tv-switch-actions">
             <button type="button" className="rk-tv-switch-btn" onClick={() => switchChannel(-1)} disabled={channels.length < 2} aria-label="القناة السابقة">‹ السابقة</button>
+            <button type="button" className="rk-tv-play-btn" onClick={() => { const video = videoRef.current; if (!video) return; if (video.paused) void video.play().catch(() => setNotice("اضغط تشغيل مرة أخرى لبدء البث.")); else video.pause(); }}>{isPlaying ? "Ⅱ إيقاف مؤقت" : "▶ تشغيل البث"}</button>
             <button type="button" className="rk-tv-switch-btn" onClick={() => switchChannel(1)} disabled={channels.length < 2} aria-label="القناة التالية">التالية ›</button>
-            <button type="button" onClick={openFullscreen}>{typeof document !== "undefined" && document.fullscreenElement ? "إنهاء ملء الشاشة" : "⛶ ملء الشاشة"}</button>
+            <label className="rk-tv-volume">الصوت <input aria-label="مستوى الصوت" type="range" min="0" max="1" step="0.05" value={volume} onChange={(event) => { const next = Number(event.target.value); setVolume(next); if (videoRef.current) videoRef.current.volume = next; }} /></label>
+            <button type="button" onClick={openFullscreen}>⛶ ملء الشاشة</button>
           </div>
         </div>
       </section>
@@ -182,7 +190,7 @@ export default function TVPage() {
         {!filtered.length && <p className="rk-tv-empty">لا توجد قناة تطابق البحث أو التصنيف.</p>}
       </section>
       <p role="status" aria-live="polite" className="rk-tv-status">{loading ? "جارٍ تحميل دليل القنوات…" : notice}</p>
-      <p className="rk-tv-disclaimer">القنوات مصنّفة حسب تخصصها، وتُشغّل روابط HLS داخل المشغّل الرئيسي دون فتح صفحة خارجية. بعض الروابط من مزوّدات بث عامة وقد تتغير أو تتوقف أو تُقيّد جغرافيًا؛ أزلنا أي قناة لا يمكن نسبتها بوضوح إلى محتوى إسلامي سني.</p>
+      <p className="rk-tv-disclaimer">يعرض هذا القسم القنوات الإسلامية والقرآنية فقط، ويشغّل بث HLS داخل مشغّل رسالة خير. توفر البث يعتمد على الناشر والمنطقة، وقد تتوقف بعض الروابط أو تُقيّد جغرافيًا.</p>
       <footer className="footer"><a href="/">رسالة خير</a><span>نورٌ يُهدى وأثرٌ يبقى</span></footer>
       <style jsx>{`
         .rk-tv-page{max-width:1240px}
@@ -193,6 +201,9 @@ export default function TVPage() {
         .rk-tv-page .rk-tv-switch-actions button{border-color:#d2ad67;background:linear-gradient(135deg,#e4c47e,#b88b3d);color:#17130b;box-shadow:0 4px 14px rgba(210,173,103,.16)}
         .rk-tv-page .rk-tv-switch-actions button:hover:not(:disabled){background:linear-gradient(135deg,#f0d99f,#c69b4f);border-color:#f0d99f;color:#17130b}
         .rk-tv-page .rk-tv-switch-actions button:disabled{opacity:.45}
+        .rk-tv-page .rk-tv-play-btn{background:linear-gradient(135deg,#f0d99f,#bd9147)!important;color:#17130b!important;border-color:#f0d99f!important;font-weight:800}
+        .rk-tv-volume{display:flex;align-items:center;gap:8px;color:#e4cb91;font-size:12px;padding:0 8px}
+        .rk-tv-volume input{width:90px;accent-color:#d2ad67;cursor:pointer}
         .rk-tv-bezel:fullscreen{display:flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:0;background:#000}
         .rk-tv-bezel:fullscreen .rk-tv-screen{width:100vw;height:100vh;aspect-ratio:auto;border-radius:0}
         @media(orientation:portrait){.rk-tv-screen{aspect-ratio:9/16;max-height:72vh}.rk-tv-bezel{max-width:520px;margin-inline:auto}.rk-tv-screen iframe{object-fit:contain}}
