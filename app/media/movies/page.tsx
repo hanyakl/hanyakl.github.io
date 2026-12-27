@@ -14,6 +14,7 @@ type Work = {
   category: "فيلم" | "مسلسل" | "وثائقي";
   license?: string;
   year?: string;
+  embedUrl?: string;
 };
 
 const localIds = ["cave", "mary", "egypt", "yusuf", "qamar"];
@@ -22,6 +23,11 @@ const officialLibraries = [
   { title: "يقين – مكتبة المشاهدة", description: "سلاسل مرئية في السيرة والصحابة والقرآن.", url: "https://yaqeeninstitute.org/watch", tag: "سلاسل ودروس" },
   { title: "إسلام تشانل – الدراما", description: "أعمال درامية وسلاسل تاريخية من القناة.", url: "https://watch.islamchannel.tv/series/playlist/76", tag: "دراما تاريخية" },
   { title: "إسلام تشانل", description: "تصفح مكتبة البرامج والأعمال المنشورة رسميًا.", url: "https://watch.islamchannel.tv/", tag: "مكتبة مرئية" },
+];
+
+const featuredWorks: Work[] = [
+  { id: "official-hijra", title: "هجرة الرسول ﷺ", description: "الفيلم التاريخي المصري (1964)، منشور على القناة الرسمية الموثقة لأي ميديا موفيز.", source: "IMedia Movies · قناة رسمية موثقة", streamUrl: "", embedUrl: "https://www.youtube-nocookie.com/embed/kokK9C6cNI0?rel=0", detailUrl: "https://www.youtube.com/watch?v=kokK9C6cNI0", posterUrl: "https://i.ytimg.com/vi/kokK9C6cNI0/hqdefault.jpg", category: "فيلم", year: "1964", license: "مشاهدة عبر تضمين الناشر الرسمي" },
+  { id: "official-omar-1", title: "عمر بن الخطاب – الحلقة الأولى", description: "الحلقة الأولى من السلسلة التاريخية، ضمن مكتبة إسلامي سيتي التي تعرض السلسلة كاملة في 30 حلقة.", source: "IslamiCity · مكتبة فيديو إسلامية", streamUrl: "", embedUrl: "https://www.islamicity.org/series/omar-ibn-khattab-series-episode-1-english-subtitles/", detailUrl: "https://www.islamicity.org/9106/omar-ibn-khattab-series/", posterUrl: "", category: "مسلسل", year: "2012", license: "مشاهدة عبر صفحة الناشر" },
 ];
 
 function classify(title: string): Work["category"] {
@@ -86,7 +92,7 @@ export default function MoviesPage() {
         year: item.year,
       }));
       const localItems = localResults.filter(Boolean) as Work[];
-      const combined = [...localItems, ...archiveItems];
+      const combined = [...featuredWorks, ...localItems, ...archiveItems];
       setWorks(combined);
       setSelectedId(combined[0]?.id ?? "");
       setMessage(combined.length ? "المكتبة جاهزة. اختر عملًا لعرضه داخل مشغّل رسالة خير." : "لا توجد ملفات فيديو مرفوعة حاليًا، ولم يظهر محتوى مفتوح مرخّص في الفهرس الآن. تصفح مكتبات الناشرين الرسميين أدناه.");
@@ -161,7 +167,7 @@ export default function MoviesPage() {
       <header className="hero">
         <span className="eyebrow">RESALAT KHAIR · CINEMA</span>
         <h1>سينما رسالة خير</h1>
-        <p>مكتبة مرئية تُظهر ملفات المنصة والمحتوى المفتوح الذي يحمل ترخيصًا واضحًا، بمشغّل مستقل دون يوتيوب.</p>
+        <p>أفلام ومسلسلات موثقة من ناشريها، تُعرض داخل مشغّل رسالة خير كلما سمح الناشر بالتضمين، مع مصادر مفتوحة مرخّصة.</p>
         <div className="hero-meta"><span>مشغّل HTML5 مستقل</span><span>مصادر مرخّصة</span><span>واجهة سوداء وذهبية</span></div>
         <Link href="/media/player" className="player-cta">▶ افتح مشغّل السينما المستقل</Link>
       </header>
@@ -169,13 +175,13 @@ export default function MoviesPage() {
       <section className="watch" aria-label="مشغل سينما رسالة خير">
         <div className="watch-head">
           <div><small>{selected ? `${selected.category} · ${selected.source}` : "شاشة العرض"}</small><h2>{selected?.title ?? "شاشة سينما رسالة خير"}</h2></div>
-          <span className="status">{selected ? "مصدر فيديو مباشر" : "بانتظار اختيار عمل"}</span>
+          <span className="status">{selected ? (selected.embedUrl ? "مشاهدة من الناشر داخل المنصة" : "مصدر فيديو مباشر") : "بانتظار اختيار عمل"}</span>
         </div>
         <div className="screen" id="rk-cinema-screen">
-          {activeStream ? <video ref={videoRef} src={activeStream} playsInline preload="metadata" onTimeUpdate={(event) => setCurrent(event.currentTarget.currentTime)} onLoadedMetadata={(event) => { setDuration(event.currentTarget.duration); setMessage("الفيديو جاهز للمشاهدة."); }} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => setMessage("تعذر تحميل هذا الفيديو. قد يكون المصدر متوقفًا أو لا يسمح بالتشغيل المباشر.")} /> : <div className="empty-screen"><span>✦</span><b>رسالة خير</b><small>اختر فيلمًا أو حلقة من المكتبة</small></div>}
+          {selected?.embedUrl ? <iframe src={selected.embedUrl} title={selected.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" /> : activeStream ? <video ref={videoRef} src={activeStream} playsInline preload="metadata" onTimeUpdate={(event) => setCurrent(event.currentTarget.currentTime)} onLoadedMetadata={(event) => { setDuration(event.currentTarget.duration); setMessage("الفيديو جاهز للمشاهدة."); }} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => setMessage("تعذر تحميل هذا الفيديو. قد يكون المصدر متوقفًا أو لا يسمح بالتشغيل المباشر.")} /> : <div className="empty-screen"><span>✦</span><b>رسالة خير</b><small>اختر فيلمًا أو حلقة من المكتبة</small></div>}
           <div className="watermark">رسالة خير ✦</div>
         </div>
-        <div className="controls">
+        {selected?.embedUrl ? <p className="message">المحتوى يُشغّل من مشغّل الناشر الرسمي داخل المنصة. قد تختلف الإتاحة حسب البلد وسياسة الناشر.</p> : <div className="controls">
           <div className="timeline"><span>{format(current)}</span><input aria-label="موضع الفيديو" type="range" min="0" max={duration || 0} step="0.1" value={Math.min(current, duration || 0)} onChange={(event) => { const next = Number(event.target.value); if (videoRef.current) videoRef.current.currentTime = next; setCurrent(next); }} /><span>{format(duration)}</span></div>
           <div className="control-row">
             <button className="round" onClick={() => seek(-10)} disabled={!activeStream}>−10</button>
@@ -186,6 +192,7 @@ export default function MoviesPage() {
             <button className="fullscreen" onClick={fullscreen}>⛶</button>
           </div>
         </div>
+        </div>}
         <div className="source-tools">
           <div className="source-title">إضافة فيديو للمشاهدة</div>
           <div className="source-input"><input value={urlDraft} onChange={(event) => setUrlDraft(event.target.value)} placeholder="رابط MP4 أو WebM مباشر…" aria-label="رابط فيديو مباشر" inputMode="url" /><button onClick={loadDirectUrl}>تشغيل الرابط</button></div>
@@ -211,7 +218,7 @@ export default function MoviesPage() {
       <footer><Link href="/tv">تلفزيون رسالة خير</Link><Link href="/radio">راديو رسالة خير</Link><Link href="/">الرئيسية</Link></footer>
       <style jsx>{`
         .cinema{max-width:1120px;margin:auto;padding:24px;color:#f4ead4;min-height:100vh;background:#090908}.back,footer a{color:#d7b96d;text-decoration:none}.hero{padding:42px 6px 26px}.eyebrow{color:#c8a45e;letter-spacing:.15em;font-size:10px}h1{font-size:clamp(32px,6vw,48px);color:#e7c77b;margin:10px 0}.hero p,.official-intro{color:#b8ad9a;line-height:1.9}.hero-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.hero-meta span,.status{border:1px solid #69532f;border-radius:30px;padding:7px 11px;color:#d8c18c;font-size:11px}.player-cta{display:inline-flex;margin-top:20px;padding:12px 19px;border-radius:10px;background:linear-gradient(120deg,#d8b86d,#a77d35);color:#171109;text-decoration:none;font-weight:800;font-size:13px}
-        .watch{padding:15px;border:1px solid #70572f;border-radius:19px;background:linear-gradient(135deg,#211a0e,#10100e);box-shadow:0 18px 55px #0008}.watch-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 3px 13px}.watch-head small{color:#c8a45e}.watch-head h2{font-size:20px;margin:4px 0;color:#f0d99f}.screen{position:relative;aspect-ratio:16/9;min-height:210px;background:#000;border-radius:13px;overflow:hidden}.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}.empty-screen{height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:#d9bd7b;background:radial-gradient(ellipse at center,#332714,#080807 70%)}.empty-screen span{font-size:36px}.empty-screen b{font-size:25px}.empty-screen small{color:#a99d88}.watermark{position:absolute;bottom:12px;right:14px;color:#e2c47c;text-shadow:0 2px 8px #000;font-size:12px;pointer-events:none}
+        .watch{padding:15px;border:1px solid #70572f;border-radius:19px;background:linear-gradient(135deg,#211a0e,#10100e);box-shadow:0 18px 55px #0008}.watch-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 3px 13px}.watch-head small{color:#c8a45e}.watch-head h2{font-size:20px;margin:4px 0;color:#f0d99f}.screen{position:relative;aspect-ratio:16/9;min-height:210px;background:#000;border-radius:13px;overflow:hidden}.screen video,.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:#000}.empty-screen{height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:#d9bd7b;background:radial-gradient(ellipse at center,#332714,#080807 70%)}.empty-screen span{font-size:36px}.empty-screen b{font-size:25px}.empty-screen small{color:#a99d88}.watermark{position:absolute;bottom:12px;right:14px;color:#e2c47c;text-shadow:0 2px 8px #000;font-size:12px;pointer-events:none}
         .controls{padding:12px 3px 3px}.timeline{display:flex;align-items:center;gap:10px;color:#bca875;font:11px Arial}.timeline input,.volume input{accent-color:#d6b568;flex:1;min-width:0}.control-row{display:flex;align-items:center;gap:10px;margin-top:10px}.control-row button{cursor:pointer}.round,.fullscreen{background:#211a0f;border:1px solid #8b6c37;color:#edcf87;border-radius:50%;width:42px;height:42px;font-weight:700}.main-play{background:linear-gradient(145deg,#f0d89c,#b88b3d);border:0;color:#171108;border-radius:50%;width:49px;height:49px;font-size:19px}.control-row button:disabled{opacity:.35;cursor:not-allowed}.spacer{flex:1}.volume{display:flex;align-items:center;gap:6px;color:#cbb77e;font-size:10px}.volume input{width:75px}.fullscreen{font-size:22px}.source-tools{margin:14px 2px 4px;padding:13px;border:1px solid #594729;border-radius:12px;background:#11100d;display:grid;gap:9px}.source-title{color:#e6c77f;font-size:12px;font-weight:700}.source-input{display:flex;gap:8px}.source-input input{flex:1;min-width:0;background:#090908;border:1px solid #594729;border-radius:8px;color:#f4ead4;padding:10px;font-size:12px}.source-input button,.file-pick{border:1px solid #98753c;border-radius:8px;background:linear-gradient(120deg,#d8b86d,#a77d35);color:#171109;padding:9px 13px;font-weight:800;font-size:11px;cursor:pointer}.file-pick{background:#241d11;color:#e5c87f;border-color:#826536}.source-tools small{color:#958b79;font-size:10px;line-height:1.7}.message{margin:10px 3px 0;color:#a99d88;font-size:11px;line-height:1.7}.selected-meta{display:flex;gap:14px;flex-wrap:wrap;margin:10px 3px 0;color:#b8ad9a;font-size:11px}.selected-meta a{color:#e2c47c;text-decoration:none}
         .catalog-section,.official-section{margin-top:34px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 2px 12px}.section-head h2{font-size:23px;color:#e7c77b;margin:5px 0}.count{color:#a99c83;font-size:11px}.search-row{display:grid;gap:12px;margin:14px 0}.search-row>input{width:100%;background:#11100d;border:1px solid #594729;border-radius:10px;color:#f4ead4;padding:12px;font-size:13px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters button{border:1px solid #5a482a;border-radius:30px;padding:9px 17px;color:#d9c79d;background:#17140f;cursor:pointer}.filters button.active{border-color:#d7b96d;background:#342817;color:#fff0c5}
         .catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:11px}.work{display:flex;align-items:center;gap:12px;text-align:right;padding:12px;border:1px solid #493b25;border-radius:14px;background:#15120e;color:inherit;cursor:pointer}.work.active{border-color:#d7b96d;background:#2a2113}.poster{display:grid;place-items:center;flex:none;width:78px;height:78px;border:1px solid #98753c;border-radius:10px;background:linear-gradient(145deg,#322714,#090908);background-size:cover;background-position:center;color:#f3d58e;font-size:21px;text-shadow:0 2px 8px #000}.work-copy{display:grid;gap:6px;flex:1;min-width:0}.work-copy b{font-size:13px;color:#f0d99f}.work-copy small{color:#c8a45e;font-size:11px}.work-copy em{font-style:normal;color:#9e927b;font-size:10px}.arrow{color:#d7b96d}.empty-state{padding:25px;border:1px dashed #67512e;border-radius:12px;color:#b8ad9a;text-align:center;line-height:1.8}
