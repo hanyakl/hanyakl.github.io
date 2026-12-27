@@ -1,0 +1,33 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="AlQuranAlKareemTV.sa" group-title="القرآن الكريم",قناة القرآن الكريم - مكة المكرمة
+https://rtmp.moe.gov.sa/live/quran/playlist.m3u8
+#EXTINF:-1 tvg-id="AlQuranAlKareemTV.sa" group-title="القرآن الكريم",قناة القرآن الكريم - مصدر بديل
+https://live.kwikmotion.com/sbrksaquranradiolive/srpksaquranradio/playlist.m3u8
+#EXTINF:-1 tvg-id="AlSunnahAlNabawiyahTV.sa" group-title="السنة النبوية",قناة السنة النبوية - المدينة المنورة
+https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8
+#EXTINF:-1 group-title="الدعوة والدروس",قناة اقرأ
+https://jmc-live.ercdn.net/iqraa/iqraa.m3u8
+#EXTINF:-1 group-title="الدعوة والدروس",قناة الرسالة
+https://rotana.hibridcdn.net/rotananet/risala_net-7Y83PP5adWixDF93/playlist.m3u8
+#EXTINF:-1 group-title="الدعوة والدروس",قناة هدى
+https://cdn.bestream.io:19360/elfaro1/elfaro1.m3u8
+#EXTINF:-1 group-title="الدعوة والدروس",قناة الإيمان
+https://svs.itworkscdn.net/alimanlive/imantv.smil/playlist.m3u8
+#EXTINF:-1 group-title="الدعوة والدروس",قناة المجد - الشرق الأوسط
+https://597f64b67707a.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8
+#EXTINF:-1 group-title="قنوات إسلامية عالمية",قناة المجد - أمريكا الشمالية
+https://5aafcc5de91f1.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8
+#EXTINF:-1 group-title="الدعوة والدروس",قناة الاستقامة - عُمان
+https://jmc-live.ercdn.net/alistiqama/alistiqama.m3u8
+#EXTINF:-1 group-title="قنوات إسلامية عالمية",Madani Channel English
+https://streaming.madanichannel.tv/static/streaming-playlists/hls/c6a600b0-82cb-454a-8953-2bb2bb372edc/master.m3u8
+#EXTINF:-1 group-title="قنوات إسلامية عالمية",Madani Channel Urdu
+https://streaming.madanichannel.tv/static/streaming-playlists/hls/b9790f10-cb0d-4e30-82bf-84a756234e58/master.m3u8
+#EXTINF:-1 group-title="قنوات إسلامية عالمية",Madani Channel Bangla
+https://streaming.madanichannel.tv/static/streaming-playlists/hls/d3e49b76-ac06-4689-a641-9200445b647f/master.m3u8
+#EXTINF:-1 group-title="قنوات إسلامية عالمية",Islam Channel English
+https://live.islamchannel.tv/live7/islamtv_english/bitrate1.isml/live.m3u8
+#EXTINF:-1 group-title="قنوات إسلامية عالمية",Islam Channel Urdu
+https://live-islamtv-urdu.simplestreamcdn.com/live7/islamtv_urdu/bitrate1.isml/live.m3u8
+#EXTINF:-1 group-title="قنوات إسلامية عالمية",ARY QTV
+https://aryqtvm.aryzap.com/v1/0183ea2a0eec0b8ed5941a38bc76/0183ea2a4e470b8ed5aa4d793457/ARYQTVH264_720p.m3u8
