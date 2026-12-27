@@ -9,6 +9,7 @@ export type TVChannel = {
   provider: string;
   watchUrl: string;
   embedUrl: string;
+  streamUrls?: string[];
   note?: string;
 };
 
@@ -22,7 +23,8 @@ export const TV_CHANNELS: TVChannel[] = [
     category: "القرآن الكريم",
     provider: "البث السعودي",
     watchUrl: "https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8",
-    embedUrl: "https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8",
+    embedUrl: "https://rtmp.moe.gov.sa/live/quran/playlist.m3u8",
+    streamUrls: ["https://rtmp.moe.gov.sa/live/quran/playlist.m3u8", "https://live.kwikmotion.com/sbrksaquranradiolive/srpksaquranradio/playlist.m3u8", "https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8"],
   },
   {
     id: "saudi-sunnah",
@@ -33,6 +35,7 @@ export const TV_CHANNELS: TVChannel[] = [
     provider: "البث السعودي",
     watchUrl: "https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8",
     embedUrl: "https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8",
+    streamUrls: ["https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8", "https://m.live.net.sa:1935/live/sunnah/playlist.m3u8"],
   },
   {
     id: "iqraa",
@@ -115,6 +118,40 @@ export const TV_CHANNELS: TVChannel[] = [
     provider: "Makkah TV",
     watchUrl: "https://media2.streambrothers.com:1936/8122/8122/playlist.m3u8",
     embedUrl: "https://media2.streambrothers.com:1936/8122/8122/playlist.m3u8",
+  },
+
+  {
+    id: "al-magd-middle-east",
+    name: "قناة المجد – الشرق الأوسط",
+    country: "السعودية",
+    language: "العربية",
+    category: "الدعوة والدروس الشرعية",
+    provider: "شبكة المجد",
+    watchUrl: "https://597f64b67707a.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8",
+    embedUrl: "https://597f64b67707a.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8",
+    note: "مصدر بث عام متداول؛ قد يتغير توفره حسب المنطقة.",
+  },
+  {
+    id: "al-magd-north-america",
+    name: "قناة المجد – أمريكا الشمالية",
+    country: "الولايات المتحدة",
+    language: "العربية",
+    category: "قنوات إسلامية عالمية",
+    provider: "شبكة المجد",
+    watchUrl: "https://5aafcc5de91f1.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8",
+    embedUrl: "https://5aafcc5de91f1.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8",
+    note: "مصدر بث عام متداول؛ قد يتغير توفره حسب المنطقة.",
+  },
+  {
+    id: "al-istiqama",
+    name: "قناة الاستقامة",
+    country: "سلطنة عُمان",
+    language: "العربية",
+    category: "الدعوة والدروس الشرعية",
+    provider: "قناة الاستقامة",
+    watchUrl: "https://jmc-live.ercdn.net/alistiqama/alistiqama.m3u8",
+    embedUrl: "https://jmc-live.ercdn.net/alistiqama/alistiqama.m3u8",
+    note: "مصدر بث عام متداول؛ قد يتغير توفره حسب المنطقة.",
   },
 
   {
