@@ -99,7 +99,8 @@ export default function MoviesPage() {
         <span className="eyebrow">RESALAT KHAIR · CINEMA</span>
         <h1>سينما رسالة خير</h1>
         <p>أفلام ومسلسلات إسلامية وتاريخية حقيقية من قنواتها وناشريها الرسميين، مع تشغيل الفيديو داخل المنصة.</p>
-        <div className="hero-meta"><span>مصادر رسمية</span><span>مشغّل داخلي</span><span>أفلام ومسلسلات فعلية</span></div>
+        <div className="hero-meta"><span>مصادر رسمية</span><span>مشغّل مستقل</span><span>واجهة ذهبية</span></div>
+        <Link href="/media/player" className="player-cta">▶ افتح مشغّل سينما رسالة خير المستقل</Link>
       </header>
 
       <section className="watch" aria-label="مشغل سينما رسالة خير">
@@ -161,7 +162,7 @@ export default function MoviesPage() {
         .hero{padding:42px 6px 26px}.eyebrow{color:#c8a45e;letter-spacing:.15em;font-size:10px}
         h1{font-size:clamp(32px,6vw,48px);color:#e7c77b;margin:10px 0}
         .hero p,.description,.official-intro{color:#b8ad9a;line-height:1.9}
-        .hero-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.hero-meta span,.status{border:1px solid #69532f;border-radius:30px;padding:7px 11px;color:#d8c18c;font-size:11px}
+        .hero-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.player-cta{display:inline-flex;margin-top:20px;padding:12px 19px;border-radius:10px;background:linear-gradient(120deg,#d8b86d,#a77d35);color:#171109;text-decoration:none;font-weight:800;font-size:13px}.hero-meta span,.status{border:1px solid #69532f;border-radius:30px;padding:7px 11px;color:#d8c18c;font-size:11px}
         .watch{padding:15px;border:1px solid #70572f;border-radius:19px;background:linear-gradient(135deg,#211a0e,#10100e);box-shadow:0 18px 55px #0008}
         .watch-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 3px 13px}.watch-head small{color:#c8a45e}.watch-head h2{font-size:20px;margin:4px 0;color:#f0d99f}
         .screen{position:relative;aspect-ratio:16/9;min-height:210px;background:#000;border-radius:13px;overflow:hidden}
