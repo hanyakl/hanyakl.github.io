@@ -20,26 +20,31 @@ const items: MediaItem[] = [
   { id: "qamar", title: "قمر بني هاشم", category: "مسلسل", description: "عمل درامي عن السيرة النبوية. الحلقات المرئية المرخصة لم تُربط بعد.", sources: [] },
 ];
 
-const filters = ["الكل", "أفلام", "مسلسلات", "وثائقيات"];\n
+const filters = ["الكل", "أفلام", "مسلسلات", "وثائقيات"];
+
 const officialLibraries = [
   { title: "الجزيرة الوثائقية", type: "وثائقيات عربية", description: "أفلام وبرامج وثائقية في التاريخ والمجتمع والثقافة والعلوم.", url: "https://doc.aljazeera.net/", badge: "عربي" },
   { title: "برامج ووثائقيات الجزيرة", type: "وثائقيات عربية", description: "مكتبة برامج وتحقيقات ووثائقيات من شبكة الجزيرة.", url: "https://www.aljazeera.net/programs/documentaries/", badge: "عربي" },
   { title: "Al Jazeera Documentaries", type: "وثائقيات عالمية", description: "وثائقيات دولية وسلاسل استقصائية من شبكة الجزيرة.", url: "https://www.aljazeera.com/video/al-jazeera-documentaries/", badge: "دولي" },
   { title: "Al Jazeera World", type: "وثائقيات عالمية", description: "أفلام وثائقية طويلة عن الشعوب والتاريخ والثقافة.", url: "https://www.aljazeera.com/video/al-jazeera-world/", badge: "دولي" },
-  { title: "Plex – Movies & TV", type: "أفلام ومسلسلات", description: "مكتبة مشاهدة مجانية مدعومة بالإعلانات؛ يختلف التوفر حسب البلد.", url: "https://watch.plex.tv/", badge: "مجاني حسب المنطقة" },
-  { title: "Internet Archive – Feature Films", type: "أفلام", description: "أفلام متاحة ضمن الأرشيف؛ تحقق من حالة الحقوق والترخيص لكل عنوان.", url: "https://archive.org/details/feature_films", badge: "أرشيف" },
+  { title: "Plex – الأفلام والمسلسلات", type: "أفلام ومسلسلات", description: "مكتبة مجانية مدعومة بالإعلانات، تضم أفلامًا ومسلسلات وقنوات؛ يتغير الكتالوج حسب البلد.", url: "https://watch.plex.tv/", badge: "مجاني حسب المنطقة" },
+  { title: "Plex – المسلسلات والبرامج", type: "مسلسلات", description: "قسم المسلسلات والبرامج المجانية المتاحة للمشاهدة عبر Plex.", url: "https://watch.plex.tv/", badge: "مجاني حسب المنطقة" },
+  { title: "Internet Archive – البرامج التلفزيونية", type: "مسلسلات", description: "أرشيف برامج ومسلسلات ومواد تلفزيونية؛ تختلف الإتاحة حسب العنوان.", url: "https://archive.org/details television", badge: "أرشيف مفتوح" },
+  { title: "Internet Archive – Feature Films", type: "أفلام", description: "أفلام كلاسيكية متاحة ضمن الأرشيف المفتوح.", url: "https://archive.org/details/feature_films", badge: "أرشيف مفتوح" },
+  { title: "Plex – وثائقيات", type: "وثائقيات عالمية", description: "أفلام وثائقية وبرامج من مزودي محتوى متنوعين؛ يتغير العرض حسب المنطقة.", url: "https://watch.plex.tv/", badge: "مجاني حسب المنطقة" },
   { title: "Sling Freestream", type: "أفلام وبرامج", description: "قنوات ومحتوى مجاني مدعوم بالإعلانات؛ قد يتطلب التوفر منطقة مدعومة.", url: "https://www.sling.com/freestream/international", badge: "مجاني حسب المنطقة" },
   { title: "BBC Arabic", type: "أخبار وبرامج", description: "أخبار وتقارير ومقابلات وأفلام وثائقية من الخدمة العربية.", url: "https://www.bbc.com/arabic", badge: "أخبار عربية" },
   { title: "France 24 Arabic", type: "أخبار وبرامج", description: "تغطية إخبارية دولية باللغة العربية.", url: "https://www.france24.com/ar/", badge: "أخبار عربية" },
   { title: "DW عربية", type: "أخبار وبرامج", description: "أخبار وتقارير وبرامج وثائقية من دويتشه فيله.", url: "https://www.dw.com/ar", badge: "أخبار عربية" },
 ];
 
-const libraryFilters = ["الكل", "أخبار وبرامج", "وثائقيات عربية", "وثائقيات عالمية", "أفلام", "أفلام ومسلسلات"];
+const libraryFilters = ["الكل", "أخبار وبرامج", "وثائقيات عربية", "وثائقيات عالمية", "أفلام", "مسلسلات", "أفلام ومسلسلات"];
 
 
 export default function MoviesPage() {
   const [selected, setSelected] = useState<MediaItem>(items[0]);
-  const [filter, setFilter] = useState("الكل");\n  const [libraryFilter, setLibraryFilter] = useState("الكل");
+  const [filter, setFilter] = useState("الكل");
+  const [libraryFilter, setLibraryFilter] = useState("الكل");
   const [sourceIndex, setSourceIndex] = useState(0);
   const [sourcesById, setSourcesById] = useState<Record<string, MediaSource[]>>({});
   const [playerMessage, setPlayerMessage] = useState("يجري فحص مصادر الفيديو المتاحة...");
@@ -149,6 +154,25 @@ export default function MoviesPage() {
             <span className="work-arrow">←</span>
           </button>
         ))}
+      </section>
+
+      <section className="official-section" aria-label="مكتبات المشاهدة">
+        <div className="library-title"><div><span className="eyebrow">WATCH LIBRARIES</span><h2>مكتبات الأفلام والمسلسلات والأخبار والوثائقيات</h2></div><span className="count">{officialLibraries.length} مصادر</span></div>
+        <p className="official-intro">اختر القسم المناسب. تضم هذه القائمة مكتبات مجانية ومصادر إعلامية رسمية عربية وعالمية، ويتغير المحتوى المتاح حسب الدولة والمصدر.</p>
+        <nav className="filters" aria-label="تصنيف مكتبات المشاهدة">
+          {libraryFilters.map((name) => <button key={name} type="button" className={libraryFilter === name ? "active" : ""} onClick={() => setLibraryFilter(name)}>{name}</button>)}
+        </nav>
+        <div className="official-grid">
+          {officialLibraries.filter((item) => libraryFilter === "الكل" || item.type === libraryFilter || (libraryFilter === "أفلام ومسلسلات" && item.type === "أفلام ومسلسلات")).map((item) => (
+            <a className="official-card" href={item.url} target="_blank" rel="noopener noreferrer" key={item.title}>
+              <span className="official-badge">{item.badge}</span>
+              <b>{item.title}</b>
+              <small>{item.type}</small>
+              <p>{item.description}</p>
+              <strong>فتح المكتبة ↗</strong>
+            </a>
+          ))}
+        </div>
       </section>
 
       <section className="roadmap">
