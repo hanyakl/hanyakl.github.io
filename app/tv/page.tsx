@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { TV_CHANNELS, loadTVChannels, type TVChannel } from "../tv-channels";
 
-const categories = ["الكل", "القرآن الكريم", "السنة النبوية والحديث", "الدعوة والدروس الشرعية", "قنوات الأطفال", "أخبار عربية", "أخبار عالمية", "وثائقيات"];
+const categories = ["الكل", "القرآن الكريم", "السنة النبوية والحديث", "الدعوة والدروس الشرعية", "قنوات الأطفال", "قنوات إسلامية عالمية", "أخبار عربية", "أخبار عالمية", "وثائقيات"];
 
 export default function TVPage() {
   const [channels, setChannels] = useState<TVChannel[]>(TV_CHANNELS);
@@ -119,7 +119,7 @@ export default function TVPage() {
         <div className="rk-tv-brand-icon" aria-hidden="true">
           <svg viewBox="0 0 64 64"><path d="M20 8 32 19 44 8M32 19v7M10 26h44v29H10z" /><path d="M16 32h32v17H16z" /><path d="m25 37 13 4-13 4z" /></svg>
         </div>
-        <div><p className="eyebrow">RESALAT KHAIR · TELEVISION</p><h1>تلفزيون رسالة خير</h1><p className="lead">قنوات إسلامية وإخبارية عربية وعالمية، مع أقسام مخصصة للوثائقيات والمشاهدة الهادفة؛ اختر القناة لتشغيل بثها داخل المشغل الرئيسي.</p></div>
+        <div><p className="eyebrow">RESALAT KHAIR · TELEVISION</p><h1>تلفزيون رسالة خير</h1><p className="lead">قنوات إسلامية سنية عربية وعالمية، مع أقسام مستقلة للقرآن والسنة والدعوة والقنوات متعددة اللغات، إلى جانب الأخبار والوثائقيات.</p></div>
       </header>
 
       <section className="rk-tv-theater" aria-label="مشغل التلفزيون">
