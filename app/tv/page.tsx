@@ -138,9 +138,13 @@ export default function TVPage() {
             )}
           </div>
         </div>
+        <div className="rk-tv-now rk-tv-now-under-video">
+          <small>يُعرض الآن</small>
+          <strong>{selected?.name ?? "لا توجد قناة محددة"}</strong>
+          <span>{selected?.country} · {selected?.language}</span>
+        </div>
         <div className="rk-tv-stand"><span /></div>
         <div className="rk-tv-controls">
-          <div className="rk-tv-now"><small>يُعرض الآن</small><strong>{selected?.name ?? "لا توجد قناة محددة"}</strong><span>{selected?.country} · {selected?.language}</span></div>
           <div className="rk-tv-actions rk-tv-switch-actions">
             <button type="button" className="rk-tv-switch-btn" onClick={() => switchChannel(-1)} disabled={channels.length < 2} aria-label="القناة السابقة">‹ السابقة</button>
             <button type="button" className="rk-tv-switch-btn" onClick={() => switchChannel(1)} disabled={channels.length < 2} aria-label="القناة التالية">التالية ›</button>
@@ -182,7 +186,13 @@ export default function TVPage() {
       <footer className="footer"><a href="/">رسالة خير</a><span>نورٌ يُهدى وأثرٌ يبقى</span></footer>
       <style jsx>{`
         .rk-tv-page{max-width:1240px}
-
+        .rk-tv-now-under-video{display:flex;flex-direction:column;align-items:center;gap:3px;margin:12px auto 14px;padding:10px 16px;text-align:center}
+        .rk-tv-now-under-video small{color:#d2ad67;font-size:11px}
+        .rk-tv-now-under-video strong{color:#f0d99f;font-size:clamp(16px,3vw,21px);font-weight:800;line-height:1.6}
+        .rk-tv-now-under-video span{color:#b7ad9b;font-size:11px}
+        .rk-tv-page .rk-tv-switch-actions button{border-color:#d2ad67;background:linear-gradient(135deg,#e4c47e,#b88b3d);color:#17130b;box-shadow:0 4px 14px rgba(210,173,103,.16)}
+        .rk-tv-page .rk-tv-switch-actions button:hover:not(:disabled){background:linear-gradient(135deg,#f0d99f,#c69b4f);border-color:#f0d99f;color:#17130b}
+        .rk-tv-page .rk-tv-switch-actions button:disabled{opacity:.45}
         .rk-tv-bezel:fullscreen{display:flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:0;background:#000}
         .rk-tv-bezel:fullscreen .rk-tv-screen{width:100vw;height:100vh;aspect-ratio:auto;border-radius:0}
         @media(orientation:portrait){.rk-tv-screen{aspect-ratio:9/16;max-height:72vh}.rk-tv-bezel{max-width:520px;margin-inline:auto}.rk-tv-screen iframe{object-fit:contain}}
