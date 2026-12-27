@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { TV_CHANNELS, loadTVChannels, type TVChannel } from "../tv-channels";
 
-const categories = ["الكل", "القرآن الكريم", "السنة النبوية", "دعوة وعلوم شرعية", "تعليم الأطفال"];
+const categories = ["الكل", "القرآن الكريم", "السنة النبوية والحديث", "الدعوة والدروس الشرعية", "قنوات الأطفال"];
 
 export default function TVPage() {
   const [channels, setChannels] = useState<TVChannel[]>(TV_CHANNELS);
@@ -27,7 +27,7 @@ export default function TVPage() {
       if (!active) return;
       setChannels(items);
       setSelectedId((current) => items.some((item) => item.id === current) ? current : items[0]?.id ?? "");
-      setNotice("قنوات سنية من مصادرها الرسمية؛ التشغيل داخل شاشة رسالة خير.");
+      setNotice("تم تحميل دليل القنوات؛ يعتمد التشغيل على استمرار توفر مصدر البث.");
     }).catch(() => {
       if (active) setNotice("تظهر القنوات الرسمية المحفوظة للتشغيل داخل المنصة.");
     }).finally(() => { if (active) setLoading(false); });
@@ -113,7 +113,7 @@ export default function TVPage() {
         <div className="rk-tv-brand-icon" aria-hidden="true">
           <svg viewBox="0 0 64 64"><path d="M20 8 32 19 44 8M32 19v7M10 26h44v29H10z" /><path d="M16 32h32v17H16z" /><path d="m25 37 13 4-13 4z" /></svg>
         </div>
-        <div><p className="eyebrow">RESALAT KHAIR · TELEVISION</p><h1>تلفزيون رسالة خير</h1><p className="lead">قنوات إسلامية سنية موثوقة؛ اختر القناة وسيبدأ بثها داخل شاشة المنصة.</p></div>
+        <div><p className="eyebrow">RESALAT KHAIR · TELEVISION</p><h1>تلفزيون رسالة خير</h1><p className="lead">دليل القنوات الإسلامية السنية، مصنّف حسب التخصص؛ اختر القناة لتشغيل بثها داخل المنصة.</p></div>
       </header>
 
       <section className="rk-tv-theater" aria-label="مشغل التلفزيون">
@@ -149,19 +149,28 @@ export default function TVPage() {
             {categories.map((item) => <option key={item} value={item}>{item}</option>)}
           </select>
         </div>
-        <div className="rk-tv-grid">
-          {filtered.map((channel) => (
-            <button key={channel.id} type="button" onClick={() => setSelectedId(channel.id)} aria-pressed={selectedId === channel.id} className={selectedId === channel.id ? "rk-tv-card active" : "rk-tv-card"}>
-              <span className="rk-tv-card-icon" aria-hidden="true">▣</span>
-              <span className="rk-tv-card-copy"><b>{channel.name}</b><small>{channel.country} · {channel.language}</small><em>{channel.category}</em></span>
-              <span className="rk-tv-card-arrow">‹</span>
-            </button>
-          ))}
-        </div>
+        {categories.filter((group) => group !== "الكل").map((group) => {
+          const groupChannels = filtered.filter((channel) => channel.category === group);
+          if (!groupChannels.length) return null;
+          return (
+            <section className="rk-tv-category-group" key={group} aria-label={group}>
+              <div className="rk-tv-category-title"><h3>{group}</h3><span>{groupChannels.length} قناة</span></div>
+              <div className="rk-tv-grid">
+                {groupChannels.map((channel) => (
+                  <button key={channel.id} type="button" onClick={() => setSelectedId(channel.id)} aria-pressed={selectedId === channel.id} className={selectedId === channel.id ? "rk-tv-card active" : "rk-tv-card"}>
+                    <span className="rk-tv-card-icon" aria-hidden="true">▣</span>
+                    <span className="rk-tv-card-copy"><b>{channel.name}</b><small>{channel.country} · {channel.language}</small><em>{channel.provider}</em></span>
+                    <span className="rk-tv-card-arrow">‹</span>
+                  </button>
+                ))}
+              </div>
+            </section>
+          );
+        })}
         {!filtered.length && <p className="rk-tv-empty">لا توجد قناة تطابق البحث أو التصنيف.</p>}
       </section>
       <p role="status" aria-live="polite" className="rk-tv-status">{loading ? "جارٍ تحميل دليل القنوات…" : notice}</p>
-      <p className="rk-tv-disclaimer">القائمة مقتصرة على قنوات إسلامية سنية ومصادر رسمية أو موثقة. التشغيل يتم داخل المشغّل هنا دون فتح صفحات خارجية. قد يتوقف البث مؤقتًا من جهة القناة أو يُقيّد جغرافيًا؛ عندها اختر قناة أخرى.</p>
+      <p className="rk-tv-disclaimer">القنوات مصنّفة حسب تخصصها، وتُشغّل روابط HLS داخل المشغّل الرئيسي دون فتح صفحة خارجية. بعض الروابط من مزوّدات بث عامة وقد تتغير أو تتوقف أو تُقيّد جغرافيًا؛ أزلنا أي قناة لا يمكن نسبتها بوضوح إلى محتوى إسلامي سني.</p>
       <footer className="footer"><a href="/">رسالة خير</a><span>نورٌ يُهدى وأثرٌ يبقى</span></footer>
       <style jsx>{`
         .rk-tv-page{max-width:1240px}
