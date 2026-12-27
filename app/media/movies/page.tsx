@@ -136,18 +136,11 @@ export default function MoviesPage() {
         ))}
       </section>
 
-      <section className="drive-library" aria-label="مكتبة Google Drive">
+      <section className="drive-library" aria-label="مكتبة الفيديو الخاصة">
         <div className="drive-heading">
-          <div><span className="eyebrow">GOOGLE DRIVE · PUBLIC LIBRARY</span><h2>مكتبة الفيديو من Google Drive</h2></div>
-          <a href="https://drive.google.com/drive/folders/1g-J2zZ4u6Rbi85rl6ORBP6NTqtplc2np" target="_blank" rel="noreferrer">فتح المجلد الأصلي ↗</a>
+          <div><span className="eyebrow">PRIVATE VIDEO LIBRARY</span><h2>مكتبة الفيديو</h2></div>
         </div>
-        <p>تظهر الملفات هنا بعد رفعها إلى المجلد المشترك. اختر الفيديو من المكتبة لفتحه في معاينة Google Drive.</p>
-        <iframe
-          title="مكتبة رسالة خير على Google Drive"
-          src="https://drive.google.com/embeddedfolderview?id=1g-J2zZ4u6Rbi85rl6ORBP6NTqtplc2np#grid"
-          loading="lazy"
-          allow="autoplay"
-        />
+        <p>تُعرض هنا ملفات الفيديو المضافة إلى مجلدات مكتبة رسالة خير الخاصة، بعد ربطها وفحص تشغيلها. لا تفتح هذه الصفحة حساب Google ولا تعرض ملفاتك الشخصية.</p>
       </section>
 
       <section className="roadmap">

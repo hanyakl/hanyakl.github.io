@@ -130,6 +130,29 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Bind Google Drive OAuth to isolated Cloudflare preview
+        if: github.event_name == 'pull_request' || github.ref == 'refs/heads/engineering/platform-audit-2026-12-21'
+        shell: bash
+        run: |
+          if [[ -z "${GOOGLE_CLIENT_ID:-}" || -z "${GOOGLE_CLIENT_SECRET:-}" || -z "${GOOGLE_REFRESH_TOKEN:-}" ]]; then
+            echo "::error::Add GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, and GOOGLE_REFRESH_TOKEN as GitHub Actions repository secrets before testing Google Drive OAuth."
+            exit 1
+          fi
+          secret_file="$(mktemp)"
+          trap 'rm -f "$secret_file"' EXIT
+          jq -n \
+            --arg client_id "$GOOGLE_CLIENT_ID" \
+            --arg client_secret "$GOOGLE_CLIENT_SECRET" \
+            --arg refresh_token "$GOOGLE_REFRESH_TOKEN" \
+            --arg folder_id "1g-J2zZ4u6Rbi85rl6ORBP6NTqtplc2np" \
+            '{GOOGLE_CLIENT_ID: $client_id, GOOGLE_CLIENT_SECRET: $client_secret, GOOGLE_REFRESH_TOKEN: $refresh_token, GOOGLE_DRIVE_FOLDER_ID: $folder_id}' > "$secret_file"
+          npx --yes wrangler preview secret bulk "$secret_file" --name resalet-khair-engineering --worker-name hany-akl-platform --message "Enable Google Drive OAuth in the PR preview"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
       - name: Deploy official production Worker to Cloudflare
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: npx --yes @vinext/cloudflare deploy --force

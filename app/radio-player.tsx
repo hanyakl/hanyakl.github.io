@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { RADIO_STATIONS, loadRadioStations } from "./radio-stations";
 
 type Station = (typeof RADIO_STATIONS)[number] & { number: string };
+type NativeRadioState = { type?: string; title?: string; playing?: boolean; buffering?: boolean; error?: string };
 const initialStations: Station[] = RADIO_STATIONS.map((station, index) => ({ ...station, number: String(index + 1).padStart(2, "0") }));
 
 export default function ReliableRadioPlayer() {
