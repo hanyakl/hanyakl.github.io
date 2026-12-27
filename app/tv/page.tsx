@@ -46,45 +46,54 @@ export default function TVPage() {
 
   useEffect(() => {
     const video = videoRef.current;
-    const streamUrl = selected?.embedUrl;
-    if (!video || !streamUrl) return;
+    const sources = selected?.streamUrls?.length ? selected.streamUrls : selected?.embedUrl ? [selected.embedUrl] : [];
+    if (!video || !sources.length) return;
     let hls: any = null;
     let cancelled = false;
-    setNotice("جارٍ الاتصال ببث القناة داخل المشغل…");
+    let sourceIndex = 0;
+    let script: HTMLScriptElement | null = null;
+    setNotice("جارٍ الاتصال بالبث المباشر…");
     video.pause();
     setIsPlaying(false);
     video.volume = volume;
-    video.removeAttribute("src");
-    video.load();
-    const startHls = () => {
+
+    const tryNextSource = () => {
       if (cancelled) return;
+      if (hls) { hls.destroy(); hls = null; }
+      if (sourceIndex >= sources.length) {
+        setNotice("لم يستجب أي رابط بث لهذه القناة حاليًا. جرّب قناة أخرى؛ بعض الناشرين يغيّرون روابط البث أو يقيّدونها جغرافيًا.");
+        return;
+      }
+      const url = sources[sourceIndex++];
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
       const HlsConstructor = (window as any).Hls;
       if (HlsConstructor && HlsConstructor.isSupported()) {
-        hls = new HlsConstructor({ enableWorker: true, lowLatencyMode: false, maxBufferLength: 30, backBufferLength: 30, manifestLoadingMaxRetry: 4, levelLoadingMaxRetry: 4, fragLoadingMaxRetry: 6 });
-        hls.loadSource(streamUrl);
+        hls = new HlsConstructor({ enableWorker: true, lowLatencyMode: false, maxBufferLength: 30, backBufferLength: 30, manifestLoadingMaxRetry: 2, levelLoadingMaxRetry: 2, fragLoadingMaxRetry: 3 });
+        hls.loadSource(url);
         hls.attachMedia(video);
         hls.on(HlsConstructor.Events.MANIFEST_PARSED, () => {
-          if (!cancelled) setNotice("تم تحميل بث القناة. اضغط تشغيل إذا لم يبدأ تلقائيًا.");
+          if (!cancelled) setNotice("تم الاتصال بمصدر البث. اضغط تشغيل للمشاهدة.");
         });
         hls.on(HlsConstructor.Events.ERROR, (_event: unknown, data: any) => {
-          if (data?.fatal && !cancelled) {
-            setNotice("تعذر تحميل البث داخل المشغل من هذا المصدر. جرّب القناة الأخرى.");
-            hls?.destroy();
-            hls = null;
-          }
+          if (data?.fatal && !cancelled) tryNextSource();
         });
       } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
-        video.src = streamUrl;
-        video.addEventListener("loadedmetadata", () => {
-          if (!cancelled) setNotice("البث جاهز داخل مشغل رسالة خير.");
-        }, { once: true });
+        const onReady = () => { if (!cancelled) setNotice("البث جاهز. اضغط تشغيل للمشاهدة."); };
+        const onError = () => { video.removeEventListener("loadedmetadata", onReady); tryNextSource(); };
+        video.addEventListener("loadedmetadata", onReady, { once: true });
+        video.addEventListener("error", onError, { once: true });
+        video.src = url;
       } else {
         setNotice("هذا المتصفح لا يدعم تشغيل بث HLS.");
       }
     };
-    if ((window as any).Hls) startHls();
+
+    const begin = () => { if (!cancelled) tryNextSource(); };
+    if ((window as any).Hls) begin();
     else {
-      let script = document.querySelector<HTMLScriptElement>('script[data-rk-hls="true"]');
+      script = document.querySelector<HTMLScriptElement>('script[data-rk-hls="true"]');
       if (!script) {
         script = document.createElement("script");
         script.src = "https://cdn.jsdelivr.net/npm/hls.js@1.6.15/dist/hls.min.js";
@@ -92,9 +101,9 @@ export default function TVPage() {
         script.dataset.rkHls = "true";
         document.head.appendChild(script);
       }
-      script.addEventListener("load", startHls, { once: true });
+      script.addEventListener("load", begin, { once: true });
       script.addEventListener("error", () => {
-        if (!cancelled) setNotice("تعذر تحميل مكتبة تشغيل البث. تحقق من اتصال الإنترنت.");
+        if (!cancelled) setNotice("تعذر تحميل مشغل البث HLS. تحقق من اتصال الإنترنت.");
       }, { once: true });
     }
     return () => {
@@ -104,7 +113,7 @@ export default function TVPage() {
       video.removeAttribute("src");
       video.load();
     };
-  }, [selected?.embedUrl]);
+  }, [selected?.id]);
 
   const openFullscreen = async () => {
     try {
