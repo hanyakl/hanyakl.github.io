@@ -20,11 +20,26 @@ const items: MediaItem[] = [
   { id: "qamar", title: "قمر بني هاشم", category: "مسلسل", description: "عمل درامي عن السيرة النبوية. الحلقات المرئية المرخصة لم تُربط بعد.", sources: [] },
 ];
 
-const filters = ["الكل", "أفلام", "مسلسلات", "وثائقيات"];
+const filters = ["الكل", "أفلام", "مسلسلات", "وثائقيات"];\n
+const officialLibraries = [
+  { title: "الجزيرة الوثائقية", type: "وثائقيات عربية", description: "أفلام وبرامج وثائقية في التاريخ والمجتمع والثقافة والعلوم.", url: "https://doc.aljazeera.net/", badge: "عربي" },
+  { title: "برامج ووثائقيات الجزيرة", type: "وثائقيات عربية", description: "مكتبة برامج وتحقيقات ووثائقيات من شبكة الجزيرة.", url: "https://www.aljazeera.net/programs/documentaries/", badge: "عربي" },
+  { title: "Al Jazeera Documentaries", type: "وثائقيات عالمية", description: "وثائقيات دولية وسلاسل استقصائية من شبكة الجزيرة.", url: "https://www.aljazeera.com/video/al-jazeera-documentaries/", badge: "دولي" },
+  { title: "Al Jazeera World", type: "وثائقيات عالمية", description: "أفلام وثائقية طويلة عن الشعوب والتاريخ والثقافة.", url: "https://www.aljazeera.com/video/al-jazeera-world/", badge: "دولي" },
+  { title: "Plex – Movies & TV", type: "أفلام ومسلسلات", description: "مكتبة مشاهدة مجانية مدعومة بالإعلانات؛ يختلف التوفر حسب البلد.", url: "https://watch.plex.tv/", badge: "مجاني حسب المنطقة" },
+  { title: "Internet Archive – Feature Films", type: "أفلام", description: "أفلام متاحة ضمن الأرشيف؛ تحقق من حالة الحقوق والترخيص لكل عنوان.", url: "https://archive.org/details/feature_films", badge: "أرشيف" },
+  { title: "Sling Freestream", type: "أفلام وبرامج", description: "قنوات ومحتوى مجاني مدعوم بالإعلانات؛ قد يتطلب التوفر منطقة مدعومة.", url: "https://www.sling.com/freestream/international", badge: "مجاني حسب المنطقة" },
+  { title: "BBC Arabic", type: "أخبار وبرامج", description: "أخبار وتقارير ومقابلات وأفلام وثائقية من الخدمة العربية.", url: "https://www.bbc.com/arabic", badge: "أخبار عربية" },
+  { title: "France 24 Arabic", type: "أخبار وبرامج", description: "تغطية إخبارية دولية باللغة العربية.", url: "https://www.france24.com/ar/", badge: "أخبار عربية" },
+  { title: "DW عربية", type: "أخبار وبرامج", description: "أخبار وتقارير وبرامج وثائقية من دويتشه فيله.", url: "https://www.dw.com/ar", badge: "أخبار عربية" },
+];
+
+const libraryFilters = ["الكل", "أخبار وبرامج", "وثائقيات عربية", "وثائقيات عالمية", "أفلام", "أفلام ومسلسلات"];
+
 
 export default function MoviesPage() {
   const [selected, setSelected] = useState<MediaItem>(items[0]);
-  const [filter, setFilter] = useState("الكل");
+  const [filter, setFilter] = useState("الكل");\n  const [libraryFilter, setLibraryFilter] = useState("الكل");
   const [sourceIndex, setSourceIndex] = useState(0);
   const [sourcesById, setSourcesById] = useState<Record<string, MediaSource[]>>({});
   const [playerMessage, setPlayerMessage] = useState("يجري فحص مصادر الفيديو المتاحة...");
@@ -84,7 +99,7 @@ export default function MoviesPage() {
       <header className="hero">
         <span className="eyebrow">RESALAT KHAIR · PRIVATE CINEMA</span>
         <h1>سينما رسالة خير</h1>
-        <p>مكتبة مرئية دينية وتاريخية، بمشغّل يحمل هوية رسالة خير ويعرض الملفات ومصادر البث المرخّصة داخل المنصة.</p>
+        <p>مركز موحد للأفلام والمسلسلات والأخبار والوثائقيات العربية والعالمية، مع مشغّل داخلي للملفات المرخّصة وروابط مباشرة للمكتبات الرسمية.</p>
         <div className="hero-meta"><span>مشغّل داخلي</span><span>دعم مصادر احتياطية</span><span>لا توجد إحالات إلى YouTube</span></div>
       </header>
 
@@ -171,6 +186,17 @@ export default function MoviesPage() {
         .drive-heading a{color:#d7b96d;text-decoration:none;font-size:12px}
         .drive-library>p{color:#b8ad9a;font-size:12px;line-height:1.8}
         .drive-library iframe{display:block;width:100%;height:560px;border:1px solid #453820;border-radius:12px;background:#090908}
+
+        .official-section{margin-top:34px;padding:18px;border:1px solid #5b4828;border-radius:17px;background:linear-gradient(145deg,#17130d,#0e0d0b)}
+        .official-intro{color:#b8ad9a;font-size:12px;line-height:1.9}
+        .official-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:11px}
+        .official-card{display:flex;flex-direction:column;gap:7px;min-height:154px;padding:15px;border:1px solid #493b25;border-radius:13px;background:#15120e;color:inherit;text-decoration:none;transition:border-color .18s ease,transform .18s ease}
+        .official-card:hover,.official-card:focus-visible{border-color:#d7b96d;transform:translateY(-2px);outline:none}
+        .official-card b{color:#f0d99f;font-size:15px}
+        .official-card small{color:#c8a45e;font-size:11px}
+        .official-card p{color:#b8ad9a;font-size:11px;line-height:1.8;margin:0;flex:1}
+        .official-card strong{color:#d7b96d;font-size:11px}
+        .official-badge{align-self:flex-start;border:1px solid #6c542e;border-radius:20px;padding:4px 8px;color:#e0c57f;font-size:9px}
         .roadmap{margin-top:30px;padding:18px;border:1px solid #4b3c25;border-radius:16px;background:#11100d}.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:9px}.categories span{padding:12px;border:1px solid #3e3322;border-radius:10px;color:#e3d1a7;background:#17140f;font-size:12px}.roadmap p{font-size:11px;margin-bottom:0}
         footer{display:flex;gap:20px;flex-wrap:wrap;margin:30px 0;font-size:13px}
         @media(max-width:640px){.cinema{padding:17px}.hero{padding:32px 3px 20px}.watch{padding:10px}.screen{min-height:190px}.watch-head h2{font-size:17px}.count{max-width:120px;text-align:left;line-height:1.6}.library-title h2{font-size:20px}}
