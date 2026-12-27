@@ -23,14 +23,17 @@ const items: MediaItem[] = [
 const filters = ["الكل", "أفلام", "مسلسلات", "وثائقيات"];
 
 const officialLibraries = [
-  { title: "Internet Archive – Feature Films", type: "أفلام", description: "أفلام كلاسيكية متاحة ضمن الأرشيف المفتوح.", url: "https://archive.org/details/feature_films", badge: "أرشيف مفتوح" },
-  { title: "Internet Archive – البرامج التلفزيونية", type: "مسلسلات", description: "أرشيف برامج ومسلسلات ومواد تلفزيونية؛ تختلف الإتاحة حسب العنوان.", url: "https://archive.org/details/television", badge: "أرشيف مفتوح" },
-  { title: "Plex – الأفلام والمسلسلات", type: "أفلام ومسلسلات", description: "مكتبة مجانية مدعومة بالإعلانات؛ يتغير الكتالوج حسب البلد.", url: "https://watch.plex.tv/", badge: "مجاني حسب المنطقة" },
-  { title: "Plex – المسلسلات", type: "مسلسلات", description: "قسم المسلسلات والبرامج المتاحة للمشاهدة عبر Plex.", url: "https://watch.plex.tv/", badge: "مجاني حسب المنطقة" },
-  { title: "Plex – الوثائقيات", type: "وثائقيات", description: "أفلام وثائقية وبرامج من مزودي محتوى متنوعين؛ يتغير العرض حسب المنطقة.", url: "https://watch.plex.tv/", badge: "مجاني حسب المنطقة" },
-  { title: "الجزيرة الوثائقية", type: "وثائقيات", description: "أفلام وبرامج وثائقية في التاريخ والمجتمع والثقافة والعلوم.", url: "https://doc.aljazeera.net/", badge: "وثائقي عربي" },
-  { title: "Al Jazeera Documentaries", type: "وثائقيات", description: "وثائقيات دولية وسلاسل استقصائية.", url: "https://www.aljazeera.com/video/al-jazeera-documentaries/", badge: "وثائقي دولي" },
-  { title: "Al Jazeera World", type: "وثائقيات", description: "أفلام وثائقية طويلة عن الشعوب والتاريخ والثقافة.", url: "https://www.aljazeera.com/video/al-jazeera-world/", badge: "وثائقي دولي" },
+  { title: "عمر بن الخطاب رضي الله عنه", type: "مسلسلات", description: "مسلسل تاريخي عن سيرة الفاروق رضي الله عنه؛ متاح ضمن مكتبة إسلام تشانل حسب المنطقة.", url: "https://watch.islamchannel.tv/page/home", badge: "مسلسل إسلامي" },
+  { title: "The Chronicles of Ibrahim", type: "مسلسلات", description: "سلسلة رسوم متحركة عن قصة نبي الله إبراهيم عليه السلام، ضمن مكتبة Film & Drama.", url: "https://watch.islamchannel.tv/series/playlist/76", badge: "14 حلقة ظاهرة" },
+  { title: "Commanders of the Faithful", type: "مسلسلات", description: "سلسلة تاريخية عن قادة من تاريخ المسلمين، ضمن مكتبة إسلام تشانل.", url: "https://watch.islamchannel.tv/series/playlist/76", badge: "26 حلقة ظاهرة" },
+  { title: "The Great Judges", type: "مسلسلات", description: "سلسلة عن قضاة تركوا أثرًا في التاريخ الإسلامي.", url: "https://watch.islamchannel.tv/series/playlist/76", badge: "22 حلقة ظاهرة" },
+  { title: "الإمام أحمد بن حنبل", type: "مسلسلات", description: "دراما تاريخية عن حياة الإمام أحمد بن حنبل؛ ضمن مكتبة Alchemiya.", url: "https://watch.alchemiya.com/drama-series", badge: "دراما تاريخية" },
+  { title: "جيل صلاح الدين – The Salahuddin Generation", type: "مسلسلات", description: "سلسلة عن شخصيات وأحداث من التاريخ الإسلامي، ضمن مكتبة يقين.", url: "https://yaqeeninstitute.org/watch", badge: "مشاهدة مجانية" },
+  { title: "مكتبة الأفلام التاريخية الإسلامية", type: "أفلام", description: "أفلام تاريخية عن الحضارة الإسلامية وشخصيات من العالم الإسلامي؛ راجع تفاصيل كل عمل قبل المشاهدة.", url: "https://www.theislamicseries.com/", badge: "أفلام تاريخية" },
+  { title: "The Sultan and the Saint", type: "وثائقيات", description: "فيلم وثائقي تاريخي عن السلطان الكامل والقديس فرنسيس، من Unity Productions Foundation.", url: "https://upf.tv/", badge: "وثائقي تاريخي" },
+  { title: "مكتبة إسلام تشانل – أفلام ودراما", type: "أفلام ومسلسلات", description: "مكتبة مختارة من الأفلام والمسلسلات والوثائقيات الإسلامية من أنحاء العالم.", url: "https://watch.islamchannel.tv/series/playlist/76", badge: "مكتبة متخصصة" },
+  { title: "مكتبة Alchemiya", type: "أفلام ومسلسلات", description: "منصة متخصصة في الأفلام والدراما والوثائقيات عن العالم الإسلامي.", url: "https://watch.alchemiya.com/drama-series", badge: "منصة متخصصة" },
+  { title: "مكتبة يقين المرئية", type: "وثائقيات", description: "أكثر من ألفي مادة مرئية تعليمية وسلاسل متعددة عن القرآن والسيرة والتاريخ الإسلامي.", url: "https://yaqeeninstitute.org/watch", badge: "مجانية" },
 ];
 
 const libraryFilters = ["الكل", "أفلام", "مسلسلات", "وثائقيات", "أفلام ومسلسلات"];
@@ -99,8 +102,8 @@ export default function MoviesPage() {
       <header className="hero">
         <span className="eyebrow">RESALAT KHAIR · PRIVATE CINEMA</span>
         <h1>سينما رسالة خير</h1>
-        <p>مركز للأفلام والمسلسلات والوثائقيات العربية والعالمية، مع مشغّل داخلي للملفات المرخّصة وروابط مباشرة للمكتبات الرسمية.</p>
-        <div className="hero-meta"><span>مشغّل داخلي</span><span>دعم مصادر احتياطية</span><span>لا توجد إحالات إلى YouTube</span></div>
+        <p>سينما للأفلام والمسلسلات التاريخية والإسلامية والوثائقيات الهادفة، مع مشغّل داخلي للأعمال المضافة ومكتبات مشاهدة متخصصة.</p>
+        <div className="hero-meta"><span>مشغّل داخلي</span><span>دعم مصادر احتياطية</span><span>مصادر مشاهدة متخصصة</span></div>
       </header>
 
       <section className="watch" aria-label="مشغل رسالة خير">
@@ -152,8 +155,8 @@ export default function MoviesPage() {
       </section>
 
       <section className="official-section" aria-label="مكتبات المشاهدة">
-        <div className="library-title"><div><span className="eyebrow">WATCH LIBRARIES</span><h2>مكتبة الأفلام والمسلسلات والوثائقيات</h2></div><span className="count">{officialLibraries.length} مصادر</span></div>
-        <p className="official-intro">اختر القسم المناسب. تضم هذه القائمة مكتبات مشاهدة للأفلام والمسلسلات والوثائقيات، ويتغير المحتوى المتاح حسب الدولة والمصدر.</p>
+        <div className="library-title"><div><span className="eyebrow">WATCH LIBRARIES</span><h2>مكتبة الأفلام والمسلسلات الإسلامية</h2></div><span className="count">{officialLibraries.length} مصادر</span></div>
+        <p className="official-intro">اختر القسم المناسب. تضم هذه القائمة أعمالًا تاريخية وإسلامية ومكتبات متخصصة. بعض المنصات تتطلب اشتراكًا أو قد تختلف إتاحتها حسب الدولة.</p>
         <nav className="filters" aria-label="تصنيف مكتبات المشاهدة">
           {libraryFilters.map((name) => <button key={name} type="button" className={libraryFilter === name ? "active" : ""} onClick={() => setLibraryFilter(name)}>{name}</button>)}
         </nav>
