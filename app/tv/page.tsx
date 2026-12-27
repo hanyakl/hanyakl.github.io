@@ -41,6 +41,7 @@ export default function TVPage() {
   const [notice, setNotice] = useState("اختر قناة من القائمة لتشغيل بثها داخل المنصة.");
   const [selectedMedia, setSelectedMedia] = useState(featuredMedia[0]);
   const screenRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const selected = channels.find((channel) => channel.id === selectedId) ?? channels[0];
   const filtered = useMemo(() => channels.filter((channel) => {
     const matchesQuery = [channel.name, channel.country, channel.language, channel.category, channel.provider].join(" ").toLowerCase().includes(query.toLowerCase());
@@ -88,7 +89,7 @@ export default function TVPage() {
         <div className="rk-tv-bezel" ref={screenRef}>
           <div className="rk-tv-screen">
             {selected?.embedUrl ? (
-              <iframe key={selected.id} src={selected.embedUrl} title={selected.name} allow="autoplay; encrypted-media; picture-in-picture; web-share" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" loading="eager" />
+              <video ref={videoRef} key={selected.id} controls playsInline preload="none" autoPlay aria-label={selected.name} />
             ) : (
               <div className="rk-tv-placeholder">
                 <div className="rk-tv-play-mark">▶</div>
@@ -174,7 +175,7 @@ export default function TVPage() {
         .rk-tv-channel-count{margin-inline-start:auto;color:#a99a79}
         .rk-tv-bezel{padding:10px;border:2px solid #4b463b;border-radius:17px;background:linear-gradient(145deg,#292929,#080808 50%,#24211b);box-shadow:0 12px 30px #000,inset 0 1px #ffffff22}
         .rk-tv-screen{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:#020202;display:grid;place-items:center}
-        .rk-tv-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+        .rk-tv-screen iframe,.rk-tv-screen video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;object-fit:contain}
         .rk-tv-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;background:radial-gradient(ellipse at center,#292216 0,#10100e 45%,#030303 100%);color:#f2e6ca}
         .rk-tv-play-mark{display:grid;place-items:center;width:58px;height:58px;margin-bottom:13px;padding-inline-start:4px;border:1px solid #d7b96d;border-radius:50%;color:#e8ca83;font-size:22px;box-shadow:0 0 30px #d7b96d2b}
         .rk-tv-overline{color:#b99a5c;font-size:9px;letter-spacing:.28em}
