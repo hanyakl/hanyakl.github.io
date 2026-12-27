@@ -751,3 +751,10 @@ body{background:var(--rk-vip-bg);color:var(--rk-vip-text)}
 .rk-tv-page .rk-tv-category-title h3{margin:0;color:#ead39d;font-size:17px;font-weight:700}
 .rk-tv-page .rk-tv-category-title span{color:#a9956d;font-size:11px;white-space:nowrap}
 .rk-tv-page .rk-tv-category-group .rk-tv-grid{margin:0}
+
+/* TV channel zapping controls */
+.rk-tv-page .rk-tv-switch-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.rk-tv-page .rk-tv-switch-actions button{min-height:42px;padding:9px 14px;border:1px solid rgba(210,173,103,.48);border-radius:10px;background:#17140e;color:#ecd49a;font-weight:700;cursor:pointer}
+.rk-tv-page .rk-tv-switch-actions button:hover:not(:disabled){background:#2a2112;border-color:#e3c47c}
+.rk-tv-page .rk-tv-switch-actions button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:520px){.rk-tv-page .rk-tv-switch-actions{width:100%;display:grid;grid-template-columns:1fr 1fr}.rk-tv-page .rk-tv-switch-actions button:last-child{grid-column:1/-1}}
