@@ -23,22 +23,17 @@ const items: MediaItem[] = [
 const filters = ["الكل", "أفلام", "مسلسلات", "وثائقيات"];
 
 const officialLibraries = [
-  { title: "الجزيرة الوثائقية", type: "وثائقيات عربية", description: "أفلام وبرامج وثائقية في التاريخ والمجتمع والثقافة والعلوم.", url: "https://doc.aljazeera.net/", badge: "عربي" },
-  { title: "برامج ووثائقيات الجزيرة", type: "وثائقيات عربية", description: "مكتبة برامج وتحقيقات ووثائقيات من شبكة الجزيرة.", url: "https://www.aljazeera.net/programs/documentaries/", badge: "عربي" },
-  { title: "Al Jazeera Documentaries", type: "وثائقيات عالمية", description: "وثائقيات دولية وسلاسل استقصائية من شبكة الجزيرة.", url: "https://www.aljazeera.com/video/al-jazeera-documentaries/", badge: "دولي" },
-  { title: "Al Jazeera World", type: "وثائقيات عالمية", description: "أفلام وثائقية طويلة عن الشعوب والتاريخ والثقافة.", url: "https://www.aljazeera.com/video/al-jazeera-world/", badge: "دولي" },
-  { title: "Plex – الأفلام والمسلسلات", type: "أفلام ومسلسلات", description: "مكتبة مجانية مدعومة بالإعلانات، تضم أفلامًا ومسلسلات وقنوات؛ يتغير الكتالوج حسب البلد.", url: "https://watch.plex.tv/", badge: "مجاني حسب المنطقة" },
-  { title: "Plex – المسلسلات والبرامج", type: "مسلسلات", description: "قسم المسلسلات والبرامج المجانية المتاحة للمشاهدة عبر Plex.", url: "https://watch.plex.tv/", badge: "مجاني حسب المنطقة" },
-  { title: "Internet Archive – البرامج التلفزيونية", type: "مسلسلات", description: "أرشيف برامج ومسلسلات ومواد تلفزيونية؛ تختلف الإتاحة حسب العنوان.", url: "https://archive.org/details/television", badge: "أرشيف مفتوح" },
   { title: "Internet Archive – Feature Films", type: "أفلام", description: "أفلام كلاسيكية متاحة ضمن الأرشيف المفتوح.", url: "https://archive.org/details/feature_films", badge: "أرشيف مفتوح" },
-  { title: "Plex – وثائقيات", type: "وثائقيات عالمية", description: "أفلام وثائقية وبرامج من مزودي محتوى متنوعين؛ يتغير العرض حسب المنطقة.", url: "https://watch.plex.tv/", badge: "مجاني حسب المنطقة" },
-  { title: "Sling Freestream", type: "أفلام وبرامج", description: "قنوات ومحتوى مجاني مدعوم بالإعلانات؛ قد يتطلب التوفر منطقة مدعومة.", url: "https://www.sling.com/freestream/international", badge: "مجاني حسب المنطقة" },
-  { title: "BBC Arabic", type: "أخبار وبرامج", description: "أخبار وتقارير ومقابلات وأفلام وثائقية من الخدمة العربية.", url: "https://www.bbc.com/arabic", badge: "أخبار عربية" },
-  { title: "France 24 Arabic", type: "أخبار وبرامج", description: "تغطية إخبارية دولية باللغة العربية.", url: "https://www.france24.com/ar/", badge: "أخبار عربية" },
-  { title: "DW عربية", type: "أخبار وبرامج", description: "أخبار وتقارير وبرامج وثائقية من دويتشه فيله.", url: "https://www.dw.com/ar", badge: "أخبار عربية" },
+  { title: "Internet Archive – البرامج التلفزيونية", type: "مسلسلات", description: "أرشيف برامج ومسلسلات ومواد تلفزيونية؛ تختلف الإتاحة حسب العنوان.", url: "https://archive.org/details/television", badge: "أرشيف مفتوح" },
+  { title: "Plex – الأفلام والمسلسلات", type: "أفلام ومسلسلات", description: "مكتبة مجانية مدعومة بالإعلانات؛ يتغير الكتالوج حسب البلد.", url: "https://watch.plex.tv/", badge: "مجاني حسب المنطقة" },
+  { title: "Plex – المسلسلات", type: "مسلسلات", description: "قسم المسلسلات والبرامج المتاحة للمشاهدة عبر Plex.", url: "https://watch.plex.tv/", badge: "مجاني حسب المنطقة" },
+  { title: "Plex – الوثائقيات", type: "وثائقيات", description: "أفلام وثائقية وبرامج من مزودي محتوى متنوعين؛ يتغير العرض حسب المنطقة.", url: "https://watch.plex.tv/", badge: "مجاني حسب المنطقة" },
+  { title: "الجزيرة الوثائقية", type: "وثائقيات", description: "أفلام وبرامج وثائقية في التاريخ والمجتمع والثقافة والعلوم.", url: "https://doc.aljazeera.net/", badge: "وثائقي عربي" },
+  { title: "Al Jazeera Documentaries", type: "وثائقيات", description: "وثائقيات دولية وسلاسل استقصائية.", url: "https://www.aljazeera.com/video/al-jazeera-documentaries/", badge: "وثائقي دولي" },
+  { title: "Al Jazeera World", type: "وثائقيات", description: "أفلام وثائقية طويلة عن الشعوب والتاريخ والثقافة.", url: "https://www.aljazeera.com/video/al-jazeera-world/", badge: "وثائقي دولي" },
 ];
 
-const libraryFilters = ["الكل", "أخبار وبرامج", "وثائقيات عربية", "وثائقيات عالمية", "أفلام", "مسلسلات", "أفلام ومسلسلات"];
+const libraryFilters = ["الكل", "أفلام", "مسلسلات", "وثائقيات", "أفلام ومسلسلات"];
 
 
 export default function MoviesPage() {
@@ -104,7 +99,7 @@ export default function MoviesPage() {
       <header className="hero">
         <span className="eyebrow">RESALAT KHAIR · PRIVATE CINEMA</span>
         <h1>سينما رسالة خير</h1>
-        <p>مركز موحد للأفلام والمسلسلات والأخبار والوثائقيات العربية والعالمية، مع مشغّل داخلي للملفات المرخّصة وروابط مباشرة للمكتبات الرسمية.</p>
+        <p>مركز للأفلام والمسلسلات والوثائقيات العربية والعالمية، مع مشغّل داخلي للملفات المرخّصة وروابط مباشرة للمكتبات الرسمية.</p>
         <div className="hero-meta"><span>مشغّل داخلي</span><span>دعم مصادر احتياطية</span><span>لا توجد إحالات إلى YouTube</span></div>
       </header>
 
@@ -157,8 +152,8 @@ export default function MoviesPage() {
       </section>
 
       <section className="official-section" aria-label="مكتبات المشاهدة">
-        <div className="library-title"><div><span className="eyebrow">WATCH LIBRARIES</span><h2>مكتبات الأفلام والمسلسلات والأخبار والوثائقيات</h2></div><span className="count">{officialLibraries.length} مصادر</span></div>
-        <p className="official-intro">اختر القسم المناسب. تضم هذه القائمة مكتبات مجانية ومصادر إعلامية رسمية عربية وعالمية، ويتغير المحتوى المتاح حسب الدولة والمصدر.</p>
+        <div className="library-title"><div><span className="eyebrow">WATCH LIBRARIES</span><h2>مكتبة الأفلام والمسلسلات والوثائقيات</h2></div><span className="count">{officialLibraries.length} مصادر</span></div>
+        <p className="official-intro">اختر القسم المناسب. تضم هذه القائمة مكتبات مشاهدة للأفلام والمسلسلات والوثائقيات، ويتغير المحتوى المتاح حسب الدولة والمصدر.</p>
         <nav className="filters" aria-label="تصنيف مكتبات المشاهدة">
           {libraryFilters.map((name) => <button key={name} type="button" className={libraryFilter === name ? "active" : ""} onClick={() => setLibraryFilter(name)}>{name}</button>)}
         </nav>
