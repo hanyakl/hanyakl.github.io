@@ -66,26 +66,6 @@ export const TV_CHANNELS: TVChannel[] = [
     embedUrl: "https://rotana.hibridcdn.net/rotananet/risala_net-7Y83PP5adWixDF93/playlist.m3u8",
   },
   {
-    id: "al-majd-quran",
-    name: "قناة المجد للقرآن الكريم",
-    country: "السعودية",
-    language: "العربية",
-    category: "القرآن الكريم",
-    provider: "المجد",
-    watchUrl: "https://edge66.magictvbox.com/liveApple/al_majd/tracks-v1a1/mono.m3u8",
-    embedUrl: "https://edge66.magictvbox.com/liveApple/al_majd/tracks-v1a1/mono.m3u8",
-  },
-  {
-    id: "bahrain-quran",
-    name: "قناة البحرين للقرآن الكريم",
-    country: "البحرين",
-    language: "العربية",
-    category: "القرآن الكريم",
-    provider: "تلفزيون البحرين",
-    watchUrl: "https://5c7b683162943.streamlock.net/live/ngrp:Bahrain+Quran_all/playlist.m3u8",
-    embedUrl: "https://5c7b683162943.streamlock.net/live/ngrp:Bahrain+Quran_all/playlist.m3u8",
-  },
-  {
     id: "huda-tv",
     name: "قناة هدى",
     country: "عالمية",
@@ -137,28 +117,6 @@ export const TV_CHANNELS: TVChannel[] = [
     embedUrl: "https://media2.streambrothers.com:1936/8122/8122/playlist.m3u8",
   },
 
-  {
-    id: "al-majd-na",
-    name: "قناة المجد – أمريكا الشمالية",
-    country: "الولايات المتحدة",
-    language: "العربية",
-    category: "الدعوة والدروس الشرعية",
-    provider: "شبكة المجد",
-    watchUrl: "https://5aafcc5de91f1.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8",
-    embedUrl: "https://5aafcc5de91f1.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8",
-    note: "بث HLS من مصدر متداول؛ قد يتغير توفره."
-  },
-  {
-    id: "al-majd-middle-east",
-    name: "قناة المجد – الشرق الأوسط",
-    country: "الشرق الأوسط",
-    language: "العربية",
-    category: "الدعوة والدروس الشرعية",
-    provider: "شبكة المجد",
-    watchUrl: "https://597f64b67707a.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8",
-    embedUrl: "https://597f64b67707a.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8",
-    note: "بث HLS من مصدر متداول؛ قد يتغير توفره."
-  },
 ];
 
 export async function loadTVChannels(): Promise<TVChannel[]> {
