@@ -29,7 +29,7 @@ const officialLibraries = [
   { title: "Al Jazeera World", type: "وثائقيات عالمية", description: "أفلام وثائقية طويلة عن الشعوب والتاريخ والثقافة.", url: "https://www.aljazeera.com/video/al-jazeera-world/", badge: "دولي" },
   { title: "Plex – الأفلام والمسلسلات", type: "أفلام ومسلسلات", description: "مكتبة مجانية مدعومة بالإعلانات، تضم أفلامًا ومسلسلات وقنوات؛ يتغير الكتالوج حسب البلد.", url: "https://watch.plex.tv/", badge: "مجاني حسب المنطقة" },
   { title: "Plex – المسلسلات والبرامج", type: "مسلسلات", description: "قسم المسلسلات والبرامج المجانية المتاحة للمشاهدة عبر Plex.", url: "https://watch.plex.tv/", badge: "مجاني حسب المنطقة" },
-  { title: "Internet Archive – البرامج التلفزيونية", type: "مسلسلات", description: "أرشيف برامج ومسلسلات ومواد تلفزيونية؛ تختلف الإتاحة حسب العنوان.", url: "https://archive.org/details television", badge: "أرشيف مفتوح" },
+  { title: "Internet Archive – البرامج التلفزيونية", type: "مسلسلات", description: "أرشيف برامج ومسلسلات ومواد تلفزيونية؛ تختلف الإتاحة حسب العنوان.", url: "https://archive.org/details/television", badge: "أرشيف مفتوح" },
   { title: "Internet Archive – Feature Films", type: "أفلام", description: "أفلام كلاسيكية متاحة ضمن الأرشيف المفتوح.", url: "https://archive.org/details/feature_films", badge: "أرشيف مفتوح" },
   { title: "Plex – وثائقيات", type: "وثائقيات عالمية", description: "أفلام وثائقية وبرامج من مزودي محتوى متنوعين؛ يتغير العرض حسب المنطقة.", url: "https://watch.plex.tv/", badge: "مجاني حسب المنطقة" },
   { title: "Sling Freestream", type: "أفلام وبرامج", description: "قنوات ومحتوى مجاني مدعوم بالإعلانات؛ قد يتطلب التوفر منطقة مدعومة.", url: "https://www.sling.com/freestream/international", badge: "مجاني حسب المنطقة" },
