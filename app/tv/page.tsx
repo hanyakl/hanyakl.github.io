@@ -134,7 +134,7 @@ export default function TVPage() {
         <div className="rk-tv-brand-icon" aria-hidden="true">
           <svg viewBox="0 0 64 64"><path d="M20 8 32 19 44 8M32 19v7M10 26h44v29H10z" /><path d="M16 32h32v17H16z" /><path d="m25 37 13 4-13 4z" /></svg>
         </div>
-        <div><p className="eyebrow">RESALAT KHAIR · TELEVISION</p><h1>تلفزيون رسالة خير</h1><p className="lead">قنوات إسلامية سنية عربية وعالمية، مع أقسام مستقلة للقرآن والسنة والدعوة والقنوات متعددة اللغات، إلى جانب الأخبار والوثائقيات.</p></div>
+        <div><p className="eyebrow">RESALAT KHAIR · TELEVISION</p><h1>تلفزيون رسالة خير</h1><p className="lead">مكتبة بث إسلامية سنية تضم قنوات القرآن والسنة والدعوة وقنوات إسلامية عالمية بلغات متعددة.</p><a className="rk-tv-download" href="/playlists/islamic-tv.m3u" download="resalat-khair-islamic-tv.m3u">↓ تحميل قائمة IPTV بصيغة M3U</a></div>
       </header>
 
       <section className="rk-tv-theater" aria-label="مشغل التلفزيون">
@@ -202,7 +202,7 @@ export default function TVPage() {
       <p className="rk-tv-disclaimer">يعرض هذا القسم القنوات الإسلامية والقرآنية فقط، ويشغّل بث HLS داخل مشغّل رسالة خير. توفر البث يعتمد على الناشر والمنطقة، وقد تتوقف بعض الروابط أو تُقيّد جغرافيًا.</p>
       <footer className="footer"><a href="/">رسالة خير</a><span>نورٌ يُهدى وأثرٌ يبقى</span></footer>
       <style jsx>{`
-        .rk-tv-page{max-width:1240px}
+        .rk-tv-page{max-width:1240px}\n        .rk-tv-download{display:inline-flex;margin-top:12px;padding:9px 14px;border:1px solid #9d7b42;border-radius:9px;background:#211a0f;color:#e6c77f;text-decoration:none;font-size:12px;font-weight:800}
         .rk-tv-now-under-video{display:flex;flex-direction:column;align-items:center;gap:3px;margin:12px auto 14px;padding:10px 16px;text-align:center}
         .rk-tv-now-under-video small{color:#d2ad67;font-size:11px}
         .rk-tv-now-under-video strong{color:#f0d99f;font-size:clamp(16px,3vw,21px);font-weight:800;line-height:1.6}
