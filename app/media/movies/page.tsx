@@ -27,6 +27,7 @@ const officialLibraries = [
 
 const featuredWorks: Work[] = [
   { id: "official-hijra", title: "هجرة الرسول ﷺ", description: "الفيلم التاريخي المصري (1964)، منشور على القناة الرسمية الموثقة لأي ميديا موفيز.", source: "IMedia Movies · قناة رسمية موثقة", streamUrl: "", embedUrl: "https://www.youtube-nocookie.com/embed/kokK9C6cNI0?rel=0", detailUrl: "https://www.youtube.com/watch?v=kokK9C6cNI0", posterUrl: "https://i.ytimg.com/vi/kokK9C6cNI0/hqdefault.jpg", category: "فيلم", year: "1964", license: "مشاهدة عبر تضمين الناشر الرسمي" },
+  { id: "official-sultan-saint", title: "السلطان والقديس", description: "وثائقي تاريخي عن لقاء السلطان الكامل الأيوبي وفرانسيس الأسيزي سنة 1219، باللغة الإنجليزية.", source: "Unity Productions Foundation · الناشر الأصلي", streamUrl: "", embedUrl: "https://www.youtube-nocookie.com/embed/53h52Vp0pus?rel=0", detailUrl: "https://www.upf.tv/films/sultan-and-the-saint/", posterUrl: "https://i.ytimg.com/vi/53h52Vp0pus/hqdefault.jpg", category: "وثائقي", year: "2025", license: "مشاهدة عبر قناة الناشر الرسمية" },
   { id: "official-omar-1", title: "عمر – الحلقة الأولى", description: "صفحة الحلقة الأولى من المسلسل التاريخي على Apple TV؛ قد يتطلب التشغيل اشتراكًا وتختلف الإتاحة حسب البلد.", source: "Apple TV · صفحة العمل الرسمية", streamUrl: "", detailUrl: "https://tv.apple.com/jo/episode/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-1/umc.cmc.329vgo2hk3zxhi7unxchr0k6j?l=ar&showId=umc.cmc.4dfdqr387gqcaw9sbft0e34ct", posterUrl: "", category: "مسلسل", year: "2020", license: "قد يتطلب اشتراكًا لدى الناشر" },
 ];
 
