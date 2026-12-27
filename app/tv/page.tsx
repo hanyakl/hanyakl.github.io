@@ -15,6 +15,12 @@ export default function TVPage() {
   const screenRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const selected = channels.find((channel) => channel.id === selectedId) ?? channels[0];
+  const selectedIndex = Math.max(0, channels.findIndex((channel) => channel.id === selected?.id));
+  const switchChannel = (direction: -1 | 1) => {
+    if (!channels.length) return;
+    const nextIndex = (selectedIndex + direction + channels.length) % channels.length;
+    setSelectedId(channels[nextIndex].id);
+  };
   const filtered = useMemo(() => channels.filter((channel) => {
     const matchesQuery = [channel.name, channel.country, channel.language, channel.category, channel.provider].join(" ").toLowerCase().includes(query.toLowerCase());
     const matchesCategory = category === "الكل" || channel.category.includes(category) || (category === "وثائقيات عالمية" && /وثائقي|documentary/i.test(channel.category));
@@ -135,7 +141,9 @@ export default function TVPage() {
         <div className="rk-tv-stand"><span /></div>
         <div className="rk-tv-controls">
           <div className="rk-tv-now"><small>يُعرض الآن</small><strong>{selected?.name ?? "لا توجد قناة محددة"}</strong><span>{selected?.country} · {selected?.language}</span></div>
-          <div className="rk-tv-actions">
+          <div className="rk-tv-actions rk-tv-switch-actions">
+            <button type="button" className="rk-tv-switch-btn" onClick={() => switchChannel(-1)} disabled={channels.length < 2} aria-label="القناة السابقة">‹ السابقة</button>
+            <button type="button" className="rk-tv-switch-btn" onClick={() => switchChannel(1)} disabled={channels.length < 2} aria-label="القناة التالية">التالية ›</button>
             <button type="button" onClick={openFullscreen}>{typeof document !== "undefined" && document.fullscreenElement ? "إنهاء ملء الشاشة" : "⛶ ملء الشاشة"}</button>
           </div>
         </div>
