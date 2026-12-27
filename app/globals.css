@@ -718,3 +718,28 @@ body{background:var(--rk-vip-bg);color:var(--rk-vip-text)}
 /* Quran reader: preserve Uthmani text and make verses visually distinct from commentary. */
 .quran-verse>p{font-family:"Amiri","Noto Naskh Arabic",serif!important;font-size:clamp(25px,3.4vw,34px)!important;line-height:2.35!important;font-weight:700!important;color:#edcf83!important;text-align:justify!important;letter-spacing:0!important}
 .quran-verse-number{color:#f1d99e!important;border-color:rgba(216,185,110,.55)!important;background:rgba(216,185,110,.08)!important}
+
+
+/* TV channel guide — clean black and gold cards, RTL-safe spacing */
+.rk-tv-page .rk-tv-directory{margin-top:30px}
+.rk-tv-page .rk-tv-directory-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:0 0 18px;padding:0 0 16px;border-bottom:1px solid rgba(210,173,103,.28)}
+.rk-tv-page .rk-tv-directory-head .eyebrow{margin:0 0 8px;color:#c8a96b;font:700 10px/1.4 Georgia,serif;letter-spacing:.24em}
+.rk-tv-page .rk-tv-directory-head h2{margin:0;color:#f0d99f;font-size:clamp(23px,4vw,31px);line-height:1.35}
+.rk-tv-page .rk-tv-directory-head>span{flex:none;color:#d2ad67;font-size:13px}
+.rk-tv-page .rk-tv-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(145px,.42fr);gap:10px;margin:0 0 18px}
+.rk-tv-page .rk-tv-filters input,.rk-tv-page .rk-tv-filters select{box-sizing:border-box;width:100%;min-width:0;min-height:50px;padding:12px 15px;border:1px solid rgba(210,173,103,.35)!important;border-radius:11px!important;background:#12110e!important;color:#f4eee2!important;font-size:14px}
+.rk-tv-page .rk-tv-filters input::placeholder{color:#958b78;opacity:1}
+.rk-tv-page .rk-tv-filters select option{background:#12110e;color:#f4eee2}
+.rk-tv-page .rk-tv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.rk-tv-page .rk-tv-card{box-sizing:border-box;display:grid!important;grid-template-columns:38px minmax(0,1fr) 18px;align-items:center;gap:12px;width:100%;min-width:0;min-height:91px;margin:0!important;padding:15px!important;border:1px solid rgba(210,173,103,.23)!important;border-radius:13px!important;background:linear-gradient(145deg,#19160f 0%,#100f0c 78%)!important;color:#f4eee2!important;text-align:right!important;box-shadow:0 8px 24px rgba(0,0,0,.2)!important;white-space:normal!important;cursor:pointer;transition:border-color .18s,background .18s,transform .18s}
+.rk-tv-page .rk-tv-card:hover{transform:translateY(-2px);border-color:rgba(240,217,159,.65)!important;background:linear-gradient(145deg,#211b10,#12100c)!important}
+.rk-tv-page .rk-tv-card.active,.rk-tv-page .rk-tv-card[aria-pressed=true]{border-color:#d2ad67!important;background:linear-gradient(145deg,rgba(210,173,103,.19),#15120d 78%)!important;box-shadow:inset 3px 0 #d2ad67,0 9px 25px rgba(0,0,0,.24)!important}
+.rk-tv-page .rk-tv-card-icon{display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(210,173,103,.35);border-radius:11px;background:rgba(210,173,103,.08);color:#e6c77f;font-size:17px}
+.rk-tv-page .rk-tv-card-copy{display:flex!important;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;line-height:1.5}
+.rk-tv-page .rk-tv-card-copy b{display:block;max-width:100%;color:#f0d99f;font-size:15px;font-weight:700;line-height:1.6;overflow-wrap:anywhere}
+.rk-tv-page .rk-tv-card-copy small{display:block;color:#b7ad9b;font-size:11px;line-height:1.5}
+.rk-tv-page .rk-tv-card-copy em{display:inline-block;max-width:100%;padding:3px 8px;border:1px solid rgba(210,173,103,.2);border-radius:20px;background:rgba(210,173,103,.07);color:#c9ad73;font-size:10px;font-style:normal;line-height:1.5}
+.rk-tv-page .rk-tv-card-arrow{color:#c8a96b;font-size:21px;line-height:1}
+.rk-tv-page .rk-tv-empty{padding:18px;border:1px solid rgba(210,173,103,.2);border-radius:12px;color:#b7ad9b;text-align:center}
+.rk-tv-page .rk-tv-status,.rk-tv-page .rk-tv-disclaimer{color:#b7ad9b;line-height:2}
+@media(max-width:700px){.rk-tv-page .rk-tv-grid{grid-template-columns:1fr;gap:9px}.rk-tv-page .rk-tv-card{min-height:82px;padding:13px!important}.rk-tv-page .rk-tv-filters{grid-template-columns:1fr}.rk-tv-page .rk-tv-directory-head h2{font-size:24px}}
