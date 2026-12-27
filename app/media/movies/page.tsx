@@ -27,7 +27,7 @@ const officialLibraries = [
 
 const featuredWorks: Work[] = [
   { id: "official-hijra", title: "هجرة الرسول ﷺ", description: "الفيلم التاريخي المصري (1964)، منشور على القناة الرسمية الموثقة لأي ميديا موفيز.", source: "IMedia Movies · قناة رسمية موثقة", streamUrl: "", embedUrl: "https://www.youtube-nocookie.com/embed/kokK9C6cNI0?rel=0", detailUrl: "https://www.youtube.com/watch?v=kokK9C6cNI0", posterUrl: "https://i.ytimg.com/vi/kokK9C6cNI0/hqdefault.jpg", category: "فيلم", year: "1964", license: "مشاهدة عبر تضمين الناشر الرسمي" },
-  { id: "official-omar-1", title: "عمر بن الخطاب – الحلقة الأولى", description: "الحلقة الأولى من السلسلة التاريخية، ضمن مكتبة إسلامي سيتي التي تعرض السلسلة كاملة في 30 حلقة.", source: "IslamiCity · مكتبة فيديو إسلامية", streamUrl: "", embedUrl: "https://www.islamicity.org/series/omar-ibn-khattab-series-episode-1-english-subtitles/", detailUrl: "https://www.islamicity.org/9106/omar-ibn-khattab-series/", posterUrl: "", category: "مسلسل", year: "2012", license: "مشاهدة عبر صفحة الناشر" },
+  { id: "official-omar-1", title: "عمر – الحلقة الأولى", description: "صفحة الحلقة الأولى من المسلسل التاريخي على Apple TV؛ قد يتطلب التشغيل اشتراكًا وتختلف الإتاحة حسب البلد.", source: "Apple TV · صفحة العمل الرسمية", streamUrl: "", detailUrl: "https://tv.apple.com/jo/episode/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-1/umc.cmc.329vgo2hk3zxhi7unxchr0k6j?l=ar&showId=umc.cmc.4dfdqr387gqcaw9sbft0e34ct", posterUrl: "", category: "مسلسل", year: "2020", license: "قد يتطلب اشتراكًا لدى الناشر" },
 ];
 
 function classify(title: string): Work["category"] {
@@ -51,8 +51,8 @@ export default function MoviesPage() {
   const [volume, setVolume] = useState(0.9);
   const [manualSource, setManualSource] = useState("");
   const [urlDraft, setUrlDraft] = useState("");
-  const activeStream = manualSource || selected?.streamUrl || "";
   const selected = works.find((work) => work.id === selectedId) ?? null;
+  const activeStream = manualSource || selected?.streamUrl || "";
 
   useEffect(() => {
     let active = true;
@@ -168,17 +168,17 @@ export default function MoviesPage() {
         <span className="eyebrow">RESALAT KHAIR · CINEMA</span>
         <h1>سينما رسالة خير</h1>
         <p>أفلام ومسلسلات موثقة من ناشريها، تُعرض داخل مشغّل رسالة خير كلما سمح الناشر بالتضمين، مع مصادر مفتوحة مرخّصة.</p>
-        <div className="hero-meta"><span>مشغّل HTML5 مستقل</span><span>مصادر مرخّصة</span><span>واجهة سوداء وذهبية</span></div>
+        <div className="hero-meta"><span>مشغّل داخلي ومصادر الناشرين</span><span>مصادر مرخّصة</span><span>واجهة سوداء وذهبية</span></div>
         <Link href="/media/player" className="player-cta">▶ افتح مشغّل السينما المستقل</Link>
       </header>
 
       <section className="watch" aria-label="مشغل سينما رسالة خير">
         <div className="watch-head">
           <div><small>{selected ? `${selected.category} · ${selected.source}` : "شاشة العرض"}</small><h2>{selected?.title ?? "شاشة سينما رسالة خير"}</h2></div>
-          <span className="status">{selected ? (selected.embedUrl ? "مشاهدة من الناشر داخل المنصة" : "مصدر فيديو مباشر") : "بانتظار اختيار عمل"}</span>
+          <span className="status">{selected ? (selected.embedUrl ? "مشاهدة من الناشر داخل المنصة" : activeStream ? "مصدر فيديو مباشر" : "صفحة الناشر الرسمية") : "بانتظار اختيار عمل"}</span>
         </div>
         <div className="screen" id="rk-cinema-screen">
-          {selected?.embedUrl ? <iframe src={selected.embedUrl} title={selected.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" /> : activeStream ? <video ref={videoRef} src={activeStream} playsInline preload="metadata" onTimeUpdate={(event) => setCurrent(event.currentTarget.currentTime)} onLoadedMetadata={(event) => { setDuration(event.currentTarget.duration); setMessage("الفيديو جاهز للمشاهدة."); }} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => setMessage("تعذر تحميل هذا الفيديو. قد يكون المصدر متوقفًا أو لا يسمح بالتشغيل المباشر.")} /> : <div className="empty-screen"><span>✦</span><b>رسالة خير</b><small>اختر فيلمًا أو حلقة من المكتبة</small></div>}
+          {selected?.embedUrl ? <iframe src={selected.embedUrl} title={selected.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" /> : activeStream ? <video ref={videoRef} src={activeStream} playsInline preload="metadata" onTimeUpdate={(event) => setCurrent(event.currentTarget.currentTime)} onLoadedMetadata={(event) => { setDuration(event.currentTarget.duration); setMessage("الفيديو جاهز للمشاهدة."); }} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => setMessage("تعذر تحميل هذا الفيديو. قد يكون المصدر متوقفًا أو لا يسمح بالتشغيل المباشر.")} /> : <div className="empty-screen"><span>✦</span><b>رسالة خير</b><small>{selected ? "افتح صفحة الناشر من تفاصيل العمل" : "اختر فيلمًا أو حلقة من المكتبة"}</small></div>}
           <div className="watermark">رسالة خير ✦</div>
         </div>
         {selected?.embedUrl ? <p className="message">المحتوى يُشغّل من مشغّل الناشر الرسمي داخل المنصة. قد تختلف الإتاحة حسب البلد وسياسة الناشر.</p> : <div className="controls">
@@ -204,7 +204,7 @@ export default function MoviesPage() {
       </section>
 
       <section className="catalog-section">
-        <div className="section-head"><div><span className="eyebrow">VIDEO LIBRARY</span><h2>مكتبة المشاهدة</h2></div><span className="count">{works.length} عملًا متاحًا فعليًا</span></div>
+        <div className="section-head"><div><span className="eyebrow">VIDEO LIBRARY</span><h2>مكتبة المشاهدة</h2></div><span className="count">{works.length} عملًا في الفهرس</span></div>
         <div className="search-row"><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="ابحث عن فيلم أو مسلسل أو وثائقي…" aria-label="بحث في مكتبة الفيديو" /><div className="filters">{["الكل", "أفلام", "مسلسلات", "وثائقيات"].map((name) => <button key={name} className={filter === name ? "active" : ""} onClick={() => setFilter(name)}>{name}</button>)}</div></div>
         {loading ? <p className="empty-state">جارٍ فحص مصادر الفيديو…</p> : visible.length ? <div className="catalog">{visible.map((work) => <button key={work.id} type="button" onClick={() => { setManualSource(""); setSelectedId(work.id); setMessage("تم اختيار العمل. جارٍ تجهيز الفيديو…"); }} className={selectedId === work.id ? "work active" : "work"}><span className="poster" style={work.posterUrl ? { backgroundImage: `linear-gradient(0deg,#080705d9,#08070522),url(${work.posterUrl})` } : undefined}><span>▶</span></span><span className="work-copy"><b>{work.title}</b><small>{work.category}{work.year ? ` · ${work.year}` : ""}</small><em>{work.source}</em></span><span className="arrow">←</span></button>)}</div> : <p className="empty-state">لا توجد نتائج في هذا التصنيف حاليًا. لا نعرض أعمالًا وهمية أو فيديوهات بلا مصدر.</p>}
       </section>
