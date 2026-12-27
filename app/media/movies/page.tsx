@@ -136,6 +136,13 @@ export default function MoviesPage() {
         ))}
       </section>
 
+      <section className="drive-library" aria-label="مكتبة الفيديو الخاصة">
+        <div className="drive-heading">
+          <div><span className="eyebrow">PRIVATE VIDEO LIBRARY</span><h2>مكتبة الفيديو</h2></div>
+        </div>
+        <p>تُعرض هنا ملفات الفيديو المضافة إلى مجلدات مكتبة رسالة خير الخاصة، بعد ربطها وفحص تشغيلها. لا تفتح هذه الصفحة حساب Google ولا تعرض ملفاتك الشخصية.</p>
+      </section>
+
       <section className="roadmap">
         <h2>أقسام المكتبة</h2>
         <div className="categories">
