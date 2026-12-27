@@ -128,7 +128,27 @@ export default function MoviesPage() {
     const total = Math.floor(value);
     return `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
   };
-  const loadDirectUrl = () => {\n    const value = urlDraft.trim();\n    if (!/^https?:\\/\\//i.test(value) || !/\\.(mp4|webm|ogg)(\\?.*)?$/i.test(value)) {\n      setMessage("أدخل رابط ملف فيديو مباشرًا بصيغة MP4 أو WebM أو OGG؛ روابط صفحات المواقع لا تعمل كمصدر فيديو.");\n      return;\n    }\n    setSelectedId("");\n    setManualSource(value);\n    setMessage("تم تجهيز رابط الفيديو. اضغط تشغيل لبدء المشاهدة.");\n  };\n  const loadLocalFile = (event: React.ChangeEvent<HTMLInputElement>) => {\n    const file = event.target.files?.[0];\n    if (!file) return;\n    if (!file.type.startsWith("video/")) { setMessage("الملف المختار ليس ملف فيديو."); return; }\n    setSelectedId("");\n    setManualSource(URL.createObjectURL(file));\n    setUrlDraft("");\n    setMessage(`تم تحميل ${file.name} محليًا داخل مشغّل رسالة خير.`);\n  };\n\n  const fullscreen = async () => {
+  const loadDirectUrl = () => {
+    const value = urlDraft.trim();
+    if (!/^https?:\/\//i.test(value) || !/\.(mp4|webm|ogg)(\?.*)?$/i.test(value)) {
+      setMessage("أدخل رابط ملف فيديو مباشرًا بصيغة MP4 أو WebM أو OGG؛ روابط صفحات المواقع لا تعمل كمصدر فيديو.");
+      return;
+    }
+    setSelectedId("");
+    setManualSource(value);
+    setMessage("تم تجهيز رابط الفيديو. اضغط تشغيل لبدء المشاهدة.");
+  };
+  const loadLocalFile = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith("video/")) { setMessage("الملف المختار ليس ملف فيديو."); return; }
+    setSelectedId("");
+    setManualSource(URL.createObjectURL(file));
+    setUrlDraft("");
+    setMessage(`تم تحميل ${file.name} محليًا داخل مشغّل رسالة خير.`);
+  };
+
+  const fullscreen = async () => {
     const screen = document.getElementById("rk-cinema-screen");
     if (!screen) return;
     if (document.fullscreenElement) await document.exitFullscreen();
@@ -166,7 +186,14 @@ export default function MoviesPage() {
             <button className="fullscreen" onClick={fullscreen}>⛶</button>
           </div>
         </div>
-        <div className="source-tools">\n          <div className="source-title">إضافة فيديو للمشاهدة</div>\n          <div className="source-input"><input value={urlDraft} onChange={(event) => setUrlDraft(event.target.value)} placeholder="رابط MP4 أو WebM مباشر…" aria-label="رابط فيديو مباشر" inputMode="url" /><button onClick={loadDirectUrl}>تشغيل الرابط</button></div>\n          <input ref={fileRef} type="file" accept="video/*" hidden onChange={loadLocalFile} />\n          <button className="file-pick" onClick={() => fileRef.current?.click()}>＋ اختيار فيديو من الهاتف</button>\n          <small>يمكنك تشغيل ملف فيديو من جهازك أو رابط مباشر مصرح به. روابط صفحات المواقع لا تعمل كرابط فيديو.</small>\n        </div>\n        <p className="message" role="status" aria-live="polite">{loading ? "جارٍ تحميل المكتبة…" : message}</p>
+        <div className="source-tools">
+          <div className="source-title">إضافة فيديو للمشاهدة</div>
+          <div className="source-input"><input value={urlDraft} onChange={(event) => setUrlDraft(event.target.value)} placeholder="رابط MP4 أو WebM مباشر…" aria-label="رابط فيديو مباشر" inputMode="url" /><button onClick={loadDirectUrl}>تشغيل الرابط</button></div>
+          <input ref={fileRef} type="file" accept="video/*" hidden onChange={loadLocalFile} />
+          <button className="file-pick" onClick={() => fileRef.current?.click()}>＋ اختيار فيديو من الهاتف</button>
+          <small>يمكنك تشغيل ملف فيديو من جهازك أو رابط مباشر مصرح به. روابط صفحات المواقع لا تعمل كرابط فيديو.</small>
+        </div>
+        <p className="message" role="status" aria-live="polite">{loading ? "جارٍ تحميل المكتبة…" : message}</p>
         {selected && <div className="selected-meta"><span>{selected.year || "—"}</span><span>{selected.license || "مصدر المنصة"}</span><a href={selected.detailUrl} target="_blank" rel="noreferrer">صفحة المصدر والتفاصيل ↗</a></div>}
       </section>
 
