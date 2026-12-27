@@ -29,7 +29,7 @@ export const TV_CHANNELS: TVChannel[] = [
     name: "قناة السنة النبوية – المدينة المنورة",
     country: "السعودية",
     language: "العربية",
-    category: "السنة النبوية",
+    category: "السنة النبوية والحديث",
     provider: "البث السعودي",
     watchUrl: "https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8",
     embedUrl: "https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8",
@@ -39,7 +39,7 @@ export const TV_CHANNELS: TVChannel[] = [
     name: "قناة اقرأ",
     country: "السعودية",
     language: "العربية",
-    category: "دعوة وعلوم شرعية",
+    category: "الدعوة والدروس الشرعية",
     provider: "Iqraa",
     watchUrl: "https://jmc-live.ercdn.net/iqraa/iqraa.m3u8",
     embedUrl: "https://jmc-live.ercdn.net/iqraa/iqraa.m3u8",
@@ -121,7 +121,7 @@ export const TV_CHANNELS: TVChannel[] = [
     name: "قناة أطفال ومواهب",
     country: "السعودية",
     language: "العربية",
-    category: "تعليم الأطفال",
+    category: "قنوات الأطفال",
     provider: "Atfal Wa Mawaheb",
     watchUrl: "https://5d658d7e9f562.streamlock.net/atfal1.com/atfal2/playlist.m3u8",
     embedUrl: "https://5d658d7e9f562.streamlock.net/atfal1.com/atfal2/playlist.m3u8",
@@ -135,6 +135,29 @@ export const TV_CHANNELS: TVChannel[] = [
     provider: "Makkah TV",
     watchUrl: "https://media2.streambrothers.com:1936/8122/8122/playlist.m3u8",
     embedUrl: "https://media2.streambrothers.com:1936/8122/8122/playlist.m3u8",
+  },
+
+  {
+    id: "al-majd-na",
+    name: "قناة المجد – أمريكا الشمالية",
+    country: "الولايات المتحدة",
+    language: "العربية",
+    category: "الدعوة والدروس الشرعية",
+    provider: "شبكة المجد",
+    watchUrl: "https://5aafcc5de91f1.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8",
+    embedUrl: "https://5aafcc5de91f1.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8",
+    note: "بث HLS من مصدر متداول؛ قد يتغير توفره."
+  },
+  {
+    id: "al-majd-middle-east",
+    name: "قناة المجد – الشرق الأوسط",
+    country: "الشرق الأوسط",
+    language: "العربية",
+    category: "الدعوة والدروس الشرعية",
+    provider: "شبكة المجد",
+    watchUrl: "https://597f64b67707a.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8",
+    embedUrl: "https://597f64b67707a.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8",
+    note: "بث HLS من مصدر متداول؛ قد يتغير توفره."
   },
 ];
 
