@@ -136,14 +136,6 @@ export default function MoviesPage() {
         ))}
       </section>
 
-      <section className="drive-library" aria-label="مكتبة Google Drive الخاصة">
-        <div className="drive-heading">
-          <div><span className="eyebrow">PRIVATE GOOGLE DRIVE</span><h2>مكتبة الفيديو الخاصة</h2></div>
-          <a href="/api/google-drive/auth">ربط حساب Google بأمان ↗</a>
-        </div>
-        <p>يتم جلب ملفات الفيديو من مجلدات المكتبة الخاصة عبر اتصال آمن من الخادم، ولا تُعرض روابط Google Drive أو بيانات الدخول للزوار.</p>
-      </section>
-
       <section className="roadmap">
         <h2>أقسام المكتبة</h2>
         <div className="categories">
