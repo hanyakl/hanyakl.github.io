@@ -41,3 +41,7 @@
  .academy-reader-actions{align-items:stretch;flex-direction:column}
  .academy-reader-actions>div{justify-content:space-between}
 }
+
+.academy-reader-practice{margin:18px 0 24px;padding:17px 19px;border:1px solid rgba(200,164,91,.25);background:rgba(200,164,91,.035)}
+.academy-reader-practice span{color:var(--gold);font-size:12px;font-weight:700}
+.academy-reader-practice p{margin:8px 0 0;color:#d2cbbb;font-size:13px;line-height:2}
