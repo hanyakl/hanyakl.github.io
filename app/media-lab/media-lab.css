@@ -99,3 +99,13 @@
 .lab-audio-art { display:grid; place-items:center; width:76px; height:76px; border:1px solid rgba(213,177,103,.5); border-radius:50%; font-size:38px; background:rgba(0,0,0,.22); }
 .lab-audio-shell p { margin:0; color:#e5d7b6; font-size:13px; }
 .lab-audio { width:min(100%,640px); }
+
+.lab-featured { max-width:1180px; margin:0 auto 48px; }
+.lab-featured-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:20px; }
+.lab-featured-card { min-width:0; padding:16px; border:1px solid rgba(213,177,103,.22); border-radius:16px; background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015)); }
+.lab-featured-card>b { display:block; color:#ead9b5; font-size:15px; margin-bottom:8px; }
+.lab-featured-card>p { color:#a9a294; font-size:11px; line-height:1.8; min-height:38px; }
+.lab-featured-card>a { display:inline-block; margin:0 0 10px 12px; color:#d8b46a; font-size:11px; text-decoration:underline; text-underline-offset:3px; }
+.lab-featured-frame { position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; border-radius:12px; background:#050505; margin-top:8px; }
+.lab-featured-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+@media(max-width:650px){.lab-featured-grid{grid-template-columns:1fr}.lab-featured-card>p{min-height:0}}
