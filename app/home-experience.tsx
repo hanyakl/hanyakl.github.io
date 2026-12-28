@@ -63,6 +63,7 @@ export default function HomeExperience() {
       <a className="rk-side-link is-active" href="/"><span className="rk-side-icon"><BrandIcon name="home"/></span><b>الرئيسية</b></a>
       <a className="rk-side-link" href="/library/quran"><span className="rk-side-icon"><BrandIcon name="quran"/></span><b>القرآن الكريم</b></a>
       <a className="rk-side-link" href="/library"><span className="rk-side-icon"><BrandIcon name="library"/></span><b>المكتبة</b></a>
+      <a className="rk-side-link" href="/academy"><span className="rk-side-icon">✦</span><b>أكاديمية رسالة خير</b></a>
       <a className="rk-side-link" href="/library/tafsir"><span className="rk-side-icon"><BrandIcon name="tafsir"/></span><b>التفسير</b></a>
       <a className="rk-side-link" href="/library/adhkar"><span className="rk-side-icon"><BrandIcon name="adhkar"/></span><b>الأذكار</b></a>
       <a className="rk-side-link" href="/library/hadith"><span className="rk-side-icon"><BrandIcon name="hadith"/></span><b>الحديث الشريف</b></a>
@@ -77,7 +78,7 @@ export default function HomeExperience() {
         <span><b>رسالة خير</b><small>منصة إسلامية شاملة</small></span>
       </a>
       <nav className="rk-nav" aria-label="القائمة الرئيسية">
-        <a className="active" href="/">الرئيسية</a><a href="/library/quran">القرآن الكريم</a><a href="/library/tafsir">التفسير</a><a href="/library/seerah">السيرة النبوية</a><a href="/library/prophets">قصص الأنبياء</a><a href="/library">المكتبة</a><a href="/prayer-times">مواقيت الصلاة</a><a href="/studio">استوديو رسالة خير</a><a href="/daily-articles">مقالات اليوم</a><a href="/journey">رحلتي</a>
+        <a className="active" href="/">الرئيسية</a><a href="/library/quran">القرآن الكريم</a><a href="/library/tafsir">التفسير</a><a href="/library/seerah">السيرة النبوية</a><a href="/library/prophets">قصص الأنبياء</a><a href="/library">المكتبة</a><a href="/academy">أكاديمية العلم</a><a href="/prayer-times">مواقيت الصلاة</a><a href="/studio">استوديو رسالة خير</a><a href="/daily-articles">مقالات اليوم</a><a href="/journey">رحلتي</a>
       </nav>
       <a className="rk-language" href="/en">AR <span>⌄</span></a>
     </header>
@@ -112,6 +113,7 @@ export default function HomeExperience() {
         <a href="/library/adhkar"><span><BrandIcon name="adhkar"/></span><b>الأذكار</b></a>
         <a href="/prayer-times"><span><BrandIcon name="clock"/></span><b>مواقيت الصلاة</b></a>
         <a href="/library"><span><BrandIcon name="library"/></span><b>المكتبة</b></a>
+        <a href="/academy"><span>✦</span><b>الأكاديمية</b></a>
         <a href="/library/seerah"><span><BrandIcon name="journey"/></span><b>السيرة النبوية</b></a>
         <a href="/daily-articles"><span><BrandIcon name="articles"/></span><b>مقالات اليوم</b></a>
         <a href="/radio"><span><BrandIcon name="radio"/></span><b>الإذاعة</b></a>
