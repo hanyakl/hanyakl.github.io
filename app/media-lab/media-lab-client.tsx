@@ -54,7 +54,7 @@ export default function MediaLab() {
   const [query, setQuery] = useState("محاضرات ودروس دينية");
   const [items, setItems] = useState<MediaItem[]>([]);
   const [selected, setSelected] = useState<MediaItem | null>(null);
-  const [status, setStatus] = useState("جارٍ تجهيز نتائج البحث عن الأعمال العربية والتاريخية…");
+  const [status, setStatus] = useState("جارٍ تجهيز نتائج البحث عن المحاضرات والدروس الدينية…");
   const [loading, setLoading] = useState(false);
   const [playbackStatus, setPlaybackStatus] = useState("");
   const [favorites, setFavorites] = useState<string[]>([]);
@@ -155,7 +155,7 @@ export default function MediaLab() {
               description: textValue(doc.description || metadata?.metadata?.description).slice(0, 300),
               creator: textValue(doc.creator || metadata?.metadata?.creator) || "غير محدد",
               fileName: playable.name,
-              streamUrl: `https://archive.org/download/${encodeURIComponent(doc.identifier)}/${video.name
+              streamUrl: `https://archive.org/download/${encodeURIComponent(doc.identifier)}/${playable.name
                 .split("/")
                 .map(encodeURIComponent)
                 .join("/")}`,
@@ -173,7 +173,7 @@ export default function MediaLab() {
       setStatus(
         valid.length
           ? `ظهرت ${valid.length} نتيجة بملفات صوت أو فيديو مباشرة. اضغط تشغيل لاختبارها داخل المشغل.`
-          : "لم يظهر ملف فيديو مباشر لهذه العبارة. جرّب أحد التصنيفات المقترحة أو اكتب عنوانًا آخر."
+          : "لم يظهر ملف صوت أو فيديو مباشر لهذه العبارة. جرّب تصنيفًا آخر أو اكتب اسم المحاضر أو عنوان الدرس."
       );
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "حدث خطأ أثناء البحث.");
@@ -193,7 +193,7 @@ export default function MediaLab() {
 
   function chooseItem(item: MediaItem) {
     setSelected(item);
-    setPlaybackStatus("جارٍ تحميل ملف الفيديو داخل المشغل…");
+    setPlaybackStatus("جارٍ تحميل المادة داخل المشغل…");
   }
 
   return (
@@ -214,8 +214,8 @@ export default function MediaLab() {
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="اكتب اسم الفيلم أو المسلسل…"
-            aria-label="اسم الفيلم أو المسلسل"
+            placeholder="ابحث عن محاضرة أو درس أو فيلم…"
+            aria-label="البحث في المكتبة الدينية والمرئية"
           />
           <button type="submit" disabled={loading}>{loading ? "جارٍ البحث…" : "بحث"}</button>
         </form>
