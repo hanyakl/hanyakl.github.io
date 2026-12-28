@@ -256,6 +256,17 @@ export default function Academy() {
     const lessonIndex = course.lessons.findIndex((item) => item.id === lesson.id);
     const previousLesson = course.lessons[lessonIndex - 1];
     const followingLesson = course.lessons[lessonIndex + 1];
+    const practiceTasks: Record<string, string> = {
+      quran: "اقرأ الآيات المرتبطة بموضوع الدرس من المصحف، ثم راجع تفسيرًا ميسرًا موثوقًا، واكتب فائدة واحدة ثابتة من النص.",
+      hadith: "ارجع إلى مصدر الحديث المذكور، وتحقق من لفظه وراويه ودرجته، ثم اكتب المعنى الذي فهمته دون زيادة على النص.",
+      seerah: "رتّب أحداث الدرس في نقاط زمنية، واستخرج خُلُقًا أو موقفًا ثابتًا يمكن تطبيقه في حياتك.",
+      aqeedah: "اكتب تعريف المصطلح كما ورد في الدرس، ثم اذكر دليلًا صحيحًا عليه، واترك المسائل الدقيقة لأهل العلم.",
+      akhlaq: "اختر موقفًا يوميًا واحدًا تطبق فيه الخلق الذي تعلمته، وراجع نفسك في نهاية اليوم.",
+      "seerah-companions": "اكتب موقفًا موثقًا من سيرة الشخصية التي يتناولها الدرس، ثم استخرج قيمة عملية من الموقف.",
+      fiqh: "راجع المسألة في مصدر فقهي موثوق، وحدد ما اتفق عليه وما يحتاج إلى سؤال عالم بحسب حالتك.",
+      arabic: "استخرج ثلاث كلمات أو تراكيب من آية أو حديث، وحدد معناها ووظيفتها اللغوية بالاستعانة بمرجع."
+    };
+    const practiceTask = practiceTasks[course.id] || "راجع نقاط الدرس واكتب تطبيقًا عمليًا مناسبًا لما تعلمته.";
     return (
       <main className="academy academy-reader" dir="rtl">
         <header className="academy-topbar">
@@ -283,6 +294,7 @@ export default function Academy() {
             <div className="academy-reader-meta"><span>هدف الدرس</span><strong>{lesson.objective}</strong></div>
             <div className="academy-lesson-body">{lesson.body.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
             <div className="academy-reader-takeaway"><b>خلاصة الدرس</b><p>{lesson.body[lesson.body.length - 1]}</p></div>
+            <div className="academy-reader-practice"><span>تطبيق عملي</span><p>{practiceTask}</p></div>
             <a className="academy-source" href={lesson.source.url} target={lesson.source.url.startsWith("http") ? "_blank" : undefined} rel={lesson.source.url.startsWith("http") ? "noreferrer" : undefined}><span>المصدر والمراجعة</span><b>{lesson.source.label} ↗</b></a>
             <div className="academy-quiz">
               <span className="academy-kicker">مراجعة الفهم</span><h2>اختبر فهمك</h2><p>{lesson.question}</p>
