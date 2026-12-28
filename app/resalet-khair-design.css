@@ -1307,3 +1307,181 @@
  .rk-home-ayah-copy{padding:12px 8px}
  .rk-home-ayah-copy h2{font-size:23px}
 }
+
+
+/* Clean editorial black-and-gold home refresh — 2026-12-28 */
+.rk-home{
+  --rk-gold:#d6b568;--rk-light:#f3f0e8;
+  display:block!important;min-height:100vh;overflow:visible!important;
+  background:#101010!important;color:#f3f0e8;
+}
+.rk-app-sidebar{display:none!important}
+.rk-home>.rk-header{
+  position:sticky;top:0;z-index:80;width:100%;max-width:none;min-height:76px;
+  margin:0;padding:10px clamp(16px,4vw,64px);
+  display:flex;align-items:center;gap:28px;
+  border-bottom:1px solid rgba(214,181,104,.25);
+  background:rgba(16,16,16,.96);backdrop-filter:blur(18px);
+  box-shadow:0 8px 24px rgba(0,0,0,.22);
+}
+.rk-home>.rk-header .rk-brand{display:flex!important}
+.rk-home>.rk-header .rk-brand img{width:42px;height:42px;filter:none}
+.rk-home>.rk-header .rk-brand b{font-size:24px;color:#d6b568}
+.rk-home>.rk-header .rk-brand small{font-size:10px;color:#aaa398}
+.rk-home>.rk-header .rk-nav{
+  flex:1;min-width:0;display:flex;align-items:center;justify-content:flex-start;
+  gap:clamp(12px,1.4vw,22px);overflow-x:auto;scrollbar-width:none;
+}
+.rk-home>.rk-header .rk-nav::-webkit-scrollbar{display:none}
+.rk-home>.rk-header .rk-nav a{font-size:12px;color:#c9c4b9;padding:9px 0}
+.rk-home>.rk-header .rk-nav a.active,.rk-home>.rk-header .rk-nav a:hover{color:#e2c47f;border-color:#d6b568}
+.rk-home>.rk-header .rk-language{color:#d6b568;white-space:nowrap}
+.rk-app-main{width:min(1220px,100%);margin:0 auto;padding:20px clamp(14px,3vw,36px) 38px;overflow:visible}
+.rk-app-main>.rk-parent-dua{
+  width:100%;margin:0 0 18px;padding:12px 18px;
+  border:1px solid rgba(214,181,104,.28);border-radius:12px;
+  background:#171715;box-shadow:none;
+}
+.rk-parent-dua>span{background:rgba(214,181,104,.12);color:#d6b568;border:1px solid rgba(214,181,104,.25)}
+.rk-parent-dua b{color:#d6b568;font-size:12px}
+.rk-parent-dua p{color:#f3f0e8;font-size:18px}
+.rk-app-welcome{
+  width:100%;min-height:190px;margin:0 0 18px;padding:28px clamp(18px,3vw,34px);
+  border:1px solid rgba(214,181,104,.34);border-radius:16px;
+  background:radial-gradient(ellipse at 8% 50%,rgba(214,181,104,.10),transparent 48%),linear-gradient(115deg,#171715,#111110 70%);
+  box-shadow:none;
+}
+.rk-app-welcome-copy h1{color:#d6b568;font-family:Amiri,serif;font-size:clamp(38px,5vw,54px)}
+.rk-app-welcome-copy p{color:#c7c1b5;font-size:14px}
+.rk-app-welcome-quran{
+  border:1px solid #d6b568;border-radius:10px;padding:12px 17px;
+  background:#d6b568;color:#101010;box-shadow:none;
+}
+.rk-app-welcome-quran span{display:grid;place-items:center}
+.rk-app-welcome-quran svg{width:27px;height:27px;stroke:#101010}
+.rk-about-compact{
+  width:100%!important;grid-template-columns:minmax(0,1fr) auto auto!important;
+  margin:0 0 28px!important;padding:13px 18px!important;
+  border:1px solid rgba(214,181,104,.2)!important;border-radius:12px!important;
+  background:#141413!important;box-shadow:none!important;backdrop-filter:none!important;
+}
+.rk-about-compact-brand img{filter:none!important}
+.rk-about-compact-brand h2{color:#d6b568!important}
+.rk-about-compact-founder{border-color:rgba(214,181,104,.2)!important}
+.rk-about-more{color:#d6b568!important}
+.rk-home-sections{width:100%;max-width:none;margin:0 0 26px}
+.rk-home-sections .rk-app-launcher-heading{margin:0 0 13px}
+.rk-home-sections .rk-app-launcher-heading h2{font:700 27px Amiri,serif;color:#f3f0e8}
+.rk-home-section-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.rk-home-section-grid>a{
+  min-height:116px;border:1px solid rgba(214,181,104,.23);border-radius:12px;
+  background:#151514;box-shadow:none;backdrop-filter:none;
+}
+.rk-home-section-grid>a:hover{transform:translateY(-2px);border-color:#d6b568;background:#1c1b18}
+.rk-home-section-grid>a>span{background:rgba(214,181,104,.09);border:1px solid rgba(214,181,104,.22);border-radius:10px}
+.rk-home-section-grid svg,.rk-home-section-grid svg .rk-icon-glyph{stroke:#d6b568}
+.rk-home-section-grid b{font-size:13px;color:#eee9df}
+.rk-home-radio{width:100%;margin:26px 0 30px!important}
+.rk-home-radio .rk-section-heading{text-align:right;margin:0 0 12px}
+.rk-home-radio .rk-section-heading h2{font:700 28px Amiri,serif;color:#d6b568}
+.rk-home-radio .rk-section-heading p{font-size:12px;color:#a9a397}
+.rk-home-radio .rk-radio-live-player{
+  margin:0;padding:18px;border:1px solid rgba(214,181,104,.25);
+  border-radius:14px;background:#151514;box-shadow:none;
+}
+.rk-home-radio .rk-radio-station-choices button{
+  border:1px solid rgba(214,181,104,.2);border-radius:9px;background:#101010;
+}
+.rk-home-radio .rk-radio-station-choices button.selected{background:#211d14;border-color:#d6b568;box-shadow:none}
+.rk-home-radio .rk-radio-live-label,.rk-home-radio .rk-radio-player-links a{color:#d6b568}
+.rk-home-radio .rk-radio-now-playing b{color:#f3f0e8}
+.rk-home-radio audio{accent-color:#d6b568}
+.rk-home-ayah,.rk-article,.rk-daily,.rk-home .rk-daily-calendar{
+  border:1px solid rgba(214,181,104,.22);border-radius:14px;
+  background:#141413;box-shadow:none;
+}
+.rk-home-ayah{width:100%;margin:20px 0;grid-template-columns:130px minmax(0,1fr)}
+.rk-home-ayah-copy h2{color:#f3f0e8}
+.rk-home-social{width:100%;margin:18px 0 22px}
+.rk-home-social>a{border-color:rgba(214,181,104,.25);background:#151514}
+.rk-home-social>a b{background:#d6b568;color:#101010}
+.rk-article{width:100%;margin:22px 0;grid-template-columns:.55fr 1.45fr}
+.rk-article-art{min-height:210px}
+.rk-article-copy h2{color:#d6b568}
+.rk-button{border-radius:8px;background:#d6b568;color:#101010!important;box-shadow:none}
+.rk-daily{width:100%;margin:22px 0;padding:20px 24px}
+.rk-daily h2,.rk-daily p{color:#e8d7ae}
+.rk-counter button{background:#d6b568;border-color:#d6b568;color:#101010}
+.rk-app-bottom-nav{display:none!important}
+.rk-footer{width:min(1220px,calc(100% - 32px));margin:0 auto;border-color:rgba(214,181,104,.2)}
+.rk-footer .rk-brand b{color:#d6b568}
+@media(max-width:900px){
+ .rk-home>.rk-header{gap:16px;padding-inline:18px}
+ .rk-home>.rk-header .rk-nav{gap:14px}
+ .rk-home-section-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:680px){
+ .rk-home{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ .rk-home>.rk-header{min-height:64px;padding:8px 14px;gap:10px}
+ .rk-home>.rk-header .rk-brand{gap:7px}
+ .rk-home>.rk-header .rk-brand b{font-size:20px}
+ .rk-home>.rk-header .rk-brand small{font-size:9px}
+ .rk-home>.rk-header .rk-nav{display:none!important}
+ .rk-home>.rk-header .rk-language{display:block;margin-inline-start:auto;font-size:11px}
+ .rk-app-main{padding:12px 13px 22px}
+ .rk-app-main>.rk-parent-dua{margin-bottom:12px;padding:10px 12px}
+ .rk-parent-dua p{font-size:16px}
+ .rk-app-welcome{min-height:155px;padding:20px 16px;gap:12px;border-radius:13px}
+ .rk-app-welcome-copy h1{font-size:37px}
+ .rk-app-welcome-copy p{font-size:12px}
+ .rk-app-welcome-quran{padding:10px 11px;gap:7px;font-size:11px;white-space:normal}
+ .rk-app-welcome-quran i{display:none}
+ .rk-about-compact{grid-template-columns:1fr auto!important;padding:10px!important;gap:8px!important}
+ .rk-about-compact-brand img{width:43px!important;height:43px!important;flex-basis:43px!important}
+ .rk-about-compact-brand h2{font-size:23px!important}
+ .rk-about-compact-brand p{font-size:12px!important}
+ .rk-about-compact-founder{display:none!important}
+ .rk-about-more{font-size:10px!important;white-space:normal!important}
+ .rk-home-sections .rk-app-launcher-heading h2{font-size:24px}
+ .rk-home-section-grid{
+  display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
+  gap:9px;padding:2px 1px 10px;scrollbar-width:thin;scrollbar-color:#8d754b transparent;
+ }
+ .rk-home-section-grid>a{flex:0 0 132px;min-height:108px;scroll-snap-align:start}
+ .rk-home-radio{margin:20px 0 24px!important}
+ .rk-home-radio .rk-section-heading h2{font-size:25px}
+ .rk-home-radio .rk-radio-live-player{padding:13px}
+ .rk-home-radio .rk-radio-station-choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .rk-home-radio .rk-radio-station-choices button{min-height:74px;padding:10px}
+ .rk-home-radio .rk-radio-station-choices button span{font-size:12px}
+ .rk-home-radio .rk-radio-station-choices button small{font-size:10px}
+ .rk-home-ayah{grid-template-columns:72px minmax(0,1fr);min-height:112px}
+ .rk-home-ayah-art{min-height:112px}
+ .rk-home-ayah-art img{width:75px;height:75px}
+ .rk-home-ayah-art span{font-size:48px}
+ .rk-home-ayah-copy{padding:12px 8px}
+ .rk-home-ayah-copy h2{font-size:22px}
+ .rk-article{grid-template-columns:1fr;margin:18px 0}
+ .rk-article-art{min-height:125px}
+ .rk-article-copy{padding:17px}
+ .rk-article-copy h2{font-size:25px}
+ .rk-daily{padding:17px;gap:14px}
+ .rk-daily h2{font-size:22px}
+ .rk-daily p{font-size:22px}
+ .rk-app-bottom-nav{
+  display:flex!important;position:fixed;z-index:120;bottom:0;left:0;right:0;
+  align-items:center;justify-content:space-around;gap:2px;
+  padding:7px 8px calc(7px + env(safe-area-inset-bottom));
+  background:rgba(16,16,16,.97);border-top:1px solid rgba(214,181,104,.35);
+  box-shadow:0 -8px 24px rgba(0,0,0,.42);backdrop-filter:blur(16px)
+ }
+ .rk-app-bottom-nav a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;color:#c9c4b9;font-size:9px}
+ .rk-app-bottom-nav a span{width:29px;height:26px;display:grid;place-items:center;color:#d6b568}
+ .rk-app-bottom-nav a svg{width:23px;height:23px}
+ .rk-app-bottom-nav a b{font-size:9px;color:#d8d1c5}
+ .rk-app-bottom-nav a.is-home span{width:34px;height:34px;margin-top:-12px;border-radius:10px;background:#d6b568;color:#101010}
+ .rk-app-bottom-nav a.is-home svg{stroke:#101010}
+}
+@media(prefers-reduced-motion:reduce){
+ .rk-home *{scroll-behavior:auto!important;transition:none!important}
+}
