@@ -237,6 +237,42 @@ export default function MediaLab() {
         </div>
       </section>
 
+      <section className="lab-featured" aria-label="دروس ومحاضرات موثوقة">
+        <div className="lab-section-heading">
+          <div><span className="lab-eyebrow">TRUSTED SCHOLARS</span><h2>دروس ومحاضرات العلماء</h2></div>
+          <span className="lab-count">مصادر مختارة</span>
+        </div>
+        <p className="lab-status">مواد من القنوات والمواقع المعروفة. اختر العالم لعرض مادته هنا، وإذا منع المصدر التضمين فستجد رابط المصدر الأصلي بوضوح.</p>
+        <div className="lab-featured-grid">
+          <article className="lab-featured-card">
+            <b>الإمام محمد متولي الشعراوي</b>
+            <p>تفسير القرآن والخواطر الإيمانية – من القناة الرسمية الموثقة.</p>
+            <a href="https://www.youtube.com/@alsharawiofficial" target="_blank" rel="noreferrer">القناة الرسمية</a>
+            <a href="https://www.youtube.com/watch?v=Gnwmzm9uXOE" target="_blank" rel="noreferrer">تفسير آيات الحج</a>
+            <div className="lab-featured-frame"><iframe src="https://www.youtube-nocookie.com/embed/Gnwmzm9uXOE" title="تفسير الشعراوي - القناة الرسمية" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen /></div>
+          </article>
+          <article className="lab-featured-card">
+            <b>الدكتور محمد راتب النابلسي</b>
+            <p>دروس في الإيمان والخلق والتفسير والسيرة من موقع موسوعة النابلسي.</p>
+            <a href="https://nabulsi.com/" target="_blank" rel="noreferrer">موسوعة النابلسي الرسمية</a>
+            <a href="https://nabulsi.com/story/الإيمان%20هو%20الخلق50%20:%20مقومات%20التكليف%20:%20الاختيار%20-%20الأدلة%20النقلية%20والعقلية%20والحسية%20ـ%20مجتمع%20النمل3783" target="_blank" rel="noreferrer">درس: الإيمان هو الخلق</a>
+            <div className="lab-featured-frame"><iframe src="https://nabulsi.com/story/الإيمان%20هو%20الخلق50%20:%20مقومات%20التكليف%20:%20الاختيار%20-%20الأدلة%20النقلية%20والعقلية%20والحسية%20ـ%20مجتمع%20النمل3783" title="درس للدكتور راتب النابلسي" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" /></div>
+          </article>
+          <article className="lab-featured-card">
+            <b>إذاعة القرآن الكريم من القاهرة</b>
+            <p>التراث الإذاعي وخواطر الشعراوي وبرامج علوم القرآن.</p>
+            <a href="https://misrquran.gov.eg/programmes/details/b0bcd502-20c1-4b53-a342-3d3f2f99b3c8" target="_blank" rel="noreferrer">خواطر الشعراوي – الإذاعة الرسمية</a>
+            <a href="https://misrquran.gov.eg/programmes/details/c5e0f123-b038-485e-b156-4bab84e0008f" target="_blank" rel="noreferrer">حديث الشعراوي – الإذاعة الرسمية</a>
+          </article>
+          <article className="lab-featured-card">
+            <b>مكتبة الشعراوي الصوتية والمرئية</b>
+            <p>تضم تفسير القرآن وبرامج الأحاديث القدسية وقصص القرآن والخواطر الإيمانية.</p>
+            <a href="https://alkabbah.com/lessons" target="_blank" rel="noreferrer">تصفح دروس شبكة الكعبة</a>
+            <a href="https://www.sharawe.com/" target="_blank" rel="noreferrer">موقع تراث الشيخ الشعراوي</a>
+          </article>
+        </div>
+      </section>
+
       <section className="lab-results" aria-live="polite">
         <div className="lab-section-heading">
           <div><span className="lab-eyebrow">PLAYABLE AUDIO & VIDEO</span><h2>نتائج المكتبة</h2></div>
