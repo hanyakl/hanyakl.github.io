@@ -4,6 +4,8 @@ import android.graphics.Color
 import android.os.Bundle
 import android.view.Gravity
 import android.view.View
+import android.widget.Button
+import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.ComponentActivity
@@ -18,6 +20,7 @@ class MainActivity : ComponentActivity() {
     private var player: ExoPlayer? = null
     private lateinit var playerView: PlayerView
     private lateinit var status: TextView
+    private lateinit var urlInput: EditText
 
     // Send a direct HTTPS media URL using the "media_url" Intent extra.
     // HLS (.m3u8) and common progressive formats such as MP4 are supported.
@@ -38,6 +41,32 @@ class MainActivity : ComponentActivity() {
             gravity = Gravity.CENTER
             setPadding(16, 22, 16, 18)
         }
+        urlInput = EditText(this).apply {
+            hint = "ألصق رابط MP4 أو بث M3U8 هنا"
+            setHintTextColor(Color.rgb(150, 140, 120))
+            setTextColor(Color.rgb(245, 237, 221))
+            textSize = 14f
+            singleLine = true
+            setPadding(16, 10, 16, 10)
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_URI
+            setBackgroundColor(Color.rgb(28, 25, 19))
+            layoutParams = LinearLayout.LayoutParams(-1, -2).apply {
+                setMargins(16, 8, 16, 4)
+            }
+        }
+        val playButton = Button(this).apply {
+            text = "تشغيل الرابط"
+            setTextColor(Color.rgb(20, 16, 8))
+            setBackgroundColor(Color.rgb(212, 175, 98))
+            layoutParams = LinearLayout.LayoutParams(-1, -2).apply {
+                setMargins(16, 4, 16, 10)
+            }
+            setOnClickListener {
+                val source = urlInput.text.toString().trim()
+                if (source.isNotEmpty()) playUrl(source)
+                else status.text = "أدخل رابط الفيديو أو البث أولًا."
+            }
+        }
         playerView = PlayerView(this).apply {
             useController = true
             resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FIT
@@ -53,12 +82,15 @@ class MainActivity : ComponentActivity() {
             setPadding(14, 14, 14, 18)
         }
         root.addView(heading)
+        root.addView(urlInput)
+        root.addView(playButton)
         root.addView(playerView)
         root.addView(status)
         setContentView(root)
 
         initializePlayer()
         intent.getStringExtra("media_url")?.takeIf { it.startsWith("https://") }?.let {
+            urlInput.setText(it)
             playUrl(it, intent.getStringExtra("media_title") ?: "مقطع مرئي")
         }
     }
