@@ -44,7 +44,7 @@ function isPlayableFile(file: { name?: string; source?: string; size?: string; f
 }
 
 export default function MediaLab() {
-  const [query, setQuery] = useState("مسلسل تاريخي");
+  const [query, setQuery] = useState("مسلسلات عربية تاريخية");
   const [items, setItems] = useState<MediaItem[]>([]);
   const [selected, setSelected] = useState<MediaItem | null>(null);
   const [status, setStatus] = useState("جارٍ تجهيز نتائج البحث عن الأعمال العربية والتاريخية…");
@@ -175,7 +175,7 @@ export default function MediaLab() {
   }, []);
 
   useEffect(() => {
-    void searchArchive("مسلسل تاريخي");
+    void searchArchive("مسلسلات عربية تاريخية");
   }, [searchArchive]);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
