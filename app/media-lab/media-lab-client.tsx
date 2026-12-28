@@ -24,7 +24,6 @@ type MediaItem = {
 
 const QUICK_SEARCHES = [
   { label: "أفلام دينية إسلامية", terms: ["أفلام دينية إسلامية", "فيلم إسلامي", "فيلم ديني", "islamic film", "religious movie", "prophet stories"] },
-  { label: "أفلام مصرية هادفة", terms: ["أفلام مصرية", "فيلم مصري", "Egyptian movie", "Egyptian Arabic film", "Arabic movie"] },
   { label: "مسلسلات عربية تاريخية", terms: ["مسلسلات عربية تاريخية", "مسلسل تاريخي عربي", "مسلسل تاريخي", "Arabic historical series", "historical Arabic drama"] },
   { label: "كرتون إسلامي للأطفال", terms: ["كرتون إسلامي", "رسوم متحركة إسلامية", "كرتون ديني للأطفال", "Islamic cartoon", "Islamic animation", "Arabic children animation"] },
   { label: "أفلام وثائقية", terms: ["أفلام وثائقية", "وثائقي إسلامي", "Islamic documentary", "Arabic documentary", "history documentary"] },
