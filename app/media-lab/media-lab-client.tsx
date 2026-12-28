@@ -19,6 +19,7 @@ type MediaItem = {
   fileName: string;
   streamUrl: string;
   size: number;
+  mediaKind: "audio" | "video";
 };
 
 const QUICK_SEARCHES = [
@@ -28,7 +29,8 @@ const QUICK_SEARCHES = [
   { label: "كرتون إسلامي للأطفال", terms: ["كرتون إسلامي", "رسوم متحركة إسلامية", "كرتون ديني للأطفال", "Islamic cartoon", "Islamic animation", "Arabic children animation"] },
   { label: "أفلام وثائقية", terms: ["أفلام وثائقية", "وثائقي إسلامي", "Islamic documentary", "Arabic documentary", "history documentary"] },
   { label: "مسلسلات اجتماعية هادفة", terms: ["مسلسلات اجتماعية هادفة", "مسلسل اجتماعي عربي", "مسلسل اجتماعي", "Arabic social drama", "family Arabic series"] },
-  { label: "برامج دينية", terms: ["برامج دينية", "برنامج ديني", "دروس إسلامية", "Islamic lecture", "Islamic program", "Arabic religious program"] }
+  { label: "برامج دينية", terms: ["برامج دينية", "برنامج ديني", "دروس إسلامية", "Islamic lecture", "Islamic program", "Arabic religious program"] },
+  { label: "محاضرات ودروس دينية", terms: ["محاضرات دينية", "دروس دينية", "محاضرات إسلامية", "دروس إسلامية", "خطب الجمعة", "دروس العلماء", "Islamic lectures", "Islamic lessons", "Islamic sermons", "Quran lessons", "hadith lessons", "Arabic Islamic lecture"] }
 ];
 
 function textValue(value: string | string[] | number | undefined): string {
@@ -36,9 +38,14 @@ function textValue(value: string | string[] | number | undefined): string {
   return value == null ? "" : String(value);
 }
 
+function mediaKindForFile(name: string): "audio" | "video" | null {
+  if (/\.(mp4|m4v|webm|ogv)$/i.test(name)) return "video";
+  if (/\.(mp3|m4a|aac|ogg|opus|flac|wav)$/i.test(name)) return "audio";
+  return null;
+}
+
 function isPlayableFile(file: { name?: string; source?: string; size?: string; format?: string }): boolean {
-  if (!file.name || file.source === "metadata") return false;
-  if (!/\.(mp4|m4v|webm|ogv)$/i.test(file.name)) return false;
+  if (!file.name || file.source === "metadata" || !mediaKindForFile(file.name)) return false;
   const size = Number(file.size || 0);
   return Number.isFinite(size) && size > 0;
 }
@@ -103,7 +110,7 @@ export default function MediaLab() {
           const searchUrl = new URL("https://archive.org/advancedsearch.php");
           searchUrl.searchParams.set(
             "q",
-            `mediatype:movies AND (title:"${term}" OR description:"${term}" OR subject:"${term}")`
+            `(mediatype:movies OR mediatype:audio) AND (title:"${term}" OR description:"${term}" OR subject:"${term}")`
           );
           ["identifier", "title", "year", "description", "creator"].forEach((field) =>
             searchUrl.searchParams.append("fl[]", field)
@@ -152,7 +159,8 @@ export default function MediaLab() {
                 .split("/")
                 .map(encodeURIComponent)
                 .join("/")}`,
-              size: Number(video.size || 0)
+              size: Number(video.size || 0),
+              mediaKind: mediaKindForFile(video.name) || "video"
             };
           } catch {
             return null;
@@ -282,7 +290,7 @@ export default function MediaLab() {
       )}
 
       <footer className="lab-footer">
-        <span>رسالة خير · مكتبة الأفلام والمسلسلات</span>
+        <span>رسالة خير · مكتبة المرئيات والمحاضرات والدروس</span>
         <span>صفحة تجريبية مستقلة عن نسخة الإنتاج</span>
       </footer>
     </main>
