@@ -3,7 +3,6 @@ package com.resaletkhair.player
 import android.graphics.Color
 import android.os.Bundle
 import android.view.Gravity
-import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
@@ -46,7 +45,7 @@ class MainActivity : ComponentActivity() {
             setHintTextColor(Color.rgb(150, 140, 120))
             setTextColor(Color.rgb(245, 237, 221))
             textSize = 14f
-            singleLine = true
+            setSingleLine(true)
             setPadding(16, 10, 16, 10)
             inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_URI
             setBackgroundColor(Color.rgb(28, 25, 19))
