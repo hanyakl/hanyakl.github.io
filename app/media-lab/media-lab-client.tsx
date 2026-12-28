@@ -49,9 +49,9 @@ export default function MediaLab() {
   const [query, setQuery] = useState("Islamic");
   const [items, setItems] = useState<MediaItem[]>([]);
   const [selected, setSelected] = useState<MediaItem | null>(null);
-  const [status, setStatus] = useState("ابحث في المواد المرئية المتاحة للاستخدام المفتوح.");
+  const [status, setStatus] = useState("ابحث عن المواد المرئية؛ ستظهر النتائج حتى إن لم تُذكر لها رخصة.");
   const [loading, setLoading] = useState(false);
-  const [showOnlyLicensed, setShowOnlyLicensed] = useState(true);
+  const [showOnlyLicensed, setShowOnlyLicensed] = useState(false);
 
   const visibleItems = useMemo(
     () => showOnlyLicensed ? items.filter((item) => isAllowedLicense(item.licenseUrl)) : items,
@@ -63,7 +63,7 @@ export default function MediaLab() {
     setLoading(true);
     setSelected(null);
     setItems([]);
-    setStatus("جارٍ البحث في Internet Archive وفحص ملفات الفيديو وبيانات الترخيص…");
+    setStatus("جارٍ البحث عن ملفات الفيديو، دون اشتراط وجود بيانات ترخيص…");
 
     try {
       const terms = query.trim();
@@ -118,8 +118,8 @@ export default function MediaLab() {
       const licensedCount = valid.filter((item) => isAllowedLicense(item.licenseUrl)).length;
       setStatus(
         valid.length
-          ? `عُثر على ${valid.length} مادة لها ملف فيديو. منها ${licensedCount} ببيانات ترخيص مفتوح مطابقة للفلاتر. راجع الترخيص الأصلي قبل النشر.`
-          : "لم نعثر على ملفات فيديو مطابقة لهذا البحث. جرّب كلمات إنجليزية مختلفة."
+          ? `عُثر على ${valid.length} مادة لها ملف فيديو. ${licensedCount} منها تحمل بيانات ترخيص مفتوح مبدئيًا. المواد التي لا يظهر لها ترخيص ستبقى معروضة؛ المشاهدة لا تعني حق إعادة النشر.`
+          : "لم نعثر على ملفات فيديو لهذا البحث. جرّب كلمات إنجليزية مختلفة أو عبارة أوسع."
       );
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "حدث خطأ غير متوقع أثناء البحث.");
@@ -154,7 +154,7 @@ export default function MediaLab() {
         <div className="lab-filter-row">
           <label className="lab-check">
             <input type="checkbox" checked={showOnlyLicensed} onChange={(event) => setShowOnlyLicensed(event.target.checked)} />
-            عرض المواد ذات بيانات الترخيص المفتوح فقط
+            تصفية النتائج إلى المواد ذات بيانات الترخيص المفتوح فقط
           </label>
           <span className="lab-source">المصدر: Internet Archive</span>
         </div>
