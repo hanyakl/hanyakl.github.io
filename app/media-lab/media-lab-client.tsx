@@ -29,8 +29,12 @@ const QUICK_SEARCHES = [
   { label: "أفلام وثائقية", terms: ["أفلام وثائقية", "وثائقي إسلامي", "Islamic documentary", "Arabic documentary", "history documentary"] },
   { label: "مسلسلات اجتماعية هادفة", terms: ["مسلسلات اجتماعية هادفة", "مسلسل اجتماعي عربي", "مسلسل اجتماعي", "Arabic social drama", "family Arabic series"] },
   { label: "برامج دينية", terms: ["برامج دينية", "برنامج ديني", "دروس إسلامية", "Islamic lecture", "Islamic program", "Arabic religious program"] },
-  { label: "محاضرات ودروس دينية", terms: ["محاضرات دينية", "دروس دينية", "محاضرات إسلامية", "دروس إسلامية", "خطب الجمعة", "دروس العلماء", "Islamic lectures", "Islamic lessons", "Islamic sermons", "Quran lessons", "hadith lessons", "Arabic Islamic lecture"] }
-];
+  { label: "محاضرات ودروس دينية", terms: ["محاضرات دينية", "دروس دينية", "محاضرات إسلامية", "دروس إسلامية", "خطب الجمعة", "دروس العلماء", "Islamic lectures", "Islamic lessons", "Islamic sermons", "Quran lessons", "hadith lessons", "Arabic Islamic lecture"] },
+  { label: "تفسير الشيخ الشعراوي", terms: ["تفسير الشعراوي", "خواطر الشعراوي", "الشعراوي تفسير القرآن", "Al Shaarawy tafsir", "Shaarawi Quran commentary"] },
+  { label: "دروس الدكتور النابلسي", terms: ["دروس راتب النابلسي", "محاضرات النابلسي", "موسوعة النابلسي", "Ratib al Nabulsi lectures", "Nabulsi Islamic lessons"] },
+  { label: "شرح الحديث والسنة", terms: ["شرح الحديث النبوي", "شرح صحيح البخاري", "شرح صحيح مسلم", "Hadith lessons", "Sahih Bukhari lessons"] },
+  { label: "السيرة النبوية", terms: ["دروس السيرة النبوية", "محاضرات السيرة", "السيرة النبوية دروس", "Prophet biography lessons", "Seerah lectures"] },
+  { label: "خطب الجمعة", terms: ["خطب الجمعة", "خطب دينية", "خطبة الجمعة صوتية", "Friday sermons Arabic", "Islamic khutbah"] }];
 
 function textValue(value: string | string[] | number | undefined): string {
   if (Array.isArray(value)) return value.filter(Boolean).join("، ");
