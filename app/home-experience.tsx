@@ -119,6 +119,8 @@ export default function HomeExperience() {
       </div>
     </section>
 
+    <section className="rk-home-radio"><div className="rk-section-heading"><span className="rk-eyebrow">صوت يطمئن القلب</span><h2>راديو رسالة خير</h2><p>اختر محطة واستمع مباشرة من المشغل.</p></div><ReliableRadioPlayer /></section>
+
     <PrayerTools />
 
     <section className="rk-home-ayah" aria-label="آية اليوم">
@@ -132,7 +134,7 @@ export default function HomeExperience() {
       <a href="https://www.instagram.com/hani_aqel/" target="_blank" rel="noreferrer"><b>◎</b> إنستغرام</a>
     </div>
 
-    <section className="rk-home-radio"><div className="rk-section-heading"><span className="rk-eyebrow">صوت يطمئن القلب</span><h2>راديو رسالة خير</h2><p>اختر محطة واستمع مباشرة من المشغل.</p></div><ReliableRadioPlayer /></section>
+    
 
     <section className="rk-article">
       <div className="rk-article-art" aria-hidden="true"><span><BrandIcon name="articles"/></span></div>
