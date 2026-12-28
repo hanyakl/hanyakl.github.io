@@ -1,6 +1,8 @@
 package com.resaletkhair.player
 
+import android.content.ComponentName
 import android.graphics.Color
+import android.net.Uri
 import android.os.Bundle
 import android.view.Gravity
 import android.widget.Button
@@ -11,18 +13,19 @@ import androidx.activity.ComponentActivity
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
-import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.session.MediaController
+import androidx.media3.session.SessionToken
 import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
+import com.google.common.util.concurrent.ListenableFuture
 
 class MainActivity : ComponentActivity() {
-    private var player: ExoPlayer? = null
+    private var controller: MediaController? = null
+    private var controllerFuture: ListenableFuture<MediaController>? = null
     private lateinit var playerView: PlayerView
     private lateinit var status: TextView
     private lateinit var urlInput: EditText
 
-    // Send a direct HTTPS media URL using the "media_url" Intent extra.
-    // HLS (.m3u8) and common progressive formats such as MP4 are supported.
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.statusBarColor = Color.rgb(8, 8, 7)
@@ -49,17 +52,13 @@ class MainActivity : ComponentActivity() {
             setPadding(16, 10, 16, 10)
             inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_URI
             setBackgroundColor(Color.rgb(28, 25, 19))
-            layoutParams = LinearLayout.LayoutParams(-1, -2).apply {
-                setMargins(16, 8, 16, 4)
-            }
+            layoutParams = LinearLayout.LayoutParams(-1, -2).apply { setMargins(16, 8, 16, 4) }
         }
         val playButton = Button(this).apply {
             text = "تشغيل الرابط"
             setTextColor(Color.rgb(20, 16, 8))
             setBackgroundColor(Color.rgb(212, 175, 98))
-            layoutParams = LinearLayout.LayoutParams(-1, -2).apply {
-                setMargins(16, 4, 16, 10)
-            }
+            layoutParams = LinearLayout.LayoutParams(-1, -2).apply { setMargins(16, 4, 16, 10) }
             setOnClickListener {
                 val source = urlInput.text.toString().trim()
                 if (source.isNotEmpty()) playUrl(source)
@@ -74,7 +73,7 @@ class MainActivity : ComponentActivity() {
             layoutParams = LinearLayout.LayoutParams(-1, 0, 1f)
         }
         status = TextView(this).apply {
-            text = "جاهز للتشغيل — أرسل رابطًا عبر media_url"
+            text = "جارٍ الاتصال بالمشغل…"
             setTextColor(Color.rgb(212, 175, 98))
             textSize = 13f
             gravity = Gravity.CENTER
@@ -87,49 +86,77 @@ class MainActivity : ComponentActivity() {
         root.addView(status)
         setContentView(root)
 
-        initializePlayer()
-        intent.getStringExtra("media_url")?.takeIf { it.startsWith("https://") }?.let {
-            urlInput.setText(it)
-            playUrl(it, intent.getStringExtra("media_title") ?: "مقطع مرئي")
-        }
+        connectController()
     }
 
-    private fun initializePlayer() {
-        player = ExoPlayer.Builder(this).build().also { exo ->
-            playerView.player = exo
-            exo.addListener(object : Player.Listener {
-                override fun onPlayerError(error: PlaybackException) {
-                    status.text = "تعذر تشغيل المحتوى: تحقق من الرابط أو توفر البث."
-                }
-                override fun onPlaybackStateChanged(playbackState: Int) {
-                    if (playbackState == Player.STATE_BUFFERING) status.text = "جارٍ تحميل البث…"
-                    if (playbackState == Player.STATE_READY) status.text = "المحتوى جاهز للتشغيل"
-                    if (playbackState == Player.STATE_ENDED) status.text = "انتهى المقطع"
-                }
-            })
-        }
+    private fun connectController() {
+        if (controllerFuture != null) return
+        val token = SessionToken(this, ComponentName(this, PlaybackService::class.java))
+        controllerFuture = MediaController.Builder(this, token).buildAsync()
+        controllerFuture?.addListener({
+            try {
+                controller = controllerFuture?.get()
+                playerView.player = controller
+                controller?.addListener(object : Player.Listener {
+                    override fun onPlayerError(error: PlaybackException) {
+                        status.text = "تعذر تشغيل المحتوى: تحقق من الرابط أو توفر البث."
+                    }
+                    override fun onPlaybackStateChanged(playbackState: Int) {
+                        status.text = when (playbackState) {
+                            Player.STATE_BUFFERING -> "جارٍ تحميل البث…"
+                            Player.STATE_READY -> if (controller?.isPlaying == true) "يعمل التشغيل الآن." else "المحتوى جاهز للتشغيل."
+                            Player.STATE_ENDED -> "انتهى المقطع."
+                            else -> status.text
+                        }
+                    }
+                    override fun onIsPlayingChanged(isPlaying: Boolean) {
+                        if (isPlaying) status.text = "يعمل التشغيل الآن — يمكنك الخروج وسيستمر الصوت."
+                    }
+                })
+                intent.getStringExtra("media_url")?.let { source ->
+                    urlInput.setText(source)
+                    playUrl(source, intent.getStringExtra("media_title") ?: "مقطع مرئي")
+                } ?: run { status.text = "جاهز للتشغيل — أدخل رابط MP4 أو M3U8." }
+            } catch (_: Exception) {
+                status.text = "تعذر الاتصال بخدمة التشغيل."
+            }
+        }, mainExecutor)
     }
 
-    fun playUrl(url: String, title: String = "مقطع مرئي") {
-        if (!url.startsWith("https://")) {
-            status.text = "يُسمح بروابط HTTPS فقط."
+    private fun playUrl(source: String, title: String = "مقطع مرئي") {
+        val uri = runCatching { Uri.parse(source) }.getOrNull()
+        if (uri?.scheme != "https" || uri.host.isNullOrBlank()) {
+            status.text = "أدخل رابط HTTPS صحيحًا."
             return
         }
-        status.text = title
-        player?.setMediaItem(MediaItem.fromUri(url))
-        player?.prepare()
-        player?.playWhenReady = true
+        val activeController = controller
+        if (activeController == null) {
+            status.text = "انتظر اتصال المشغل ثم أعد المحاولة."
+            return
+        }
+        status.text = "جارٍ تجهيز: $title"
+        activeController.setMediaItem(MediaItem.Builder().setUri(uri).setMediaMetadata(
+            androidx.media3.common.MediaMetadata.Builder().setTitle(title).build()
+        ).build())
+        activeController.prepare()
+        activeController.play()
     }
 
     override fun onStart() {
         super.onStart()
-        if (player == null) initializePlayer()
+        connectController()
+        controller?.let { playerView.player = it }
     }
 
     override fun onStop() {
         playerView.player = null
-        player?.release()
-        player = null
         super.onStop()
+    }
+
+    override fun onDestroy() {
+        controllerFuture?.let { MediaController.releaseFuture(it) }
+        controllerFuture = null
+        controller = null
+        super.onDestroy()
     }
 }
