@@ -61,23 +61,36 @@ export default function MediaLab() {
     setStatus("جارٍ البحث عن أفلام ومسلسلات وفحص وجود ملفات فيديو قابلة للتشغيل…");
 
     try {
-      const searchUrl = new URL("https://archive.org/advancedsearch.php");
-      searchUrl.searchParams.set(
-        "q",
-        `mediatype:movies AND (title:("${normalized}") OR description:("${normalized}"))`
+      const aliases: Record<string, string[]> = {
+        "فيلم ديني": ["فيلم ديني", "فيلم اسلامي", "أفلام إسلامية", "islamic film", "religious film", "prophet stories"],
+        "Islamic history": ["Islamic history", "Islamic historical", "مسلسل تاريخي", "تاريخ إسلامي", "islamic movie"],
+        "Arabic historical": ["Arabic historical", "مسلسل تاريخي عربي", "مسلسل تاريخي", "فيلم تاريخي عربي", "historical Arabic series"],
+        "قصص الأنبياء": ["قصص الأنبياء", "قصص الانبياء", "prophets stories", "prophet stories", "قصص دينية"],
+        "Egyptian Arabic film": ["Egyptian Arabic film", "Egyptian movie", "فيلم مصري", "أفلام مصرية", "Arabic movie"],
+        "مسلسل تاريخي": ["مسلسل تاريخي", "مسلسلات تاريخية", "مسلسل تاريخي عربي", "historical Arabic series", "Arabic historical drama"]
+      };
+      const terms = [...new Set([normalized, ...(aliases[normalized] || [])])];
+      const searches = await Promise.all(
+        terms.map(async (term) => {
+          const searchUrl = new URL("https://archive.org/advancedsearch.php");
+          searchUrl.searchParams.set(
+            "q",
+            `mediatype:movies AND (title:"${term}" OR description:"${term}" OR subject:"${term}")`
+          );
+          ["identifier", "title", "year", "description", "creator"].forEach((field) =>
+            searchUrl.searchParams.append("fl[]", field)
+          );
+          searchUrl.searchParams.set("rows", "40");
+          searchUrl.searchParams.set("page", "1");
+          searchUrl.searchParams.set("output", "json");
+          searchUrl.searchParams.set("sort[]", "downloads desc");
+          const response = await fetch(searchUrl.toString());
+          if (!response.ok) return [];
+          const payload = await response.json();
+          return (payload?.response?.docs || []) as ArchiveDoc[];
+        })
       );
-      ["identifier", "title", "year", "description", "creator"].forEach((field) =>
-        searchUrl.searchParams.append("fl[]", field)
-      );
-      searchUrl.searchParams.set("rows", "60");
-      searchUrl.searchParams.set("page", "1");
-      searchUrl.searchParams.set("output", "json");
-      searchUrl.searchParams.set("sort[]", "downloads desc");
-
-      const response = await fetch(searchUrl.toString());
-      if (!response.ok) throw new Error("تعذر الوصول إلى خدمة البحث في Internet Archive.");
-      const payload = await response.json();
-      const docs: ArchiveDoc[] = payload?.response?.docs || [];
+      const docs = [...new Map(searches.flat().map((doc) => [doc.identifier, doc])).values()];
 
       const checked = await Promise.all(
         docs.map(async (doc): Promise<MediaItem | null> => {
