@@ -173,6 +173,27 @@ export default function Academy() {
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [checked, setChecked] = useState<string[]>([]);
   const [loaded, setLoaded] = useState(false);
+  const [lessonOnly, setLessonOnly] = useState(false);
+
+  useEffect(() => {
+    const syncLessonRoute = () => {
+      const params = new URLSearchParams(window.location.search);
+      const courseId = params.get("course");
+      const lessonId = params.get("lesson");
+      const selectedCourse = courses.find((item) => item.id === courseId);
+      const selectedLesson = selectedCourse?.lessons.find((item) => item.id === lessonId);
+      if (selectedCourse && selectedLesson) {
+        setActiveCourse(selectedCourse.id);
+        setActiveLesson(selectedLesson.id);
+        setLessonOnly(true);
+      } else {
+        setLessonOnly(false);
+      }
+    };
+    syncLessonRoute();
+    window.addEventListener("popstate", syncLessonRoute);
+    return () => window.removeEventListener("popstate", syncLessonRoute);
+  }, []);
 
   useEffect(() => {
     try {
@@ -202,9 +223,20 @@ export default function Academy() {
     return course.lessons[idx + 1] || courses.find((item) => item.id !== course.id)?.lessons[0];
   }, [course, lesson]);
 
-  function chooseCourse(item: Course) {
+  function openLesson(item: Course, selected: Lesson) {
     setActiveCourse(item.id);
-    setActiveLesson(item.lessons[0].id);
+    setActiveLesson(selected.id);
+    setLessonOnly(true);
+    window.history.pushState({}, "", `/academy?course=${encodeURIComponent(item.id)}&lesson=${encodeURIComponent(selected.id)}`);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function chooseCourse(item: Course) {
+    openLesson(item, item.lessons[0]);
+  }
+  function returnToPaths() {
+    setLessonOnly(false);
+    window.history.pushState({}, "", "/academy");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
   function markComplete() {
     setCompleted((current) => current.includes(lesson.id) ? current : [...current, lesson.id]);
@@ -218,6 +250,57 @@ export default function Academy() {
     setAnswers({});
     setChecked([]);
     localStorage.removeItem(STORAGE_KEY);
+  }
+
+  if (lessonOnly) {
+    const lessonIndex = course.lessons.findIndex((item) => item.id === lesson.id);
+    const previousLesson = course.lessons[lessonIndex - 1];
+    const followingLesson = course.lessons[lessonIndex + 1];
+    return (
+      <main className="academy academy-reader" dir="rtl">
+        <header className="academy-topbar">
+          <a className="academy-brand" href="/"><span className="academy-mark">✦</span><span><b>رسالة خير</b><small>أكاديمية العلم النافع</small></span></a>
+          <nav><a href="/library">المكتبة</a><button type="button" onClick={returnToPaths}>كل المسارات</button><a href="/">الرئيسية</a></nav>
+        </header>
+        <div className="academy-reader-heading">
+          <button type="button" className="academy-back" onClick={returnToPaths}>← العودة إلى المسارات</button>
+          <span className="academy-kicker">أكاديمية رسالة خير · {course.title}</span>
+          <h1>{lesson.title}</h1>
+          <p>{course.subtitle} · الدرس {lessonIndex + 1} من {course.lessons.length} · {lesson.duration}</p>
+        </div>
+        <div className="academy-reader-layout">
+          <aside className="academy-reader-syllabus">
+            <div className="academy-syllabus-head"><b>دروس هذا المسار</b><span>{courseDone}/{course.lessons.length} مكتمل</span></div>
+            {course.lessons.map((item, index) => (
+              <button type="button" key={item.id} onClick={() => openLesson(course, item)} className={"academy-lesson-link" + (lesson.id === item.id ? " is-current" : "")}>
+                <span className="academy-lesson-number">{completed.includes(item.id) ? "✓" : String(index + 1).padStart(2, "0")}</span>
+                <span><b>{item.title}</b><small>{item.duration}</small></span>
+              </button>
+            ))}
+            <a className="academy-library-link" href={course.link.href}>{course.link.label} ↗</a>
+          </aside>
+          <article className="academy-reader-content">
+            <div className="academy-reader-meta"><span>هدف الدرس</span><strong>{lesson.objective}</strong></div>
+            <div className="academy-lesson-body">{lesson.body.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
+            <div className="academy-reader-takeaway"><b>خلاصة الدرس</b><p>{lesson.body[lesson.body.length - 1]}</p></div>
+            <a className="academy-source" href={lesson.source.url} target={lesson.source.url.startsWith("http") ? "_blank" : undefined} rel={lesson.source.url.startsWith("http") ? "noreferrer" : undefined}><span>المصدر والمراجعة</span><b>{lesson.source.label} ↗</b></a>
+            <div className="academy-quiz">
+              <span className="academy-kicker">مراجعة الفهم</span><h2>اختبر فهمك</h2><p>{lesson.question}</p>
+              <div className="academy-answers">{lesson.answers.map((answer, index) => <button type="button" key={index} disabled={lessonChecked} className={"academy-answer" + (lessonChecked && index === lesson.correct ? " is-correct" : "") + (lessonChecked && selectedAnswer === index && !isCorrect ? " is-wrong" : "") + (selectedAnswer === index ? " is-selected" : "")} onClick={() => setAnswers((current) => ({ ...current, [lesson.id]: index }))}><span>{["أ","ب","ج","د"][index]}</span>{answer}</button>)}</div>
+              {!lessonChecked ? <button type="button" className="academy-check" disabled={selectedAnswer === undefined} onClick={checkAnswer}>تصحيح الإجابة</button> : <div className={"academy-feedback " + (isCorrect ? "correct" : "wrong")}><b>{isCorrect ? "إجابة صحيحة، أحسنت!" : "راجع الإجابة الصحيحة"}</b><p>{lesson.explanation}</p></div>}
+            </div>
+            <div className="academy-reader-actions">
+              <button type="button" className="academy-complete" onClick={markComplete}>{completed.includes(lesson.id) ? "✓ تم إكمال الدرس" : "إكمال الدرس وحفظ التقدم"}</button>
+              <div>
+                {previousLesson && <button type="button" className="academy-next" onClick={() => openLesson(course, previousLesson)}>الدرس السابق</button>}
+                {followingLesson && <button type="button" className="academy-next" onClick={() => openLesson(course, followingLesson)}>الدرس التالي ←</button>}
+              </div>
+            </div>
+          </article>
+        </div>
+        <footer className="academy-footer"><span>رسالة خير · العلم النافع</span><span>يُحفظ تقدمك على هذا الجهاز والمتصفح.</span></footer>
+      </main>
+    );
   }
 
   return (
@@ -248,7 +331,7 @@ export default function Academy() {
         <div className="academy-course-grid">
           {courses.map((item) => {
             const done = item.lessons.filter((entry) => completed.includes(entry.id)).length;
-            return <button type="button" key={item.id} className={"academy-course" + (activeCourse === item.id ? " is-active" : "")} onClick={() => chooseCourse(item)}>
+            return <button type="button" key={item.id} className={"academy-course" + (activeCourse === item.id ? " is-active" : "")} onClick={() => chooseCourse(item)} aria-label={`ابدأ مسار ${item.title} وافتح دروسه`}>
               <span className="academy-course-icon">{item.icon}</span><span className="academy-course-level">{item.level}</span><b>{item.title}</b><small>{item.subtitle}</small><span className="academy-course-desc">{item.description}</span><span className="academy-course-foot"><span>{done}/{item.lessons.length} دروس</span><span>افتح المسار ←</span></span>
             </button>;
           })}
