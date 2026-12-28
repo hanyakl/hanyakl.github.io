@@ -35,7 +35,7 @@ const iconPaths: Record<string,string> = {
   heart:"M12 20s-8-4.7-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.3-8 10-8 10z"
 };
 function BrandIcon({name,className=""}:{name:string;className?:string}) {
-  return <svg className={className} viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.7" className="rk-icon-ring rk-icon-ring-outer"/><circle cx="12" cy="12" r="8.7" className="rk-icon-ring rk-icon-ring-inner"/><circle cx="12" cy="12" r="6.9" className="rk-icon-medallion"/><path d={iconPaths[name]||iconPaths.about} className="rk-icon-glyph" transform="translate(5.4 5.4) scale(.55)"/><path d="M12 1.3v2M12 20.7v2M1.3 12h2M20.7 12h2" className="rk-icon-rays"/></svg>;
+  return <svg className={className} viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={iconPaths[name]||iconPaths.about} className="rk-icon-glyph"/></svg>;
 }
 
 export default function HomeExperience() {
@@ -106,16 +106,16 @@ export default function HomeExperience() {
     <section className="rk-home-sections" aria-labelledby="rk-hub-title">
       <div className="rk-app-launcher-heading"><div><span className="rk-eyebrow">اكتشف المنصة</span><h2 id="rk-hub-title">أقسام رسالة خير</h2></div></div>
       <div className="rk-home-section-grid">
-        <a href="/library/quran"><span><BrandIcon name="quran"/></span><b>القرآن الكريم</b></a>
-        <a href="/library/tafsir"><span><BrandIcon name="tafsir"/></span><b>التفسير</b></a>
-        <a href="/library/hadith"><span><BrandIcon name="hadith"/></span><b>الحديث الشريف</b></a>
-        <a href="/library/adhkar"><span><BrandIcon name="adhkar"/></span><b>الأذكار</b></a>
-        <a href="/prayer-times"><span><BrandIcon name="clock"/></span><b>مواقيت الصلاة</b></a>
-        <a href="/library"><span><BrandIcon name="library"/></span><b>المكتبة</b></a>
-        <a href="/library/seerah"><span><BrandIcon name="journey"/></span><b>السيرة النبوية</b></a>
-        <a href="/daily-articles"><span><BrandIcon name="articles"/></span><b>مقالات اليوم</b></a>
-        <a href="/radio"><span><BrandIcon name="radio"/></span><b>الإذاعة</b></a>
-        <a href="/studio"><span><BrandIcon name="studio"/></span><b>استوديو رسالة خير</b></a>
+        <a href="/library/quran"><span><BrandIcon name="quran"/></span><b>القرآن الكريم</b><small>تلاوة وتدبّر</small></a>
+        <a href="/library/tafsir"><span><BrandIcon name="tafsir"/></span><b>التفسير</b><small>فهم وتدبّر الآيات</small></a>
+        <a href="/library/hadith"><span><BrandIcon name="hadith"/></span><b>الحديث الشريف</b><small>السنة النبوية</small></a>
+        <a href="/library/adhkar"><span><BrandIcon name="adhkar"/></span><b>الأذكار</b><small>وردك اليومي</small></a>
+        <a href="/prayer-times"><span><BrandIcon name="clock"/></span><b>مواقيت الصلاة</b><small>مواقيت وتنبيهات</small></a>
+        <a href="/library"><span><BrandIcon name="library"/></span><b>المكتبة الإسلامية</b><small>علوم ومعارف</small></a>
+        <a href="/library/seerah"><span><BrandIcon name="journey"/></span><b>السيرة النبوية</b><small>هدي وسيرة المصطفى</small></a>
+        <a href="/daily-articles"><span><BrandIcon name="articles"/></span><b>مقالات اليوم</b><small>وعي وفكر نافع</small></a>
+        <a href="/radio"><span><BrandIcon name="radio"/></span><b>الإذاعة</b><small>استمع إلى الخير</small></a>
+        <a href="/studio"><span><BrandIcon name="studio"/></span><b>استوديو رسالة خير</b><small>اصنع وانشر الخير</small></a>
       </div>
     </section>
 
