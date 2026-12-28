@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
+declare global { interface Window { Hls?: any } }
+
 type MediaItem = { title: string; url: string; type?: "hls" | "file" };
 const demoItems: MediaItem[] = [];
 
@@ -31,8 +33,18 @@ export default function MediaPlayerPage() {
       if (isHls && video.canPlayType("application/vnd.apple.mpegurl")) {
         video.src = source;
       } else if (isHls) {
-        const Hls = (await import("hls.js")).default;
-        if (!Hls.isSupported()) throw new Error("هذا المتصفح لا يدعم بث HLS.");
+        let Hls = window.Hls;
+        if (!Hls) {
+          await new Promise<void>((resolve, reject) => {
+            const script = document.createElement("script");
+            script.src = "https://cdn.jsdelivr.net/npm/hls.js@1.6.15/dist/hls.min.js";
+            script.onload = () => resolve();
+            script.onerror = () => reject(new Error("تعذر تحميل محرك HLS."));
+            document.head.appendChild(script);
+          });
+          Hls = window.Hls;
+        }
+        if (!Hls?.isSupported()) throw new Error("هذا المتصفح لا يدعم بث HLS.");
         const instance = new Hls({ enableWorker: true, capLevelToPlayerSize: true });
         hlsRef.current = instance;
         instance.loadSource(source);
