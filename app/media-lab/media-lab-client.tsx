@@ -100,7 +100,7 @@ export default function MediaLab() {
     setSelected(null);
     setItems([]);
     setPlaybackStatus("");
-    setStatus("جارٍ البحث عن أفلام ومسلسلات وفحص وجود ملفات فيديو قابلة للتشغيل…");
+    setStatus("جارٍ البحث عن مواد مرئية ومحاضرات صوتية وفحص الملفات المباشرة…");
 
     try {
       const category = QUICK_SEARCHES.find((entry) => entry.label === normalized);
@@ -172,7 +172,7 @@ export default function MediaLab() {
       setItems(valid);
       setStatus(
         valid.length
-          ? `ظهرت ${valid.length} نتيجة تحتوي على ملف فيديو مباشر. اضغط تشغيل لاختبار الملف داخل المشغل.`
+          ? `ظهرت ${valid.length} نتيجة بملفات صوت أو فيديو مباشرة. اضغط تشغيل لاختبارها داخل المشغل.`
           : "لم يظهر ملف فيديو مباشر لهذه العبارة. جرّب أحد التصنيفات المقترحة أو اكتب عنوانًا آخر."
       );
     } catch (error) {
@@ -247,7 +247,7 @@ export default function MediaLab() {
               <div className="lab-card-body">
                 <h3>{item.title}</h3>
                 <p>{item.description || "لا يوجد وصف متاح."}</p>
-                <span className="lab-license">ملف فيديو مباشر · {(item.size / (1024 * 1024)).toFixed(1)} MB</span>
+                <span className="lab-license">{item.mediaKind === "audio" ? "ملف صوتي مباشر" : "ملف فيديو مباشر"} · {(item.size / (1024 * 1024)).toFixed(1)} MB</span>
                 {resumeAt[item.identifier] > 0 && <small className="lab-progress-label">متابعة من {Math.floor(resumeAt[item.identifier] / 60)} دقيقة</small>}
                 <div className="lab-card-actions"><button className="lab-play" type="button" onClick={() => chooseItem(item)}>تشغيل داخل رسالة خير</button><button className="lab-favorite" type="button" aria-label="إضافة إلى المفضلة" onClick={() => toggleFavorite(item.identifier)}>{favorites.includes(item.identifier) ? "★" : "☆"}</button></div>
               </div>
@@ -264,6 +264,27 @@ export default function MediaLab() {
             <button className="lab-close" type="button" onClick={() => { setSelected(null); setPlaybackStatus(""); }}>إغلاق</button>
           </div>
           <div className="lab-player-options"><label><input type="checkbox" checked={autoNext} onChange={(event) => setAutoNext(event.target.checked)} /> تشغيل المادة التالية تلقائيًا</label><button type="button" className="lab-chip" onClick={() => toggleFavorite(selected.identifier)}>{favorites.includes(selected.identifier) ? "★ أزل من المفضلة" : "☆ أضف إلى المفضلة"}</button>{resumeAt[selected.identifier] > 0 && <span>موضع محفوظ: {Math.floor(resumeAt[selected.identifier] / 60)} دقيقة</span>}</div>
+          {selected.mediaKind === "audio" ? (
+            <div className="lab-audio-shell">
+              <div className="lab-audio-art">♫</div>
+              <p>محاضرة أو درس صوتي</p>
+          <audio
+            key={selected.identifier}
+            className="lab-audio"
+            controls
+            playsInline
+            preload="metadata"
+            src={selected.streamUrl}
+            onLoadedMetadata={(event) => { const saved = resumeAt[selected.identifier]; if (saved > 5 && saved < event.currentTarget.duration - 5) event.currentTarget.currentTime = saved; }}
+            onTimeUpdate={(event) => saveProgress(selected.identifier, event.currentTarget.currentTime)}
+            onEnded={() => { if (!autoNext) return; const index = items.findIndex((item) => item.identifier === selected.identifier); const next = items[index + 1]; if (next) chooseItem(next); }}
+            onLoadStart={() => setPlaybackStatus("جارٍ الاتصال بالتسجيل الصوتي…")}
+            onCanPlay={() => setPlaybackStatus("التسجيل جاهز للتشغيل داخل المشغل.")}
+            onPlaying={() => setPlaybackStatus("يعمل التسجيل الآن داخل رسالة خير.")}
+            onError={() => setPlaybackStatus("تعذر تشغيل هذا الملف؛ قد يكون محذوفًا أو يمنع المصدر الوصول المباشر.")}
+          />
+            </div>
+          ) : (
           <video
             key={selected.identifier}
             className="lab-video"
@@ -279,6 +300,7 @@ export default function MediaLab() {
             onPlaying={() => setPlaybackStatus("يعمل الفيديو الآن داخل رسالة خير.")}
             onError={() => setPlaybackStatus("تعذر تشغيل هذا الملف؛ قد يكون محذوفًا أو يمنع المصدر الوصول المباشر.")}
           />
+          )}
           <p className="lab-status">{playbackStatus}</p>
           <div className="lab-details">
             <p><b>المنتج:</b> {selected.creator}</p>
