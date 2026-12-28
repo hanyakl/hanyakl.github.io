@@ -22,12 +22,13 @@ type MediaItem = {
 };
 
 const QUICK_SEARCHES = [
-  "مسلسل تاريخي",
-  "فيلم ديني",
-  "Islamic history",
-  "Arabic historical",
-  "قصص الأنبياء",
-  "Egyptian Arabic film"
+  { label: "أفلام دينية إسلامية", terms: ["أفلام دينية إسلامية", "فيلم إسلامي", "فيلم ديني", "islamic film", "religious movie", "prophet stories"] },
+  { label: "أفلام مصرية هادفة", terms: ["أفلام مصرية", "فيلم مصري", "Egyptian movie", "Egyptian Arabic film", "Arabic movie"] },
+  { label: "مسلسلات عربية تاريخية", terms: ["مسلسلات عربية تاريخية", "مسلسل تاريخي عربي", "مسلسل تاريخي", "Arabic historical series", "historical Arabic drama"] },
+  { label: "كرتون إسلامي للأطفال", terms: ["كرتون إسلامي", "رسوم متحركة إسلامية", "كرتون ديني للأطفال", "Islamic cartoon", "Islamic animation", "Arabic children animation"] },
+  { label: "أفلام وثائقية", terms: ["أفلام وثائقية", "وثائقي إسلامي", "Islamic documentary", "Arabic documentary", "history documentary"] },
+  { label: "مسلسلات اجتماعية هادفة", terms: ["مسلسلات اجتماعية هادفة", "مسلسل اجتماعي عربي", "مسلسل اجتماعي", "Arabic social drama", "family Arabic series"] },
+  { label: "برامج دينية", terms: ["برامج دينية", "برنامج ديني", "دروس إسلامية", "Islamic lecture", "Islamic program", "Arabic religious program"] }
 ];
 
 function textValue(value: string | string[] | number | undefined): string {
@@ -49,6 +50,40 @@ export default function MediaLab() {
   const [status, setStatus] = useState("جارٍ تجهيز نتائج البحث عن الأعمال العربية والتاريخية…");
   const [loading, setLoading] = useState(false);
   const [playbackStatus, setPlaybackStatus] = useState("");
+  const [favorites, setFavorites] = useState<string[]>([]);
+  const [showFavorites, setShowFavorites] = useState(false);
+  const [resumeAt, setResumeAt] = useState<Record<string, number>>({});
+  const [autoNext, setAutoNext] = useState(true);
+  const [localSearch, setLocalSearch] = useState("");
+
+  useEffect(() => {
+    try {
+      setFavorites(JSON.parse(localStorage.getItem("rk-media-favorites") || "[]"));
+      setResumeAt(JSON.parse(localStorage.getItem("rk-media-progress") || "{}"));
+    } catch { /* ignore invalid local browser data */ }
+  }, []);
+
+  function toggleFavorite(identifier: string) {
+    setFavorites((current) => {
+      const next = current.includes(identifier) ? current.filter((id) => id !== identifier) : [...current, identifier];
+      localStorage.setItem("rk-media-favorites", JSON.stringify(next));
+      return next;
+    });
+  }
+
+  function saveProgress(identifier: string, seconds: number) {
+    if (!Number.isFinite(seconds) || seconds < 1) return;
+    setResumeAt((current) => {
+      const next = { ...current, [identifier]: seconds };
+      localStorage.setItem("rk-media-progress", JSON.stringify(next));
+      return next;
+    });
+  }
+
+  const visibleItems = items.filter((item) =>
+    (!showFavorites || favorites.includes(item.identifier)) &&
+    (!localSearch.trim() || (item.title + " " + item.creator + " " + item.year).toLowerCase().includes(localSearch.trim().toLowerCase()))
+  );
 
   const searchArchive = useCallback(async (terms: string) => {
     const normalized = terms.trim();
@@ -61,15 +96,8 @@ export default function MediaLab() {
     setStatus("جارٍ البحث عن أفلام ومسلسلات وفحص وجود ملفات فيديو قابلة للتشغيل…");
 
     try {
-      const aliases: Record<string, string[]> = {
-        "فيلم ديني": ["فيلم ديني", "فيلم اسلامي", "أفلام إسلامية", "islamic film", "religious film", "prophet stories"],
-        "Islamic history": ["Islamic history", "Islamic historical", "مسلسل تاريخي", "تاريخ إسلامي", "islamic movie"],
-        "Arabic historical": ["Arabic historical", "مسلسل تاريخي عربي", "مسلسل تاريخي", "فيلم تاريخي عربي", "historical Arabic series"],
-        "قصص الأنبياء": ["قصص الأنبياء", "قصص الانبياء", "prophets stories", "prophet stories", "قصص دينية"],
-        "Egyptian Arabic film": ["Egyptian Arabic film", "Egyptian movie", "فيلم مصري", "أفلام مصرية", "Arabic movie"],
-        "مسلسل تاريخي": ["مسلسل تاريخي", "مسلسلات تاريخية", "مسلسل تاريخي عربي", "historical Arabic series", "Arabic historical drama"]
-      };
-      const terms = [...new Set([normalized, ...(aliases[normalized] || [])])];
+      const category = QUICK_SEARCHES.find((entry) => entry.label === normalized);
+      const terms = [...new Set([normalized, ...(category?.terms || [normalized])])];
       const searches = await Promise.all(
         terms.map(async (term) => {
           const searchUrl = new URL("https://archive.org/advancedsearch.php");
@@ -184,20 +212,16 @@ export default function MediaLab() {
           <button type="submit" disabled={loading}>{loading ? "جارٍ البحث…" : "بحث"}</button>
         </form>
         <div className="lab-quick-searches" aria-label="تصنيفات سريعة">
-          {QUICK_SEARCHES.map((term) => (
-            <button
-              key={term}
-              type="button"
-              className="lab-chip"
-              disabled={loading}
-              onClick={() => void searchArchive(term)}
-            >
-              {term}
+          {QUICK_SEARCHES.map((category) => (
+            <button key={category.label} type="button" className="lab-chip" disabled={loading}
+              onClick={() => { setShowFavorites(false); void searchArchive(category.label); }}>
+              {category.label}
             </button>
           ))}
         </div>
         <div className="lab-filter-row">
           <span className="lab-source">المصدر: Internet Archive · ملفات فيديو مباشرة</span>
+          <button type="button" className="lab-chip" onClick={() => setShowFavorites((v) => !v)}>{showFavorites ? "عرض كل النتائج" : "المفضلة"} ★</button>
         </div>
       </section>
 
@@ -207,17 +231,17 @@ export default function MediaLab() {
           <span className="lab-count">{items.length} مادة</span>
         </div>
         <p className="lab-status">{status}</p>
+        <div className="lab-filter-row lab-library-tools"><input aria-label="بحث داخل النتائج" value={localSearch} onChange={(event) => setLocalSearch(event.target.value)} placeholder="تصفية النتائج بالعنوان أو المنتج أو السنة…" /><span>{visibleItems.length} نتيجة معروضة</span></div>
         <div className="lab-grid">
-          {items.map((item) => (
+          {visibleItems.map((item) => (
             <article className="lab-card" key={item.identifier}>
               <div className="lab-card-art"><span>▶</span><small>{item.year}</small></div>
               <div className="lab-card-body">
                 <h3>{item.title}</h3>
                 <p>{item.description || "لا يوجد وصف متاح."}</p>
                 <span className="lab-license">ملف فيديو مباشر · {(item.size / (1024 * 1024)).toFixed(1)} MB</span>
-                <button className="lab-play" type="button" onClick={() => chooseItem(item)}>
-                  تشغيل داخل رسالة خير
-                </button>
+                {resumeAt[item.identifier] > 0 && <small className="lab-progress-label">متابعة من {Math.floor(resumeAt[item.identifier] / 60)} دقيقة</small>}
+                <div className="lab-card-actions"><button className="lab-play" type="button" onClick={() => chooseItem(item)}>تشغيل داخل رسالة خير</button><button className="lab-favorite" type="button" aria-label="إضافة إلى المفضلة" onClick={() => toggleFavorite(item.identifier)}>{favorites.includes(item.identifier) ? "★" : "☆"}</button></div>
               </div>
             </article>
           ))}
@@ -231,6 +255,7 @@ export default function MediaLab() {
             <div><span className="lab-eyebrow">RESALAT KHAIR PLAYER</span><h2>{selected.title}</h2></div>
             <button className="lab-close" type="button" onClick={() => { setSelected(null); setPlaybackStatus(""); }}>إغلاق</button>
           </div>
+          <div className="lab-player-options"><label><input type="checkbox" checked={autoNext} onChange={(event) => setAutoNext(event.target.checked)} /> تشغيل المادة التالية تلقائيًا</label><button type="button" className="lab-chip" onClick={() => toggleFavorite(selected.identifier)}>{favorites.includes(selected.identifier) ? "★ أزل من المفضلة" : "☆ أضف إلى المفضلة"}</button>{resumeAt[selected.identifier] > 0 && <span>موضع محفوظ: {Math.floor(resumeAt[selected.identifier] / 60)} دقيقة</span>}</div>
           <video
             key={selected.identifier}
             className="lab-video"
@@ -238,6 +263,9 @@ export default function MediaLab() {
             playsInline
             preload="metadata"
             src={selected.streamUrl}
+            onLoadedMetadata={(event) => { const saved = resumeAt[selected.identifier]; if (saved > 5 && saved < event.currentTarget.duration - 5) event.currentTarget.currentTime = saved; }}
+            onTimeUpdate={(event) => saveProgress(selected.identifier, event.currentTarget.currentTime)}
+            onEnded={() => { if (!autoNext) return; const index = items.findIndex((item) => item.identifier === selected.identifier); const next = items[index + 1]; if (next) chooseItem(next); }}
             onLoadStart={() => setPlaybackStatus("جارٍ الاتصال بملف الفيديو…")}
             onCanPlay={() => setPlaybackStatus("الفيديو جاهز للتشغيل داخل المشغل.")}
             onPlaying={() => setPlaybackStatus("يعمل الفيديو الآن داخل رسالة خير.")}
