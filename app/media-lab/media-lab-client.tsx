@@ -51,7 +51,7 @@ function isPlayableFile(file: { name?: string; source?: string; size?: string; f
 }
 
 export default function MediaLab() {
-  const [query, setQuery] = useState("مسلسلات عربية تاريخية");
+  const [query, setQuery] = useState("محاضرات ودروس دينية");
   const [items, setItems] = useState<MediaItem[]>([]);
   const [selected, setSelected] = useState<MediaItem | null>(null);
   const [status, setStatus] = useState("جارٍ تجهيز نتائج البحث عن الأعمال العربية والتاريخية…");
@@ -100,7 +100,7 @@ export default function MediaLab() {
     setSelected(null);
     setItems([]);
     setPlaybackStatus("");
-    setStatus("جارٍ البحث عن مواد مرئية ومحاضرات صوتية وفحص الملفات المباشرة…");
+    setStatus("جارٍ البحث عن محاضرات ودروس دينية وفحص التسجيلات الصوتية والمرئية المباشرة…");
 
     try {
       const category = QUICK_SEARCHES.find((entry) => entry.label === normalized);
@@ -110,12 +110,12 @@ export default function MediaLab() {
           const searchUrl = new URL("https://archive.org/advancedsearch.php");
           searchUrl.searchParams.set(
             "q",
-            `(mediatype:movies OR mediatype:audio) AND (title:"${term}" OR description:"${term}" OR subject:"${term}")`
+            `(mediatype:audio OR mediatype:movies) AND (title:${JSON.stringify(term)} OR description:${JSON.stringify(term)} OR subject:${JSON.stringify(term)})`
           );
           ["identifier", "title", "year", "description", "creator"].forEach((field) =>
             searchUrl.searchParams.append("fl[]", field)
           );
-          searchUrl.searchParams.set("rows", "40");
+          searchUrl.searchParams.set("rows", "100");
           searchUrl.searchParams.set("page", "1");
           searchUrl.searchParams.set("output", "json");
           searchUrl.searchParams.set("sort[]", "downloads desc");
@@ -154,7 +154,7 @@ export default function MediaLab() {
               year: textValue(doc.year || metadata?.metadata?.year) || "غير محدد",
               description: textValue(doc.description || metadata?.metadata?.description).slice(0, 300),
               creator: textValue(doc.creator || metadata?.metadata?.creator) || "غير محدد",
-              fileName: video.name,
+              fileName: playable.name,
               streamUrl: `https://archive.org/download/${encodeURIComponent(doc.identifier)}/${video.name
                 .split("/")
                 .map(encodeURIComponent)
@@ -183,7 +183,7 @@ export default function MediaLab() {
   }, []);
 
   useEffect(() => {
-    void searchArchive("مسلسلات عربية تاريخية");
+    void searchArchive("محاضرات ودروس دينية");
   }, [searchArchive]);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -207,9 +207,9 @@ export default function MediaLab() {
       </header>
 
       <section className="lab-hero">
-        <p className="lab-eyebrow">RESALAT KHAIR · CINEMA</p>
-        <h1>الأفلام والمسلسلات</h1>
-        <p>أعمال عربية وإسلامية وتاريخية، مع فحص وجود ملف فيديو مباشر قبل عرضه. لا يشترط وجود بيانات ترخيص مفتوح لظهور نتيجة البحث.</p>
+        <p className="lab-eyebrow">RESALAT KHAIR · MEDIA LIBRARY</p>
+        <h1>المكتبة الدينية والمرئية</h1>
+        <p>محاضرات ودروس وخطب وتلاوات صوتية، إلى جانب الأفلام والبرامج. لا تظهر المادة إلا بعد العثور على ملف صوت أو فيديو مباشر قابل للفحص.</p>
         <form className="lab-search" onSubmit={handleSubmit}>
           <input
             value={query}
@@ -228,14 +228,14 @@ export default function MediaLab() {
           ))}
         </div>
         <div className="lab-filter-row">
-          <span className="lab-source">المصدر: Internet Archive · ملفات فيديو مباشرة</span>
+          <span className="lab-source">المصدر: Internet Archive · ملفات صوت وفيديو مباشرة</span>
           <button type="button" className="lab-chip" onClick={() => setShowFavorites((v) => !v)}>{showFavorites ? "عرض كل النتائج" : "المفضلة"} ★</button>
         </div>
       </section>
 
       <section className="lab-results" aria-live="polite">
         <div className="lab-section-heading">
-          <div><span className="lab-eyebrow">PLAYABLE VIDEO FILES</span><h2>نتائج المكتبة</h2></div>
+          <div><span className="lab-eyebrow">PLAYABLE AUDIO & VIDEO</span><h2>نتائج المكتبة</h2></div>
           <span className="lab-count">{items.length} مادة</span>
         </div>
         <p className="lab-status">{status}</p>
