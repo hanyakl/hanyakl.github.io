@@ -104,7 +104,7 @@ export default function MediaLab() {
 
     try {
       const category = QUICK_SEARCHES.find((entry) => entry.label === normalized);
-      const terms = [...new Set([normalized, ...(category?.terms || [normalized])])];
+      const terms = [...new Set([normalized, ...(category?.terms || [normalized])])].slice(0, 5);
       const searches = await Promise.all(
         terms.map(async (term) => {
           const searchUrl = new URL("https://archive.org/advancedsearch.php");
@@ -119,7 +119,7 @@ export default function MediaLab() {
           searchUrl.searchParams.set("page", "1");
           searchUrl.searchParams.set("output", "json");
           searchUrl.searchParams.set("sort[]", "downloads desc");
-          const response = await fetch(searchUrl.toString());
+          const response = await fetch(searchUrl.toString(), { signal: AbortSignal.timeout(12000) });
           if (!response.ok) return [];
           const payload = await response.json();
           return (payload?.response?.docs || []) as ArchiveDoc[];
@@ -128,10 +128,11 @@ export default function MediaLab() {
       const docs = [...new Map(searches.flat().map((doc) => [doc.identifier, doc])).values()];
 
       const checked = await Promise.all(
-        docs.map(async (doc): Promise<MediaItem | null> => {
+        docs.slice(0, 20).map(async (doc): Promise<MediaItem | null> => {
           try {
             const metadataResponse = await fetch(
-              `https://archive.org/metadata/${encodeURIComponent(doc.identifier)}`
+              `https://archive.org/metadata/${encodeURIComponent(doc.identifier)}`,
+              { signal: AbortSignal.timeout(12000) }
             );
             if (!metadataResponse.ok) return null;
             const metadata = await metadataResponse.json();
@@ -154,8 +155,8 @@ export default function MediaLab() {
               year: textValue(doc.year || metadata?.metadata?.year) || "غير محدد",
               description: textValue(doc.description || metadata?.metadata?.description).slice(0, 300),
               creator: textValue(doc.creator || metadata?.metadata?.creator) || "غير محدد",
-              fileName: playable.name,
-              streamUrl: `https://archive.org/download/${encodeURIComponent(doc.identifier)}/${playable.name
+              fileName: video.name,
+              streamUrl: `https://archive.org/download/${encodeURIComponent(doc.identifier)}/${video.name
                 .split("/")
                 .map(encodeURIComponent)
                 .join("/")}`,
