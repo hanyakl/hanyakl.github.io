@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { RADIO_STATIONS, loadRadioStations } from "./radio-stations";
 
+type NativeRadioState = { type: string; title?: string; playing?: boolean; error?: string; buffering?: boolean };
 type Station = (typeof RADIO_STATIONS)[number] & { number: string };
 const initialStations: Station[] = RADIO_STATIONS.map((station, index) => ({ ...station, number: String(index + 1).padStart(2, "0") }));
 

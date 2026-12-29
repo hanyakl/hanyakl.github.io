@@ -5,7 +5,10 @@ import { useState } from "react";
 import React from "react";
 import { LibraryHeader, LibraryFooter } from "../library-brand";
 
-const chapters = [
+type SeerahCategoryId = "mecca" | "medina" | "battles" | "missions" | "companions" | "family" | "character" | "lessons" | "all";
+type SeerahItem = { title: string; period: string; body: string[]; source: string };
+
+const chapters: SeerahItem[] = [
  {title:"الفصل الأول: النسب والمولد والبيئة التي نشأ فيها",period:"قبل البعثة",body:[
  "هو محمد بن عبد الله بن عبد المطلب بن هاشم، من قريش، من بني هاشم. وينتهي نسبه الشريف إلى إسماعيل بن إبراهيم عليهما السلام. نشأ في مكة، في مجتمع كانت للبيت الحرام فيه مكانة عظيمة، وكانت قريش تقوم على خدمة الحجيج والتجارة، مع ما كان في الجزيرة من عبادة الأصنام والعصبيات القبلية.",
  "وُلد ﷺ في عام الفيل على المشهور، وتوفي أبوه عبد الله قبل مولده. وتذكر كتب السيرة أن أمه آمنة بنت وهب سمّته محمدًا. وقد اختلف أهل العلم في تحديد يوم مولده من شهر ربيع الأول، لذلك لا نجزم بتاريخ يومي لا يثبت بدليل قاطع.",
@@ -805,7 +808,7 @@ const seerahCategories=[
  {id:"family",title:"أمهات المؤمنين والأسرة",subtitle:"البيت النبوي والأسرة",icon:"🌿",image:"https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=80",keywords:["أمهات المؤمنين","خديجة","سودة","حفصة","جويرية","صفية","ميمونة","زينب","مارية","أبناء النبي","بناته","الأسرة","الزوجية"]},
  {id:"character",title:"الشمائل والأخلاق",subtitle:"العبادة والرحمة والحياة اليومية",icon:"✨",image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80",keywords:["الشمائل","أخلاق","خلقه","عبادته","رحمته","الأطفال","طعام النبي","لباس النبي","بيته","معاملاته","دلائل النبوة","المعجزات"]},
  {id:"lessons",title:"الدروس والمواقف",subtitle:"العبر والسياق والمواقف",icon:"📖",image:"https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80",keywords:["الدروس","موقف","الثبات","الابتلاء","العهود","الصلح","عام الحزن","بداية الوحي"]}
-];
+] as const;
 const seerahIconPaths={
  mecca:<><path d="M12 3 3.5 10v10h17V10L12 3Z"/><path d="M9 20v-6h6v6M7 10h10"/></>,
  medina:<><path d="M4 20h16M6 20V9l6-5 6 5v11M9 12h6M12 12v8"/></>,
@@ -828,10 +831,10 @@ const seerahUniqueIcons={
  lessons:<><path d="M12 2v20M12 6h7M5 12h14M12 18h7"/><circle cx="12" cy="6" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="18" r="2"/></>,
  all:<><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></>
 };
-function SeerahIcon({name}){
+function SeerahIcon({name}: {name: SeerahCategoryId}){
  return <svg className="seerah-custom-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="url(#goldGrad)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{seerahUniqueIcons[name]||seerahUniqueIcons.lessons}</svg>;
 }
-function getSeerahCategory(item){
+function getSeerahCategory(item: SeerahItem): SeerahCategoryId{
  const title=item.title||"";
  const combined=title+" "+(item.period||"");
  // الفصول الأساسية مرتبة زمنيًا: الفصول 1–8 من العهد المكي.
@@ -848,16 +851,16 @@ function getSeerahCategory(item){
 export default function SeerahReader(){
  const [opened,setOpened]=useState("");
  const [query,setQuery]=useState("");
- const [activeCategory,setActiveCategory]=useState("all");
- const allItems=[...chapters,...supplementarySections,...detailedTopics];
+ const [activeCategory,setActiveCategory]=useState<SeerahCategoryId>("all");
+ const allItems: SeerahItem[]=[...chapters,...supplementarySections,...detailedTopics];
  const normalized=query.trim().toLowerCase();
- const categoryOrder=["mecca","medina","battles","missions","companions","family","character","lessons"];
+ const categoryOrder: SeerahCategoryId[]=["mecca","medina","battles","missions","companions","family","character","lessons"];
  const filtered=allItems.filter(item=>{
   const matchesQuery=!normalized||(item.title+" "+item.period+" "+item.body.join(" ")+" "+item.source).toLowerCase().includes(normalized);
   const matchesCategory=activeCategory==="all"||getSeerahCategory(item)===activeCategory;
   return matchesQuery&&matchesCategory;
  }).sort((a,b)=>activeCategory==="all"?categoryOrder.indexOf(getSeerahCategory(a))-categoryOrder.indexOf(getSeerahCategory(b)):0);
- const countFor=(id)=>allItems.filter(item=>getSeerahCategory(item)===id).length;
+ const countFor=(id: SeerahCategoryId)=>allItems.filter(item=>getSeerahCategory(item)===id).length;
  const activeTitle=activeCategory==="all"?"موسوعة السيرة كاملة":seerahCategories.find(x=>x.id===activeCategory)?.title;
  return <main className="library-experience seerah-library seerah-premium"><div className="library-wrap"><svg className="seerah-gradient-defs" aria-hidden="true"><defs><linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stopColor="#F6E27A"/><stop offset="50%" stopColor="#D4AF37"/><stop offset="100%" stopColor="#9A7209"/></linearGradient></defs></svg>
   <LibraryHeader/>
