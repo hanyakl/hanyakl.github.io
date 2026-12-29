@@ -105,17 +105,35 @@ export default function HomeExperience() {
 
     <section className="rk-home-sections" aria-labelledby="rk-hub-title">
       <div className="rk-app-launcher-heading"><div><span className="rk-eyebrow">اكتشف المنصة</span><h2 id="rk-hub-title">أقسام رسالة خير</h2></div></div>
-      <div className="rk-home-section-grid">
-        <a href="/library/quran"><span><BrandIcon name="quran"/></span><b>القرآن الكريم</b></a>
-        <a href="/library/tafsir"><span><BrandIcon name="tafsir"/></span><b>التفسير</b></a>
-        <a href="/library/hadith"><span><BrandIcon name="hadith"/></span><b>الحديث الشريف</b></a>
-        <a href="/library/adhkar"><span><BrandIcon name="adhkar"/></span><b>الأذكار</b></a>
-        <a href="/prayer-times"><span><BrandIcon name="clock"/></span><b>مواقيت الصلاة</b></a>
-        <a href="/library"><span><BrandIcon name="library"/></span><b>المكتبة</b></a>
-        <a href="/library/seerah"><span><BrandIcon name="journey"/></span><b>السيرة النبوية</b></a>
-        <a href="/daily-articles"><span><BrandIcon name="articles"/></span><b>مقالات اليوم</b></a>
-        <a href="/radio"><span><BrandIcon name="radio"/></span><b>الإذاعة</b></a>
-        <a href="/studio"><span><BrandIcon name="studio"/></span><b>استوديو رسالة خير</b></a>
+      <div className="rk-category-grid">
+        <article className="rk-category-card rk-category-quran">
+          <div className="rk-category-head"><span><BrandIcon name="quran"/></span><div><small>العبادة والذكر</small><h3>القرآن والعبادات</h3><p>ابدأ بالقرآن، واجعل الذكر والصلاة رفيق يومك.</p></div></div>
+          <div className="rk-category-links">
+            <a className="rk-category-primary" href="/library/quran">القرآن الكريم <b>←</b></a>
+            <a href="/library/tafsir">التفسير</a><a href="/library/adhkar">الأذكار</a><a href="/library/hadith">الحديث الشريف</a><a href="/prayer-times">مواقيت الصلاة</a>
+          </div>
+        </article>
+        <article className="rk-category-card">
+          <div className="rk-category-head"><span><BrandIcon name="library"/></span><div><small>قراءة ومعرفة</small><h3>المكتبة الإسلامية</h3><p>السيرة النبوية والقصص والمقالات في مساحة واحدة.</p></div></div>
+          <div className="rk-category-links">
+            <a className="rk-category-primary" href="/library">تصفح المكتبة <b>←</b></a>
+            <a href="/library/seerah">السيرة النبوية</a><a href="/library/prophets">قصص الأنبياء</a><a href="/daily-articles">مقالات اليوم</a>
+          </div>
+        </article>
+        <article className="rk-category-card">
+          <div className="rk-category-head"><span><BrandIcon name="radio"/></span><div><small>استماع ومشاهدة</small><h3>المرئي والمسموع</h3><p>استمع إلى المحطات وشاهد القنوات من داخل المنصة.</p></div></div>
+          <div className="rk-category-links">
+            <a className="rk-category-primary" href="/radio">إذاعة رسالة خير <b>←</b></a>
+            <a href="/tv">القنوات الإسلامية</a>
+          </div>
+        </article>
+        <article className="rk-category-card">
+          <div className="rk-category-head"><span><BrandIcon name="studio"/></span><div><small>صناعة أثر</small><h3>الاستوديو ورحلتي</h3><p>أنشئ محتوى نافعًا وتابع خطواتك في طريق الخير.</p></div></div>
+          <div className="rk-category-links">
+            <a className="rk-category-primary" href="/studio">استوديو رسالة خير <b>←</b></a>
+            <a href="/journey">رحلتي مع الخير</a><a href="/about">عن المنصة وميثاقها</a>
+          </div>
+        </article>
       </div>
     </section>
 
