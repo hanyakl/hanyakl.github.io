@@ -94,3 +94,29 @@
 .rk-radio-launch-button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .rk-radio-launch-button b{font-size:14px}
 .rk-radio-launch-button i{font-style:normal;font-size:19px}
+
+
+/* Unified homepage layout: black and gold, grouped navigation */
+.rk-home-masthead{width:min(1180px,92%);margin:26px auto 34px;padding:34px 22px 28px;text-align:center;border:1px solid rgba(213,173,98,.48);border-radius:22px;background:radial-gradient(ellipse at 50% 0,rgba(213,173,98,.16),transparent 62%),linear-gradient(145deg,#17140e,#090908 72%);box-shadow:0 18px 48px rgba(0,0,0,.25)}
+.rk-home-masthead>img{width:48px;height:48px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(213,173,98,.4));margin-bottom:6px}
+.rk-home-masthead h1{font:700 clamp(42px,7vw,64px)/1.25 Amiri,serif;color:#f1d99e;margin:2px 0 15px}
+.rk-home-masthead-ayah{display:grid;justify-items:center;gap:4px;padding-top:13px;border-top:1px solid rgba(213,173,98,.25)}
+.rk-home-masthead-ayah>span{font-size:19px;color:#d5ad62}
+.rk-home-masthead-ayah p{margin:0;color:#f6ead0;font:700 clamp(21px,3vw,29px)/1.8 Amiri,serif}
+.rk-home-masthead-ayah small{font-size:11px;color:#c6ad7b}
+.rk-home-group{width:min(1180px,92%);margin:42px auto;padding:25px;border:1px solid rgba(213,173,98,.35);border-radius:22px;background:linear-gradient(145deg,#15130f,#0b0b09)}
+.rk-home-group-heading{text-align:right;margin:0 0 19px}
+.rk-home-group-heading h2{font:700 clamp(25px,3.5vw,34px) Amiri,serif;color:#f1d99e;margin:3px 0}
+.rk-home-group-heading p{font-size:13px;line-height:1.9;color:#bcb19d;margin:0}
+.rk-home-group-grid{display:grid;gap:12px}
+.rk-home-core-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.rk-home-story-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rk-home-group-grid>a{min-width:0;min-height:150px;padding:17px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;border:1px solid #66502d;border-radius:16px;background:linear-gradient(145deg,#211b11,#11100d);transition:transform .2s,border-color .2s,background .2s}
+.rk-home-group-grid>a:hover{transform:translateY(-3px);border-color:#f0d18d;background:linear-gradient(145deg,#302414,#15120d)}
+.rk-home-group-grid>a>span{width:54px;height:54px;display:grid;place-items:center}
+.rk-home-group-grid>a svg{width:52px;height:52px;fill:none;stroke:#e0bd76;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.rk-home-group-grid>a b{font-size:15px;color:#f2dfb9}
+.rk-home-group-grid>a small{font-size:11px;line-height:1.6;color:#aaa08e}
+.rk-home-stories{background:linear-gradient(145deg,#17140f,#0b0b09)}
+@media(max-width:850px){.rk-home-core-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.rk-home-story-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.rk-home-masthead{margin:14px auto 24px;padding:24px 14px 20px;border-radius:17px}.rk-home-masthead>img{width:40px;height:40px}.rk-home-masthead h1{font-size:45px}.rk-home-masthead-ayah p{font-size:22px}.rk-home-group{margin:25px auto;padding:17px 12px;border-radius:17px}.rk-home-group-heading{margin-bottom:14px}.rk-home-group-heading p{font-size:12px}.rk-home-core-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.rk-home-core-grid>a:last-child{grid-column:1/-1}.rk-home-story-grid{grid-template-columns:1fr;gap:9px}.rk-home-group-grid>a{min-height:118px;padding:12px 8px}.rk-home-group-grid>a>span{width:44px;height:44px}.rk-home-group-grid>a svg{width:43px;height:43px}.rk-home-group-grid>a b{font-size:13px}.rk-home-group-grid>a small{font-size:10px}}
