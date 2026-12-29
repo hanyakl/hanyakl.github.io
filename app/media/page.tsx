@@ -1,5 +1,10 @@
-import { redirect } from "next/navigation";
+import MediaLibraryPlayer from "./media-library-player";
+
+export const metadata = {
+  title: "المكتبة المرئية | رسالة خير",
+  description: "مشغل داخلي للمواد المرئية المتاحة من مصادر خارجية.",
+};
 
 export default function MediaPage() {
-  redirect("/studio");
+  return <MediaLibraryPlayer />;
 }
