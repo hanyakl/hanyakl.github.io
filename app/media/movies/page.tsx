@@ -8,7 +8,10 @@ type Work = {
   title: string;
   description: string;
   source: string;
-  streamUrl: string;
+  streamUrl?: string;
+  embedUrl?: string;
+  detailUrl?: string;
+  rightsNote?: string;
   posterUrl?: string;
   category: "فيلم" | "مسلسل" | "وثائقي";
   license?: string;
@@ -42,13 +45,16 @@ export default function MoviesPage() {
       .then((data: { items?: Array<Partial<Work> & { id: string; title: string; streamUrl?: string }>; message?: string }) => {
         if (!active) return;
         const playable: Work[] = (data.items ?? [])
-          .filter((item) => typeof item.streamUrl === "string" && /^https:\/\//i.test(item.streamUrl))
+          .filter((item) => (typeof item.streamUrl === "string" && /^https:\/\//i.test(item.streamUrl)) || (typeof item.embedUrl === "string" && /^https:\/\/www\.youtube-nocookie\.com\/embed\//i.test(item.embedUrl)))
           .map((item) => ({
             id: item.id,
             title: item.title,
             description: item.description || "عمل مرئي متاح من مصدر مفتوح.",
             source: item.source || "مكتبة مفتوحة",
-            streamUrl: item.streamUrl as string,
+            streamUrl: item.streamUrl,
+            embedUrl: item.embedUrl,
+            detailUrl: item.detailUrl,
+            rightsNote: item.rightsNote,
             posterUrl: item.posterUrl,
             category: classify(item.title),
             license: item.license,
@@ -85,7 +91,7 @@ export default function MoviesPage() {
         <Link href="/" className="back">← رسالة خير</Link>
         <span className="eyebrow">RESALAT KHAIR · PRIVATE CINEMA</span>
         <h1>المرئيات الهادفة</h1>
-        <p>مشاهدة داخل منصة رسالة خير، دون فتح مواقع خارجية.</p>
+        <p>مشاهدة داخل منصة رسالة خير عبر مشغّل الناشر الرسمي، مع دعم ملفاتك المرخّصة عند إضافتها إلى التخزين.</p>
       </header>
 
       <section className="player-section" aria-label="مشغل رسالة خير">
@@ -96,21 +102,11 @@ export default function MoviesPage() {
         </div>
         <div className="video-frame">
           {selected ? (
-            <video
-              ref={videoRef}
-              key={selected.id}
-              src={selected.streamUrl}
-              poster={selected.posterUrl}
-              controls
-              playsInline
-              preload="metadata"
-              onPlay={() => { setPlaying(true); setError(""); }}
-              onPause={() => setPlaying(false)}
-              onEnded={() => setPlaying(false)}
-              onError={() => { setPlaying(false); setError("تعذر تشغيل هذا الملف من المصدر. اختر عملًا آخر من المكتبة."); }}
-            >
-              متصفحك لا يدعم تشغيل الفيديو.
-            </video>
+            selected.embedUrl ? (
+              <iframe key={selected.id} src={selected.embedUrl} title={selected.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" onLoad={() => setError("")} />
+            ) : (
+              <video ref={videoRef} key={selected.id} src={selected.streamUrl} poster={selected.posterUrl} controls playsInline preload="metadata" onPlay={() => { setPlaying(true); setError(""); }} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => { setPlaying(false); setError("تعذر تشغيل هذا الملف من المصدر. اختر عملًا آخر من المكتبة."); }}>متصفحك لا يدعم تشغيل الفيديو.</video>
+            )
           ) : (
             <div className="player-empty"><span>▶</span><b>{loading ? "جارٍ تجهيز مكتبة المشاهدة…" : "لا توجد أعمال قابلة للتشغيل حاليًا"}</b><small>{loading ? "يتم التحقق من روابط الفيديو المباشرة" : "لن نعرض روابط مشاهدة خارجية أو أعمالًا بلا ملف تشغيل مباشر."}</small></div>
           )}
@@ -125,6 +121,7 @@ export default function MoviesPage() {
         </div>
         {error && <p className="player-error" role="alert">{error}</p>}
         {selected?.description && <p className="work-description">{selected.description}</p>}
+        {selected?.rightsNote && <p className="work-description">{selected.rightsNote}</p>}
       </section>
 
       <section className="library-section">
@@ -153,7 +150,7 @@ export default function MoviesPage() {
         .rk-cinema{min-height:100vh;max-width:1160px;margin:auto;padding:22px 24px 48px;background:#090908;color:#f3ead6}
         .cinema-head{padding:14px 2px 28px}.back{display:inline-block;color:#d7b96d;margin-bottom:24px;font-size:13px}.eyebrow{display:block;color:#c9a45d;font-size:10px;letter-spacing:1.5px}.cinema-head h1{color:#e8c879;font-size:clamp(30px,5vw,45px);margin:7px 0}.cinema-head p{color:#b8ad9a;margin:0;font-size:14px}
         .player-section{border:1px solid #72582e;border-radius:18px;overflow:hidden;background:linear-gradient(145deg,#17130d,#0e0d0a);box-shadow:0 18px 60px #0008}.player-top{display:flex;align-items:center;gap:12px;padding:14px 17px;border-bottom:1px solid #4a3920}.player-mark{display:grid;place-items:center;width:38px;height:38px;border:1px solid #b9914b;border-radius:50%;color:#f0d38c;font-size:14px}.player-top b{display:block;color:#f0d38c;font-size:14px}.player-top small{display:block;color:#93856b;font:9px Arial;letter-spacing:1.3px;margin-top:2px}.live-state{margin-inline-start:auto;border:1px solid #69532f;border-radius:30px;padding:5px 10px;color:#d7bd83;font-size:10px}
-        .video-frame{background:#000;aspect-ratio:16/9;max-height:68vh;display:grid;place-items:center}.video-frame video{display:block;width:100%;height:100%;max-height:68vh;background:#000;object-fit:contain}.player-empty{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px;text-align:center;padding:25px}.player-empty>span{display:grid;place-items:center;width:58px;height:58px;border:1px solid #b9914b;border-radius:50%;color:#e6c579;font-size:20px}.player-empty b{color:#e8d5a9;font-size:14px}.player-empty small{color:#968a75;font-size:11px}
+        .video-frame{background:#000;aspect-ratio:16/9;max-height:68vh;display:grid;place-items:center}.video-frame video,.video-frame iframe{display:block;width:100%;height:100%;max-height:68vh;background:#000;object-fit:contain;border:0}.player-empty{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px;text-align:center;padding:25px}.player-empty>span{display:grid;place-items:center;width:58px;height:58px;border:1px solid #b9914b;border-radius:50%;color:#e6c579;font-size:20px}.player-empty b{color:#e8d5a9;font-size:14px}.player-empty small{color:#968a75;font-size:11px}
         .now-playing{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:17px 20px 9px}.now-copy h2{color:#f2d797;font-size:20px;margin:4px 0}.now-copy p{color:#a99c83;font-size:11px;margin:0}.format-tag{border:1px solid #67512d;border-radius:8px;color:#d9bd7d;padding:5px 9px;font-size:10px;white-space:nowrap}.work-description{padding:0 20px 15px;margin:5px 0 0;color:#b5aa96;font-size:12px;line-height:1.8}.player-error{margin:10px 20px;padding:10px 12px;border:1px solid #8a4c3f;border-radius:9px;background:#281512;color:#ffd0c2;font-size:12px}
         .library-section{margin-top:32px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}.section-head h2{color:#e7c77b;font-size:23px;margin:4px 0}.count{color:#a99c83;font-size:11px}.search{width:100%;background:#13110d;border:1px solid #594729;border-radius:10px;color:#f4ead4;padding:12px;font:inherit;font-size:13px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}.filters button{border:1px solid #5a482a;border-radius:30px;padding:8px 16px;color:#d9c79d;background:#17140f;cursor:pointer;font:inherit;font-size:12px}.filters button.active{border-color:#d7b96d;background:#342817;color:#fff0c5}
         .works-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:11px}.work-card{display:flex;align-items:center;gap:12px;text-align:right;padding:11px;border:1px solid #493b25;border-radius:13px;background:#15120e;color:inherit;cursor:pointer;font:inherit;min-width:0}.work-card:hover,.work-card.selected{border-color:#d7b96d;background:#251e12}.poster{display:grid;place-items:center;flex:none;width:76px;height:83px;border:1px solid #98753c;border-radius:9px;background:linear-gradient(145deg,#322714,#090908);background-size:cover;background-position:center;color:#f3d58e;font-size:18px}.work-copy{display:grid;gap:5px;flex:1;min-width:0}.work-copy b{font-size:12px;color:#f0d99f;line-height:1.6}.work-copy small{color:#c8a45e;font-size:10px}.work-copy em{font-style:normal;color:#9e927b;font-size:9px;line-height:1.5}.play-symbol{color:#e3c477;font-size:12px}.empty{padding:22px;border:1px dashed #67512e;border-radius:12px;color:#b8ad9a;text-align:center;font-size:12px;line-height:1.8}
