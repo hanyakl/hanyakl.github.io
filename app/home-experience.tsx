@@ -24,7 +24,12 @@ const iconPaths: Record<string,string> = {
   recitation:"M5 5h14v14H5zM9 9v6l6-3z",
   archive:"M3 5h18v4H3zM5 9v11h14V9M9 13h6",
   about:"M12 3 14.5 9.5 21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z",
-  heart:"M12 20s-8-4.7-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.3-8 10-8 10z"
+  heart:"M12 20s-8-4.7-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.3-8 10-8 10z",
+  academy:"M3 20h18M5 17V8l7-4 7 4v9M9 20v-5h6v5M8 10h.01M12 10h.01M16 10h.01",
+  movies:"M3 4h18v16H3zM3 8h18M3 16h18M8 4v4M16 4v4M8 16v4M16 16v4M10 10l5 3-5 3z",
+  qibla:"M12 2v20M2 12h20M5 5l14 14M19 5 5 19M12 7l2.5 5-2.5 5-2.5-5z",
+  stories:"M4 5h16v14H4zM8 9h8M8 13h8M8 17h5M8 2v3M16 2v3",
+  companions:"M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM17 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM2 20c0-4 2-6 6-6s6 2 6 6M14 15c3-1 7 1 8 5"
 };
 function BrandIcon({name,className=""}:{name:string;className?:string}) {
   return <svg className={className} viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.7" className="rk-icon-ring rk-icon-ring-outer"/><circle cx="12" cy="12" r="8.7" className="rk-icon-ring rk-icon-ring-inner"/><circle cx="12" cy="12" r="6.9" className="rk-icon-medallion"/><path d={iconPaths[name]||iconPaths.about} className="rk-icon-glyph" transform="translate(5.4 5.4) scale(.55)"/><path d="M12 1.3v2M12 20.7v2M1.3 12h2M20.7 12h2" className="rk-icon-rays"/></svg>;
@@ -97,6 +102,10 @@ export default function HomeExperience() {
         <a href="/daily-articles"><span><BrandIcon name="articles"/></span><b>مقالات اليوم</b></a>
         <a href="/radio"><span><BrandIcon name="radio"/></span><b>الإذاعة</b></a>
         <a href="/studio"><span><BrandIcon name="studio"/></span><b>استوديو رسالة خير</b></a>
+        <a href="/academy"><span><BrandIcon name="academy"/></span><b>الأكاديمية</b></a>
+        <a href="/media/movies"><span><BrandIcon name="movies"/></span><b>المرئيات الهادفة</b></a>
+        <a href="/library/prophets"><span><BrandIcon name="stories"/></span><b>قصص الأنبياء</b></a>
+        <a href="/library/companions"><span><BrandIcon name="companions"/></span><b>الصحابة</b></a>
       </div>
     </section>
 
