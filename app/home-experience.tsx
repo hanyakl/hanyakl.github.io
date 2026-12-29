@@ -24,7 +24,6 @@ const iconPaths: Record<string,string> = {
   archive:"M3 5h18v4H3zM5 9v11h14V9M9 13h6",
   about:"M12 3 14.5 9.5 21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z",
   heart:"M12 20s-8-4.7-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.3-8 10-8 10z",
-  academy:"M3 20h18M5 17V8l7-4 7 4v9M9 20v-5h6v5M8 10h.01M12 10h.01M16 10h.01",
   movies:"M3 4h18v16H3zM3 8h18M3 16h18M8 4v4M16 4v4M8 16v4M16 16v4M10 10l5 3-5 3z",
   qibla:"M12 2v20M2 12h20M5 5l14 14M19 5 5 19M12 7l2.5 5-2.5 5-2.5-5z",
   stories:"M4 5h16v14H4zM8 9h8M8 13h8M8 17h5M8 2v3M16 2v3",
