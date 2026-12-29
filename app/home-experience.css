@@ -145,3 +145,35 @@
   .rk-home .rk-category-links{gap:7px;margin-top:12px;padding-top:11px}
   .rk-home .rk-category-links a{min-height:32px;padding:5px 9px;font-size:10px}
 }
+
+/* Refined editorial homepage directory — Quran-led, calm and spacious */
+.rk-home .rk-home-directory{display:grid;grid-template-columns:minmax(290px,.82fr) minmax(0,1.45fr);gap:18px;margin-top:22px;align-items:stretch}
+.rk-home .rk-quran-feature{position:relative;isolation:isolate;overflow:hidden;min-height:330px;padding:30px 28px;border:1px solid rgba(201,164,93,.48);border-radius:5px;background:linear-gradient(145deg,#211b11 0%,#12110e 58%,#090909 100%);display:flex;flex-direction:column;justify-content:flex-end}
+.rk-home .rk-quran-feature:before{content:"";position:absolute;z-index:-1;width:310px;height:310px;border:1px solid rgba(211,178,111,.14);border-radius:50%;top:-105px;left:-85px;box-shadow:0 0 0 24px rgba(211,178,111,.025),0 0 0 52px rgba(211,178,111,.02)}
+.rk-home .rk-quran-feature-art{position:absolute;top:25px;left:27px;width:145px;height:145px;display:grid;place-items:center;color:#d6b66f;opacity:.82}
+.rk-home .rk-quran-feature-art>span{position:absolute;font:100px/1 Georgia,serif;color:rgba(218,187,124,.24)}
+.rk-home .rk-quran-feature-art svg{width:94px;height:94px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.5))}
+.rk-home .rk-quran-feature-copy{position:relative;z-index:1;max-width:440px}
+.rk-home .rk-directory-kicker,.rk-home .rk-directory-info small{font-size:10px;letter-spacing:1px;color:#c9a45d}
+.rk-home .rk-quran-feature h3{margin:8px 0 7px;color:#f2e4c4;font:700 clamp(27px,3vw,38px) Amiri,Cairo,serif}
+.rk-home .rk-quran-feature p{max-width:360px;margin:0;color:#c9c0ae;font-size:12px;line-height:2}
+.rk-home .rk-quran-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.rk-home .rk-quran-actions a{display:inline-flex;align-items:center;gap:10px;min-height:38px;padding:8px 13px;border:1px solid rgba(201,164,93,.28);color:#e6dcc7;font-size:11px}
+.rk-home .rk-quran-actions a.rk-quran-open{background:#c9a45d;border-color:#c9a45d;color:#17130b;font-weight:800;padding-inline:17px}
+.rk-home .rk-quran-actions a:hover{border-color:#e2c98f}
+.rk-home .rk-quran-feature-index{position:absolute;top:22px;right:25px;color:rgba(226,201,143,.45);font:12px Arial;letter-spacing:2px}
+.rk-home .rk-directory-list{display:flex;flex-direction:column;gap:11px;min-width:0}
+.rk-home .rk-directory-row{display:grid;grid-template-columns:50px minmax(145px,1fr) minmax(0,1.3fr) 25px;align-items:center;gap:14px;min-height:101px;padding:16px 17px;border-bottom:1px solid rgba(201,164,93,.22);background:linear-gradient(90deg,rgba(255,255,255,.018),rgba(201,164,93,.035));transition:background .2s,border-color .2s}
+.rk-home .rk-directory-row:first-child{border-top:1px solid rgba(201,164,93,.22)}
+.rk-home .rk-directory-row:hover{background:rgba(201,164,93,.065);border-color:rgba(201,164,93,.5)}
+.rk-home .rk-directory-icon{width:46px;height:46px;display:grid;place-items:center;border:1px solid rgba(201,164,93,.35);border-radius:50%;color:#d8b96f}
+.rk-home .rk-directory-icon svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.5}
+.rk-home .rk-directory-info{min-width:0}
+.rk-home .rk-directory-info h3{margin:3px 0;color:#eee2c9;font:700 18px Amiri,Cairo,serif}
+.rk-home .rk-directory-info p{margin:0;color:#a9a294;font-size:10px;line-height:1.8}
+.rk-home .rk-directory-links{display:flex;align-items:center;justify-content:flex-start;gap:7px;flex-wrap:wrap}
+.rk-home .rk-directory-links a{padding:6px 9px;border:1px solid rgba(201,164,93,.18);color:#d6cbb5;font-size:10px;white-space:nowrap}
+.rk-home .rk-directory-links a:hover{color:#f0d79e;border-color:#c9a45d}
+.rk-home .rk-directory-arrow{display:grid;place-items:center;width:25px;height:25px;color:#c9a45d;font-size:19px}
+@media(max-width:900px){.rk-home .rk-home-directory{grid-template-columns:1fr}.rk-home .rk-quran-feature{min-height:285px}.rk-home .rk-directory-row{grid-template-columns:46px minmax(130px,.9fr) minmax(0,1.2fr) 22px}}
+@media(max-width:620px){.rk-home .rk-home-directory{gap:14px;margin-top:15px}.rk-home .rk-quran-feature{min-height:275px;padding:23px 19px}.rk-home .rk-quran-feature-art{top:13px;left:12px;width:118px;height:118px}.rk-home .rk-quran-feature-art svg{width:76px;height:76px}.rk-home .rk-quran-feature h3{font-size:29px}.rk-home .rk-quran-feature p{max-width:280px;font-size:11px}.rk-home .rk-quran-actions{gap:6px;margin-top:15px}.rk-home .rk-quran-actions a{min-height:35px;padding:7px 10px;font-size:10px}.rk-home .rk-directory-list{gap:7px}.rk-home .rk-directory-row{grid-template-columns:42px minmax(0,1fr) 20px;gap:10px;min-height:0;padding:14px 10px}.rk-home .rk-directory-icon{width:40px;height:40px}.rk-home .rk-directory-icon svg{width:23px;height:23px}.rk-home .rk-directory-info h3{font-size:17px}.rk-home .rk-directory-info p{font-size:9px}.rk-home .rk-directory-links{grid-column:2/4;padding-top:3px}.rk-home .rk-directory-links a{padding:5px 8px;font-size:9px}.rk-home .rk-directory-arrow{grid-column:3;grid-row:1}}
