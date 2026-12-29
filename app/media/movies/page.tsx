@@ -39,7 +39,7 @@ export default function MoviesPage() {
         if (!response.ok) throw new Error("تعذر الاتصال بمكتبة المرئيات");
         return response.json();
       })
-      .then((data: { items?: Array<Partial<Work> & { id: string; title: string; streamUrl?: string }> }) => {
+      .then((data: { items?: Array<Partial<Work> & { id: string; title: string; streamUrl?: string }>; message?: string }) => {
         if (!active) return;
         const playable: Work[] = (data.items ?? [])
           .filter((item) => typeof item.streamUrl === "string" && /^https:\/\//i.test(item.streamUrl))
@@ -57,9 +57,10 @@ export default function MoviesPage() {
           }));
         setWorks(playable);
         setSelected(playable[0] ?? null);
+        if (!playable.length && data.message) setError(data.message);
       })
       .catch(() => {
-        if (active) setError("تعذر تحميل الأعمال الآن. حاول تحديث الصفحة بعد قليل.");
+        if (active) setError("تعذر تحميل فهرس المرئيات الآن. تحقق من الاتصال ثم أعد المحاولة.");
       })
       .finally(() => {
         if (active) setLoading(false);
