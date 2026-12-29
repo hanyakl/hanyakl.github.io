@@ -70,41 +70,34 @@ export default function HomeExperience() {
 
     <section className="rk-parent-dua" aria-label="دعاء للوالدين"><span className="rk-dua-mark"><BrandIcon name="heart"/></span><div><b>دعاء للوالدين</b><p>رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا</p></div></section>
 
-    <section className="rk-app-welcome">
-      <div className="rk-app-welcome-copy">
-        <span className="rk-eyebrow">أهلاً بك في</span>
-        <h1>رسالة خير</h1>
-        <p>كل ما ينفع قلبك… في مكان واحد</p>
+    <section className="rk-home-masthead" aria-labelledby="rk-home-title">
+      <img src="/feather-gold.svg" alt="" />
+      <span className="rk-eyebrow">منصة إسلامية شاملة</span>
+      <h1 id="rk-home-title">رسالة خير</h1>
+      <div className="rk-home-masthead-ayah">
+        <span>۞</span>
+        <p>﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾</p>
+        <small>سورة طه · الآية ١١٤</small>
       </div>
-      <a className="rk-app-welcome-quran" href="/library/quran"><span><BrandIcon name="quran"/></span><b>ابدأ بالقرآن الكريم</b><i>←</i></a>
     </section>
 
-    <section className="rk-about-platform rk-about-compact" aria-labelledby="rk-about-title">
-      <div className="rk-about-compact-brand">
-        <img src="/feather-gold.svg" alt="" />
-        <div><span>منصة إسلامية ومعرفية مستقلة</span><h2 id="rk-about-title">رسالة خير</h2><p>نورٌ يُهدى… وأثرٌ يبقى</p></div>
+    <section className="rk-home-group" aria-labelledby="rk-core-title">
+      <div className="rk-home-group-heading"><span className="rk-eyebrow">العلم والانتفاع</span><h2 id="rk-core-title">زادك اليومي</h2><p>القرآن والتفسير والمرئيات والصوت وصناعة الخير في مساحة واحدة.</p></div>
+      <div className="rk-home-group-grid rk-home-core-grid">
+        <a href="/library/quran"><span><BrandIcon name="quran"/></span><b>القرآن الكريم</b><small>تلاوة وتدبر</small></a>
+        <a href="/library/tafsir"><span><BrandIcon name="tafsir"/></span><b>التفسير</b><small>فهم الآيات ومعانيها</small></a>
+        <a href="/media/movies"><span><BrandIcon name="movies"/></span><b>المرئيات الهادفة</b><small>أفلام ومواد نافعة</small></a>
+        <a href="/radio"><span><BrandIcon name="radio"/></span><b>إذاعة رسالة خير</b><small>استمع إلى البث والتلاوات</small></a>
+        <a href="/studio"><span><BrandIcon name="studio"/></span><b>استوديو رسالة خير</b><small>اصنع محتوى ينشر الخير</small></a>
       </div>
-      <div className="rk-about-compact-founder"><span>إعداد وإشراف</span><strong>هاني عقل</strong><small>Hany Akl</small></div>
-      <a className="rk-about-more" href="/about">عن المنصة وميثاقها <span>←</span></a>
     </section>
 
-    <section className="rk-home-sections" aria-labelledby="rk-hub-title">
-      <div className="rk-app-launcher-heading"><div><span className="rk-eyebrow">اكتشف المنصة</span><h2 id="rk-hub-title">أقسام رسالة خير</h2></div></div>
-      <div className="rk-home-section-grid">
-        <a href="/library/quran"><span><BrandIcon name="quran"/></span><b>القرآن الكريم</b></a>
-        <a href="/library/tafsir"><span><BrandIcon name="tafsir"/></span><b>التفسير</b></a>
-        <a href="/library/hadith"><span><BrandIcon name="hadith"/></span><b>الحديث الشريف</b></a>
-        <a href="/library/adhkar"><span><BrandIcon name="adhkar"/></span><b>الأذكار</b></a>
-        <a href="/prayer-times"><span><BrandIcon name="clock"/></span><b>مواقيت الصلاة</b></a>
-        <a href="/library"><span><BrandIcon name="library"/></span><b>المكتبة</b></a>
-        <a href="/library/seerah"><span><BrandIcon name="journey"/></span><b>السيرة النبوية</b></a>
-        <a href="/daily-articles"><span><BrandIcon name="articles"/></span><b>مقالات اليوم</b></a>
-        <a href="/radio"><span><BrandIcon name="radio"/></span><b>الإذاعة</b></a>
-        <a href="/studio"><span><BrandIcon name="studio"/></span><b>استوديو رسالة خير</b></a>
-        <div className="rk-home-icon-only" role="img" aria-label="الأكاديمية" title="الأكاديمية"><span><BrandIcon name="academy"/></span></div>
-        <a href="/media/movies"><span><BrandIcon name="movies"/></span><b>المرئيات الهادفة</b></a>
-        <a href="/library/prophets"><span><BrandIcon name="stories"/></span><b>قصص الأنبياء</b></a>
-        <a href="/library/companions"><span><BrandIcon name="companions"/></span><b>الصحابة</b></a>
+    <section className="rk-home-group rk-home-stories" aria-labelledby="rk-stories-title">
+      <div className="rk-home-group-heading"><span className="rk-eyebrow">سيرٌ ومواقف وعِبَر</span><h2 id="rk-stories-title">منارات من التاريخ الإسلامي</h2><p>قصص الأنبياء والصحابة والسيرة النبوية في قسم معرفي واحد.</p></div>
+      <div className="rk-home-group-grid rk-home-story-grid">
+        <a href="/library/prophets"><span><BrandIcon name="stories"/></span><b>قصص الأنبياء</b><small>قصص وعبر من حياة الأنبياء</small></a>
+        <a href="/library/companions"><span><BrandIcon name="companions"/></span><b>الصحابة</b><small>سير ومواقف جيل النبوة</small></a>
+        <a href="/library/seerah"><span><BrandIcon name="journey"/></span><b>السيرة النبوية</b><small>هدي النبي ﷺ وأحداث السيرة</small></a>
       </div>
     </section>
 
@@ -120,8 +113,6 @@ export default function HomeExperience() {
       <a href="https://www.facebook.com/share/1AE34i5yzC/" target="_blank" rel="noreferrer"><b>f</b> فيسبوك</a>
       <a href="https://www.instagram.com/hani_aqel/" target="_blank" rel="noreferrer"><b>◎</b> إنستغرام</a>
     </div>
-
-    <section className="rk-home-radio rk-radio-launcher"><div className="rk-section-heading"><span className="rk-eyebrow">صوت يطمئن القلب</span><h2>راديو رسالة خير</h2><p>إذاعات وتلاوات مباشرة داخل المنصة.</p></div><a className="rk-radio-launch-button" href="/radio" aria-label="فتح راديو رسالة خير"><span aria-hidden="true"><BrandIcon name="radio"/></span><b>افتح الراديو</b><i aria-hidden="true">←</i></a></section>
 
     <section className="rk-article">
       <div className="rk-article-art" aria-hidden="true"><span><BrandIcon name="articles"/></span></div>
