@@ -37,6 +37,34 @@ export default function MoviesPage() {
     return () => { live = false; };
   }, []);
 
+  useEffect(() => {
+    const mediaSession = typeof navigator !== "undefined" ? navigator.mediaSession : undefined;
+    const media = player.current;
+    if (!mediaSession || !selected || !media) return;
+    if ("MediaMetadata" in window) {
+      mediaSession.metadata = new MediaMetadata({
+        title: selected.title,
+        artist: selected.speaker || "رسالة خير",
+        album: selected.kind,
+      });
+    }
+    const actions: Array<[MediaSessionAction, MediaSessionActionHandler]> = [
+      ["play", () => { void media.play(); }],
+      ["pause", () => media.pause()],
+      ["seekbackward", details => { media.currentTime = Math.max(0, media.currentTime - (details.seekOffset || 10)); }],
+      ["seekforward", details => { media.currentTime = Math.min(media.duration || Infinity, media.currentTime + (details.seekOffset || 10)); }],
+    ];
+    for (const [action, handler] of actions) {
+      try { mediaSession.setActionHandler(action, handler); } catch { /* action unsupported by this browser */ }
+    }
+    return () => {
+      for (const [action] of actions) {
+        try { mediaSession.setActionHandler(action, null); } catch { /* action unsupported by this browser */ }
+      }
+      mediaSession.metadata = null;
+    };
+  }, [selected]);
+
   const visible = useMemo(() => items.filter(item => {
     const matchesKind = filter === "الكل" || item.kind === kindFor(filter);
     return matchesKind && [item.title, item.description, item.speaker].join(" ").toLowerCase().includes(query.toLowerCase());
