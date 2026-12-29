@@ -817,6 +817,9 @@ const seerahIconPaths={
  lessons:<><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4Z"/><path d="M8 8h7M8 12h7M8 16h5"/></>,
  all:<><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16M6.3 6.3l11.4 11.4M17.7 6.3 6.3 17.7"/></>
 };
+type SeerahCategoryId = "mecca" | "medina" | "battles" | "missions" | "companions" | "family" | "character" | "lessons" | "all";
+type SeerahItem = { title: string; period: string; body: string[]; source: string };
+
 const seerahUniqueIcons={
  mecca:<><path d="M12 2l2.4 4.8L19.5 8l-3.7 3.6.9 5.2L12 14.3 7.3 16.8l.9-5.2L4.5 8l5.1-1.2L12 2z"/><path d="M5 20h14M8 22h8"/></>,
  medina:<><path d="M4 21V11a8 8 0 0 1 16 0v10M2 21h20M9 21v-5a3 3 0 0 1 6 0v5M12 3V1.5M12 7.5c-2.5 1.5-4 3.5-4 5.5h8c0-2-1.5-4-4-5.5z"/></>,
@@ -828,10 +831,10 @@ const seerahUniqueIcons={
  lessons:<><path d="M12 2v20M12 6h7M5 12h14M12 18h7"/><circle cx="12" cy="6" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="18" r="2"/></>,
  all:<><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></>
 };
-function SeerahIcon({name}){
+function SeerahIcon({name}: {name: SeerahCategoryId}){
  return <svg className="seerah-custom-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="url(#goldGrad)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{seerahUniqueIcons[name]||seerahUniqueIcons.lessons}</svg>;
 }
-function getSeerahCategory(item){
+function getSeerahCategory(item: SeerahItem): Exclude<SeerahCategoryId, "all">{
  const title=item.title||"";
  const combined=title+" "+(item.period||"");
  // الفصول الأساسية مرتبة زمنيًا: الفصول 1–8 من العهد المكي.
@@ -849,7 +852,7 @@ export default function SeerahReader(){
  const [opened,setOpened]=useState("");
  const [query,setQuery]=useState("");
  const [activeCategory,setActiveCategory]=useState("all");
- const allItems=[...chapters,...supplementarySections,...detailedTopics];
+ const allItems: SeerahItem[]=[...chapters,...supplementarySections,...detailedTopics];
  const normalized=query.trim().toLowerCase();
  const categoryOrder=["mecca","medina","battles","missions","companions","family","character","lessons"];
  const filtered=allItems.filter(item=>{
@@ -857,7 +860,7 @@ export default function SeerahReader(){
   const matchesCategory=activeCategory==="all"||getSeerahCategory(item)===activeCategory;
   return matchesQuery&&matchesCategory;
  }).sort((a,b)=>activeCategory==="all"?categoryOrder.indexOf(getSeerahCategory(a))-categoryOrder.indexOf(getSeerahCategory(b)):0);
- const countFor=(id)=>allItems.filter(item=>getSeerahCategory(item)===id).length;
+ const countFor=(id: SeerahCategoryId)=>allItems.filter(item=>getSeerahCategory(item)===id).length;
  const activeTitle=activeCategory==="all"?"موسوعة السيرة كاملة":seerahCategories.find(x=>x.id===activeCategory)?.title;
  return <main className="library-experience seerah-library seerah-premium"><div className="library-wrap"><svg className="seerah-gradient-defs" aria-hidden="true"><defs><linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stopColor="#F6E27A"/><stop offset="50%" stopColor="#D4AF37"/><stop offset="100%" stopColor="#9A7209"/></linearGradient></defs></svg>
   <LibraryHeader/>
