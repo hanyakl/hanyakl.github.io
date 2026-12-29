@@ -34,7 +34,7 @@ async function handle(request: Request, context: { params: Promise<{ id: string 
   const rangeHeader = request.headers.get("range");
   if (request.method === "HEAD") { headers.set("Content-Length", String(head.size)); return new Response(null, { status: 200, headers }); }
   if (rangeHeader) {
-    const match = /^bytes=(\\d*)-(\\d*)$/.exec(rangeHeader.trim());
+    const match = /^bytes=(\d*)-(\d*)$/.exec(rangeHeader.trim());
     if (!match || (!match[1] && !match[2])) { headers.set("Content-Range", `bytes */${head.size}`); return new Response(null, { status: 416, headers }); }
     let start: number, end: number;
     if (!match[1]) { const suffix = Number(match[2]); if (!Number.isSafeInteger(suffix) || suffix <= 0) return new Response(null, { status: 416, headers }); start = Math.max(0, head.size - suffix); end = head.size - 1; }
