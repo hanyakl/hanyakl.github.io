@@ -56,7 +56,7 @@ export default function MoviesPage() {
             detailUrl: item.detailUrl,
             rightsNote: item.rightsNote,
             posterUrl: item.posterUrl,
-            category: classify(item.title),
+            category: item.category || classify(item.title),\n            episode: item.episode,\n            series: item.series,
             license: item.license,
             year: item.year,
             format: item.format,
@@ -91,7 +91,7 @@ export default function MoviesPage() {
         <Link href="/" className="back">← رسالة خير</Link>
         <span className="eyebrow">RESALAT KHAIR · PRIVATE CINEMA</span>
         <h1>المرئيات الهادفة</h1>
-        <p>مشاهدة داخل منصة رسالة خير عبر مشغّل الناشر الرسمي، مع دعم ملفاتك المرخّصة عند إضافتها إلى التخزين.</p>
+        <p>أفلام ومسلسلات تاريخية هادفة، تُعرض داخل مشغّل الناشر الرسمي. تُضاف الأعمال تباعًا بعد مراجعة المصدر وحقوق العرض.</p>
       </header>
 
       <section className="player-section" aria-label="مشغل رسالة خير">
@@ -105,17 +105,17 @@ export default function MoviesPage() {
             selected.embedUrl ? (
               <iframe key={selected.id} src={selected.embedUrl} title={selected.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" onLoad={() => setError("")} />
             ) : (
-              <video ref={videoRef} key={selected.id} src={selected.streamUrl} poster={selected.posterUrl} controls playsInline preload="metadata" onPlay={() => { setPlaying(true); setError(""); }} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => { setPlaying(false); setError("تعذر تشغيل هذا الملف من المصدر. اختر عملًا آخر من المكتبة."); }}>متصفحك لا يدعم تشغيل الفيديو.</video>
+              <video ref={videoRef} key={selected.id} src={selected.streamUrl} poster={selected.posterUrl} controls playsInline preload="metadata" onPlay={() => { setPlaying(true); setError(""); }} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => { setPlaying(false); setError("تعذر تشغيل الملف المباشر. قد يكون المصدر قد أوقفه أو لا يسمح بالتضمين؛ جرّب عملًا آخر."); }}>متصفحك لا يدعم تشغيل الفيديو.</video>
             )
           ) : (
-            <div className="player-empty"><span>▶</span><b>{loading ? "جارٍ تجهيز مكتبة المشاهدة…" : "لا توجد أعمال قابلة للتشغيل حاليًا"}</b><small>{loading ? "يتم التحقق من روابط الفيديو المباشرة" : "لن نعرض روابط مشاهدة خارجية أو أعمالًا بلا ملف تشغيل مباشر."}</small></div>
+            <div className="player-empty"><span>▶</span><b>{loading ? "جارٍ تجهيز مكتبة المشاهدة…" : "لا توجد أعمال قابلة للتشغيل حاليًا"}</b><small>{loading ? "يتم تحميل فهرس الأعمال وروابط المشغّل الرسمي" : "ستظهر هنا الأعمال المتاحة من المصادر الرسمية بعد تحميل الفهرس."}</small></div>
           )}
         </div>
         <div className="now-playing">
           <div className="now-copy">
             <span className="eyebrow">يُعرض الآن</span>
             <h2>{selected?.title ?? "لم يتم اختيار عمل"}</h2>
-            {selected && <p>{selected.category}{selected.year ? ` · ${selected.year}` : ""} · {selected.source}</p>}
+            {selected && <p>{selected.category}{selected.year ? ` · ${selected.year}` : ""}{selected.episode ? ` · الحلقة ${selected.episode}` : ""} · {selected.source}</p>}
           </div>
           {selected && <span className="format-tag">{selected.format || "فيديو"}</span>}
         </div>
@@ -127,7 +127,7 @@ export default function MoviesPage() {
       <section className="library-section">
         <div className="section-head">
           <div><span className="eyebrow">WATCH INSIDE THE PLATFORM</span><h2>مكتبة الأفلام والمسلسلات</h2></div>
-          <span className="count">{works.length} عمل قابل للتشغيل</span>
+          <span className="count">{works.length} أعمال في الفهرس</span>
         </div>
         <input className="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="ابحث عن فيلم أو مسلسل…" aria-label="البحث في المرئيات" />
         <div className="filters">{["الكل", "أفلام", "مسلسلات", "وثائقيات"].map((name) => <button type="button" key={name} className={filter === name ? "active" : ""} onClick={() => setFilter(name)}>{name}</button>)}</div>
