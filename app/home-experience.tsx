@@ -48,6 +48,8 @@ export default function HomeExperience() {
     try { window.localStorage.setItem("resalet-khair-tasbeeh-count",String(count)); } catch {}
   },[count,countLoaded]);
   return <main className="rk-home" dir="rtl" id="main-content">
+    <SalawatWelcome />
+    <a className="rk-skip-link" href="#rk-hub-title">انتقل إلى أقسام المنصة</a>
 
     <header className="rk-header">
       <a className="rk-brand" href="/" aria-label="رسالة خير - الرئيسية">
