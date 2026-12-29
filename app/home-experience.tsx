@@ -68,8 +68,6 @@ export default function HomeExperience() {
     </header>
     <div className="rk-app-main">
 
-    <section className="rk-parent-dua" aria-label="دعاء للوالدين"><span className="rk-dua-mark"><BrandIcon name="heart"/></span><div><b>دعاء للوالدين</b><p>رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا</p></div></section>
-
     <section className="rk-home-masthead" aria-labelledby="rk-home-title">
       <img src="/feather-gold.svg" alt="" />
       <span className="rk-eyebrow">منصة إسلامية شاملة</span>
@@ -80,6 +78,8 @@ export default function HomeExperience() {
         <small>سورة طه · الآية ١١٤</small>
       </div>
     </section>
+
+    <section className="rk-parent-dua" aria-label="دعاء للوالدين"><span className="rk-dua-mark"><BrandIcon name="heart"/></span><div><b>دعاء للوالدين</b><p>رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا</p></div></section>
 
     <section className="rk-home-group" aria-labelledby="rk-core-title">
       <div className="rk-home-group-heading"><span className="rk-eyebrow">العلم والانتفاع</span><h2 id="rk-core-title">زادك اليومي</h2><p>القرآن والتفسير والمرئيات والصوت وصناعة الخير في مساحة واحدة.</p></div>
