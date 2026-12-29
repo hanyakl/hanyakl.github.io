@@ -2,7 +2,6 @@
 
 import PrayerTools from "./prayer-tools";
 import SalawatWelcome from "./salawat-welcome";
-import ReliableRadioPlayer from "./radio-player";
 
 import { useEffect, useState } from "react";
 
@@ -122,7 +121,7 @@ export default function HomeExperience() {
       <a href="https://www.instagram.com/hani_aqel/" target="_blank" rel="noreferrer"><b>◎</b> إنستغرام</a>
     </div>
 
-    <section className="rk-home-radio"><div className="rk-section-heading"><span className="rk-eyebrow">صوت يطمئن القلب</span><h2>راديو رسالة خير</h2><p>اختر محطة واستمع مباشرة من المشغل.</p></div><ReliableRadioPlayer /></section>
+    <section className="rk-home-radio rk-radio-launcher"><div className="rk-section-heading"><span className="rk-eyebrow">صوت يطمئن القلب</span><h2>راديو رسالة خير</h2><p>إذاعات وتلاوات مباشرة داخل المنصة.</p></div><a className="rk-radio-launch-button" href="/radio" aria-label="فتح راديو رسالة خير"><span aria-hidden="true"><BrandIcon name="radio"/></span><b>افتح الراديو</b><i aria-hidden="true">←</i></a></section>
 
     <section className="rk-article">
       <div className="rk-article-art" aria-hidden="true"><span><BrandIcon name="articles"/></span></div>
