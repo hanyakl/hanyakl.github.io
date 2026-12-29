@@ -84,3 +84,13 @@
 /* Dedicated radio shortcut in the main navigation */
 .rk-nav .rk-nav-radio{display:inline-flex;align-items:center;gap:6px;color:#e8c77f!important;border:1px solid rgba(201,164,93,.35);padding:6px 10px;border-radius:20px;white-space:nowrap}
 .rk-nav .rk-nav-radio svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* Radio launcher: keep the homepage clean; open the complete radio inside its own page. */
+.rk-radio-launcher{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
+.rk-radio-launcher .rk-section-heading{margin-bottom:0}
+.rk-radio-launch-button{display:inline-flex;align-items:center;justify-content:center;gap:13px;min-width:220px;padding:13px 25px;border:1px solid #c9a45d;border-radius:14px;background:linear-gradient(135deg,#d7b96d,#a9823f);color:#17130b;text-decoration:none;box-shadow:0 10px 32px rgba(201,164,93,.12);transition:transform .2s,filter .2s}
+.rk-radio-launch-button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.rk-radio-launch-button>span{display:grid;place-items:center;width:35px;height:35px;border:1px solid rgba(23,19,11,.45);border-radius:50%}
+.rk-radio-launch-button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rk-radio-launch-button b{font-size:14px}
+.rk-radio-launch-button i{font-style:normal;font-size:19px}
