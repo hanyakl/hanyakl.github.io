@@ -5,6 +5,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 type Work = {
   id: string;
+  episode?: number;
+  series?: string;
   title: string;
   description: string;
   source: string;
