@@ -16,7 +16,7 @@ const categories=[
 const sourceLibraries=[
  {name:"وتعاونوا",kind:"خطب ودروس ومحاضرات",url:"https://watawanu.com/",note:"مكتبة علمية تجمع الدروس والخطب من قنوات رسمية."},
  {name:"السبيل",kind:"سلاسل ومحاضرات مرئية وصوتية",url:"https://ar.assabile.com/lessons",note:"سلاسل ودروس لعدد من الدعاة والعلماء."},
- {name:"منارة الحرمين",kind:"خطب ودروس الحرمين",url:"https://manaratalharamain.gov.sa/",note:"مصدر رسمي لخطب ودروس ومحاضرات الحرمين."},
+ {name:"منارة الحرمين",kind:"خطب ودروس الحرمين",url:"https://haramain.prh.gov.sa/ar?ui=app",note:"مصدر رسمي لخطب ودروس ومحاضرات الحرمين."},
  {name:"مركز تجديد",kind:"برامج ودروس تلفزيونية",url:"https://www.tajdeedcenter.com/",note:"برامج إيمانية وسلاسل ودروس."},
  {name:"Internet Archive",kind:"أفلام ووثائقيات بملفات مباشرة",url:"https://archive.org/details/movies",note:"تُعرض في المشغل فقط المواد ذات بيانات إتاحة واضحة وملف فيديو مباشر."},
  {name:"قنوات الإنتاج الرسمية",kind:"أفلام ومسلسلات وبرامج",url:"https://www.youtube.com/",note:"يُعتمد رابط القناة أو الناشر الرسمي مع تضمين الفيديو حيث يسمح المصدر."}
