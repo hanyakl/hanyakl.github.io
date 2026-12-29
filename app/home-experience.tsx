@@ -102,7 +102,7 @@ export default function HomeExperience() {
         <a href="/daily-articles"><span><BrandIcon name="articles"/></span><b>مقالات اليوم</b></a>
         <a href="/radio"><span><BrandIcon name="radio"/></span><b>الإذاعة</b></a>
         <a href="/studio"><span><BrandIcon name="studio"/></span><b>استوديو رسالة خير</b></a>
-        <a href="/academy"><span><BrandIcon name="academy"/></span><b>الأكاديمية</b></a>
+        <div className="rk-home-icon-only" role="img" aria-label="الأكاديمية" title="الأكاديمية"><span><BrandIcon name="academy"/></span></div>
         <a href="/media/movies"><span><BrandIcon name="movies"/></span><b>المرئيات الهادفة</b></a>
         <a href="/library/prophets"><span><BrandIcon name="stories"/></span><b>قصص الأنبياء</b></a>
         <a href="/library/companions"><span><BrandIcon name="companions"/></span><b>الصحابة</b></a>
