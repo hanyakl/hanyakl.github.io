@@ -27,3 +27,22 @@
 @media(min-width:1100px){.rh-hero{height:290px}.rh-tiles{gap:16px}.rh-tile{height:240px}}
 @media(max-width:700px){.rh-hero{height:205px}.rh-brand img{width:78px;height:55px}.rh-brand strong{font-size:37px}.rh-brand small{font-size:12px}.rh-top-actions{top:12px}.rh-top-actions>a{width:34px;height:34px}.rh-head-icon{font-size:25px}.rh-ayah{min-height:120px;padding:24px 9px 12px;margin-top:18px;border-radius:22px}.rh-ayah h1{font-size:20px;line-height:1.9}.rh-ayah-arrow{font-size:30px}.rh-ayah-label{font-size:15px}.rh-tools-row{grid-template-columns:.8fr 1.3fr;gap:8px}.rh-box-title{height:44px;font-size:15px}.rh-tasbeeh-content{height:94px}.rh-beads{font-size:38px}.rh-tasbeeh-content strong{font-size:31px}.rh-plus{width:39px;height:39px;font-size:26px}.rh-reset{font-size:27px}.rh-prayer .rk-prayer-times{padding:6px 4px}.rh-prayer .rk-prayer-list span{font-size:10px}.rh-prayer .rk-prayer-list b{font-size:12px}.rh-tiles{gap:8px}.rh-tile{height:170px;border-radius:17px;padding:10px 4px}.rh-tile-icon{font-size:25px}.rh-tile strong{font-size:15px}.rh-feature-row{grid-template-columns:1fr 1fr;gap:8px}.rh-article{grid-template-columns:1fr}.rh-article-image{min-height:105px}.rh-article-copy{padding:10px}.rh-article-copy h2{font-size:15px}.rh-article-copy p{font-size:11px}.rh-article-copy>a{font-size:11px;padding:7px 12px}.rh-radio{min-height:200px}.rh-bottom{min-height:72px;padding:6px 4px}.rh-bottom a span{font-size:25px}.rh-bottom a b{font-size:9px}.rh-bottom .rh-current{max-width:65px}}
 @media(max-width:390px){.rh-tools-row{grid-template-columns:1fr}.rh-tasbeeh-content{height:75px}.rh-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.rh-tile{height:190px}.rh-feature-row{grid-template-columns:1fr}.rh-article{grid-template-columns:38% 62%}.rh-article-image{min-height:190px}.rh-radio{min-height:175px}.rh-bottom a b{font-size:8px}}
+
+/* Functional sections: studio, visuals, full-width radio and readable article */
+.rh-quick-links{width:min(1200px,94%);margin:0 auto 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rh-quick-links>a{min-height:92px;border:1px solid #9c783d;border-radius:18px;background:linear-gradient(135deg,#21190d,#090909);display:grid;grid-template-columns:52px 1fr;grid-template-rows:auto auto;align-content:center;align-items:center;padding:12px 16px;column-gap:12px}
+.rh-quick-links>a>span{grid-row:1/3;width:48px;height:48px;border:1px solid #d6b45f;border-radius:50%;display:grid;place-items:center;color:#f0ca6c;font-size:25px}
+.rh-quick-links b{color:#f2d17a;font-size:16px}.rh-quick-links small{color:#c9c0ae;font-size:11px}
+.rh-radio-section{width:min(1200px,94%);margin:0 auto 20px;border:1px solid #9b783f;border-radius:24px;background:radial-gradient(ellipse at top,#241b0c,#080808 68%);padding:0 16px 16px;overflow:hidden}
+.rh-radio-section>.rh-box-title{margin:0 -16px 12px}
+.rh-radio-section .rk-radio-live-player{width:100%;max-width:none;margin:0 auto;border-radius:18px}
+.rh-radio-section .rk-vintage-radio-face{max-width:760px;margin:12px auto}
+.rh-article{width:min(1200px,94%);margin:0 auto 22px;display:grid;grid-template-columns:38% 62%;min-height:230px}
+.rh-article-image{background:url('https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=900&q=85') center/cover;min-height:230px}
+.rh-article-copy{padding:18px 22px;display:flex;flex-direction:column;align-items:flex-start}
+.rh-article-copy .rh-box-title{height:auto;border:1px solid #8a6b35;border-radius:22px;padding:5px 17px;font-size:15px}
+.rh-article-copy h2{font-size:clamp(18px,2vw,25px);margin:12px 0 4px;color:#fff}
+.rh-article-copy p{font-size:14px;line-height:1.9;color:#d2c6b0;margin:0 0 12px}
+.rh-article-copy>a{margin-top:auto;background:linear-gradient(120deg,#f3d47b,#c18c2d);color:#170f04;padding:9px 22px;border-radius:12px;font-weight:800}
+@media(max-width:700px){.rh-quick-links{grid-template-columns:1fr;gap:8px}.rh-quick-links>a{min-height:76px}.rh-radio-section{padding:0 8px 10px}.rh-radio-section>.rh-box-title{margin-inline:-8px}.rh-radio-section .rk-radio-live-player{padding:12px}.rh-article{grid-template-columns:36% 64%;min-height:200px}.rh-article-image{min-height:200px}.rh-article-copy{padding:10px}.rh-article-copy p{font-size:11px}.rh-bottom a b{font-size:8px}}
+@media(max-width:390px){.rh-bottom a span{font-size:22px}.rh-bottom a b{font-size:7px}.rh-article{grid-template-columns:1fr}.rh-article-image{min-height:120px}}
