@@ -19,6 +19,7 @@ export default function ReliableRadioPlayer() {
   const [hasError, setHasError] = useState(false);
   const [stationSearch, setStationSearch] = useState("");
   const [stationGroup, setStationGroup] = useState("الكل");
+  const [showStationList, setShowStationList] = useState(false);
   useEffect(() => {
     let cancelled = false;
     loadRadioStations().then((loaded) => {
@@ -182,32 +183,43 @@ export default function ReliableRadioPlayer() {
         <div className="rk-vintage-status"><i />{isPlaying ? "على الهواء الآن" : "اختر محطتك واستمع"}</div>
       </div>
       <div className="rk-radio-directory-head">
-        <div><span>دليل المحطات الصوتية</span><b>{stations.length} إذاعة ومحطة صوتية</b></div>
-        <span>بث صوتي حقيقي عبر الإنترنت</span>
+        <div><span>اختيار المحطة</span><b>{stations.length} محطة متاحة</b></div>
+        <button
+          type="button"
+          className="rk-radio-directory-toggle"
+          aria-expanded={showStationList}
+          aria-controls="rk-radio-station-directory"
+          onClick={() => setShowStationList((open) => !open)}
+        >
+          <span aria-hidden="true">☷</span>{showStationList ? "إخفاء المحطات" : "عرض المحطات"}
+        </button>
       </div>
-      <div className="rk-radio-directory-tools">
-        <input type="search" value={stationSearch} onChange={(event) => setStationSearch(event.target.value)} placeholder="ابحث باسم الإذاعة أو القارئ…" aria-label="البحث في الإذاعات" />
-        <div role="group" aria-label="تصنيف الإذاعات">
-          {["الكل", "إذاعات القرآن", "إذاعات أخرى"].map((group) => <button key={group} type="button" className={stationGroup === group ? "active" : ""} aria-pressed={stationGroup === group} onClick={() => setStationGroup(group)}>{group}</button>)}
+      {showStationList && (
+        <div id="rk-radio-station-directory" className="rk-radio-station-directory">
+          <div className="rk-radio-directory-tools">
+            <input type="search" value={stationSearch} onChange={(event) => setStationSearch(event.target.value)} placeholder="ابحث باسم الإذاعة…" aria-label="البحث في الإذاعات" />
+            <div role="group" aria-label="تصنيف الإذاعات">
+              {["الكل", "إذاعات القرآن", "إذاعات أخرى"].map((group) => <button key={group} type="button" className={stationGroup === group ? "active" : ""} aria-pressed={stationGroup === group} onClick={() => setStationGroup(group)}>{group}</button>)}
+            </div>
+          </div>
+          <div className="rk-radio-station-choices" role="group" aria-label="تغيير محطة الراديو">
+            {visibleStations.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className={stationId === item.id ? "selected" : ""}
+                aria-pressed={stationId === item.id}
+                onClick={() => selectStation(item)}
+              >
+                <span className="rk-station-number">{item.number}</span>
+                <span className="rk-station-copy"><b>{item.name}</b><small>{item.detail}</small></span>
+                <span className="rk-station-select" aria-hidden="true">{stationId === item.id ? "✓" : "＋"}</span>
+              </button>
+            ))}
+          </div>
+          {!visibleStations.length && <p className="rk-radio-empty">لا توجد محطة مطابقة لبحثك.</p>}
         </div>
-      </div>
-      <div className="rk-radio-station-choices" role="group" aria-label="تغيير محطة الراديو">
-        {visibleStations.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            className={stationId === item.id ? "selected" : ""}
-            aria-pressed={stationId === item.id}
-            onClick={() => selectStation(item)}
-          >
-            <span className="rk-station-number">{item.number}</span>
-            <span className="rk-station-copy"><b>{item.name}</b><small>{item.detail}</small></span>
-            <span className="rk-station-select" aria-hidden="true">{stationId === item.id ? "✓" : "＋"}</span>
-          </button>
-        ))}
-      </div>
-
-      {!visibleStations.length && <p className="rk-radio-empty">لا توجد محطة مطابقة لبحثك.</p>}
+      )}
       <div className="rk-radio-now-playing">
         <div className="rk-now-playing-art" aria-hidden="true">
           <span className="rk-wave-mark"><i /><i /><i /><i /><i /><i /><i /></span>
@@ -251,7 +263,9 @@ export default function ReliableRadioPlayer() {
         .rk-radio-directory-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 10px;color:#d9bd7d;font-size:12px}
         .rk-radio-directory-head div{display:grid;gap:4px}
         .rk-radio-directory-head b{font-size:15px;color:#f0d99f}
-        .rk-radio-directory-head>span{color:#a99d86;font-size:10px}
+        .rk-radio-directory-toggle{display:inline-flex;align-items:center;gap:8px;border:1px solid #8b7040;border-radius:22px;padding:9px 16px;background:linear-gradient(145deg,#332819,#17140f);color:#f0d99f;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+        .rk-radio-directory-toggle:hover{border-color:#e4c47b;background:#3a2c19}
+        .rk-radio-station-directory{margin-top:12px;padding:14px;border:1px solid rgba(201,164,93,.22);border-radius:16px;background:rgba(12,11,9,.72)}
         .rk-radio-directory-tools{display:grid;gap:9px;margin-bottom:12px}
         .rk-radio-directory-tools input{width:100%;padding:12px 14px;border:1px solid #68532f;border-radius:11px;background:#11100e;color:#f5ead0}
         .rk-radio-directory-tools>div{display:flex;gap:7px;flex-wrap:wrap}
