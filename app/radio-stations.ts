@@ -74,40 +74,46 @@ export const RADIO_STATIONS: RadioStation[] = [
  * The directory is community-maintained, so availability can vary.
  */
 export async function loadRadioStations(): Promise<RadioStation[]> {
-  const lookups = ARAB_COUNTRIES.map(async (country) => {
-    const params = new URLSearchParams({
-      countrycode: country.code,
-      tag: "quran",
-      language: "arabic",
-      hidebroken: "true",
-      order: "votes",
-      reverse: "true",
-      limit: "40"
-    });
-    const response = await fetch(
-      `https://de1.api.radio-browser.info/json/stations/search?${params.toString()}`,
-      { cache: "no-store", headers: { "User-Agent": "ResaletKhairRadio/1.0" } }
-    );
-    if (!response.ok) throw new Error(`RADIO_BROWSER_${country.code}_${response.status}`);
-    const rows = await response.json() as ApiRadio[];
-    return rows
-      .filter((row) => {
-        const stream = row.url_resolved || row.url || "";
-        const searchable = `${row.name || ""} ${row.tags || ""}`.toLowerCase();
-        return /^https:\/\//i.test(stream) &&
-          row.lastcheckok !== 0 &&
-          /(quran|koran|قرآن|قران|holy\s*book)/i.test(searchable);
-      })
-      .map((row): RadioStation => ({
-        id: `rb-${row.stationuuid || row.url_resolved || row.url}`,
-        name: row.name?.trim() || `إذاعة القرآن الكريم – ${country.name}`,
-        detail: "بث قرآني مباشر · دليل إذاعات",
-        url: row.url_resolved || row.url || "",
-        region: country.name,
-        countryCode: country.code,
-        countryName: country.name
-      }));
-  });
+  // Search both common directory tags, and do not require the directory's
+  // language metadata to be populated. Keep only Arabic-labelled Quran streams.
+  const lookups = ARAB_COUNTRIES.flatMap((country) =>
+    ["quran", "koran"].map(async (tag) => {
+      const params = new URLSearchParams({
+        countrycode: country.code,
+        tag,
+        hidebroken: "true",
+        order: "votes",
+        reverse: "true",
+        limit: "100"
+      });
+      const response = await fetch(
+        `https://de1.api.radio-browser.info/json/stations/search?${params.toString()}`,
+        { cache: "no-store", headers: { "User-Agent": "ResaletKhairRadio/1.0" } }
+      );
+      if (!response.ok) throw new Error(`RADIO_BROWSER_${country.code}_${tag}_${response.status}`);
+      const rows = await response.json() as ApiRadio[];
+      return rows
+        .filter((row) => {
+          const stream = row.url_resolved || row.url || "";
+          const searchable = `${row.name || ""} ${row.tags || ""}`.toLowerCase();
+          const language = (row.language || "").toLowerCase();
+          const arabicOrUnspecified = !language || /arabic|العربية|ara/i.test(language);
+          return /^https:\/\//i.test(stream) &&
+            row.lastcheckok !== 0 &&
+            arabicOrUnspecified &&
+            /(quran|koran|قرآن|قران)/i.test(searchable);
+        })
+        .map((row): RadioStation => ({
+          id: `rb-${row.stationuuid || row.url_resolved || row.url}`,
+          name: row.name?.trim() || `إذاعة القرآن الكريم – ${country.name}`,
+          detail: "بث قرآني مباشر · دليل إذاعات",
+          url: row.url_resolved || row.url || "",
+          region: country.name,
+          countryCode: country.code,
+          countryName: country.name
+        }));
+    })
+  );
 
   const results = await Promise.allSettled(lookups);
   const discovered = results.flatMap((result) =>
