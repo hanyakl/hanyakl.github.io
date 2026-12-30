@@ -114,7 +114,7 @@ export default function HomeExperience() {
 
     <section className="rk-home-sections" aria-labelledby="rk-hub-title">
       <div className="rk-app-launcher-heading"><div><span className="rk-eyebrow">اكتشف المنصة</span><h2 id="rk-hub-title">أقسام رسالة خير</h2></div></div>
-      <div className="rk-home-axis-tabs" role="tablist" aria-label="مجموعات أقسام المنصة">
+      <div className="rk-home-axis-tabs" role="tablist" aria-label="مجموعات أقسام المنصة" data-navigation-layout="horizontal-groups">
         <button type="button" role="tab" aria-selected={activeAxis==="worship"} className={activeAxis==="worship"?"is-active":""} onClick={()=>setActiveAxis("worship")}><BrandIcon name="quran"/>العبادات والقرآن</button>
         <button type="button" role="tab" aria-selected={activeAxis==="knowledge"} className={activeAxis==="knowledge"?"is-active":""} onClick={()=>setActiveAxis("knowledge")}><BrandIcon name="library"/>العلم والمعرفة</button>
         <button type="button" role="tab" aria-selected={activeAxis==="listen"} className={activeAxis==="listen"?"is-active":""} onClick={()=>setActiveAxis("listen")}><BrandIcon name="radio"/>الصوت والميديا</button>
