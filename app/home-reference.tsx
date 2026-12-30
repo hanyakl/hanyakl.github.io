@@ -21,18 +21,18 @@ export default function HomeReference() {
     ["seerah","/library/seerah","السيرة النبوية"],
     ["prophets","/library/prophets","قصص الأنبياء"],
     ["adhkar","/library/adhkar","الأذكار والدعاء"],
-    ["fatwa","/library/fatawa","الفتاوى والاستشارات"],
+    ["fatwa","/library","الفتاوى والاستشارات"],
     ["library","/library","المكتبة الإسلامية"],
     ["academy","/academy","أكاديمية رسالة خير"],
     ["radio","/radio","راديو رسالة خير"],
     ["article","/daily-articles","مقال اليوم"],
-    ["settings","/settings","الإعدادات"],
+    ["settings","/about","الإعدادات"],
     ["more","/projects","المزيد"],
-    ["favorites","/favorites","المفضلة"],
+    ["favorites","/library","المفضلة"],
     ["home","/","الرئيسية"],
-    ["downloads","/downloads","التنزيلات"],
+    ["downloads","/library/quran","التنزيلات"],
     ["journey","/journey","المتابعة"],
-    ["search","/search","بحث"]
+    ["search","/library","بحث"]
   ] as const;
 
   return <main className="rh-exact" dir="rtl" aria-label="الصفحة الرئيسية لرسالة خير">
