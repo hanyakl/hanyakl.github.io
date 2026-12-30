@@ -124,6 +124,7 @@ export default function HomeExperience() {
         <a href="/library/seerah"><span><BrandIcon name="journey"/></span><b>السيرة النبوية</b></a>
         <a href="/daily-articles"><span><BrandIcon name="articles"/></span><b>مقالات اليوم</b></a>
         <a href="/radio"><span><BrandIcon name="radio"/></span><b>الإذاعة</b></a>
+        <a href="/media"><span><BrandIcon name="media"/></span><b>الميديا</b></a>
         <a href="/studio"><span><BrandIcon name="studio"/></span><b>استوديو رسالة خير</b></a>
       </div>
     </section>
