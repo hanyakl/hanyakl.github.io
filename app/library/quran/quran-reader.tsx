@@ -6,6 +6,8 @@ import Link from "next/link";
 type Surah={number:number;name:string;englishName:string;numberOfAyahs:number;revelationType:string};
 type Ayah={number:number;numberInSurah:number;text:string;juz:number;page:number};
 type SurahData={number:number;name:string;englishName:string;numberOfAyahs:number;revelationType:string;ayahs:Ayah[]};
+type Reciter={id:string;name:string};
+const RECITERS:Reciter[]=[{id:"ar.alafasy",name:"مشاري العفاسي"},{id:"ar.abdurrahmaansudais",name:"عبد الرحمن السديس"},{id:"ar.husary",name:"محمود خليل الحصري"},{id:"ar.minshawi",name:"محمد صديق المنشاوي"},{id:"ar.mahermuaiqly",name:"ماهر المعيقلي"},{id:"ar.saoodshuraym",name:"سعود الشريم"},{id:"ar.muhammadayyoub",name:"محمد أيوب"}];
 declare global { interface Window { AndroidRadio?: { postMessage:(message:string)=>void; onmessage:((event:MessageEvent)=>void)|null } } }
 
 const API="https://api.alquran.cloud/v1";
@@ -20,6 +22,7 @@ export default function QuranReader(){
  const [query,setQuery]=useState("");
  const audioRef=useRef<HTMLAudioElement>(null);
  const [audioUrl,setAudioUrl]=useState("");
+ const [reciterId,setReciterId]=useState("ar.alafasy");
  const [isPlaying,setIsPlaying]=useState(false);
  const [currentTime,setCurrentTime]=useState(0);
  const [duration,setDuration]=useState(0);
@@ -104,10 +107,10 @@ export default function QuranReader(){
   savePosition(ayahNumber);
   setAudioLoading(ayahNumber);setAudioUrl("");setAudioVerse(null);setError("");
   try{
-   const response=await fetch(API+"/ayah/"+ayahNumber+"/ar.alafasy");
+   const response=await fetch(API+"/ayah/"+ayahNumber+"/"+reciterId);
    if(!response.ok)throw new Error("audio");
    const json=await response.json();
-   if(json.code===200&&json.data?.audio){setAudioUrl(json.data.audio);setAudioVerse(ayahNumber);if(window.AndroidRadio){window.AndroidRadio.postMessage(JSON.stringify({action:"play",url:json.data.audio,title:"القرآن الكريم — "+(surah?.name||"تلاوة")+"، الآية "+ayahNumber}));setNativeAvailable(true);setIsPlaying(true);}}
+   if(json.code===200&&json.data?.audio){setAudioUrl(json.data.audio);setAudioVerse(ayahNumber);if(window.AndroidRadio){window.AndroidRadio.postMessage(JSON.stringify({action:"play",url:json.data.audio,title:"القرآن الكريم — "+(surah?.name||"تلاوة")+"، "+(RECITERS.find(r=>r.id===reciterId)?.name||"القارئ")+"، الآية "+ayahNumber}));setNativeAvailable(true);setIsPlaying(true);}}
    else throw new Error("audio");
   }catch{setError("تعذر جلب التلاوة الصوتية لهذه الآية الآن.");}
   finally{setAudioLoading(null);}
@@ -179,12 +182,12 @@ export default function QuranReader(){
    </>}
    {audioVerse!==null&&audioUrl&&<section className="quran-internal-player" aria-label="مشغل القرآن الكريم">
     <div className="quran-player-art"><img src="https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=500&q=85" alt="مصحف شريف مزخرف"/><span>القرآن الكريم</span></div>
-    <div className="quran-player-main"><div className="quran-player-track"><small>تلاوة مشاري العفاسي</small><strong>سورة {surah?.name||""} · الآية {surah?.ayahs.find(a=>a.number===audioVerse)?.numberInSurah||""}</strong></div>
+    <div className="quran-player-main"><div className="quran-player-track"><label htmlFor="quran-reciter-select">اختر القارئ</label><select id="quran-reciter-select" value={reciterId} onChange={e=>{setReciterId(e.target.value);setIsPlaying(false);setAudioUrl("");setAudioVerse(null);setCurrentTime(0);setDuration(0);}}>{RECITERS.map(r=><option key={r.id} value={r.id}>{r.name}</option>)}</select><small>تلاوة {RECITERS.find(r=>r.id===reciterId)?.name}</small><strong>سورة {surah?.name||""} · الآية {surah?.ayahs.find(a=>a.number===audioVerse)?.numberInSurah||""}</strong></div>
      <div className="quran-player-controls"><button type="button" onClick={()=>moveAudio(-1)} aria-label="الآية السابقة" disabled={!surah||surah.ayahs.findIndex(a=>a.number===audioVerse)<=0}>⏮</button><button type="button" className="quran-player-play" onClick={toggleAudio} aria-label={isPlaying?"إيقاف مؤقت":"تشغيل"}>{isPlaying?"Ⅱ":"▶"}</button><button type="button" onClick={()=>moveAudio(1)} aria-label="الآية التالية" disabled={!surah||surah.ayahs.findIndex(a=>a.number===audioVerse)>=((surah?.ayahs.length||1)-1)}>⏭</button></div>
      {!nativeAvailable&&<div className="quran-player-progress"><span>{formatTime(currentTime)}</span><input type="range" min="0" max={duration||0} step="0.1" value={Math.min(currentTime,duration||0)} onChange={e=>seekAudio(Number(e.target.value))} aria-label="تقديم وتأخير التلاوة"/><span>{formatTime(duration)}</span></div>}
     </div><audio ref={audioRef} src={nativeAvailable?"":audioUrl} preload="metadata" onTimeUpdate={e=>setCurrentTime(e.currentTarget.currentTime)} onLoadedMetadata={e=>setDuration(e.currentTarget.duration)} onPlay={()=>setIsPlaying(true)} onPause={()=>setIsPlaying(false)} onEnded={()=>moveAudio(1)}/>
    </section>}
-   <footer className="quran-reader-source">مصدر النص والتلاوة: AlQuran Cloud API · النص العربي: quran-uthmani · التلاوة: مشاري العفاسي (ar.alafasy). <a href="https://alquran.cloud/api" target="_blank" rel="noreferrer">توثيق المصدر</a></footer>
+   <footer className="quran-reader-source">مصدر النص والتلاوة: AlQuran Cloud API · النص العربي: quran-uthmani · التلاوة: عدة قراء، ويمكن اختيار القارئ من مشغل التلاوة. <a href="https://alquran.cloud/api" target="_blank" rel="noreferrer">توثيق المصدر</a></footer>
   </div>
  </main>
 }
