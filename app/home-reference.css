@@ -46,3 +46,27 @@
 .rh-article-copy>a{margin-top:auto;background:linear-gradient(120deg,#f3d47b,#c18c2d);color:#170f04;padding:9px 22px;border-radius:12px;font-weight:800}
 @media(max-width:700px){.rh-quick-links{grid-template-columns:1fr;gap:8px}.rh-quick-links>a{min-height:76px}.rh-radio-section{padding:0 8px 10px}.rh-radio-section>.rh-box-title{margin-inline:-8px}.rh-radio-section .rk-radio-live-player{padding:12px}.rh-article{grid-template-columns:36% 64%;min-height:200px}.rh-article-image{min-height:200px}.rh-article-copy{padding:10px}.rh-article-copy p{font-size:11px}.rh-bottom a b{font-size:8px}}
 @media(max-width:390px){.rh-bottom a span{font-size:22px}.rh-bottom a b{font-size:7px}.rh-article{grid-template-columns:1fr}.rh-article-image{min-height:120px}}
+
+/* Reference composition: radio on the left, article on the right */
+.rh-feature-row{width:min(1200px,94%);margin:0 auto 22px;display:grid;grid-template-columns:.8fr 1.4fr;gap:14px;align-items:stretch}
+.rh-feature-row .rh-radio-section{width:100%;margin:0;padding:0 12px 12px;min-width:0}
+.rh-feature-row .rh-radio-section>.rh-box-title{margin:0 -12px 10px}
+.rh-feature-row .rh-radio-section .rk-radio-live-player{width:100%;max-width:none;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;padding:8px}
+.rh-feature-row .rk-player-topline,.rh-feature-row .rk-player-heading,.rh-feature-row .rk-radio-now-playing,.rh-feature-row .rk-player-feedback,.rh-feature-row .rk-radio-player-links,.rh-feature-row .rk-player-source-note,.rh-feature-row .rk-fixed-radio-player{display:none!important}
+.rh-feature-row .rk-vintage-radio-face{max-width:100%;margin:4px auto 10px;padding:15px 10px;border:1px solid #9b783f;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,#35240d,#080807 75%);box-shadow:inset 0 0 25px #d5a43b18}
+.rh-feature-row .rk-vintage-brand{color:#f0cc70;text-align:center;font-weight:800;font-size:17px}
+.rh-feature-row .rk-vintage-brand small{display:block;font-size:9px;letter-spacing:2px;color:#bba16a}
+.rh-feature-row .rk-vintage-display{margin:12px auto 8px;max-width:95%;padding:10px 8px;border:1px solid #594522;border-radius:12px;background:#080907;text-align:center}
+.rh-feature-row .rk-vintage-display small{display:block;font-size:9px;color:#a99b7d}
+.rh-feature-row .rk-vintage-display strong{display:block;margin:4px 0;color:#f2d27b;font-size:15px}
+.rh-feature-row .rk-vintage-dial{height:25px;margin:6px auto 10px;max-width:95%;border-bottom:1px solid #8b6a35;color:#c5a45d;display:flex;align-items:center;justify-content:space-around;font-size:9px}
+.rh-feature-row .rk-vintage-controls{display:flex;justify-content:center;align-items:center;gap:22px}
+.rh-feature-row .rk-vintage-controls button{border:0;background:transparent;color:#f4e6c3;font-size:22px;cursor:pointer}
+.rh-feature-row .rk-vintage-controls .rk-vintage-main-play{width:48px;height:48px;border-radius:50%;background:linear-gradient(140deg,#ffe58b,#bd8622);color:#100b03;font-size:22px;box-shadow:0 0 14px #d6a74455}
+.rh-feature-row .rk-vintage-status{margin-top:8px;text-align:center;color:#d3bd87;font-size:10px}
+.rh-feature-row .rk-radio-directory-head{margin:8px 0 0;padding:0 4px;font-size:10px}
+.rh-feature-row .rk-radio-directory-head b{font-size:11px}
+.rh-feature-row .rk-radio-directory-toggle{padding:6px 10px;font-size:10px}
+.rh-feature-row .rh-article{width:100%;margin:0;min-height:230px;grid-template-columns:42% 58%}
+@media(max-width:700px){.rh-feature-row{grid-template-columns:.8fr 1.2fr;gap:8px}.rh-feature-row .rh-radio-section{padding:0 6px 8px}.rh-feature-row .rh-radio-section>.rh-box-title{margin-inline:-6px}.rh-feature-row .rh-article{grid-template-columns:1fr;min-height:230px}.rh-feature-row .rh-article-image{min-height:95px}.rh-feature-row .rh-article-copy{padding:9px}.rh-feature-row .rh-article-copy h2{font-size:14px}.rh-feature-row .rh-article-copy p{font-size:10px;line-height:1.6}.rh-feature-row .rk-vintage-controls{gap:10px}.rh-feature-row .rk-vintage-controls .rk-vintage-main-play{width:40px;height:40px}}
+@media(max-width:390px){.rh-feature-row{grid-template-columns:1fr 1.1fr}.rh-feature-row .rh-article{grid-template-columns:1fr}.rh-feature-row .rh-article-image{min-height:75px}}
