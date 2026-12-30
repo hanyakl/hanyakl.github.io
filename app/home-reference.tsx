@@ -63,14 +63,16 @@ export default function HomeReference() {
       <a href="/daily-articles"><span>▤</span><b>المقالات والمواعظ</b><small>اقرأ وشارك</small></a>
     </section>
 
-    <section className="rh-radio-section">
-      <div className="rh-box-title">🎙 راديو رسالة خير</div>
-      <ReliableRadioPlayer />
-    </section>
+    <section className="rh-feature-row" aria-label="الإذاعة ومقال اليوم">
+      <div className="rh-radio-section">
+        <div className="rh-box-title">🎙 راديو رسالة خير</div>
+        <ReliableRadioPlayer />
+      </div>
 
     <section className="rh-article">
       <div className="rh-article-image" />
       <div className="rh-article-copy"><span className="rh-box-title">▤ مقال اليوم</span><h2>{article.title}</h2><p>{article.body}</p><a href="/daily-articles">اقرأ المقالات الآن　❯</a></div>
+    </section>
     </section>
 
     <nav className="rh-bottom" aria-label="التنقل الرئيسي">
