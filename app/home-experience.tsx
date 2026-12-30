@@ -142,23 +142,23 @@ export default function HomeExperience() {
       </div>
     </section>
 
-    <PrayerTools />
-
     <section className="rk-home-ayah" aria-label="آية اليوم">
       <div className="rk-home-ayah-art"><span>۞</span><img src="/feather-gold.svg" alt="" /></div>
       <div className="rk-home-ayah-copy"><span className="rk-eyebrow">آية اليوم</span><h2>﴿وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ﴾</h2><small>سورة هود · الآية ٨٨</small></div>
     </section>
+
+    <section className="rk-daily">
+      <div><span className="rk-eyebrow">وِرْدُكَ الْيَوْمِي</span><h2>اجعل لسانك عامرًا بذكر الله</h2><p>سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p><small>اضغط للتسبيح</small></div>
+      <div className="rk-counter"><button type="button" onClick={()=>setCount(v=>v+1)} aria-label="زيادة عداد التسبيح">＋</button><strong aria-live="polite">{count}</strong><button type="button" className="rk-reset" onClick={()=>setCount(0)}>إعادة</button></div>
+    </section>
+
+    <PrayerTools />
 
     <section className="rk-home-radio"><div className="rk-section-heading"><span className="rk-eyebrow">صوت يطمئن القلب</span><h2>راديو رسالة خير</h2><p>اختر محطة واستمع مباشرة من المشغل.</p></div><ReliableRadioPlayer /></section>
 
     <section className="rk-article">
       <div className="rk-article-art" aria-hidden="true"><span><BrandIcon name="articles"/></span></div>
       <div className="rk-article-copy"><span className="rk-eyebrow">مَقَالُ الْيَوْم</span><h2>{dailyArticle?.title??"كلمة طيبة… وأثر يبقى"}</h2><p>{dailyArticle?.body??"تأملات نافعة وكلمات تضيء يومك. تابع مقالات رسالة خير المتجددة صباحًا ومساءً."}</p><a className="rk-button" href="/daily-articles">اقرأ مقالات اليوم <span>←</span></a></div>
-    </section>
-
-    <section className="rk-daily">
-      <div><span className="rk-eyebrow">وِرْدُكَ الْيَوْمِي</span><h2>اجعل لسانك عامرًا بذكر الله</h2><p>سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p><small>اضغط للتسبيح</small></div>
-      <div className="rk-counter"><button type="button" onClick={()=>setCount(v=>v+1)} aria-label="زيادة عداد التسبيح">＋</button><strong aria-live="polite">{count}</strong><button type="button" className="rk-reset" onClick={()=>setCount(0)}>إعادة</button></div>
     </section>
 
 
