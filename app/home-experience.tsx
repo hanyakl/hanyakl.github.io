@@ -105,17 +105,41 @@ export default function HomeExperience() {
 
     <section className="rk-home-sections" aria-labelledby="rk-hub-title">
       <div className="rk-app-launcher-heading"><div><span className="rk-eyebrow">اكتشف المنصة</span><h2 id="rk-hub-title">أقسام رسالة خير</h2></div></div>
-      <div className="rk-home-section-grid">
-        <a href="/library/quran"><span><BrandIcon name="quran"/></span><b>القرآن الكريم</b></a>
-        <a href="/library/tafsir"><span><BrandIcon name="tafsir"/></span><b>التفسير</b></a>
-        <a href="/library/hadith"><span><BrandIcon name="hadith"/></span><b>الحديث الشريف</b></a>
-        <a href="/library/adhkar"><span><BrandIcon name="adhkar"/></span><b>الأذكار</b></a>
-        <a href="/prayer-times"><span><BrandIcon name="clock"/></span><b>مواقيت الصلاة</b></a>
-        <a href="/library"><span><BrandIcon name="library"/></span><b>المكتبة</b></a>
-        <a href="/library/seerah"><span><BrandIcon name="journey"/></span><b>السيرة النبوية</b></a>
-        <a href="/daily-articles"><span><BrandIcon name="articles"/></span><b>مقالات اليوم</b></a>
-        <a href="/radio"><span><BrandIcon name="radio"/></span><b>الإذاعة</b></a>
-        <a href="/studio"><span><BrandIcon name="studio"/></span><b>استوديو رسالة خير</b></a>
+      <div className="rk-home-directory">
+        <article className="rk-quran-feature">
+          <div className="rk-quran-feature-art" aria-hidden="true"><span>۞</span><BrandIcon name="quran"/></div>
+          <div className="rk-quran-feature-copy">
+            <span className="rk-directory-kicker">البداية من هنا</span>
+            <h3>القرآن الكريم</h3>
+            <p>افتح المصحف، وتدبّر آياته، واجعل لك وردًا يرافق يومك.</p>
+            <div className="rk-quran-actions">
+              <a className="rk-quran-open" href="/library/quran">افتح المصحف <b>←</b></a>
+              <a href="/library/tafsir">التفسير</a>
+              <a href="/library/adhkar">الأذكار</a>
+            </div>
+          </div>
+          <span className="rk-quran-feature-index">01</span>
+        </article>
+        <div className="rk-directory-list">
+          <article className="rk-directory-row">
+            <span className="rk-directory-icon"><BrandIcon name="library"/></span>
+            <div className="rk-directory-info"><small>اقرأ وتعلّم</small><h3>المكتبة الإسلامية</h3><p>السيرة النبوية · قصص الأنبياء · الحديث الشريف</p></div>
+            <div className="rk-directory-links"><a href="/library">تصفح المكتبة</a><a href="/library/seerah">السيرة</a><a href="/library/prophets">الأنبياء</a><a href="/library/hadith">الحديث</a></div>
+            <a className="rk-directory-arrow" href="/library" aria-label="تصفح المكتبة الإسلامية">←</a>
+          </article>
+          <article className="rk-directory-row">
+            <span className="rk-directory-icon"><BrandIcon name="radio"/></span>
+            <div className="rk-directory-info"><small>استمع وشاهد</small><h3>المرئي والمسموع</h3><p>محطات إذاعية وقنوات إسلامية</p></div>
+            <div className="rk-directory-links"><a href="/radio">إذاعة رسالة خير</a><a href="/tv">القنوات الإسلامية</a></div>
+            <a className="rk-directory-arrow" href="/radio" aria-label="افتح المرئي والمسموع">←</a>
+          </article>
+          <article className="rk-directory-row">
+            <span className="rk-directory-icon"><BrandIcon name="studio"/></span>
+            <div className="rk-directory-info"><small>اصنع أثرًا طيبًا</small><h3>استوديو رسالة خير</h3><p>أدوات صناعة المحتوى ورحلتك مع الخير</p></div>
+            <div className="rk-directory-links"><a href="/studio">افتح الاستوديو</a><a href="/journey">رحلتي مع الخير</a><a href="/daily-articles">مقالات اليوم</a><a href="/about">عن المنصة</a></div>
+            <a className="rk-directory-arrow" href="/studio" aria-label="افتح استوديو رسالة خير">←</a>
+          </article>
+        </div>
       </div>
     </section>
 
