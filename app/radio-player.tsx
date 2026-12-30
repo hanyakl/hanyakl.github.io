@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { RADIO_STATIONS, loadRadioStations } from "./radio-stations";
+import { RADIO_STATIONS, getArabCountry, loadRadioStations } from "./radio-stations";
 
 type Station = (typeof RADIO_STATIONS)[number] & { number: string };
 const initialStations: Station[] = RADIO_STATIONS.map((station, index) => ({ ...station, number: String(index + 1).padStart(2, "0") }));
@@ -35,7 +35,7 @@ export default function ReliableRadioPlayer() {
     ? stations.find((item) => item.name === nativeTitle) ?? station
     : station;
   const visibleStations = stations.filter((item) => {
-    const terms = [item.name, item.detail, item.region].join(" ");
+    const terms = [item.name, item.detail, item.region, item.countryName].join(" ");
     const matchesSearch = terms.toLowerCase().includes(stationSearch.trim().toLowerCase());
     const isQuran = /قرآن|قرآنية|تلاوات|quran|recit/i.test(terms);
     const matchesGroup = stationGroup === "الكل" || (stationGroup === "إذاعات القرآن" ? isQuran : !isQuran);
@@ -173,7 +173,7 @@ export default function ReliableRadioPlayer() {
 
       <div className="rk-vintage-radio-face">
         <div className="rk-vintage-brand"><span>رسالة خير</span><small>RADIO · LIVE</small></div>
-        <div className="rk-vintage-display"><small>المحطة الحالية</small><strong>{displayedStation.name}</strong><span>{displayedStation.number} / {stations.length}　·　{displayedStation.region}</span></div>
+        <div className="rk-vintage-display"><small>المحطة المختارة قبل التشغيل</small><strong>{displayedStation.name}</strong><span className="rk-vintage-country">{getArabCountry(displayedStation.countryCode)?.flag ?? "🌍"}　{displayedStation.countryName ?? displayedStation.region}</span><span>{displayedStation.number} / {stations.length}</span></div>
         <div className="rk-vintage-dial" aria-hidden="true"><i /><b>FM</b><span>88</span><span>96</span><span>104</span><span>108</span></div>
         <div className="rk-vintage-controls">
           <button type="button" onClick={() => moveStation(-1)} aria-label="المحطة السابقة">⏮</button>
@@ -197,7 +197,7 @@ export default function ReliableRadioPlayer() {
       {showStationList && (
         <div id="rk-radio-station-directory" className="rk-radio-station-directory">
           <div className="rk-radio-directory-tools">
-            <input type="search" value={stationSearch} onChange={(event) => setStationSearch(event.target.value)} placeholder="ابحث باسم الإذاعة…" aria-label="البحث في الإذاعات" />
+            <input type="search" value={stationSearch} onChange={(event) => setStationSearch(event.target.value)} placeholder="ابحث باسم الإذاعة أو الدولة…" aria-label="البحث في الإذاعات والدول" />
             <div role="group" aria-label="تصنيف الإذاعات">
               {["الكل", "إذاعات القرآن", "إذاعات أخرى"].map((group) => <button key={group} type="button" className={stationGroup === group ? "active" : ""} aria-pressed={stationGroup === group} onClick={() => setStationGroup(group)}>{group}</button>)}
             </div>
@@ -212,7 +212,7 @@ export default function ReliableRadioPlayer() {
                 onClick={() => selectStation(item)}
               >
                 <span className="rk-station-number">{item.number}</span>
-                <span className="rk-station-copy"><b>{item.name}</b><small>{item.detail}</small></span>
+                <span className="rk-station-copy"><b>{getArabCountry(item.countryCode)?.flag ?? "🌍"}　{item.name}</b><small>{item.countryName ?? item.region} · {item.detail}</small></span>
                 <span className="rk-station-select" aria-hidden="true">{stationId === item.id ? "✓" : "＋"}</span>
               </button>
             ))}
@@ -266,6 +266,7 @@ export default function ReliableRadioPlayer() {
         .rk-radio-directory-toggle{display:inline-flex;align-items:center;gap:8px;border:1px solid #8b7040;border-radius:22px;padding:9px 16px;background:linear-gradient(145deg,#332819,#17140f);color:#f0d99f;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
         .rk-radio-directory-toggle:hover{border-color:#e4c47b;background:#3a2c19}
         .rk-radio-station-directory{margin-top:12px;padding:14px;border:1px solid rgba(201,164,93,.22);border-radius:16px;background:rgba(12,11,9,.72)}
+        .rk-vintage-country{display:block;color:#e4c47b;font-size:12px;margin-top:5px}
         .rk-radio-directory-tools{display:grid;gap:9px;margin-bottom:12px}
         .rk-radio-directory-tools input{width:100%;padding:12px 14px;border:1px solid #68532f;border-radius:11px;background:#11100e;color:#f5ead0}
         .rk-radio-directory-tools>div{display:flex;gap:7px;flex-wrap:wrap}
