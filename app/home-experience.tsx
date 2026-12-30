@@ -105,10 +105,19 @@ export default function HomeExperience() {
 
     <section className="rk-about-platform rk-about-compact" aria-labelledby="rk-about-title">
       <div className="rk-about-compact-brand">
-        <img src="/feather-gold.svg" alt="" />
+        <img src="/feather-gold.svg" alt="ريشة ذهبية شعار رسالة خير" />
         <div><span>منصة إسلامية ومعرفية مستقلة</span><h2 id="rk-about-title">رسالة خير</h2><p>نورٌ يُهدى… وأثرٌ يبقى</p></div>
       </div>
-      <div className="rk-about-compact-founder"><span>إعداد وإشراف</span><strong>هاني عقل</strong><small>Hany Akl</small></div>
+      <div className="rk-about-compact-founder" aria-label="مؤسس المنصة">
+        <span>المؤسس · إعداد وإشراف</span><strong>هاني عقل</strong><small>Hany Akl</small>
+      </div>
+      <div className="rk-about-connect" aria-label="حسابات المؤسس والمنصة">
+        <span>تواصل وتابع</span>
+        <div>
+          <a className="rk-about-social rk-facebook" href="https://www.facebook.com/share/1AE34i5yzC/" target="_blank" rel="noopener noreferrer" aria-label="تابع رسالة خير على فيسبوك"><b aria-hidden="true">f</b>فيسبوك</a>
+          <a className="rk-about-social rk-instagram" href="https://www.instagram.com/hani_aqel/" target="_blank" rel="noopener noreferrer" aria-label="تابع هاني عقل على إنستغرام"><b aria-hidden="true">◎</b>إنستغرام</a>
+        </div>
+      </div>
       <a className="rk-about-more" href="/about">عن المنصة وميثاقها <span>←</span></a>
     </section>
 
@@ -139,12 +148,6 @@ export default function HomeExperience() {
       <div className="rk-home-ayah-art"><span>۞</span><img src="/feather-gold.svg" alt="" /></div>
       <div className="rk-home-ayah-copy"><span className="rk-eyebrow">آية اليوم</span><h2>﴿وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ﴾</h2><small>سورة هود · الآية ٨٨</small></div>
     </section>
-
-    <div className="rk-home-social" aria-label="تابع رسالة خير">
-      <span>تابع رسالة خير</span>
-      <a href="https://www.facebook.com/share/1AE34i5yzC/" target="_blank" rel="noreferrer"><b>f</b> فيسبوك</a>
-      <a href="https://www.instagram.com/hani_aqel/" target="_blank" rel="noreferrer"><b>◎</b> إنستغرام</a>
-    </div>
 
     <section className="rk-home-radio"><div className="rk-section-heading"><span className="rk-eyebrow">صوت يطمئن القلب</span><h2>راديو رسالة خير</h2><p>اختر محطة واستمع مباشرة من المشغل.</p></div><ReliableRadioPlayer /></section>
 
