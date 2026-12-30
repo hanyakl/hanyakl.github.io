@@ -103,23 +103,17 @@ export default function HomeExperience() {
       <a href="/studio?daily=1"><span>✦</span> أنشئ منشور اليوم <b>←</b></a>
     </section>
 
-    <section className="rk-about-platform rk-about-compact" aria-labelledby="rk-about-title">
-      <div className="rk-about-compact-brand">
-        <img src="/feather-gold.svg" alt="ريشة ذهبية شعار رسالة خير" />
-        <div><span>منصة إسلامية ومعرفية مستقلة</span><h2 id="rk-about-title">رسالة خير</h2><p>نورٌ يُهدى… وأثرٌ يبقى</p></div>
-      </div>
-      <div className="rk-about-compact-founder" aria-label="مؤسس المنصة">
-        <span>المؤسس · إعداد وإشراف</span><strong>هاني عقل</strong><small>Hany Akl</small>
-      </div>
-      <div className="rk-about-connect" aria-label="حسابات المؤسس والمنصة">
-        <span>تواصل وتابع</span>
-        <div>
-          <a className="rk-about-social rk-facebook" href="https://www.facebook.com/share/1AE34i5yzC/" target="_blank" rel="noopener noreferrer" aria-label="تابع رسالة خير على فيسبوك"><b aria-hidden="true">f</b>فيسبوك</a>
-          <a className="rk-about-social rk-instagram" href="https://www.instagram.com/hani_aqel/" target="_blank" rel="noopener noreferrer" aria-label="تابع هاني عقل على إنستغرام"><b aria-hidden="true">◎</b>إنستغرام</a>
-        </div>
-      </div>
-      <a className="rk-about-more" href="/about">عن المنصة وميثاقها <span>←</span></a>
+    <section className="rk-home-ayah" aria-label="آية اليوم">
+      <div className="rk-home-ayah-art"><span>۞</span><img src="/feather-gold.svg" alt="" /></div>
+      <div className="rk-home-ayah-copy"><span className="rk-eyebrow">آية اليوم</span><h2>﴿وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ﴾</h2><small>سورة هود · الآية ٨٨</small></div>
     </section>
+
+    <section className="rk-daily">
+      <div><span className="rk-eyebrow">وِرْدُكَ الْيَوْمِي</span><h2>اجعل لسانك عامرًا بذكر الله</h2><p>سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p><small>اضغط للتسبيح</small></div>
+      <div className="rk-counter"><button type="button" onClick={()=>setCount(v=>v+1)} aria-label="زيادة عداد التسبيح">＋</button><strong aria-live="polite">{count}</strong><button type="button" className="rk-reset" onClick={()=>setCount(0)}>إعادة</button></div>
+    </section>
+
+    <PrayerTools />
 
     <section className="rk-home-sections" aria-labelledby="rk-hub-title">
       <div className="rk-app-launcher-heading"><div><span className="rk-eyebrow">اكتشف المنصة</span><h2 id="rk-hub-title">أقسام رسالة خير</h2></div></div>
@@ -142,18 +136,6 @@ export default function HomeExperience() {
       </div>
     </section>
 
-    <section className="rk-home-ayah" aria-label="آية اليوم">
-      <div className="rk-home-ayah-art"><span>۞</span><img src="/feather-gold.svg" alt="" /></div>
-      <div className="rk-home-ayah-copy"><span className="rk-eyebrow">آية اليوم</span><h2>﴿وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ﴾</h2><small>سورة هود · الآية ٨٨</small></div>
-    </section>
-
-    <section className="rk-daily">
-      <div><span className="rk-eyebrow">وِرْدُكَ الْيَوْمِي</span><h2>اجعل لسانك عامرًا بذكر الله</h2><p>سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p><small>اضغط للتسبيح</small></div>
-      <div className="rk-counter"><button type="button" onClick={()=>setCount(v=>v+1)} aria-label="زيادة عداد التسبيح">＋</button><strong aria-live="polite">{count}</strong><button type="button" className="rk-reset" onClick={()=>setCount(0)}>إعادة</button></div>
-    </section>
-
-    <PrayerTools />
-
     <section className="rk-home-radio"><div className="rk-section-heading"><span className="rk-eyebrow">صوت يطمئن القلب</span><h2>راديو رسالة خير</h2><p>اختر محطة واستمع مباشرة من المشغل.</p></div><ReliableRadioPlayer /></section>
 
     <section className="rk-article">
@@ -162,6 +144,24 @@ export default function HomeExperience() {
     </section>
 
 
+
+    <section className="rk-about-platform rk-about-compact" aria-labelledby="rk-about-title">
+      <div className="rk-about-compact-brand">
+        <img src="/feather-gold.svg" alt="ريشة ذهبية شعار رسالة خير" />
+        <div><span>منصة إسلامية ومعرفية مستقلة</span><h2 id="rk-about-title">رسالة خير</h2><p>نورٌ يُهدى… وأثرٌ يبقى</p></div>
+      </div>
+      <div className="rk-about-compact-founder" aria-label="مؤسس المنصة">
+        <span>المؤسس · إعداد وإشراف</span><strong>هاني عقل</strong><small>Hany Akl</small>
+      </div>
+      <div className="rk-about-connect" aria-label="حسابات المؤسس والمنصة">
+        <span>تواصل وتابع</span>
+        <div>
+          <a className="rk-about-social rk-facebook" href="https://www.facebook.com/share/1AE34i5yzC/" target="_blank" rel="noopener noreferrer" aria-label="تابع رسالة خير على فيسبوك"><b aria-hidden="true">f</b>فيسبوك</a>
+          <a className="rk-about-social rk-instagram" href="https://www.instagram.com/hani_aqel/" target="_blank" rel="noopener noreferrer" aria-label="تابع هاني عقل على إنستغرام"><b aria-hidden="true">◎</b>إنستغرام</a>
+        </div>
+      </div>
+      <a className="rk-about-more" href="/about">عن المنصة وميثاقها <span>←</span></a>
+    </section>
 
     <nav className="rk-app-bottom-nav" aria-label="التنقل السريع"><a href="/library/adhkar"><span><BrandIcon name="adhkar"/></span><b>الأذكار</b></a><a href="/prayer-times"><span><BrandIcon name="clock"/></span><b>الصلاة</b></a><a className="is-home" href="/"><span><BrandIcon name="home"/></span><b>الرئيسية</b></a><a href="/library"><span><BrandIcon name="library"/></span><b>المكتبة</b></a><a href="/library/quran"><span><BrandIcon name="quran"/></span><b>القرآن</b></a></nav>
     </div>
