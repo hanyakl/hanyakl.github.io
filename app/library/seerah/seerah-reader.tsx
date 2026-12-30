@@ -5,6 +5,10 @@ import { useState } from "react";
 import React from "react";
 import { LibraryHeader, LibraryFooter } from "../library-brand";
 
+type SeerahCategoryId = "mecca" | "medina" | "battles" | "missions" | "companions" | "family" | "character" | "lessons";
+type SeerahCategory = { id: SeerahCategoryId; title: string; subtitle: string; icon: string; image: string; keywords: string[] };
+type SeerahItem = { title: string; period?: string; body: string[]; source?: string };
+
 const chapters = [
  {title:"الفصل الأول: النسب والمولد والبيئة التي نشأ فيها",period:"قبل البعثة",body:[
  "هو محمد بن عبد الله بن عبد المطلب بن هاشم، من قريش، من بني هاشم. وينتهي نسبه الشريف إلى إسماعيل بن إبراهيم عليهما السلام. نشأ في مكة، في مجتمع كانت للبيت الحرام فيه مكانة عظيمة، وكانت قريش تقوم على خدمة الحجيج والتجارة، مع ما كان في الجزيرة من عبادة الأصنام والعصبيات القبلية.",
@@ -796,7 +800,7 @@ const detailedTopics = [
 ];
 
 
-const seerahCategories=[
+const seerahCategories: SeerahCategory[] = [
  {id:"mecca",title:"العهد المكي",subtitle:"الوحي والدعوة والهجرة",icon:"🌙",image:"https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=900&q=80",keywords:["مكة","مكي","الوحي","الدعوة","الحبشة","الطائف","العقبة","الأرقم","قريش","الصفا","المقاطعة","حمزة","عمر","الإسراء","المطعم","مصعب"]},
  {id:"medina",title:"العهد المدني",subtitle:"بناء المجتمع والتشريع",icon:"🕌",image:"https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=900&q=80",keywords:["المدينة","المدني","المسجد","المؤاخاة","الصحيفة","الأذان","الصيام","القبلة","الوفود","المرض","الوصايا","حجة الوداع","الحج","الوفاة"]},
  {id:"battles",title:"الغزوات والمعارك",subtitle:"الأحداث العسكرية ودروسها",icon:"⚔️",image:"https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=900&q=80",keywords:["غزوة","بدر","أحد","الخندق","الأحزاب","حنين","تبوك","خيبر","مكة","مؤتة","وادي القرى","السويق","بحران","الرقاع","النضير","قينقاع","دومة","حمراء"]},
@@ -828,10 +832,10 @@ const seerahUniqueIcons={
  lessons:<><path d="M12 2v20M12 6h7M5 12h14M12 18h7"/><circle cx="12" cy="6" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="18" r="2"/></>,
  all:<><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></>
 };
-function SeerahIcon({name}){
+function SeerahIcon({name}: {name: SeerahCategoryId | "all"}){
  return <svg className="seerah-custom-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="url(#goldGrad)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{seerahUniqueIcons[name]||seerahUniqueIcons.lessons}</svg>;
 }
-function getSeerahCategory(item){
+function getSeerahCategory(item: SeerahItem): SeerahCategoryId {
  const title=item.title||"";
  const combined=title+" "+(item.period||"");
  // الفصول الأساسية مرتبة زمنيًا: الفصول 1–8 من العهد المكي.
@@ -849,7 +853,7 @@ export default function SeerahReader(){
  const [opened,setOpened]=useState("");
  const [query,setQuery]=useState("");
  const [activeCategory,setActiveCategory]=useState("all");
- const allItems=[...chapters,...supplementarySections,...detailedTopics];
+ const allItems: SeerahItem[] = [...chapters,...supplementarySections,...detailedTopics];
  const normalized=query.trim().toLowerCase();
  const categoryOrder=["mecca","medina","battles","missions","companions","family","character","lessons"];
  const filtered=allItems.filter(item=>{
@@ -857,7 +861,7 @@ export default function SeerahReader(){
   const matchesCategory=activeCategory==="all"||getSeerahCategory(item)===activeCategory;
   return matchesQuery&&matchesCategory;
  }).sort((a,b)=>activeCategory==="all"?categoryOrder.indexOf(getSeerahCategory(a))-categoryOrder.indexOf(getSeerahCategory(b)):0);
- const countFor=(id)=>allItems.filter(item=>getSeerahCategory(item)===id).length;
+ const countFor=(id: SeerahCategoryId)=>allItems.filter(item=>getSeerahCategory(item)===id).length;
  const activeTitle=activeCategory==="all"?"موسوعة السيرة كاملة":seerahCategories.find(x=>x.id===activeCategory)?.title;
  return <main className="library-experience seerah-library seerah-premium"><div className="library-wrap"><svg className="seerah-gradient-defs" aria-hidden="true"><defs><linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stopColor="#F6E27A"/><stop offset="50%" stopColor="#D4AF37"/><stop offset="100%" stopColor="#9A7209"/></linearGradient></defs></svg>
   <LibraryHeader/>
