@@ -114,18 +114,22 @@ export default function HomeExperience() {
 
     <section className="rk-home-sections" aria-labelledby="rk-hub-title">
       <div className="rk-app-launcher-heading"><div><span className="rk-eyebrow">اكتشف المنصة</span><h2 id="rk-hub-title">أقسام رسالة خير</h2></div></div>
-      <div className="rk-home-section-grid">
-        <a href="/library/quran"><span><BrandIcon name="quran"/></span><b>القرآن الكريم</b></a>
-        <a href="/library/tafsir"><span><BrandIcon name="tafsir"/></span><b>التفسير</b></a>
-        <a href="/library/hadith"><span><BrandIcon name="hadith"/></span><b>الحديث الشريف</b></a>
-        <a href="/library/adhkar"><span><BrandIcon name="adhkar"/></span><b>الأذكار</b></a>
-        <a href="/prayer-times"><span><BrandIcon name="clock"/></span><b>مواقيت الصلاة</b></a>
-        <a href="/library"><span><BrandIcon name="library"/></span><b>المكتبة</b></a>
-        <a href="/library/seerah"><span><BrandIcon name="journey"/></span><b>السيرة النبوية</b></a>
-        <a href="/daily-articles"><span><BrandIcon name="articles"/></span><b>مقالات اليوم</b></a>
-        <a href="/radio"><span><BrandIcon name="radio"/></span><b>الإذاعة</b></a>
-        <a href="/media"><span><BrandIcon name="media"/></span><b>الميديا</b></a>
-        <a href="/studio"><span><BrandIcon name="studio"/></span><b>استوديو رسالة خير</b></a>
+      <div className="rk-home-axis-tabs" role="tablist" aria-label="مجموعات أقسام المنصة">
+        <button type="button" role="tab" aria-selected={activeAxis==="worship"} className={activeAxis==="worship"?"is-active":""} onClick={()=>setActiveAxis("worship")}><BrandIcon name="quran"/>العبادات والقرآن</button>
+        <button type="button" role="tab" aria-selected={activeAxis==="knowledge"} className={activeAxis==="knowledge"?"is-active":""} onClick={()=>setActiveAxis("knowledge")}><BrandIcon name="library"/>العلم والمعرفة</button>
+        <button type="button" role="tab" aria-selected={activeAxis==="listen"} className={activeAxis==="listen"?"is-active":""} onClick={()=>setActiveAxis("listen")}><BrandIcon name="radio"/>الصوت والميديا</button>
+        <button type="button" role="tab" aria-selected={activeAxis==="tools"} className={activeAxis==="tools"?"is-active":""} onClick={()=>setActiveAxis("tools")}><BrandIcon name="studio"/>أدواتي</button>
+      </div>
+      <div className="rk-home-section-grid" role="tabpanel">
+        {(activeAxis==="worship"?[
+          ["quran","القرآن الكريم","/library/quran"],["tafsir","التفسير","/library/tafsir"],["adhkar","الأذكار","/library/adhkar"],["hadith","الحديث الشريف","/library/hadith"],["clock","مواقيت الصلاة","/prayer-times"]
+        ]:activeAxis==="knowledge"?[
+          ["library","المكتبة الإسلامية","/library"],["journey","السيرة النبوية","/library/seerah"],["articles","مقالات اليوم","/daily-articles"]
+        ]:activeAxis==="listen"?[
+          ["radio","الإذاعة","/radio"],["media","الميديا","/media"],["films","المشاهدة","/cinema"]
+        ]:[
+          ["studio","استوديو رسالة خير","/studio"],["journey","رحلتي مع الخير","/journey"]
+        ]).map(([icon,label,href])=><a key={href} href={href}><span><BrandIcon name={icon}/></span><b>{label}</b><i aria-hidden="true">←</i></a>)}
       </div>
     </section>
 
