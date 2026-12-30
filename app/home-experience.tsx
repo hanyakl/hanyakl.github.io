@@ -94,6 +94,15 @@ export default function HomeExperience() {
       <a className="rk-app-welcome-quran" href="/library/quran"><span><BrandIcon name="quran"/></span><b>ابدأ بالقرآن الكريم</b><i>←</i></a>
     </section>
 
+    <section className="rk-publish-launch" aria-label="إنشاء منشور اليوم">
+      <div className="rk-publish-copy">
+        <span>استوديو النشر · رسالة خير</span>
+        <h2>كلمة طيبة… وأثر يبقى</h2>
+        <p>أنشئ منشورًا عربيًا جاهزًا، وعاين بطاقته السوداء والذهبية بتوقيع هاني عقل، ثم انسخه أو شاركه.</p>
+      </div>
+      <a href="/studio?daily=1"><span>✦</span> أنشئ منشور اليوم <b>←</b></a>
+    </section>
+
     <section className="rk-about-platform rk-about-compact" aria-labelledby="rk-about-title">
       <div className="rk-about-compact-brand">
         <img src="/feather-gold.svg" alt="" />
