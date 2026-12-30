@@ -1,5 +1,6 @@
+import "./home-reference.css";
+
 export default function HomeReference() {
-  const base = "";
   const links = [
     ["quran","/library/quran","القرآن الكريم"],
     ["hadith","/library/hadith","الحديث والسنة"],
