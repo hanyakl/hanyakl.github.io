@@ -70,3 +70,33 @@
 .rh-feature-row .rh-article{width:100%;margin:0;min-height:230px;grid-template-columns:42% 58%}
 @media(max-width:700px){.rh-feature-row{grid-template-columns:.8fr 1.2fr;gap:8px}.rh-feature-row .rh-radio-section{padding:0 6px 8px}.rh-feature-row .rh-radio-section>.rh-box-title{margin-inline:-6px}.rh-feature-row .rh-article{grid-template-columns:1fr;min-height:230px}.rh-feature-row .rh-article-image{min-height:95px}.rh-feature-row .rh-article-copy{padding:9px}.rh-feature-row .rh-article-copy h2{font-size:14px}.rh-feature-row .rh-article-copy p{font-size:10px;line-height:1.6}.rh-feature-row .rk-vintage-controls{gap:10px}.rh-feature-row .rk-vintage-controls .rk-vintage-main-play{width:40px;height:40px}}
 @media(max-width:390px){.rh-feature-row{grid-template-columns:1fr 1.1fr}.rh-feature-row .rh-article{grid-template-columns:1fr}.rh-feature-row .rh-article-image{min-height:75px}}
+
+
+/* Final reference-layout alignment */
+.rh-tools-row{direction:ltr}
+.rh-tools-row>.rh-tasbeeh,.rh-tools-row>.rh-prayer{direction:rtl}
+.rh-feature-row{direction:ltr}
+.rh-feature-row>.rh-radio-section,.rh-feature-row>.rh-article{direction:rtl}
+.rh-feature-row>.rh-radio-section{width:auto;margin:0;padding:0 12px 12px}
+.rh-feature-row>.rh-radio-section>.rh-box-title{margin:0 -12px 10px}
+.rh-feature-row>.rh-article{width:auto;margin:0;grid-template-columns:42% 58%}
+.rh-quick-links{display:none!important}
+.rh-bottom{direction:rtl;min-height:84px}
+.rh-bottom a{flex:1}
+.rh-bottom .rh-current{order:0;transform:translateY(-8px);box-shadow:0 0 16px #d9ad4b66}
+.rh-tile{background-position:center 44%}
+@media(max-width:700px){
+ .rh-tools-row{grid-template-columns:.8fr 1.4fr}
+ .rh-feature-row{grid-template-columns:.8fr 1.4fr}
+ .rh-feature-row>.rh-article{grid-template-columns:42% 58%}
+ .rh-feature-row>.rh-radio-section{min-height:230px}
+ .rh-bottom{min-height:76px}
+}
+@media(max-width:390px){
+ .rh-tools-row{grid-template-columns:.8fr 1.4fr}
+ .rh-feature-row{grid-template-columns:.8fr 1.4fr}
+ .rh-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .rh-tile{height:170px}
+ .rh-feature-row>.rh-article{grid-template-columns:1fr}
+ .rh-feature-row>.rh-article .rh-article-image{min-height:90px}
+}
