@@ -1,4 +1,5 @@
 name: Deploy Resalet Khair to Cloudflare Workers
+# Production deployment trigger after Quran reciter update
 
 on:
   workflow_dispatch:
