@@ -57,12 +57,6 @@ export default function HomeReference() {
       {tiles.map(tile => tile.soon ? <div className="rh-tile rh-tile-soon" key={tile.title} style={{ backgroundImage: `linear-gradient(0deg,rgba(0,0,0,.94),rgba(0,0,0,.12)),url("${tile.image}")` }}><span className="rh-tile-icon">{tile.icon}</span><strong>{tile.title}</strong><small>قريباً</small></div> : <a className="rh-tile" href={tile.href} key={tile.title} style={{ backgroundImage: `linear-gradient(0deg,rgba(0,0,0,.94),rgba(0,0,0,.08)),url("${tile.image}")` }}><span className="rh-tile-icon">{tile.icon}</span><strong>{tile.title}</strong></a>)}
     </section>
 
-    <section className="rh-quick-links" aria-label="أدوات المنصة">
-      <a href="/studio"><span>✎</span><b>استوديو رسالة خير</b><small>إنشاء منشورات وتصاميم</small></a>
-      <a href="/visuals"><span>▣</span><b>المرئيات</b><small>مكتبة المواد المرئية</small></a>
-      <a href="/daily-articles"><span>▤</span><b>المقالات والمواعظ</b><small>اقرأ وشارك</small></a>
-    </section>
-
     <section className="rh-feature-row" aria-label="الإذاعة ومقال اليوم">
       <div className="rh-radio-section">
         <div className="rh-box-title">🎙 راديو رسالة خير</div>
