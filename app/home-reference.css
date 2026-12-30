@@ -21,3 +21,9 @@
 .rh-hit-journey{left:72%;top:89%;width:12%;height:9%}
 .rh-hit-search{left:85%;top:89%;width:12%;height:9%}
 @media(min-width:865px){.rh-exact{padding:20px 0}.rh-exact-stage{box-shadow:0 0 50px #000}}
+
+/* Interactive hotspots on the exact approved reference artwork */
+.rh-hit-tasbeeh-plus{left:29.5%;top:30.2%;width:9%;height:7%;cursor:pointer}
+.rh-hit-tasbeeh-reset{left:13.5%;top:30.2%;width:8%;height:7%;cursor:pointer}
+.rh-tasbeeh-count{position:absolute;z-index:3;left:22.1%;top:31.2%;width:5.8%;height:4.8%;display:flex;align-items:center;justify-content:center;color:#fff;background:#090909;font:700 clamp(22px,4.3vw,42px)/1 Arial,sans-serif;pointer-events:none}
+@media(max-width:420px){.rh-tasbeeh-count{font-size:clamp(20px,4.3vw,28px)}}
