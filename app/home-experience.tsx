@@ -1,5 +1,7 @@
 "use client";
 
+import "./resalet-khair-design.css";
+
 import PrayerTools from "./prayer-tools";
 import SalawatWelcome from "./salawat-welcome";
 import ReliableRadioPlayer from "./radio-player";
