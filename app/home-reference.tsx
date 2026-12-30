@@ -70,7 +70,7 @@ export default function HomeReference() {
     </section>
 
     <nav className="rh-bottom" aria-label="التنقل الرئيسي">
-      <a href="/settings"><span>⚙</span><b>الإعدادات</b></a><a href="/projects"><span>▦</span><b>المزيد</b></a><a href="/studio"><span>✎</span><b>الاستوديو</b></a><a className="rh-current" href="/"><span>⌂</span><b>الرئيسية</b></a><a href="/visuals"><span>▣</span><b>المرئيات</b></a><a href="/journey"><span>♧</span><b>المتابعة</b></a><a href="/search"><span>⌕</span><b>بحث</b></a>
+      <a href="/settings"><span>⚙</span><b>الإعدادات</b></a><a href="/projects"><span>▦</span><b>المزيد</b></a><a href="/favorites"><span>♡</span><b>المفضلة</b></a><a className="rh-current" href="/"><span>⌂</span><b>الرئيسية</b></a><a href="/downloads"><span>⇩</span><b>التنزيلات</b></a><a href="/journey"><span>♧</span><b>المتابعة</b></a><a href="/search"><span>⌕</span><b>بحث</b></a>
     </nav>
   </main>;
 }
