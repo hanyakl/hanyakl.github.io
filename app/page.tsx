@@ -1,5 +1,5 @@
-import HomeExperience from "./home-experience";
+import HomeReference from "./home-reference";
 
 export default function HomePage() {
-  return <HomeExperience />;
+  return <HomeReference />;
 }
