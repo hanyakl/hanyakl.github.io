@@ -1,7 +1,5 @@
-import HomeExperience from "./home-experience";
-import "./home-experience.css";
-import "./resalet-khair-design.css";
+import HomeReference from "./home-reference";
 
 export default function HomePage() {
-  return <HomeExperience />;
+  return <HomeReference />;
 }
