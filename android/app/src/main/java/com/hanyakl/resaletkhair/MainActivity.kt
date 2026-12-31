@@ -2,7 +2,6 @@ package com.hanyakl.resaletkhair
 
 import android.Manifest
 import android.app.Activity
-import android.app.AlarmManager
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -100,23 +99,6 @@ class MainActivity : Activity() {
 
             WebViewCompat.addWebMessageListener(
                 webView,
-                "AndroidPrayerAlarm",
-                setOf(trustedOrigin)
-            ) { _, message, sourceOrigin, isMainFrame, replyProxy ->
-                if (!isMainFrame || sourceOrigin.scheme != "https" || sourceOrigin.host != trustedHost) return@addWebMessageListener
-                try {
-                    val data = JSONObject(message.data ?: "{}")
-                    PrayerAlarmScheduler.saveAndSchedule(this, data.optJSONObject("times") ?: JSONObject(), data.optJSONObject("enabled") ?: JSONObject())
-                    requestNotificationPermissionIfNeeded()
-                    requestPrayerAlarmPermissionIfNeeded()
-                    replyProxy.postMessage("""{"ok":true}""")
-                } catch (_: Exception) {
-                    replyProxy.postMessage("""{"ok":false}""")
-                }
-            }
-
-            WebViewCompat.addWebMessageListener(
-                webView,
                 "AndroidDownloads",
                 setOf(trustedOrigin)
             ) { _, message, sourceOrigin, isMainFrame, replyProxy ->
@@ -197,15 +179,6 @@ class MainActivity : Activity() {
         requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), REQUEST_NOTIFICATIONS)
     }
 
-    private fun requestPrayerAlarmPermissionIfNeeded() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            val manager = getSystemService(AlarmManager::class.java)
-            if (!manager.canScheduleExactAlarms()) {
-                try { startActivity(Intent(android.provider.Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:$packageName"))) } catch (_: Exception) { }
-            }
-        }
-    }
-
     private fun speakWelcome() {
         if (!textToSpeechReady) {
             Toast.makeText(this, "الصوت العربي غير جاهز. تحقق من تثبيت بيانات تحويل النص إلى كلام للعربية.", Toast.LENGTH_LONG).show()
@@ -232,7 +205,6 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         if (::webView.isInitialized) webView.onResume()
-        PrayerAlarmScheduler.scheduleNext(this)
     }
 
     @Deprecated("Deprecated in Java")
