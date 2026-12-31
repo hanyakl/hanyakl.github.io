@@ -2,6 +2,7 @@ import Link from "next/link";
 
 const destinations = [
   { href: "/media/movies", icon: "🎞️", eyebrow: "FILMS & SERIES", title: "الأفلام والمسلسلات", description: "مكتبة للأعمال الدينية والتاريخية والوثائقية، مع روابط الناشرين ومصادر المشاهدة.", action: "استكشف المكتبة" },
+  { href: "/media/mustafa-mahmoud", icon: "🌌", eyebrow: "SCIENCE & FAITH", title: "حلقات د. مصطفى محمود", description: "مكتبة خاصة لبرنامج العلم والإيمان، وحلقات الدكتور مصطفى محمود من القنوات والمصادر الرسمية.", action: "شاهد الحلقات" },
   { href: "/tv", icon: "📺", eyebrow: "ISLAMIC TV", title: "التلفزيون الإسلامي", description: "دليل القنوات الإسلامية ومصادر البث المتاحة، مع اختيار القناة من داخل الصفحة.", action: "شاهد القنوات" },
   { href: "/radio", icon: "📻", eyebrow: "RADIO", title: "إذاعة رسالة خير", description: "الانتقال إلى صفحة الإذاعة والقرآن الصوتي.", action: "افتح الإذاعة" },
 ];
