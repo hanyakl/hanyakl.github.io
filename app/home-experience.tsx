@@ -111,7 +111,9 @@ export default function HomeExperience() {
       </section>
 
       <nav className="luxury-nav">
-        <a href="/studio"><span>✦</span>الاستوديو</a>\n        <a href="/settings"><span>⚙️</span>الإعدادات</a>
+        <a href="/media"><span>🎬</span>الميديا</a>
+        <a href="/studio"><span>✦</span>الاستوديو</a>
+        <a href="/settings"><span>⚙️</span>الإعدادات</a>
         <a href="/projects"><span>⊞</span>المزيد</a>
         <a href="/favorites"><span>❤️</span>المفضلة</a>
         <a href="/" className="active"><span>🏠</span>الرئيسية</a>
