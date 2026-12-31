@@ -104,3 +104,5 @@ export default function HomeExperience() {
     </main>
   );
 }
+
+// Luxury homepage styling is defined in home-luxury.css.
