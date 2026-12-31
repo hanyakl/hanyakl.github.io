@@ -129,7 +129,7 @@ export default function TVPage() {
 
   return (
     <main className="content-shell radio-page rk-tv-page" dir="rtl">
-      <a className="back-link" href="/">← الرئيسية</a>
+      <nav className="rk-tv-page-nav"><a className="back-link" href="/">← الرئيسية</a><a className="rk-tv-media-link" href="/media">🎬 مركز الميديا</a></nav>
       <header className="rk-tv-heading">
         <div className="rk-tv-brand-icon" aria-hidden="true">
           <svg viewBox="0 0 64 64"><path d="M20 8 32 19 44 8M32 19v7M10 26h44v29H10z" /><path d="M16 32h32v17H16z" /><path d="m25 37 13 4-13 4z" /></svg>
@@ -202,7 +202,7 @@ export default function TVPage() {
       <p className="rk-tv-disclaimer">يعرض هذا القسم القنوات الإسلامية والقرآنية فقط، ويشغّل بث HLS داخل مشغّل رسالة خير. توفر البث يعتمد على الناشر والمنطقة، وقد تتوقف بعض الروابط أو تُقيّد جغرافيًا.</p>
       <footer className="footer"><a href="/">رسالة خير</a><span>نورٌ يُهدى وأثرٌ يبقى</span></footer>
       <style jsx>{`
-        .rk-tv-page{max-width:1240px}\n        .rk-tv-download{display:inline-flex;margin-top:12px;padding:9px 14px;border:1px solid #9d7b42;border-radius:9px;background:#211a0f;color:#e6c77f;text-decoration:none;font-size:12px;font-weight:800}
+        .rk-tv-page{max-width:1240px}\n        .rk-tv-page-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}\n        .rk-tv-media-link{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border:1px solid #c9a45e;border-radius:12px;background:linear-gradient(135deg,#e6c77e,#b98d43);color:#17130b;text-decoration:none;font-size:13px;font-weight:850;box-shadow:0 5px 18px #0005}\n        .rk-tv-media-link:focus-visible{outline:2px solid #f0d99f;outline-offset:3px}\n        .rk-tv-download{display:inline-flex;margin-top:12px;padding:9px 14px;border:1px solid #9d7b42;border-radius:9px;background:#211a0f;color:#e6c77f;text-decoration:none;font-size:12px;font-weight:800}
         .rk-tv-now-under-video{display:flex;flex-direction:column;align-items:center;gap:3px;margin:12px auto 14px;padding:10px 16px;text-align:center}
         .rk-tv-now-under-video small{color:#d2ad67;font-size:11px}
         .rk-tv-now-under-video strong{color:#f0d99f;font-size:clamp(16px,3vw,21px);font-weight:800;line-height:1.6}
