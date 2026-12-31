@@ -46,7 +46,10 @@ export default function MoviesPage() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
+  const [volume, setVolume] = useState(0.85);
+  const [notice, setNotice] = useState("اختر فيلمًا من القائمة لبدء المشاهدة داخل المنصة.");
   const [youtubeStarted, setYoutubeStarted] = useState(false);
+  const screenRef = useRef<HTMLDivElement>(null);
   const [selectedLibrary, setSelectedLibrary] = useState<(typeof libraries)[number] | null>(null);
   const canControl = Boolean(selected?.streamUrl);
 
@@ -70,32 +73,53 @@ export default function MoviesPage() {
     setSelectedLibrary(null);
     setSelected(work);
     setIsPlaying(false);
+    setNotice(work.streamUrl || youtubeId(work.detailUrl) ? "الفيديو جاهز. اضغط تشغيل للمشاهدة." : "هذا العمل لا يحتوي على رابط تشغيل مباشر.");
     setYoutubeStarted(false);
     if (videoRef.current) { videoRef.current.pause(); videoRef.current.removeAttribute("src"); videoRef.current.load(); }
   }
+
+  const openFullscreen = async () => {
+    try {
+      if (screenRef.current && !document.fullscreenElement) await screenRef.current.requestFullscreen();
+      else if (document.fullscreenElement) await document.exitFullscreen();
+    } catch { setNotice("وضع ملء الشاشة غير مدعوم في هذا المتصفح."); }
+  };
 
   function openLibrary(library: (typeof libraries)[number]) {
     setSelected(null);
     setSelectedLibrary(library);
     setIsPlaying(false);
+    setNotice("مكتبة خارجية؛ قد تمنع سياسة المصدر عرضها داخل المواقع الأخرى.");
     if (videoRef.current) { videoRef.current.pause(); videoRef.current.removeAttribute("src"); videoRef.current.load(); }
   }
 
   return <main className="sony" dir="rtl">
     <nav><Link href="/media">← مركز الميديا</Link><Link href="/">الرئيسية</Link></nav>
     <header className="hero"><span>RESALAT KHAIR · SONY THEATER</span><h1>مشغل رسالة خير</h1><p>سينما منزلية للأفلام والمسلسلات والمكتبات المرئية، بتجربة تشغيل موحدة داخل المنصة.</p></header>
-    <section className="theater">
-      <div className="screen">
-        {selectedLibrary ? <iframe key={selectedLibrary.url} src={selectedLibrary.url} title={selectedLibrary.title} allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" /> : selected?.streamUrl ? <video ref={videoRef} key={selected.id} src={selected.streamUrl} controls playsInline preload="metadata" muted={false} onLoadedMetadata={e => { e.currentTarget.muted = false; e.currentTarget.volume = 1; setIsMuted(false); }} onPlay={() => setIsPlaying(true)} onPause={() => setIsPlaying(false)} onEnded={() => setIsPlaying(false)} onVolumeChange={e => setIsMuted(e.currentTarget.muted)} /> : selected && youtubeId(selected.detailUrl) ? youtubeStarted ? <iframe key={selected.id} src={'https://www.youtube-nocookie.com/embed/' + youtubeId(selected.detailUrl) + '?autoplay=1&controls=1&mute=0&playsinline=1&rel=0&modestbranding=1'} title={selected.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" /> : <button type="button" className="screen-play" onClick={() => setYoutubeStarted(true)} aria-label="تشغيل الفيديو"><span>▶</span><b>تشغيل الفيديو</b></button> : <div className="screen-empty"><b>رسالة خير</b><span>{selected ? "هذا العمل لا يوفر رابط بث مباشر متوافقًا." : "اختر مكتبة أو عملًا من القائمة"}</span></div>}
+    <section className="theater rk-tv-theater" aria-label="مشغل الأفلام">
+      <div className="rk-tv-topline"><span className="rk-tv-live-dot" /> <span>شاشة العرض</span><span className="rk-tv-channel-count">مشغل الأفلام والمسلسلات</span></div>
+      <div className="rk-tv-bezel" ref={screenRef}>
+        <div className="rk-tv-screen">
+          {selectedLibrary ? <iframe key={selectedLibrary.url} src={selectedLibrary.url} title={selectedLibrary.title} allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" /> : selected?.streamUrl ? <video ref={videoRef} key={selected.id} src={selected.streamUrl} controls={false} playsInline preload="metadata" muted={false} onLoadedMetadata={e => { e.currentTarget.volume=volume; e.currentTarget.muted=false; setIsMuted(false); }} onPlay={() => {setIsPlaying(true);setNotice("يعمل الفيديو الآن.");}} onPause={() => setIsPlaying(false)} onEnded={() => {setIsPlaying(false);setNotice("انتهى الفيديو.");}} onError={() => {setIsPlaying(false);setNotice("تعذر تشغيل هذا الملف من مصدره حاليًا.");}} onVolumeChange={e => setIsMuted(e.currentTarget.muted)} /> : selected && youtubeId(selected.detailUrl) ? youtubeStarted ? <iframe key={selected.id} src={'https://www.youtube-nocookie.com/embed/' + youtubeId(selected.detailUrl) + '?autoplay=1&controls=1&mute=0&playsinline=1&rel=0&modestbranding=1'} title={selected.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" /> : <div className="rk-tv-placeholder"><div className="rk-tv-play-mark">▶</div><span className="rk-tv-overline">RESALAT KHAIR · MOVIES</span><b>{selected.title}</b><p>اضغط تشغيل لبدء عرض الفيلم.</p></div> : <div className="rk-tv-placeholder"><div className="rk-tv-play-mark">▶</div><span className="rk-tv-overline">RESALAT KHAIR · MOVIES</span><b>{selected ? selected.title : "اختر فيلمًا من الدليل"}</b><p>{selected ? "لا يتوفر رابط بث مباشر متوافق لهذا العمل." : "اختر فيلمًا أو مسلسلًا من القائمة لعرضه هنا."}</p></div>}
+        </div>
       </div>
-      <div className="now"><b>{selectedLibrary?.title ?? selected?.title ?? "اختر مكتبة أو فيلمًا"}</b><small>{selectedLibrary ? "عرض المكتبة داخل مشغل رسالة خير" : selected?.source ?? "مشغل رسالة خير"}</small></div>
-      <div className="player-controls">
-        <button aria-label="السابق" onClick={() => { const i=visible.findIndex(w=>w.id===selected?.id); if(i>0) selectWork(visible[i-1]); }}>السابق</button>
-        <button className="play" aria-label={isPlaying ? "إيقاف مؤقت" : "تشغيل"} disabled={!canControl} onClick={() => { const video=videoRef.current; if(!video) return; if(video.paused) void video.play().catch(() => setIsPlaying(false)); else video.pause(); }}>{isPlaying ? "⏸ إيقاف مؤقت" : "▶ تشغيل"}</button>
-        <button aria-label="التالي" onClick={() => { const i=visible.findIndex(w=>w.id===selected?.id); if(i>=0 && i<visible.length-1) selectWork(visible[i+1]); }}>التالي</button>
-        <button aria-label={isMuted ? "تشغيل الصوت" : "كتم الصوت"} disabled={!canControl} onClick={() => { const video=videoRef.current; if(!video) return; video.muted=!video.muted; setIsMuted(video.muted); }}>{isMuted ? "🔇 مكتوم" : "🔊 الصوت"}</button>
+      <div className="rk-tv-now rk-tv-now-under-video">
+        <small>يُعرض الآن</small>
+        <strong>{selectedLibrary?.title ?? selected?.title ?? "لا يوجد فيلم محدد"}</strong>
+        <span>{selectedLibrary ? "مكتبة خارجية" : selected?.source ?? "رسالة خير"}</span>
       </div>
-      <p className="hint">{selectedLibrary ? "إذا ظهرت صفحة فارغة أو رسالة منع، فالمصدر يمنع العرض داخل المواقع الأخرى؛ استخدم زر فتح المصدر أسفل المشغل." : "اختر إحدى المكتبات أدناه لعرضها داخل شاشة المشغل. أزرار التحكم تعمل مع ملفات الفيديو المباشرة فقط."}</p>{selectedLibrary && <a className="source-link" href={selectedLibrary.url} target="_blank" rel="noopener noreferrer">فتح المصدر الرسمي في نافذة مستقلة ↗</a>}
+      <div className="rk-tv-stand"><span /></div>
+      <div className="rk-tv-controls">
+        <div className="rk-tv-actions rk-tv-switch-actions">
+          <button type="button" className="rk-tv-switch-btn" onClick={() => {const i=visible.findIndex(w=>w.id===selected?.id);if(i>0)selectWork(visible[i-1]);}} disabled={!selected || visible.findIndex(w=>w.id===selected?.id)<=0}>‹ السابق</button>
+          <button type="button" className="rk-tv-play-btn" onClick={() => {if(selectedLibrary)return; if(selected && youtubeId(selected.detailUrl) && !selected.streamUrl){setYoutubeStarted(true);setIsPlaying(true);setNotice("جارٍ بدء فيديو YouTube داخل الشاشة.");return;}const video=videoRef.current;if(!video)return;if(video.paused)void video.play().then(()=>setNotice("يعمل الفيديو الآن.")).catch(()=>setNotice("تعذر التشغيل. تحقق من توفر الفيديو أو جرّب عملًا آخر."));else video.pause();}} disabled={!selected && !selectedLibrary || Boolean(selectedLibrary)}>{isPlaying ? "Ⅱ إيقاف مؤقت" : "▶ تشغيل الفيديو"}</button>
+          <button type="button" className="rk-tv-switch-btn" onClick={() => {const i=visible.findIndex(w=>w.id===selected?.id);if(i>=0&&i<visible.length-1)selectWork(visible[i+1]);}} disabled={!selected || visible.findIndex(w=>w.id===selected?.id)<0 || visible.findIndex(w=>w.id===selected?.id)>=visible.length-1}>التالي ›</button>
+          <label className="rk-tv-volume">الصوت <input aria-label="مستوى الصوت" type="range" min="0" max="1" step="0.05" value={volume} onChange={event=>{const next=Number(event.target.value);setVolume(next);if(videoRef.current)videoRef.current.volume=next;}} /></label>
+          <button type="button" onClick={openFullscreen}>⛶ ملء الشاشة</button>
+        </div>
+      </div>
+      <p role="status" aria-live="polite" className="rk-tv-status">{notice}</p>
+      {selectedLibrary && <a className="source-link" href={selectedLibrary.url} target="_blank" rel="noopener noreferrer">فتح المصدر الرسمي في نافذة مستقلة ↗</a>}
     </section>
     <section className="catalog-section"><div className="heading"><div><small>UNIFIED LIBRARY</small><h2>المكتبة الموحدة للأفلام والمسلسلات</h2></div><span>{works.length} عملًا</span></div>
       <div className="search"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="ابحث عن فيلم أو مسلسل…" aria-label="بحث"/><div>{["الكل","أفلام","مسلسلات","وثائقيات"].map(x=><button key={x} className={filter===x?"active":""} onClick={()=>setFilter(x)}>{x}</button>)}</div></div>
@@ -105,6 +129,29 @@ export default function MoviesPage() {
     <section className="libraries"><div className="heading"><div><small>OFFICIAL LIBRARIES</small><h2>المكتبات الموحدة</h2></div></div><div className="library-grid">{libraries.map(l=><button type="button" key={l.title} className={selectedLibrary?.url===l.url?"library-card active":"library-card"} onClick={()=>openLibrary(l)}><small>{l.tag}</small><b>{l.title}</b><p>{l.description}</p><strong>عرض داخل المشغل ←</strong></button>)}</div></section>
     <footer><Link href="/media">مركز الميديا</Link><Link href="/">رسالة خير</Link></footer>
     <style jsx>{`
+      .theater.rk-tv-theater{padding:18px;border:1px solid #6b532c;border-radius:18px;background:linear-gradient(145deg,#211a10,#100f0c);box-shadow:0 18px 55px #0008}
+      .rk-tv-topline{display:flex;align-items:center;gap:9px;color:#e8ca80;font-size:13px;margin:0 0 12px}
+      .rk-tv-live-dot{width:8px;height:8px;border-radius:50%;background:#d9b765;box-shadow:0 0 10px #d9b765}
+      .rk-tv-channel-count{margin-inline-start:auto;color:#b8ad9a;font-size:11px}
+      .rk-tv-bezel{width:100%;margin:0 auto;overflow:hidden;padding:6px;border:1px solid #5a4526;border-radius:14px;background:#080807;box-sizing:border-box}
+      .rk-tv-screen{position:relative;width:100%;height:0!important;padding:0 0 56.25%!important;overflow:hidden;border-radius:8px;background:#000}
+      .rk-tv-screen video,.rk-tv-screen iframe{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;margin:0!important;border:0!important;object-fit:contain!important;background:#000}
+      .rk-tv-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(ellipse at center,#211a10,#050505 75%);color:#f0d99f;text-align:center;padding:12px}
+      .rk-tv-play-mark{display:grid;place-items:center;width:62px;height:62px;border:2px solid #d7b66d;border-radius:50%;background:linear-gradient(145deg,#e7c477,#9c712e);color:#211707;font-size:25px}
+      .rk-tv-overline{font-size:10px;letter-spacing:.14em;color:#c8a45e}.rk-tv-placeholder b{font-size:clamp(15px,3vw,22px)}.rk-tv-placeholder p{font-size:11px;color:#b8ad9a;margin:0}
+      .rk-tv-now-under-video{display:flex;flex-direction:column;align-items:center;gap:3px;margin:12px auto 14px;padding:10px 16px;text-align:center}
+      .rk-tv-now-under-video small{color:#d2ad67;font-size:11px}.rk-tv-now-under-video strong{color:#f0d99f;font-size:clamp(16px,3vw,21px);font-weight:800;line-height:1.6}.rk-tv-now-under-video span{color:#b7ad9b;font-size:11px}
+      .rk-tv-stand{width:34%;height:8px;margin:-5px auto 12px;border-radius:0 0 12px 12px;background:linear-gradient(90deg,#17120b,#a17a3b,#17120b)}
+      .rk-tv-controls{display:flex;justify-content:center}.rk-tv-actions{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
+      .rk-tv-switch-actions button{border:1px solid #d2ad67;border-radius:30px;padding:10px 17px;background:linear-gradient(135deg,#e4c47e,#b88b3d);color:#17130b;box-shadow:0 4px 14px #d2ad6729;font-weight:800;cursor:pointer}
+      .rk-tv-switch-actions button:hover:not(:disabled){background:linear-gradient(135deg,#f0d99f,#c69b4f);border-color:#f0d99f}
+      .rk-tv-switch-actions button:disabled{opacity:.42;cursor:not-allowed}
+      .rk-tv-switch-actions .rk-tv-play-btn{background:linear-gradient(135deg,#f0d99f,#bd9147);color:#17130b;border-color:#f0d99f;min-width:145px}
+      .rk-tv-volume{display:flex;align-items:center;gap:8px;color:#e4cb91;font-size:12px;padding:0 8px}.rk-tv-volume input{width:90px;accent-color:#d2ad67;cursor:pointer}
+      .rk-tv-status{margin:12px 0 0;text-align:center;color:#b8ad9a;font-size:11px;line-height:1.8}
+      .rk-tv-bezel:fullscreen{width:100vw;height:100dvh;padding:0;border:0;border-radius:0;background:#000}.rk-tv-bezel:fullscreen .rk-tv-screen{width:100%;height:100%!important;padding:0!important;border-radius:0}
+      @media(max-width:620px){.theater.rk-tv-theater{padding:10px}.rk-tv-bezel{padding:4px}.rk-tv-controls{align-items:flex-start;flex-direction:column}.rk-tv-actions{width:100%}.rk-tv-actions button{flex:1;text-align:center}.rk-tv-volume{width:100%;justify-content:center}.rk-tv-volume input{flex:1;max-width:150px}}
+
       .sony{min-height:100vh;max-width:1200px;margin:auto;padding:20px clamp(14px,4vw,42px);background:#090908;color:#f4ead4}
       nav,footer{display:flex;justify-content:space-between;gap:16px}nav a,footer a{color:#d8b96d;text-decoration:none;font-size:13px}
       .hero{text-align:center;padding:38px 8px 25px}.hero>span,.heading small{font-size:10px;letter-spacing:.16em;color:#c8a45e}.hero h1{font-size:clamp(30px,5vw,48px);color:#e8ca80;margin:10px 0}.hero p{color:#b8ad9a;line-height:1.9;font-size:14px}
