@@ -121,28 +121,6 @@ export const TV_CHANNELS: TVChannel[] = [
   },
 
   {
-    id: "al-magd-middle-east",
-    name: "قناة المجد – الشرق الأوسط",
-    country: "السعودية",
-    language: "العربية",
-    category: "الدعوة والدروس الشرعية",
-    provider: "شبكة المجد",
-    watchUrl: "https://597f64b67707a.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8",
-    embedUrl: "https://597f64b67707a.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8",
-    note: "مصدر بث عام متداول؛ قد يتغير توفره حسب المنطقة.",
-  },
-  {
-    id: "al-magd-north-america",
-    name: "قناة المجد – أمريكا الشمالية",
-    country: "الولايات المتحدة",
-    language: "العربية",
-    category: "قنوات إسلامية عالمية",
-    provider: "شبكة المجد",
-    watchUrl: "https://5aafcc5de91f1.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8",
-    embedUrl: "https://5aafcc5de91f1.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8",
-    note: "مصدر بث عام متداول؛ قد يتغير توفره حسب المنطقة.",
-  },
-  {
     id: "al-istiqama",
     name: "قناة الاستقامة",
     country: "سلطنة عُمان",
