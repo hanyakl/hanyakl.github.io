@@ -39,6 +39,8 @@ function youtubePlaylistId(url:string){try{return new URL(url).searchParams.get(
 const channelIds:Record<string,string>={
  "@AlHuwayni":"UC43bHWI3eZwfxOONWdQBi-w",
  "@ibnothaimeentv":"UCtF3YygTiodnYSw8vD3UJtQ",
+ "@Nabulsi1":"UCWwjNOhSoL-AC_IM3_SB66w",
+ "@alsharawiofficial":"UCijSEIUA72pyzSNOf_lx5ng",
 };
 function youtubeChannelUploads(url:string){
  try{
