@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171326"><title>رسالة خير</title>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171326"><title>رسالة خير</title><link rel="manifest" href="./manifest.json">
 <style>
 :root{--bg:#171326;--panel:#28233d;--panel2:#302a49;--gold:#e9c46f;--gold2:#b58a43;--muted:#aaa2bc;--white:#f7f2ff;--line:#514667}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif}body{min-height:100vh;padding-bottom:150px;background:radial-gradient(ellipse at 50% -10%,#39304f 0,#171326 55%)}
@@ -45,6 +45,28 @@ main{padding:5px 15px 24px}.page{display:none;animation:fade .22s ease}.page.act
 .hero .eyebrow{color:#f1d28a}
 .nav button.active{color:#f3d48e}
 .nav button.home .ico{background:linear-gradient(145deg,#f1d58f,#a98249);color:#241b32}
+
+/* Prayer times module */
+.prayer-wrap{display:grid;gap:11px;margin:12px 0}
+.prayer-clock{background:linear-gradient(135deg,#342b48,#211b32);border:1px solid #8b7048;border-radius:16px;padding:15px;text-align:center}
+.prayer-clock .clock{font-size:30px;font-weight:bold;letter-spacing:1px;color:#f5d78e;margin:5px 0}
+.prayer-clock .hijri{font-size:11px;color:#d9c8a5}
+.next-prayer-box{background:#302840;border:1px solid #b18b4f;border-radius:14px;padding:13px;text-align:center}
+.next-prayer-box small{display:block;color:#c5b8d2;font-size:10px}
+.next-prayer-box strong{display:block;color:#f4d48e;font-size:17px;margin:5px}
+.next-prayer-box .remaining{font-size:25px;font-weight:bold;direction:ltr;font-variant-numeric:tabular-nums}
+.prayer-times-list{display:grid;gap:7px}
+.prayer-time-row{display:flex;align-items:center;justify-content:space-between;padding:11px 13px;background:#29243d;border:1px solid #4c4260;border-radius:11px;font-size:12px}
+.prayer-time-row.active{border-color:#e9c46f;background:#40344b;box-shadow:inset 0 0 0 1px #e9c46f33}
+.prayer-time-row time{font-weight:bold;color:#f3d48e;direction:ltr;font-variant-numeric:tabular-nums}
+.prayer-settings{background:#29243d;border:1px solid #4c4260;border-radius:14px;padding:13px;display:grid;gap:9px}
+.prayer-settings label{display:block;color:#cfc4db;font-size:10px;margin-bottom:5px}
+.prayer-settings input,.prayer-settings select{width:100%;padding:10px;background:#1c182a;border:1px solid #62536e;border-radius:9px;color:#f6e7c5;font:inherit;font-size:12px}
+.prayer-settings .settings-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.prayer-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.prayer-actions button{padding:11px;border-radius:10px;background:#e9c46f;color:#251c32;font-size:11px;font-weight:bold}
+.prayer-actions button.secondary{background:#393149;border:1px solid #80633d;color:#f1d28a}
+.prayer-note{font-size:10px;color:#a99eb7;line-height:1.8;text-align:center}
 </style></head>
 <body><div class="app">
 <header class="top"><div class="brand"><span class="brand-mark">✧</span><span>رسالة خير<small>كلمة طيبة • أثر باقٍ</small></span></div><div class="top-actions"><button class="round" id="searchBtn">⌕</button><button class="round" id="menuBtn">☰</button></div></header>
@@ -72,6 +94,54 @@ main{padding:5px 15px 24px}.page{display:none;animation:fade .22s ease}.page.act
 <section class="page" id="audio"><div class="section-head"><h3>الصوتيات والإذاعات</h3></div><div class="searchbox">⌕ <input placeholder="ابحث عن قارئ أو إذاعة"></div><div class="section-head"><h3>إذاعات القرآن</h3></div><div class="list" id="radioList"></div><div class="section-head"><h3>القراء والتلاوات</h3></div><div class="list" id="reciterList"></div></section>
 <section class="page" id="adhkar"><div class="section-head"><h3>الأذكار اليومية</h3></div><div class="tiles"><div class="tile" onclick="counter('أذكار الصباح')"><div class="photo" style="background:linear-gradient(140deg,#4b3c61,#211b32);display:grid;place-items:center;font-size:42px;color:#e9c46f">☀</div><div class="tile-name">أذكار الصباح</div></div><div class="tile" onclick="counter('أذكار المساء')"><div class="photo" style="background:linear-gradient(140deg,#3b345c,#171326);display:grid;place-items:center;font-size:42px;color:#e9c46f">☾</div><div class="tile-name">أذكار المساء</div></div></div><div class="content-card counter" id="counterCard"><span>سبحان الله وبحمده</span><strong id="count">٠</strong><button onclick="increment()">اذكر الله</button><small style="color:#aaa1b9">اضغط للتسبيح</small></div></section>
 
+
+<section class="page" id="prayer">
+<div class="section-head"><h3>🕌 مواقيت الصلاة</h3><span class="more">رسالة خير</span></div>
+<div class="prayer-wrap">
+  <div class="prayer-clock">
+    <div id="prayerGregorian" class="hijri">--</div>
+    <div id="prayerHijri" class="hijri">--</div>
+    <div id="prayerCurrentTime" class="clock">--:--:--</div>
+    <div id="prayerLocation" class="hijri">عمّان، الأردن</div>
+  </div>
+  <div class="next-prayer-box">
+    <small>الصلاة القادمة</small>
+    <strong id="nextPrayerTitle">جارٍ تحميل المواقيت…</strong>
+    <div id="nextPrayerCountdown" class="remaining">--:--:--</div>
+    <small>الوقت المتبقي للصلاة</small>
+  </div>
+  <div class="section-head"><h3>مواقيت اليوم</h3><button class="more" id="refreshPrayerBtn">تحديث ↻</button></div>
+  <div id="prayerTimesList" class="prayer-times-list">
+    <div class="prayer-time-row"><span>جارٍ تحميل مواقيت الصلاة…</span><time>--:--</time></div>
+  </div>
+  <div class="prayer-settings">
+    <div class="settings-row">
+      <div><label for="prayerCity">المدينة</label><input id="prayerCity" value="Amman" autocomplete="off"></div>
+      <div><label for="prayerCountry">الدولة</label><input id="prayerCountry" value="JO" autocomplete="off"></div>
+    </div>
+    <div><label for="prayerMethod">طريقة حساب المواقيت</label>
+      <select id="prayerMethod">
+        <option value="3" selected>رابطة العالم الإسلامي</option>
+        <option value="4">أم القرى (السعودية)</option>
+        <option value="5">الهيئة المصرية العامة للمساحة</option>
+        <option value="2">ISNA</option><option value="1">كراتشي</option><option value="8">الخليج</option>
+      </select>
+    </div>
+    <div><label for="prayerMuezzin">صوت الأذان</label>
+      <select id="prayerMuezzin"><option value="mishary">مشاري راشد العفاسي</option><option value="default">الأذان الافتراضي</option></select>
+    </div>
+    <div class="prayer-actions">
+      <button id="prayerUseLocation" class="secondary">استخدم موقعي</button>
+      <button id="prayerEnableAlerts">تفعيل التنبيهات</button>
+      <button id="prayerTestAdhan" class="secondary">تجربة الأذان</button>
+      <button id="prayerSaveSettings" class="secondary">حفظ الإعدادات</button>
+    </div>
+    <div id="prayerStatus" class="prayer-note" role="status" aria-live="polite">يتم تحميل المواقيت لمدينة عمّان.</div>
+  </div>
+  <div class="prayer-note">التنبيهات والأذان يعملان أثناء فتح المنصة أو عندما يسمح نظام الهاتف بتشغيل الخدمة في الخلفية. قد يمنع Android تشغيل الصوت تلقائيًا بعد إغلاق الصفحة.</div>
+</div>
+<audio id="prayerAdhanAudio" preload="none"></audio>
+</section>
 </main>
 
 <nav class="nav"><button onclick="go('quran')" data-page="quran"><span class="ico">۞</span>القرآن</button><button onclick="go('library')" data-page="library"><span class="ico">▤</span>المكتبة</button><button class="home active" onclick="go('home')" data-page="home"><span class="ico">⌂</span>الرئيسية</button><button onclick="go('audio')" data-page="audio"><span class="ico">♫</span>الصوتيات</button><button onclick="go('adhkar')" data-page="adhkar"><span class="ico">❋</span>الأذكار</button></nav>
@@ -91,4 +161,70 @@ rows('radioList',['إذاعة القرآن الكريم','إذاعة القرآ�
 
 let n=0;function increment(){n++;document.getElementById('count').textContent=n.toLocaleString('ar-EG')}function counter(name){n=0;document.querySelector('#counterCard span').textContent=name;document.getElementById('count').textContent='٠'}
 document.getElementById('dateLine').textContent=new Intl.DateTimeFormat('ar-JO',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
-</script></body></html>
+</script>
+<script>
+(()=>{
+const names={Fajr:"الفجر",Sunrise:"الشروق",Dhuhr:"الظهر",Asr:"العصر",Maghrib:"المغرب",Isha:"العشاء"};
+const order=["Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"];
+const adhan="https://archive.org/download/AdhanMisharyRashid/Adhan%20Mishary%20Rashid.mp3";
+let prayerData=null, notified=new Set(), alertEnabled=false, nextPrayerKey="";
+const $=id=>document.getElementById(id);
+const cleanTime=v=>(v||"--:--").split(" ")[0].slice(0,5);
+const localDate=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")};
+const status=t=>{if($("prayerStatus"))$("prayerStatus").textContent=t};
+function settingsSave(){const s={city:$("prayerCity").value.trim(),country:$("prayerCountry").value.trim(),method:$("prayerMethod").value};localStorage.setItem("rkPrayerSettings",JSON.stringify(s));return s}
+function loadSettings(){try{const s=JSON.parse(localStorage.getItem("rkPrayerSettings")||"{}");if(s.city)$("prayerCity").value=s.city;if(s.country)$("prayerCountry").value=s.country;if(s.method)$("prayerMethod").value=s.method}catch(e){}}
+async function getPrayerTimes(coords){
+ const method=$("prayerMethod").value, date=localDate();
+ let url;
+ if(coords)url="https://api.aladhan.com/v1/timings/"+date+"?latitude="+coords.latitude+"&longitude="+coords.longitude+"&method="+method;
+ else url="https://api.aladhan.com/v1/timingsByCity/"+date+"?city="+encodeURIComponent($("prayerCity").value.trim()||"Amman")+"&country="+encodeURIComponent($("prayerCountry").value.trim()||"JO")+"&method="+method;
+ status("جارٍ جلب مواقيت الصلاة…");
+ try{
+  const response=await fetch(url,{cache:"no-store"});if(!response.ok)throw new Error("network");
+  const json=await response.json();if(json.code!==200||!json.data)throw new Error("api");
+  prayerData=json.data;renderPrayerTimes();settingsSave();status("تم تحديث المواقيت بنجاح.");
+ }catch(e){status("تعذر جلب المواقيت. تحقق من الاتصال ثم اضغط تحديث.");}
+}
+function renderPrayerTimes(){
+ if(!prayerData)return;
+ const t=prayerData.timings, h=prayerData.date&&prayerData.date.hijri;
+ $("prayerGregorian").textContent=new Date().toLocaleDateString("ar-JO",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+ $("prayerHijri").textContent=h?h.day+" "+h.month.ar+" "+h.year+" هـ":"";
+ const list=$("prayerTimesList");list.innerHTML="";
+ order.forEach(p=>{const row=document.createElement("div");row.className="prayer-time-row";row.id="rk-prayer-"+p;
+ const label=document.createElement("span");label.textContent=names[p];const time=document.createElement("time");time.textContent=cleanTime(t[p]);row.append(label,time);list.append(row)});
+ $("prayerLocation").textContent=$("prayerCity").value+", "+$("prayerCountry").value;
+ tickPrayerClock();
+}
+function tickPrayerClock(){
+ const now=new Date();$("prayerCurrentTime").textContent=now.toLocaleTimeString("ar-JO",{hour12:false});
+ if(!prayerData)return;
+ const today=localDate(), upcoming=[];
+ ["Fajr","Dhuhr","Asr","Maghrib","Isha"].forEach(p=>{const tm=cleanTime(prayerData.timings[p]);if(!/^\d\d:\d\d$/.test(tm))return;const [hh,mm]=tm.split(":").map(Number);const dt=new Date();dt.setHours(hh,mm,0,0);upcoming.push({p,dt,key:today+"-"+p,tm})});
+ let next=upcoming.find(x=>x.dt>now);
+ if(!next){const fajr=upcoming.find(x=>x.p==="Fajr");if(fajr){next={...fajr,dt:new Date(fajr.dt.getTime()+86400000),key:today+"-Fajr-tomorrow"};}}
+ if(next){const diff=Math.max(0,next.dt-now);const hh=String(Math.floor(diff/3600000)).padStart(2,"0"),mm=String(Math.floor(diff%3600000/60000)).padStart(2,"0"),ss=String(Math.floor(diff%60000/1000)).padStart(2,"0");$("nextPrayerTitle").textContent=names[next.p]+(next.key.includes("tomorrow")?" غدًا":"");$("nextPrayerCountdown").textContent=hh+":"+mm+":"+ss;
+ document.querySelectorAll(".prayer-time-row").forEach(e=>e.classList.remove("active"));const active=$("rk-prayer-"+next.p);if(active)active.classList.add("active");
+ if(alertEnabled&&Math.abs(next.dt-now)<1000&&!notified.has(next.key)){notified.add(next.key);notifyPrayer(next.p,next.tm);playPrayerAdhan();}
+ }
+}
+async function enableAlerts(){
+ if(!("Notification"in window)){status("هذا المتصفح لا يدعم التنبيهات.");return}
+ try{const permission=await Notification.requestPermission();alertEnabled=permission==="granted";if(alertEnabled){if("serviceWorker"in navigator){try{const reg=await navigator.serviceWorker.register("./sw.js");await navigator.serviceWorker.ready;reg.showNotification("تم تفعيل تنبيهات رسالة خير",{body:"ستظهر تنبيهات الصلاة أثناء عمل المنصة."});}catch(e){new Notification("تم تفعيل تنبيهات رسالة خير");}}status("تم تفعيل التنبيهات. اترك المنصة مفتوحة لضمان فحص أوقات الصلاة.");}else status("لم يتم السماح بالتنبيهات من إعدادات المتصفح.");}catch(e){status("تعذر تفعيل التنبيهات.");}
+}
+async function notifyPrayer(p,tm){const title="حان وقت صلاة "+names[p],options={body:"رسالة خير • "+tm,tag:"rk-"+p,icon:"./icon-192.png"};try{const reg=await navigator.serviceWorker.ready;await reg.showNotification(title,options)}catch(e){if(Notification.permission==="granted")new Notification(title,{body:options.body,tag:options.tag})}}
+function playPrayerAdhan(){const audio=$("prayerAdhanAudio");audio.src=adhan;audio.play().catch(()=>status("حان وقت الصلاة. اضغط تجربة الأذان لتشغيل الصوت إذا منعه الهاتف تلقائيًا."))}
+$("refreshPrayerBtn").onclick=()=>getPrayerTimes();
+$("prayerUseLocation").onclick=()=>{if(!navigator.geolocation){status("تحديد الموقع غير متاح.");return}status("جارٍ تحديد موقعك…");navigator.geolocation.getCurrentPosition(pos=>{const c={latitude:pos.coords.latitude,longitude:pos.coords.longitude};getPrayerTimes(c);$("prayerLocation").textContent="الموقع الحالي";},()=>status("تعذر تحديد الموقع. تحقق من إذن الموقع."),{enableHighAccuracy:false,timeout:12000})};
+$("prayerEnableAlerts").onclick=enableAlerts;
+$("prayerTestAdhan").onclick=()=>{const a=$("prayerAdhanAudio");a.src=adhan;a.play().then(()=>status("يعمل صوت الأذان التجريبي.")).catch(()=>status("تعذر تشغيل الصوت. اسمح بتشغيل الوسائط ثم أعد المحاولة."))};
+$("prayerSaveSettings").onclick=()=>{settingsSave();getPrayerTimes()};
+$("prayerMethod").onchange=()=>getPrayerTimes();
+loadSettings();
+if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
+getPrayerTimes();
+setInterval(tickPrayerClock,1000);
+})();
+</script>
+</body></html>
