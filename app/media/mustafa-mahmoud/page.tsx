@@ -3,38 +3,38 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
-type Episode = { id: string; title: string; platform: "youtube" | "dailymotion"; source: string };
+type Episode = { id: string; title: string; platform: "youtube" | "pending"; source: string };
 const episodes: Episode[] = [
   {id:"W-SIS-0rUWY",title:"لغة التخاطب في الحيوان",platform:"youtube",source:"القناة الرسمية للدكتور مصطفى محمود · YouTube"},
   {id:"_R7m05CKHIM",title:"الطب الهندي",platform:"youtube",source:"القناة الرسمية للدكتور مصطفى محمود · YouTube"},
-  {id:"x2jb4pg",title:"الصراع من أجل البقاء – 2",platform:"dailymotion",source:"القناة الرسمية للدكتور مصطفى محمود · Dailymotion"},
-  {id:"x2jb4pf",title:"كاموفلاج",platform:"dailymotion",source:"القناة الرسمية للدكتور مصطفى محمود · Dailymotion"},
-  {id:"x2jb4rf",title:"الطفل المشاكس",platform:"dailymotion",source:"القناة الرسمية للدكتور مصطفى محمود · Dailymotion"},
-  {id:"x2jb4pj",title:"فك طلاسم الكون",platform:"dailymotion",source:"القناة الرسمية للدكتور مصطفى محمود · Dailymotion"},
-  {id:"x2jb4q8",title:"الشمس السوداء",platform:"dailymotion",source:"القناة الرسمية للدكتور مصطفى محمود · Dailymotion"},
-  {id:"x2jb4qi",title:"أمطار حمضية",platform:"dailymotion",source:"القناة الرسمية للدكتور مصطفى محمود · Dailymotion"},
-  {id:"x2jb4ps",title:"التخدير السحري",platform:"dailymotion",source:"القناة الرسمية للدكتور مصطفى محمود · Dailymotion"},
-  {id:"x2jb4qf",title:"طبق سلطة بالهندسة الوراثية",platform:"dailymotion",source:"القناة الرسمية للدكتور مصطفى محمود · Dailymotion"},
-  {id:"x2jb4po",title:"الصراع من أجل البقاء – 1",platform:"dailymotion",source:"القناة الرسمية للدكتور مصطفى محمود · Dailymotion"},
-  {id:"x2jb4qk",title:"انتحار خلية",platform:"dailymotion",source:"القناة الرسمية للدكتور مصطفى محمود · Dailymotion"},
-  {id:"x2jb4q3",title:"مهرجان العفاريت",platform:"dailymotion",source:"القناة الرسمية للدكتور مصطفى محمود · Dailymotion"},
-  {id:"x2jb4q7",title:"هنا مسرحية ابن المخرج",platform:"dailymotion",source:"القناة الرسمية للدكتور مصطفى محمود · Dailymotion"},
-  {id:"x2jb4p4",title:"صداقات عجيبة",platform:"dailymotion",source:"القناة الرسمية للدكتور مصطفى محمود · Dailymotion"},
-  {id:"x2jb4pi",title:"استعمار المريخ",platform:"dailymotion",source:"القناة الرسمية للدكتور مصطفى محمود · Dailymotion"},
-  {id:"x2jb4pq",title:"محفل تحت الماء",platform:"dailymotion",source:"القناة الرسمية للدكتور مصطفى محمود · Dailymotion"},
-  {id:"x2jb4qa",title:"السم والترياق",platform:"dailymotion",source:"القناة الرسمية للدكتور مصطفى محمود · Dailymotion"},
-  {id:"x2jb4pb",title:"بداية علم الوراثة",platform:"dailymotion",source:"القناة الرسمية للدكتور مصطفى محمود · Dailymotion"},
-  {id:"x2jb4oz",title:"سباق البراغيث",platform:"dailymotion",source:"القناة الرسمية للدكتور مصطفى محمود · Dailymotion"},
-  {id:"x2jb4r1",title:"الربو",platform:"dailymotion",source:"القناة الرسمية للدكتور مصطفى محمود · Dailymotion"},
-  {id:"x2jb4pr",title:"حرب المياه",platform:"dailymotion",source:"القناة الرسمية للدكتور مصطفى محمود · Dailymotion"},
-  {id:"x2jb4qd",title:"البحث عن شقة",platform:"dailymotion",source:"القناة الرسمية للدكتور مصطفى محمود · Dailymotion"},
-  {id:"x2jb4pl",title:"الطب الصيني",platform:"dailymotion",source:"القناة الرسمية للدكتور مصطفى محمود · Dailymotion"},
-  {id:"x2jb4pt",title:"الشريط الوراثي",platform:"dailymotion",source:"القناة الرسمية للدكتور مصطفى محمود · Dailymotion"},
-  {id:"x2jb4q9",title:"الضفدعة الأسطورة",platform:"dailymotion",source:"القناة الرسمية للدكتور مصطفى محمود · Dailymotion"},
-  {id:"x2jb4qh",title:"العلاج بالجينات",platform:"dailymotion",source:"القناة الرسمية للدكتور مصطفى محمود · Dailymotion"},
-  {id:"x2jb4q1",title:"أطفال الأنابيب",platform:"dailymotion",source:"القناة الرسمية للدكتور مصطفى محمود · Dailymotion"},
-  {id:"x2jb4p8",title:"إنسان الغابة",platform:"dailymotion",source:"القناة الرسمية للدكتور مصطفى محمود · Dailymotion"},
-  {id:"x2jb4qe",title:"اللصوص",platform:"dailymotion",source:"القناة الرسمية للدكتور مصطفى محمود · Dailymotion"},
+  {id:"x2jb4pg",title:"الصراع من أجل البقاء – 2",platform:"pending",source:"مصدر مجاني بديل قيد التجهيز"},
+  {id:"x2jb4pf",title:"كاموفلاج",platform:"pending",source:"مصدر مجاني بديل قيد التجهيز"},
+  {id:"x2jb4rf",title:"الطفل المشاكس",platform:"pending",source:"مصدر مجاني بديل قيد التجهيز"},
+  {id:"x2jb4pj",title:"فك طلاسم الكون",platform:"pending",source:"مصدر مجاني بديل قيد التجهيز"},
+  {id:"x2jb4q8",title:"الشمس السوداء",platform:"pending",source:"مصدر مجاني بديل قيد التجهيز"},
+  {id:"x2jb4qi",title:"أمطار حمضية",platform:"pending",source:"مصدر مجاني بديل قيد التجهيز"},
+  {id:"x2jb4ps",title:"التخدير السحري",platform:"pending",source:"مصدر مجاني بديل قيد التجهيز"},
+  {id:"x2jb4qf",title:"طبق سلطة بالهندسة الوراثية",platform:"pending",source:"مصدر مجاني بديل قيد التجهيز"},
+  {id:"x2jb4po",title:"الصراع من أجل البقاء – 1",platform:"pending",source:"مصدر مجاني بديل قيد التجهيز"},
+  {id:"x2jb4qk",title:"انتحار خلية",platform:"pending",source:"مصدر مجاني بديل قيد التجهيز"},
+  {id:"x2jb4q3",title:"مهرجان العفاريت",platform:"pending",source:"مصدر مجاني بديل قيد التجهيز"},
+  {id:"x2jb4q7",title:"هنا مسرحية ابن المخرج",platform:"pending",source:"مصدر مجاني بديل قيد التجهيز"},
+  {id:"x2jb4p4",title:"صداقات عجيبة",platform:"pending",source:"مصدر مجاني بديل قيد التجهيز"},
+  {id:"x2jb4pi",title:"استعمار المريخ",platform:"pending",source:"مصدر مجاني بديل قيد التجهيز"},
+  {id:"x2jb4pq",title:"محفل تحت الماء",platform:"pending",source:"مصدر مجاني بديل قيد التجهيز"},
+  {id:"x2jb4qa",title:"السم والترياق",platform:"pending",source:"مصدر مجاني بديل قيد التجهيز"},
+  {id:"x2jb4pb",title:"بداية علم الوراثة",platform:"pending",source:"مصدر مجاني بديل قيد التجهيز"},
+  {id:"x2jb4oz",title:"سباق البراغيث",platform:"pending",source:"مصدر مجاني بديل قيد التجهيز"},
+  {id:"x2jb4r1",title:"الربو",platform:"pending",source:"مصدر مجاني بديل قيد التجهيز"},
+  {id:"x2jb4pr",title:"حرب المياه",platform:"pending",source:"مصدر مجاني بديل قيد التجهيز"},
+  {id:"x2jb4qd",title:"البحث عن شقة",platform:"pending",source:"مصدر مجاني بديل قيد التجهيز"},
+  {id:"x2jb4pl",title:"الطب الصيني",platform:"pending",source:"مصدر مجاني بديل قيد التجهيز"},
+  {id:"x2jb4pt",title:"الشريط الوراثي",platform:"pending",source:"مصدر مجاني بديل قيد التجهيز"},
+  {id:"x2jb4q9",title:"الضفدعة الأسطورة",platform:"pending",source:"مصدر مجاني بديل قيد التجهيز"},
+  {id:"x2jb4qh",title:"العلاج بالجينات",platform:"pending",source:"مصدر مجاني بديل قيد التجهيز"},
+  {id:"x2jb4q1",title:"أطفال الأنابيب",platform:"pending",source:"مصدر مجاني بديل قيد التجهيز"},
+  {id:"x2jb4p8",title:"إنسان الغابة",platform:"pending",source:"مصدر مجاني بديل قيد التجهيز"},
+  {id:"x2jb4qe",title:"اللصوص",platform:"pending",source:"مصدر مجاني بديل قيد التجهيز"},
 ];
 
 export default function MostafaMahmoudPage() {
@@ -48,12 +48,12 @@ export default function MostafaMahmoudPage() {
   function choose(index:number){setSelected(index);setStarted(false);setPlaying(false);setNotice("الحلقة جاهزة للتشغيل داخل مشغل رسالة خير.");}
   function move(direction:-1|1){choose((selected+direction+episodes.length)%episodes.length);}
   function play(){
-    if(current.platform==="dailymotion"){
-      window.open(`https://www.dailymotion.com/video/${current.id}`,"_blank","noopener,noreferrer");
-      setNotice("هذه الحلقة لا يتوفر لها تضمين مجاني موثّق حاليًا؛ فُتح المصدر الأصلي للمشاهدة.");
+    if(current.platform==="pending"){
+      setStarted(false);setPlaying(false);
+      setNotice("هذه الحلقة محفوظة في الأرشيف، ويجري البحث عن مصدر مجاني يسمح بتشغيلها داخل المنصة.");
       return;
     }
-    if(!started){setStarted(true);setPlaying(true);setNotice("جارٍ تشغيل الحلقة من القناة الرسمية على YouTube.");return;}
+    if(!started){setStarted(true);setPlaying(true);setNotice("جارٍ تشغيل الحلقة من القناة على YouTube.");return;}
     const next=!playing;
     const frame=document.querySelector<HTMLIFrameElement>(".mm-frame iframe");
     frame?.contentWindow?.postMessage(JSON.stringify({event:"command",func:next?"playVideo":"pauseVideo",args:[]}),"https://www.youtube.com");
@@ -63,21 +63,21 @@ export default function MostafaMahmoudPage() {
   return (
     <main dir="rtl" className="mm-page">
       <nav><Link href="/media">← مركز الميديا</Link><Link href="/">الرئيسية</Link></nav>
-      <header><span className="eyebrow">RESALAT KHAIR · SCIENCE & FAITH</span><div className="symbol">🌌</div><h1>د. مصطفى محمود</h1><h2>العلم والإيمان</h2><p>أرشيف مرئي لحلقات برنامج العلم والإيمان، من قناة الدكتور مصطفى محمود على Dailymotion، داخل مشغل رسالة خير.</p></header>
+      <header><span className="eyebrow">RESALAT KHAIR · SCIENCE & FAITH</span><div className="symbol">🌌</div><h1>د. مصطفى محمود</h1><h2>العلم والإيمان</h2><p>أرشيف حلقات برنامج العلم والإيمان. نعمل على توفير مصادر مجانية موثوقة تسمح بالتشغيل داخل رسالة خير.</p></header>
       <section className="player">
         <div className="player-label"><span>● مشغل رسالة خير</span><small>{selected+1} / {episodes.length}</small></div>
-        <div className="mm-frame">{current.platform==="youtube"&&started?<iframe key={current.id} src={`https://www.youtube.com/embed/${current.id}?autoplay=1&enablejsapi=1&origin=${typeof window!=="undefined"?window.location.origin:""}`} title={current.title} referrerPolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; web-share" allowFullScreen/>:<div className="placeholder"><span>▶</span><b>{current.title}</b><small>{current.platform==="youtube"?"اضغط تشغيل للمشاهدة داخل رسالة خير":"التضمين المجاني غير متاح لهذا المصدر حاليًا"}</small>{current.platform==="dailymotion"&&<a className="source-button" href={`https://www.dailymotion.com/video/${current.id}`} target="_blank" rel="noreferrer">مشاهدة الحلقة من المصدر ↗</a>}</div>}</div>
+        <div className="mm-frame">{current.platform==="youtube"&&started?<iframe key={current.id} src={`https://www.youtube.com/embed/${current.id}?autoplay=1&enablejsapi=1&origin=${typeof window!=="undefined"?window.location.origin:""}`} title={current.title} referrerPolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; web-share" allowFullScreen/>:<div className="placeholder"><span>{current.platform==="youtube"?"▶":"◇"}</span><b>{current.title}</b><small>{current.platform==="youtube"?"اضغط تشغيل للمشاهدة داخل رسالة خير":"مصدر مجاني بديل قيد التجهيز — لم تعد هذه الحلقة مرتبطة بـ Dailymotion"}</small></div>}</div>
         <div className="now"><b>{current.title}</b><small>{notice}</small></div>
-        <div className="controls"><button onClick={()=>move(-1)}>⏮ السابق</button><button className="main-control" onClick={play}>{current.platform==="youtube"&&playing?"Ⅱ إيقاف مؤقت":current.platform==="youtube"?"▶ تشغيل":"↗ مشاهدة الحلقة"} </button><button onClick={()=>move(1)}>التالي ⏭</button><button onClick={fullscreen}>⛶ ملء الشاشة</button></div>
-        <p className="hint">الحلقات التي ثبت توفر تضمينها تُشغّل داخل المنصة من القناة الرسمية؛ والحلقات الأخرى تفتح من مصدرها الأصلي بدل عرض مشغل معطّل.</p>
-        <a className="original" href={current.platform==="youtube"?`https://www.youtube.com/watch?v=${current.id}`:`https://www.dailymotion.com/video/${current.id}`} target="_blank" rel="noreferrer">فتح الحلقة في مصدرها الأصلي ↗</a>
+        <div className="controls"><button onClick={()=>move(-1)}>⏮ السابق</button><button className="main-control" onClick={play}>{current.platform==="youtube"&&playing?"Ⅱ إيقاف مؤقت":current.platform==="youtube"?"▶ تشغيل":"المصدر قيد التجهيز"} </button><button onClick={()=>move(1)}>التالي ⏭</button><button onClick={fullscreen}>⛶ ملء الشاشة</button></div>
+        <p className="hint">أزلنا الاعتماد على Dailymotion. الحلقات التي لم يتوفر لها حتى الآن مصدر مجاني قابل للتضمين باقية في الأرشيف دون روابط معطّلة.</p>
+        {current.platform==="youtube"&&<a className="original" href={`https://www.youtube.com/watch?v=${current.id}`} target="_blank" rel="noreferrer">فتح الحلقة في مصدرها الأصلي ↗</a>}
       </section>
       <section className="episodes"><div className="section-head"><div><span>THE EPISODE COLLECTION</span><h2>أرشيف الحلقات</h2></div><b>{visible.length} حلقة متاحة</b></div>
         <input className="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="ابحث باسم الحلقة…"/>
-        <div className="episode-grid">{visible.map(({episode,index})=><button className={selected===index?"episode active":"episode"} onClick={()=>choose(index)} key={episode.id}><span className="number">الحلقة {String(index+1).padStart(2,"0")}</span><span className="play">▶</span><b>{episode.title}</b><small>{episode.source}</small><em>{selected===index?"الحلقة المحددة":"تشغيل داخل المشغل ←"}</em></button>)}</div>
+        <div className="episode-grid">{visible.map(({episode,index})=><button className={selected===index?"episode active":"episode"} onClick={()=>choose(index)} key={episode.id}><span className="number">الحلقة {String(index+1).padStart(2,"0")}</span><span className="play">▶</span><b>{episode.title}</b><small>{episode.source}</small><em>{selected===index?"الحلقة المحددة":episode.platform==="youtube"?"تشغيل داخل المشغل ←":"مصدر بديل قيد التجهيز"}</em></button>)}</div>
         {!visible.length&&<p className="empty">لا توجد حلقة بهذا الاسم في القائمة.</p>}
       </section>
-      <section className="sources"><h2>المصادر والأرشيفات</h2><a href="https://www.dailymotion.com/user/MostafaMahmoudOfficial/videos" target="_blank" rel="noreferrer">القناة الرسمية على Dailymotion ↗</a><a href="https://vimeo.com/channels/198014" target="_blank" rel="noreferrer">أرشيف قناة الدكتور على Vimeo ↗</a><a href="https://www.youtube.com/@Science21Faith" target="_blank" rel="noreferrer">قناة Science21Faith على YouTube ↗</a><a href="https://play.anghami.com/podcast/1048656631" target="_blank" rel="noreferrer">أرشيف صوتي للبرنامج على أنغامي ↗</a></section>
+      <section className="sources"><h2>المصادر والأرشيفات</h2><a href="https://vimeo.com/channels/198014" target="_blank" rel="noreferrer">أرشيف قناة الدكتور على Vimeo ↗</a><a href="https://www.youtube.com/@Science21Faith" target="_blank" rel="noreferrer">قناة Science21Faith على YouTube ↗</a><a href="https://play.anghami.com/podcast/1048656631" target="_blank" rel="noreferrer">أرشيف صوتي للبرنامج على أنغامي ↗</a></section>
       <footer><Link href="/media">العودة إلى مركز الميديا</Link><span>رسالة خير · محتوى هادف وأثر باقٍ</span></footer>
       <style jsx>{`
       .mm-page{min-height:100vh;max-width:1200px;margin:auto;padding:22px clamp(14px,4vw,42px);background:radial-gradient(ellipse at 50% 0%,#302414,#090908 70%);color:#f4ead4}
