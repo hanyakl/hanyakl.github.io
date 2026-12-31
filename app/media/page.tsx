@@ -2,7 +2,6 @@ import Link from "next/link";
 
 const destinations = [
   { href: "/media/movies", icon: "🎞️", eyebrow: "FILMS & SERIES", title: "الأفلام والمسلسلات", description: "مكتبة للأعمال الدينية والتاريخية والوثائقية، مع روابط الناشرين ومصادر المشاهدة.", action: "استكشف المكتبة" },
-  { href: "/cinema", icon: "🎬", eyebrow: "RESALAT KHAIR CINEMA", title: "سينما رسالة خير", description: "شاشة مشاهدة داخل المنصة للأعمال المرئية المتاحة للتضمين من ناشريها.", action: "ادخل السينما" },
   { href: "/tv", icon: "📺", eyebrow: "ISLAMIC TV", title: "التلفزيون الإسلامي", description: "دليل القنوات الإسلامية ومصادر البث المتاحة، مع اختيار القناة من داخل الصفحة.", action: "شاهد القنوات" },
   { href: "/radio", icon: "📻", eyebrow: "RADIO", title: "إذاعة رسالة خير", description: "الانتقال إلى صفحة الإذاعة والقرآن الصوتي.", action: "افتح الإذاعة" },
 ];
@@ -18,7 +17,7 @@ export default function MediaPage() {
         <span className="media-kicker">RESALAT KHAIR · MEDIA CENTER</span>
         <div className="media-emblem">✦</div>
         <h1>مركز <em>الميديا</em></h1>
-        <p>مساحة مرئية ومسموعة تجمع الأفلام الهادفة والسينما والقنوات والإذاعة في مكان واحد.</p>
+        <p>مساحة مرئية ومسموعة تجمع الأفلام والمسلسلات الهادفة والقنوات والإذاعة في مكان واحد.</p>
         <span className="media-rule" />
       </header>
       <section className="media-grid" aria-label="أقسام الميديا">
