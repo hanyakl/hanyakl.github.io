@@ -128,3 +128,16 @@
 /* Production build includes the complete luxury homepage. */
 
 /* Final production sync: all homepage assets committed together. */
+
+
+/* Coming-soon label for sections that are not available yet. */
+.luxury-category.is-coming-soon { cursor: default; }
+.luxury-category.is-coming-soon:hover { transform: none; }
+.coming-soon-label {
+  position: absolute; top: 13px; left: 13px; z-index: 2;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 6px 12px; border: 1px solid rgba(240,211,148,.72);
+  border-radius: 999px; color: #f0d394;
+  background: rgba(10,11,10,.88); font-size: 12px; font-weight: 800;
+  box-shadow: 0 3px 14px rgba(0,0,0,.28);
+}
