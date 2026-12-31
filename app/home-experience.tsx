@@ -57,7 +57,7 @@ export default function HomeExperience() {
       <a href="/media" className="luxury-card media-entry" aria-label="افتح مركز الميديا" style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:16,margin:"0 auto 16px",maxWidth:1240,borderColor:"rgba(216,181,109,.65)",background:"linear-gradient(115deg,#211b12,#111312 65%,#211b12)"}}>
         <div style={{display:"flex",alignItems:"center",gap:14}}>
           <span style={{display:"grid",placeItems:"center",width:54,height:54,border:"1px solid #d8b56d",borderRadius:15,color:"#f0d394",fontSize:27}}>🎬</span>
-          <span><span className="article-badge">MEDIA CENTER</span><strong style={{display:"block",fontSize:20,color:"#f0d394",marginTop:8}}>مركز الميديا</strong><span style={{display:"block",fontSize:12,color:"#aaa397",marginTop:4}}>الأفلام والمسلسلات · السينما · التلفزيون · الإذاعة</span></span>
+          <span><span className="article-badge">MEDIA CENTER</span><strong style={{display:"block",fontSize:20,color:"#f0d394",marginTop:8}}>مركز الميديا</strong><span style={{display:"block",fontSize:12,color:"#aaa397",marginTop:4}}>الأفلام والمسلسلات · التلفزيون · الإذاعة</span></span>
         </div>
         <span className="gold-btn">افتح الميديا ←</span>
       </a>
