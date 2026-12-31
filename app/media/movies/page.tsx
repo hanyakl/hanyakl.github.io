@@ -19,7 +19,7 @@ const featured: Work[] = [
   { id:"series-muhammad", title:"محمد رسول الله ﷺ – مسلسل", description:"عمل تاريخي يتناول بدايات السيرة النبوية وطفولة النبي ﷺ.", source:"Salam Media Arabic · القناة موثقة", detailUrl:"https://www.youtube.com/watch?v=futKTVTBoGE", posterUrl:"https://i.ytimg.com/vi/futKTVTBoGE/hqdefault.jpg", category:"مسلسلات إسلامية", year:"2015" },
   { id:"lessons-shuoun", title:"شؤون إسلامية – دروس ومواد دعوية", description:"مواد إسلامية وتوعوية من قناة شؤون إسلامية.", source:"قناة شؤون إسلامية", detailUrl:"https://www.youtube.com/@ArabAffairsTV", category:"خطب ودروس" },
   { id:"lessons-uthaymeen", title:"الدروس والخطب والفتاوى – الشيخ ابن عثيمين", description:"أرشيف مرئي رسمي يضم دروسًا علمية ومحاضرات وخطبًا وفتاوى ولقاءات، مع قوائم تشغيل متخصصة.", source:"القناة الرسمية لمؤسسة الشيخ ابن عثيمين الخيرية", detailUrl:"https://www.youtube.com/@ibnothaimeentv", category:"خطب ودروس" },
-  { id:"lessons-sharawi", title:"خواطر ودروس تفسير القرآن – الشيخ الشعراوي", description:"سلاسل تفسير ودروس إيمانية من القناة الرسمية للشيخ محمد متولي الشعراوي.", source:"القناة الرسمية للشعراوي", detailUrl:"https://www.youtube.com/@alsharawiofficial", category:"خطب ودروس" },
+  { id:"lessons-sharawi", title:"خواطر ودروس تفسير القرآن – الشيخ الشعراوي", description:"سلاسل تفسير ودروس إيمانية من القناة الرسمية للشيخ محمد متولي الشعراوي.", source:"القناة الرسمية للشعراوي", detailUrl:"https://www.youtube.com/watch?v=gXUrwRZxckU", category:"خطب ودروس" },
   { id:"lessons-nabulsi", title:"موسوعة الدروس والمحاضرات – الشيخ محمد راتب النابلسي", description:"دروس في التفسير والعقيدة والسلوك وأسماء الله الحسنى من موسوعة النابلسي للعلوم الإسلامية.", source:"موسوعة النابلسي للعلوم الإسلامية", detailUrl:"https://www.youtube.com/@Nabulsi1", category:"خطب ودروس" },
   { id:"lessons-huwayni", title:"الدروس العلمية – الشيخ أبو إسحاق الحويني", description:"دروس علمية وشروح حديثية من القناة الرسمية للشيخ.", source:"القناة الرسمية للشيخ أبي إسحاق الحويني", detailUrl:"https://www.youtube.com/@AlHuwayni", category:"خطب ودروس" },
   { id:"kids-omarhana", title:"عمر وهنا – رسوم إسلامية للأطفال", description:"حلقات كرتونية تعليمية تساعد الأطفال على تعلم القيم الإسلامية.", source:"Omar & Hana Arabic", detailUrl:"https://www.youtube.com/watch?v=j0OmXYgt3BY", posterUrl:"https://i.ytimg.com/vi/j0OmXYgt3BY/hqdefault.jpg", category:"أطفال وكرتون" },
@@ -53,9 +53,9 @@ function youtubeChannelUploads(url:string){
 function canPlayInside(url:string){return Boolean(youtubeId(url)||youtubePlaylistId(url)||youtubeChannelUploads(url));}
 function youtubeEmbedUrl(url:string){
  const video=youtubeId(url),playlist=youtubePlaylistId(url),uploads=youtubeChannelUploads(url);
- if(video)return "https://www.youtube.com/embed/"+video+"?autoplay=1&controls=1&playsinline=1&rel=0&enablejsapi=1";
- if(playlist)return "https://www.youtube.com/embed/videoseries?list="+playlist+"&autoplay=1&controls=1&playsinline=1&enablejsapi=1";
- if(uploads)return "https://www.youtube.com/embed/videoseries?list="+uploads+"&autoplay=1&controls=1&playsinline=1&enablejsapi=1";
+ if(video)return "https://www.youtube-nocookie.com/embed/"+video+"?autoplay=1&controls=1&playsinline=1&rel=0&enablejsapi=1";
+ if(playlist)return "https://www.youtube-nocookie.com/embed/videoseries?list="+playlist+"&autoplay=1&controls=1&playsinline=1&enablejsapi=1";
+ if(uploads)return "https://www.youtube-nocookie.com/embed/videoseries?list="+uploads+"&autoplay=1&controls=1&playsinline=1&enablejsapi=1";
  return "";
 }
 function classify(title:string):Category{
@@ -93,7 +93,7 @@ export default function MoviesPage(){
    <div className="screen-head"><span>● شاشة رسالة خير</span><small>{active}</small></div>
    <div className="screen" ref={screenRef}>
     {selected?.streamUrl?<video ref={videoRef} key={selected.id} src={selected.streamUrl} controls playsInline preload="metadata" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onEnded={()=>{setNotice("انتهت الحلقة؛ جارٍ الانتقال إلى التالية.");setAutoAdvance(true);moveSelection(1);}} onError={()=>setNotice("تعذر تشغيل الملف من المصدر حاليًا.")}/>:
-     selected&&canPlayInside(selected.detailUrl)?started?<iframe ref={frameRef} key={selected.id} src={youtubeEmbedUrl(selected.detailUrl)} title={selected.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen/>:<div className="placeholder"><span>▶</span><b>{selected.title}</b><small>اضغط تشغيل لعرض الحلقات داخل المنصة</small></div>:
+     selected&&canPlayInside(selected.detailUrl)?started?<iframe ref={frameRef} key={selected.id} src={youtubeEmbedUrl(selected.detailUrl)} title={selected.title} referrerPolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write" allowFullScreen onError={()=>{setPlaying(false);setNotice("تعذر تضمين هذا الفيديو من YouTube. استخدم زر المصدر الأصلي للمشاهدة.");}}/>:<div className="placeholder"><span>▶</span><b>{selected.title}</b><small>اضغط تشغيل لعرض الحلقات داخل المنصة</small></div>:
      <div className="placeholder"><span>✦</span><b>اختر محتوى إسلاميًا</b><small>اختر عملاً من القائمة أسفل الشاشة</small></div>}
    </div>
    <div className="now"><b>{selected?.title??"لم يتم اختيار محتوى"}</b><small>{notice}</small></div>
