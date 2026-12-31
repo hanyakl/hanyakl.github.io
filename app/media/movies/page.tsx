@@ -9,8 +9,12 @@ type Work = {
   category: "فيلم" | "مسلسل" | "وثائقي"; license?: string; year?: string;
 };
 
-const libraries = [
-  { title: "يقين – مكتبة المشاهدة المجانية", description: "أكثر من 2000 فيديو وسلسلة إسلامية مجانية بالكامل، دون اشتراك أو دفع.", url: "https://yaqeeninstitute.org/watch", tag: "مجانية بالكامل" },
+type Library = { id: string; title: string; description: string; url: string; tag: string; kind: "iframe" | "hls" };
+
+const libraries: Library[] = [
+  { id: "qabas", title: "قبس – مكتبة الدروس العلمية", description: "سلاسل ودروس شرعية مرتبة حسب الموضوع والمحاضر، مع مسارات تعليمية.", url: "https://qabas.tv/", tag: "مكتبة تعليمية مجانية", kind: "iframe" },
+  { id: "yaqeen", title: "يقين – مكتبة المشاهدة", description: "محتوى مرئي إسلامي من معهد يقين؛ الإتاحة داخل الإطار تعتمد على سياسة الموقع.", url: "https://yaqeeninstitute.org/watch", tag: "محتوى مجاني", kind: "iframe" },
+  { id: "islam-channel", title: "Islam Channel – البث المباشر", description: "البث الإنجليزي لقناة إسلام تشانل داخل شاشة المشغل.", url: "https://live.islamchannel.tv/live7/islamtv_english/bitrate1.isml/live.m3u8", tag: "بث مباشر", kind: "hls" },
 ];
 
 const featured: Work[] = [
@@ -51,7 +55,7 @@ export default function MoviesPage() {
   const [youtubeStarted, setYoutubeStarted] = useState(false);
   const screenRef = useRef<HTMLDivElement>(null);
   const youtubeFrameRef = useRef<HTMLIFrameElement>(null);
-  const [selectedLibrary, setSelectedLibrary] = useState<(typeof libraries)[number] | null>(null);
+  const [selectedLibrary, setSelectedLibrary] = useState<Library | null>(null);\n  const libraryVideoRef = useRef<HTMLVideoElement>(null);
   const canControl = Boolean(selected?.streamUrl);
 
   useEffect(() => {
@@ -68,7 +72,44 @@ export default function MoviesPage() {
     return () => { active = false; };
   }, []);
 
-  const visible = useMemo(() => works.filter(w => (filter === "الكل" || (filter === "أفلام" ? w.category === "فيلم" : filter === "مسلسلات" ? w.category === "مسلسل" : w.category === "وثائقي")) && [w.title,w.description,w.source].join(" ").toLowerCase().includes(query.toLowerCase())), [works,filter,query]);
+  const visible = useMemo(() => works.filter(w => (filter === "الكل" || (filter === "أفلام" ? w.category === "فيلم" : filter === "مسلسلات" ? w.category === "مسلسل" : w.category === "وثائقي")) && [w.title,w.description,w.source].join(" ").toLowerCase().includes(query.toLowerCase())), [works,filter,query]);\n\n  useEffect(() => {
+    if (!selectedLibrary || selectedLibrary.kind !== "hls") return;
+    const video = libraryVideoRef.current;
+    if (!video) return;
+    let hls: any = null;
+    let cancelled = false;
+    const start = () => {
+      if (cancelled) return;
+      const Hls = (window as any).Hls;
+      if (Hls?.isSupported()) {
+        hls = new Hls({ enableWorker: true, lowLatencyMode: false });
+        hls.loadSource(selectedLibrary.url);
+        hls.attachMedia(video);
+        hls.on(Hls.Events.MANIFEST_PARSED, () => { if (!cancelled) setNotice("بث إسلام تشانل جاهز. اضغط تشغيل."); });
+        hls.on(Hls.Events.ERROR, (_: unknown, data: any) => { if (data?.fatal && !cancelled) setNotice("تعذر استقبال بث إسلام تشانل حاليًا؛ قد يكون المصدر مقيدًا أو متوقفًا."); });
+      } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+        video.src = selectedLibrary.url;
+        video.addEventListener("loadedmetadata", () => { if (!cancelled) setNotice("بث إسلام تشانل جاهز. اضغط تشغيل."); }, { once: true });
+        video.addEventListener("error", () => { if (!cancelled) setNotice("تعذر تشغيل البث من المصدر حاليًا."); }, { once: true });
+      } else {
+        setNotice("هذا المتصفح لا يدعم تشغيل بث HLS.");
+      }
+    };
+    if ((window as any).Hls) start();
+    else {
+      let script = document.querySelector<HTMLScriptElement>('script[data-rk-hls="true"]');
+      if (!script) {
+        script = document.createElement("script");
+        script.src = "https://cdn.jsdelivr.net/npm/hls.js@1.6.15/dist/hls.min.js";
+        script.async = true;
+        script.dataset.rkHls = "true";
+        document.head.appendChild(script);
+      }
+      script.addEventListener("load", start, { once: true });
+      script.addEventListener("error", () => { if (!cancelled) setNotice("تعذر تحميل مكتبة تشغيل البث."); }, { once: true });
+    }
+    return () => { cancelled = true; if (hls) hls.destroy(); video.pause(); video.removeAttribute("src"); video.load(); };
+  }, [selectedLibrary?.id]);
 
   function selectWork(work: Work) {
     setSelectedLibrary(null);
@@ -86,11 +127,11 @@ export default function MoviesPage() {
     } catch { setNotice("وضع ملء الشاشة غير مدعوم في هذا المتصفح."); }
   };
 
-  function openLibrary(library: (typeof libraries)[number]) {
+  function openLibrary(library: Library) {
     setSelected(null);
     setSelectedLibrary(library);
     setIsPlaying(false);
-    setNotice("مكتبة خارجية؛ قد تمنع سياسة المصدر عرضها داخل المواقع الأخرى.");
+    setNotice(library.kind === "hls" ? "جارٍ تجهيز بث إسلام تشانل داخل المشغل…" : "جارٍ فتح المكتبة داخل شاشة رسالة خير؛ قد تمنع سياسة المصدر التضمين.");
     if (videoRef.current) { videoRef.current.pause(); videoRef.current.removeAttribute("src"); videoRef.current.load(); }
   }
 
@@ -101,7 +142,7 @@ export default function MoviesPage() {
       <div className="rk-tv-topline"><span className="rk-tv-live-dot" /> <span>شاشة العرض</span><span className="rk-tv-channel-count">مشغل الأفلام والمسلسلات</span></div>
       <div className="rk-tv-bezel" ref={screenRef}>
         <div className="rk-tv-screen">
-          {selectedLibrary ? <iframe key={selectedLibrary.url} src={selectedLibrary.url} title={selectedLibrary.title} allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" /> : selected?.streamUrl ? <video ref={videoRef} key={selected.id} src={selected.streamUrl} controls={false} playsInline preload="metadata" muted={false} onLoadedMetadata={e => { e.currentTarget.volume=volume; e.currentTarget.muted=false; setIsMuted(false); }} onPlay={() => {setIsPlaying(true);setNotice("يعمل الفيديو الآن.");}} onPause={() => setIsPlaying(false)} onEnded={() => {setIsPlaying(false);setNotice("انتهى الفيديو.");}} onError={() => {setIsPlaying(false);setNotice("تعذر تشغيل هذا الملف من مصدره حاليًا.");}} onVolumeChange={e => setIsMuted(e.currentTarget.muted)} /> : selected && youtubeId(selected.detailUrl) ? youtubeStarted ? <iframe ref={youtubeFrameRef} key={selected.id} src={'https://www.youtube-nocookie.com/embed/' + youtubeId(selected.detailUrl) + '?autoplay=1&controls=1&mute=0&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin=' + encodeURIComponent(window.location.origin)} title={selected.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" /> : <div className="rk-tv-placeholder"><div className="rk-tv-play-mark">▶</div><span className="rk-tv-overline">RESALAT KHAIR · MOVIES</span><b>{selected.title}</b><p>اضغط تشغيل لبدء عرض الفيلم.</p></div> : <div className="rk-tv-placeholder"><div className="rk-tv-play-mark">▶</div><span className="rk-tv-overline">RESALAT KHAIR · MOVIES</span><b>{selected ? selected.title : "اختر فيلمًا من الدليل"}</b><p>{selected ? "لا يتوفر رابط بث مباشر متوافق لهذا العمل." : "اختر فيلمًا أو مسلسلًا من القائمة لعرضه هنا."}</p></div>}
+          {selectedLibrary ? selectedLibrary.kind === "hls" ? <video ref={libraryVideoRef} key={selectedLibrary.id} controls={false} playsInline preload="metadata" onPlay={() => { setIsPlaying(true); setNotice("يعمل بث إسلام تشانل الآن."); }} onPause={() => setIsPlaying(false)} onError={() => setNotice("تعذر تشغيل بث إسلام تشانل من المصدر حاليًا.")} /> : <iframe key={selectedLibrary.url} src={selectedLibrary.url} title={selectedLibrary.title} allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" /> : selected?.streamUrl ? <video ref={videoRef} key={selected.id} src={selected.streamUrl} controls={false} playsInline preload="metadata" muted={false} onLoadedMetadata={e => { e.currentTarget.volume=volume; e.currentTarget.muted=false; setIsMuted(false); }} onPlay={() => {setIsPlaying(true);setNotice("يعمل الفيديو الآن.");}} onPause={() => setIsPlaying(false)} onEnded={() => {setIsPlaying(false);setNotice("انتهى الفيديو.");}} onError={() => {setIsPlaying(false);setNotice("تعذر تشغيل هذا الملف من مصدره حاليًا.");}} onVolumeChange={e => setIsMuted(e.currentTarget.muted)} /> : selected && youtubeId(selected.detailUrl) ? youtubeStarted ? <iframe ref={youtubeFrameRef} key={selected.id} src={'https://www.youtube-nocookie.com/embed/' + youtubeId(selected.detailUrl) + '?autoplay=1&controls=1&mute=0&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin=' + encodeURIComponent(window.location.origin)} title={selected.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" /> : <div className="rk-tv-placeholder"><div className="rk-tv-play-mark">▶</div><span className="rk-tv-overline">RESALAT KHAIR · MOVIES</span><b>{selected.title}</b><p>اضغط تشغيل لبدء عرض الفيلم.</p></div> : <div className="rk-tv-placeholder"><div className="rk-tv-play-mark">▶</div><span className="rk-tv-overline">RESALAT KHAIR · MOVIES</span><b>{selected ? selected.title : "اختر فيلمًا من الدليل"}</b><p>{selected ? "لا يتوفر رابط بث مباشر متوافق لهذا العمل." : "اختر فيلمًا أو مسلسلًا من القائمة لعرضه هنا."}</p></div>}
         </div>
       </div>
       <div className="rk-tv-now rk-tv-now-under-video">
@@ -113,14 +154,14 @@ export default function MoviesPage() {
       <div className="rk-tv-controls">
         <div className="rk-tv-actions rk-tv-switch-actions">
           <button type="button" className="rk-tv-switch-btn" onClick={() => {const i=visible.findIndex(w=>w.id===selected?.id);if(i>0)selectWork(visible[i-1]);}} disabled={!selected || visible.findIndex(w=>w.id===selected?.id)<=0}>‹ السابق</button>
-          <button type="button" className="rk-tv-play-btn" onClick={() => {if(selectedLibrary)return; if(selected && youtubeId(selected.detailUrl) && !selected.streamUrl){if(!youtubeStarted){setYoutubeStarted(true);setIsPlaying(true);setNotice("جارٍ بدء فيديو YouTube داخل الشاشة.");}else{const nextPlaying=!isPlaying;youtubeFrameRef.current?.contentWindow?.postMessage(JSON.stringify({event:"command",func:nextPlaying?"playVideo":"pauseVideo",args:[]}),"*");setIsPlaying(nextPlaying);}return;}const video=videoRef.current;if(!video)return;if(video.paused)void video.play().then(()=>setNotice("يعمل الفيديو الآن.")).catch(()=>setNotice("تعذر التشغيل. تحقق من توفر الفيديو أو جرّب عملًا آخر."));else video.pause();}} disabled={!selected && !selectedLibrary || Boolean(selectedLibrary)}>{isPlaying ? "Ⅱ إيقاف مؤقت" : "▶ تشغيل الفيديو"}</button>
+          <button type="button" className="rk-tv-play-btn" onClick={() => {if(selectedLibrary){if(selectedLibrary.kind === "hls" && libraryVideoRef.current){const v=libraryVideoRef.current;if(v.paused)void v.play().catch(()=>setNotice("تعذر تشغيل البث؛ جرّب مرة أخرى."));else v.pause();}return;} if(selected && youtubeId(selected.detailUrl) && !selected.streamUrl){if(!youtubeStarted){setYoutubeStarted(true);setIsPlaying(true);setNotice("جارٍ بدء فيديو YouTube داخل الشاشة.");}else{const nextPlaying=!isPlaying;youtubeFrameRef.current?.contentWindow?.postMessage(JSON.stringify({event:"command",func:nextPlaying?"playVideo":"pauseVideo",args:[]}),"*");setIsPlaying(nextPlaying);}return;}const video=videoRef.current;if(!video)return;if(video.paused)void video.play().then(()=>setNotice("يعمل الفيديو الآن.")).catch(()=>setNotice("تعذر التشغيل. تحقق من توفر الفيديو أو جرّب عملًا آخر."));else video.pause();}} disabled={!selected && !selectedLibrary || Boolean(selectedLibrary && selectedLibrary.kind !== "hls")}>{isPlaying ? "Ⅱ إيقاف مؤقت" : selectedLibrary?.kind === "hls" ? "▶ تشغيل البث" : "▶ تشغيل الفيديو"}</button>
           <button type="button" className="rk-tv-switch-btn" onClick={() => {const i=visible.findIndex(w=>w.id===selected?.id);if(i>=0&&i<visible.length-1)selectWork(visible[i+1]);}} disabled={!selected || visible.findIndex(w=>w.id===selected?.id)<0 || visible.findIndex(w=>w.id===selected?.id)>=visible.length-1}>التالي ›</button>
-          <label className="rk-tv-volume">الصوت <input aria-label="مستوى الصوت" type="range" min="0" max="1" step="0.05" value={volume} onChange={event=>{const next=Number(event.target.value);setVolume(next);if(videoRef.current)videoRef.current.volume=next;}} /></label>
+          <label className="rk-tv-volume">الصوت <input aria-label="مستوى الصوت" type="range" min="0" max="1" step="0.05" value={volume} onChange={event=>{const next=Number(event.target.value);setVolume(next);if(videoRef.current)videoRef.current.volume=next;if(libraryVideoRef.current)libraryVideoRef.current.volume=next;}} /></label>
           <button type="button" onClick={openFullscreen}>⛶ ملء الشاشة</button>
         </div>
       </div>
       <p role="status" aria-live="polite" className="rk-tv-status">{notice}</p>
-      {selectedLibrary && <a className="source-link" href={selectedLibrary.url} target="_blank" rel="noopener noreferrer">فتح المصدر الرسمي في نافذة مستقلة ↗</a>}{selected && <a className="source-link" href={selected.detailUrl} target="_blank" rel="noopener noreferrer">فتح العمل لدى المصدر الأصلي ↗</a>}
+      {selectedLibrary && <a className="source-link" href={selectedLibrary.url} target="_blank" rel="noopener noreferrer">فتح المصدر الرسمي عند تعذر التضمين ↗</a>}{selected && <a className="source-link" href={selected.detailUrl} target="_blank" rel="noopener noreferrer">فتح العمل لدى المصدر الأصلي ↗</a>}
     </section>
     <section className="catalog-section"><div className="heading"><div><small>UNIFIED LIBRARY</small><h2>المكتبة الموحدة للأفلام والمسلسلات</h2></div><span>{works.length} عملًا</span></div>
       <div className="search"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="ابحث عن فيلم أو مسلسل…" aria-label="بحث"/><div>{["الكل","أفلام","مسلسلات","وثائقيات"].map(x=><button key={x} className={filter===x?"active":""} onClick={()=>setFilter(x)}>{x}</button>)}</div></div>
