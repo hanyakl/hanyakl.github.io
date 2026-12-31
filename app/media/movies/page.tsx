@@ -48,6 +48,9 @@ export default function MoviesPage() {
   const [loading, setLoading] = useState(true);
   const [selected, setSelected] = useState<Work | null>(featured[0]);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
+  const canControl = Boolean(selected?.streamUrl);
 
   useEffect(() => {
     let active = true;
@@ -67,6 +70,7 @@ export default function MoviesPage() {
 
   function selectWork(work: Work) {
     setSelected(work);
+    setIsPlaying(false);
     if (videoRef.current) { videoRef.current.pause(); videoRef.current.removeAttribute("src"); videoRef.current.load(); }
   }
 
@@ -75,15 +79,15 @@ export default function MoviesPage() {
     <header className="hero"><span>RESALAT KHAIR · SONY THEATER</span><h1>مشغل رسالة خير</h1><p>سينما منزلية للأفلام والمسلسلات والمكتبات المرئية، بتجربة تشغيل موحدة داخل المنصة.</p></header>
     <section className="theater">
       <div className="screen">
-        {selected?.streamUrl ? <video ref={videoRef} key={selected.id} src={selected.streamUrl} controls playsInline preload="metadata" /> :
+        {selected?.streamUrl ? <video ref={videoRef} key={selected.id} src={selected.streamUrl} controls playsInline preload="metadata" onPlay={() => setIsPlaying(true)} onPause={() => setIsPlaying(false)} onEnded={() => setIsPlaying(false)} onVolumeChange={e => setIsMuted(e.currentTarget.muted)} /> :
           <div className="screen-empty"><b>رسالة خير</b><span>اختر عملًا متاحًا للتشغيل المباشر من المكتبة</span></div>}
       </div>
       <div className="now"><b>{selected?.title ?? "اختر فيلمًا أو مسلسلًا"}</b><small>{selected?.source ?? "مشغل رسالة خير"}</small></div>
       <div className="player-controls">
         <button aria-label="السابق" onClick={() => { const i=visible.findIndex(w=>w.id===selected?.id); if(i>0) selectWork(visible[i-1]); }}>السابق</button>
-        <button className="play" aria-label="تشغيل أو إيقاف" onClick={() => { if(videoRef.current){ if(videoRef.current.paused) void videoRef.current.play(); else videoRef.current.pause(); } }}>▶ / إيقاف</button>
+        <button className="play" aria-label={isPlaying ? "إيقاف مؤقت" : "تشغيل"} disabled={!canControl} onClick={() => { const video=videoRef.current; if(!video) return; if(video.paused) void video.play().catch(() => setIsPlaying(false)); else video.pause(); }}>{isPlaying ? "⏸ إيقاف مؤقت" : "▶ تشغيل"}</button>
         <button aria-label="التالي" onClick={() => { const i=visible.findIndex(w=>w.id===selected?.id); if(i>=0 && i<visible.length-1) selectWork(visible[i+1]); }}>التالي</button>
-        <button aria-label="الصوت" onClick={() => { if(videoRef.current) videoRef.current.muted=!videoRef.current.muted; }}>الصوت</button>
+        <button aria-label={isMuted ? "تشغيل الصوت" : "كتم الصوت"} disabled={!canControl} onClick={() => { const video=videoRef.current; if(!video) return; video.muted=!video.muted; setIsMuted(video.muted); }}>{isMuted ? "🔇 مكتوم" : "🔊 الصوت"}</button>
       </div>
       <p className="hint">يعرض المشغل الأعمال التي توفر رابط بث مباشر متوافقًا. لا يمكن تشغيل صفحات المكتبات الخارجية داخل المشغل ما لم تسمح بالتضمين وتوفر رابط تشغيل صالحًا.</p>
     </section>
@@ -101,7 +105,7 @@ export default function MoviesPage() {
       .theater{padding:14px;border:1px solid #6b532c;border-radius:18px;background:linear-gradient(145deg,#211a10,#100f0c);box-shadow:0 18px 55px #0008}
       .screen{width:100%;aspect-ratio:16/9;background:#000;border:5px solid #342918;border-radius:12px;overflow:hidden;display:grid;place-items:center}.screen video,.screen iframe{width:100%;height:100%;border:0;object-fit:contain;background:#000}.screen-empty{display:grid;gap:10px;text-align:center;color:#d7bd7e}.screen-empty b{font-size:clamp(24px,5vw,42px)}.screen-empty span{font-size:13px;color:#9d927d}
       .now{display:flex;flex-direction:column;align-items:center;gap:5px;padding:13px}.now b{color:#f0d99f}.now small,.hint{color:#a99c83;font-size:11px;text-align:center;line-height:1.8}
-      .player-controls{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;margin:10px auto}.player-controls button{border:1px solid #806638;border-radius:30px;padding:10px 18px;background:#17130d;color:#e8ca80;font-weight:700;cursor:pointer}.player-controls .play{background:linear-gradient(135deg,#efd58f,#b88a3c);color:#17130b;min-width:120px}.search input{min-width:0;flex:1;background:#0c0b09;border:1px solid #65502c;border-radius:9px;padding:12px;color:#fff;font-size:13px}.hint{margin:7px 0 0}
+      .player-controls{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;margin:10px auto}.player-controls button{border:1px solid #806638;border-radius:30px;padding:10px 18px;background:#17130d;color:#e8ca80;font-weight:700;cursor:pointer}.player-controls .play{background:linear-gradient(135deg,#efd58f,#b88a3c);color:#17130b;min-width:120px}.player-controls button:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(1)}.search input{min-width:0;flex:1;background:#0c0b09;border:1px solid #65502c;border-radius:9px;padding:12px;color:#fff;font-size:13px}.hint{margin:7px 0 0}
       .catalog-section,.libraries{margin-top:34px}.heading{display:flex;justify-content:space-between;align-items:end;gap:12px}.heading h2{font-size:22px;color:#e8ca80;margin:6px 0}.heading>span{color:#a99c83;font-size:11px}.search{display:grid;gap:10px;margin:14px 0}.search>div{display:flex;gap:7px;flex-wrap:wrap}.search button{border:1px solid #5d4929;background:#17130d;color:#ddc994;padding:8px 15px;border-radius:30px;cursor:pointer}.search button.active{background:#d6b66d;color:#17130b}
       .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:11px}.work{display:flex;align-items:center;gap:11px;text-align:right;padding:10px;border:1px solid #493b25;border-radius:13px;background:#14110d;color:inherit;cursor:pointer}.work.active,.work:hover{border-color:#d7b96d;background:#241c11}.poster{flex:none;width:76px;height:82px;border-radius:9px;border:1px solid #735b31;background:linear-gradient(145deg,#342714,#090908);background-size:cover;background-position:center;display:grid;place-items:center;color:#e8ca80;font-size:23px}.copy{display:grid;gap:5px;min-width:0}.copy b{font-size:13px;color:#f0d99f}.copy small{font-size:11px;color:#c8a45e}.copy em{font-size:10px;color:#a99c83;font-style:normal}
       .library-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}.library-grid a{display:flex;flex-direction:column;gap:9px;padding:17px;border:1px solid #514126;border-radius:13px;background:#17130e;color:inherit;text-decoration:none;min-height:150px}.library-grid small,.library-grid strong{color:#d7b96d;font-size:11px}.library-grid b{color:#f0d99f}.library-grid p{font-size:12px;line-height:1.8;color:#b8ad9a;margin:0;flex:1}footer{justify-content:center;margin:36px 0 8px}
