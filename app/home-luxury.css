@@ -1,0 +1,126 @@
+/* رسالة خير — Luxury dark & gold home */
+.rk-luxury-home {
+  --rk-bg: #080909;
+  --rk-panel: #111312;
+  --rk-panel-2: #171815;
+  --rk-gold: #d8b56d;
+  --rk-gold-bright: #f0d394;
+  --rk-gold-muted: #8f7441;
+  --rk-text: #f5f0e5;
+  --rk-muted: #aaa397;
+  min-height: 100vh;
+  padding: 24px clamp(14px, 3vw, 42px) 112px;
+  color: var(--rk-text);
+  background:
+    radial-gradient(ellipse at 50% -18%, rgba(177, 137, 62, .17), transparent 48%),
+    radial-gradient(ellipse at 100% 48%, rgba(139, 106, 48, .08), transparent 35%),
+    var(--rk-bg);
+  font-family: inherit;
+  overflow: hidden;
+}
+.rk-luxury-home *, .rk-luxury-home *::before, .rk-luxury-home *::after { box-sizing: border-box; }
+.rk-luxury-home a { color: inherit; text-decoration: none; }
+.luxury-header { max-width: 1240px; margin: 0 auto 22px; }
+.luxury-brand { display: flex; align-items: center; justify-content: center; gap: 15px; text-align: right; }
+.luxury-logo {
+  position: relative; display: grid; place-items: center; width: 66px; height: 66px;
+  border: 1px solid var(--rk-gold); border-radius: 20px;
+  color: var(--rk-gold-bright); background: linear-gradient(145deg, #242016, #0d0e0c);
+  box-shadow: 0 0 28px rgba(216,181,109,.12), inset 0 0 18px rgba(216,181,109,.08);
+  font-size: 30px;
+}
+.luxury-logo .quill { position: absolute; bottom: -7px; left: -9px; font-size: 22px; filter: drop-shadow(0 2px 5px #000); }
+.luxury-brand h1 { margin: 0; color: var(--rk-gold-bright); font-size: clamp(25px, 4vw, 36px); font-weight: 800; letter-spacing: .02em; }
+.luxury-brand p { margin: 5px 0 0; color: var(--rk-muted); font-size: 13px; }
+.luxury-verse {
+  position: relative; max-width: 1240px; margin: 0 auto 22px; padding: 28px 24px 22px;
+  text-align: center; border: 1px solid rgba(216,181,109,.55); border-radius: 22px;
+  background: linear-gradient(120deg, rgba(39,32,20,.94), rgba(15,16,14,.97) 55%, rgba(31,27,19,.94));
+  box-shadow: 0 14px 45px rgba(0,0,0,.24), inset 0 0 30px rgba(216,181,109,.035);
+}
+.luxury-verse::before, .luxury-verse::after { content: "✦"; position: absolute; top: 50%; color: var(--rk-gold-muted); font-size: 17px; transform: translateY(-50%); }
+.luxury-verse::before { right: 17px; } .luxury-verse::after { left: 17px; }
+.verse-badge, .article-badge {
+  display: inline-flex; align-items: center; justify-content: center; padding: 6px 15px;
+  border: 1px solid rgba(216,181,109,.48); border-radius: 999px; color: var(--rk-gold-bright);
+  background: rgba(216,181,109,.09); font-size: 12px; font-weight: 700;
+}
+.luxury-verse p { margin: 14px auto 8px; color: #f6e9c9; font-family: inherit; font-size: clamp(19px, 3vw, 29px); line-height: 1.9; }
+.luxury-verse small { color: var(--rk-muted); font-size: 12px; }
+.luxury-tools, .luxury-bottom {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
+  max-width: 1240px; margin: 0 auto 20px;
+}
+.luxury-card {
+  min-width: 0; padding: 20px; border: 1px solid rgba(216,181,109,.38); border-radius: 19px;
+  background: linear-gradient(145deg, rgba(25,26,22,.98), rgba(13,15,14,.98));
+  box-shadow: 0 12px 32px rgba(0,0,0,.22), inset 0 1px rgba(255,255,255,.025);
+}
+.luxury-card h2 { margin: 0 0 14px; color: var(--rk-gold-bright); font-size: 17px; font-weight: 750; }
+.tasbih-card { text-align: center; }
+.tasbih-beads { margin: 3px 0; color: var(--rk-gold); font-size: 27px; }
+.tasbih-count { color: var(--rk-gold-bright); font-size: clamp(30px, 5vw, 42px); font-weight: 800; font-variant-numeric: tabular-nums; }
+.tasbih-actions { display: flex; justify-content: center; gap: 12px; margin-top: 12px; }
+.tasbih-actions button {
+  display: grid; place-items: center; width: 46px; height: 42px; border: 1px solid var(--rk-gold);
+  border-radius: 12px; color: #17140d; background: linear-gradient(135deg, #f0d394, #b48b46);
+  font-size: 24px; font-weight: 800; cursor: pointer;
+}
+.tasbih-actions .btn-reset { color: var(--rk-gold-bright); background: transparent; }
+.prayer-card { text-align: center; }
+.prayer-card :where(button, a) { accent-color: var(--rk-gold); }
+.luxury-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px;
+  max-width: 1240px; margin: 0 auto 20px;
+}
+.luxury-category {
+  position: relative; display: flex; min-height: 190px; align-items: flex-end; justify-content: space-between;
+  gap: 10px; padding: 17px; overflow: hidden; isolation: isolate;
+  border: 1px solid rgba(216,181,109,.5); border-radius: 17px;
+  background-size: cover; background-position: center; box-shadow: 0 12px 25px rgba(0,0,0,.3);
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.luxury-category::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.05) 80%); }
+.luxury-category:hover { transform: translateY(-4px); border-color: var(--rk-gold-bright); box-shadow: 0 16px 34px rgba(0,0,0,.4), 0 0 18px rgba(216,181,109,.12); }
+.cat-icon { display: grid; place-items: center; align-self: flex-start; width: 42px; height: 42px; border: 1px solid rgba(240,211,148,.65); border-radius: 13px; color: var(--rk-gold-bright); background: rgba(9,10,9,.72); font-size: 21px; }
+.cat-title { color: #fff8e9; font-size: 16px; font-weight: 750; line-height: 1.5; text-shadow: 0 2px 8px #000; }
+.luxury-bottom { margin-bottom: 26px; }
+.radio-card, .article-card { min-height: 190px; }
+.article-card { display: block; transition: border-color .2s ease, transform .2s ease; }
+.article-card:hover { transform: translateY(-2px); border-color: var(--rk-gold-bright); }
+.article-card h3 { margin: 14px 0 8px; color: var(--rk-text); font-size: 19px; line-height: 1.6; }
+.article-card p { margin: 0 0 16px; color: var(--rk-muted); font-size: 14px; line-height: 1.8; }
+.gold-btn { display: inline-flex; padding: 9px 17px; border-radius: 10px; color: #17130a; background: linear-gradient(135deg,#f0d394,#b58b48); font-size: 13px; font-weight: 800; }
+.luxury-nav {
+  position: fixed; z-index: 50; right: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(50%);
+  display: flex; align-items: stretch; justify-content: space-around; gap: 2px;
+  width: min(980px, calc(100% - 24px)); padding: 9px 7px;
+  border: 1px solid rgba(216,181,109,.58); border-radius: 18px;
+  background: rgba(13,15,14,.96); box-shadow: 0 12px 42px rgba(0,0,0,.55), 0 0 22px rgba(216,181,109,.08);
+  backdrop-filter: blur(18px);
+}
+.luxury-nav a { display: flex; min-width: 0; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 5px 3px; border-radius: 11px; color: #aaa397; font-size: 11px; white-space: nowrap; transition: color .2s ease, background .2s ease; }
+.luxury-nav a span { font-size: 18px; line-height: 1.2; }
+.luxury-nav a:hover, .luxury-nav a.active { color: var(--rk-gold-bright); background: rgba(216,181,109,.1); }
+@media (min-width: 1500px) { .rk-luxury-home { padding-top: 34px; } .luxury-category { min-height: 220px; } }
+@media (max-width: 760px) {
+  .rk-luxury-home { padding: 16px 12px 104px; }
+  .luxury-tools, .luxury-bottom { grid-template-columns: 1fr; gap: 12px; }
+  .luxury-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 11px; }
+  .luxury-category { min-height: 158px; padding: 12px; border-radius: 14px; }
+  .cat-title { font-size: 14px; }
+  .luxury-card { padding: 16px; }
+  .luxury-verse { padding: 22px 19px 18px; }
+  .luxury-verse p { font-size: 18px; line-height: 1.9; }
+  .luxury-nav { width: calc(100% - 12px); bottom: max(6px, env(safe-area-inset-bottom)); padding: 7px 3px; }
+  .luxury-nav a { font-size: 9px; gap: 3px; }
+  .luxury-nav a span { font-size: 16px; }
+}
+@media (max-width: 360px) {
+  .luxury-nav a { font-size: 8px; }
+  .luxury-nav a span { font-size: 14px; }
+  .luxury-category { min-height: 142px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .luxury-category, .article-card, .luxury-nav a { transition: none; }
+}
