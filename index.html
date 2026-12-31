@@ -145,7 +145,7 @@ main{padding:5px 15px 24px}.page{display:none;animation:fade .22s ease}.page.act
 </main>
 
 <nav class="nav"><button onclick="go('quran')" data-page="quran"><span class="ico">۞</span>القرآن</button><button onclick="go('library')" data-page="library"><span class="ico">▤</span>المكتبة</button><button class="home active" onclick="go('home')" data-page="home"><span class="ico">⌂</span>الرئيسية</button><button onclick="go('audio')" data-page="audio"><span class="ico">♫</span>الصوتيات</button><button onclick="go('adhkar')" data-page="adhkar"><span class="ico">❋</span>الأذكار</button></nav>
-<div class="menu-panel" id="menuPanel" onclick="this.classList.remove('open')"><div class="drawer" onclick="event.stopPropagation()"><h2>رسالة خير</h2><button onclick="go('prayer');menuPanel.classList.remove('open')">مواقيت الصلاة والقبلة</button><button onclick="go('adhkar');menuPanel.classList.remove('open')">الأذكار والأدعية</button><button onclick="go('library');menuPanel.classList.remove('open')">التفسير والحديث والسيرة</button><button onclick="menuPanel.classList.remove('open')">إغلاق القائمة ×</button></div></div>
+<div class="menu-panel" id="menuPanel" onclick="this.classList.remove('open')"><div class="drawer" onclick="event.stopPropagation()"><h2>رسالة خير</h2><button onclick="go('prayer');menuPanel.classList.remove('open')">مواقيت الصلاة ومنبه الأذان</button><button onclick="go('adhkar');menuPanel.classList.remove('open')">الأذكار والأدعية</button><button onclick="go('library');menuPanel.classList.remove('open')">التفسير والحديث والسيرة</button><button onclick="menuPanel.classList.remove('open')">إغلاق القائمة ×</button></div></div>
 </div>
 <script>
 const pages=['home','quran','library','audio','adhkar','prayer'];
@@ -206,8 +206,8 @@ function tickPrayerClock(){
  if(!next){const fajr=upcoming.find(x=>x.p==="Fajr");if(fajr){next={...fajr,dt:new Date(fajr.dt.getTime()+86400000),key:today+"-Fajr-tomorrow"};}}
  if(next){const diff=Math.max(0,next.dt-now);const hh=String(Math.floor(diff/3600000)).padStart(2,"0"),mm=String(Math.floor(diff%3600000/60000)).padStart(2,"0"),ss=String(Math.floor(diff%60000/1000)).padStart(2,"0");$("nextPrayerTitle").textContent=names[next.p]+(next.key.includes("tomorrow")?" غدًا":"");$("nextPrayerCountdown").textContent=hh+":"+mm+":"+ss;
  document.querySelectorAll(".prayer-time-row").forEach(e=>e.classList.remove("active"));const active=$("rk-prayer-"+next.p);if(active)active.classList.add("active");
- if(alertEnabled&&Math.abs(next.dt-now)<1000&&!notified.has(next.key)){notified.add(next.key);notifyPrayer(next.p,next.tm);playPrayerAdhan();}
  }
+ if(alertEnabled){["Fajr","Dhuhr","Asr","Maghrib","Isha"].forEach(p=>{const tm=cleanTime(prayerData.timings[p]);if(!/^\\d\\d:\\d\\d$/.test(tm))return;const [ph,pm]=tm.split(":").map(Number);const at=new Date();at.setHours(ph,pm,0,0);const key=localDate()+"-"+p;if(now>=at&&now-at<60000&&!notified.has(key)){notified.add(key);notifyPrayer(p,tm);playPrayerAdhan();}})}
 }
 async function enableAlerts(){
  if(!("Notification"in window)){status("هذا المتصفح لا يدعم التنبيهات.");return}
