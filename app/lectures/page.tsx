@@ -1,9 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import styles from "./lectures.module.css";
 
-type Kind = "الكل" | "دروس علمية" | "محاضرات" | "خطب الجمعة" | "مرئي" | "صوتي";
+type Kind = "الكل" | "دروس علمية" | "محاضرات" | "خطب الجمعة" | "مرئي" | "صوتي";\ntype AudioLesson = { id: string; title: string; teacher: string; audio_url: string; category: string };
 
 const categories: Kind[] = ["الكل", "دروس علمية", "محاضرات", "خطب الجمعة", "مرئي", "صوتي"];
 
@@ -52,9 +52,9 @@ export default function LecturesPage() {
       <label className={styles.searchLabel} htmlFor="lecture-search">ابحث باسم الشيخ أو عنوان المادة</label>
       <input id="lecture-search" className={styles.search} value={query} onChange={event => setQuery(event.target.value)} placeholder="مثال: التفسير، خطبة الجمعة، النابلسي..." />
       <div className={styles.filters}>{categories.map(category => <button key={category} onClick={() => setActive(category)} className={active === category ? styles.filterActive : styles.filter}>{category}</button>)}</div>
-      <div className={styles.resultsMeta}>{filtered.length} مصادر متاحة في هذا التصنيف</div>
+      <div className={styles.resultsMeta}>{filtered.length + filteredAudio.length} مواد متاحة في هذا التصنيف</div>
       <div className={styles.cards}>
-        {filtered.map(item => <article className={styles.card} key={item.id}>
+        {filteredAudio.map(item => <article className={styles.card} key={"audio-" + item.id}>\n          <div className={styles.cardTop}><span className={styles.cardIcon}>♫</span><span className={styles.type}>صوتي</span></div>\n          <span className={styles.cardCategory}>{item.category}</span><h3>{item.title}</h3><p className={styles.teacher}>{item.teacher}</p>\n          <audio className={styles.audio} controls preload="none" src={item.audio_url}>متصفحك لا يدعم تشغيل الصوت.</audio>\n          <small className={styles.sourceName}>المصدر: مكتبة منهاج المسلم الصوتية</small>\n        </article>)}\n        {filtered.map(item => <article className={styles.card} key={item.id}>
           <div className={styles.cardTop}><span className={styles.cardIcon}>{item.type === "مرئي" ? "▶" : "♫"}</span><span className={styles.type}>{item.type}</span></div>
           <span className={styles.cardCategory}>{item.category}</span>
           <h3>{item.title}</h3><p className={styles.teacher}>{item.teacher}</p><p className={styles.description}>{item.description}</p>
@@ -65,7 +65,7 @@ export default function LecturesPage() {
           <small className={styles.sourceName}>المصدر: {item.source}</small>
         </article>)}
       </div>
-      {filtered.length === 0 && <div className={styles.empty}>لا توجد نتائج مطابقة. جرّب كلمة بحث أخرى.</div>}
+      {filtered.length + filteredAudio.length === 0 && <div className={styles.empty}>{audioLoading ? "جارٍ تحميل الدروس الصوتية..." : "لا توجد نتائج مطابقة. جرّب كلمة بحث أخرى."}</div>}
     </section>
 
     <section className={styles.notice}><b>ضوابط المكتبة</b><p>تُضاف المواد من القنوات والمواقع الأصلية التي تتيح المشاهدة أو الاستماع أو التضمين. لا نعيد رفع المواد المحمية ولا ننسب محتوى إلى شيخ دون التحقق من مصدره.</p></section>
