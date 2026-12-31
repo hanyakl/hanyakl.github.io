@@ -34,7 +34,7 @@ export default function MediaPage() {
         ))}
       </section>
       <footer className="media-footer"><span>رسالة خير</span><span>محتوى هادف · أثر باقٍ</span></footer>
-      <style jsx>{`
+      <style>{`
         .media-hub{min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#302414 0%,#12100c 38%,#090908 78%);color:#f3ead7;padding:22px clamp(16px,5vw,64px) 28px;max-width:1440px;margin:auto}
         .media-nav{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #5a4728;padding:8px 0 18px}.media-nav a{color:#cdb477;text-decoration:none;font-size:13px}.media-brand{display:flex;gap:10px;align-items:center;font-size:18px!important;color:#f1d48c!important}.media-brand span{font-size:25px;color:#d4ad5c}
         .media-hero{text-align:center;padding:clamp(42px,8vw,86px) 12px 40px}.media-kicker,.media-card-kicker{font-size:10px;letter-spacing:.19em;color:#c6a45f}.media-emblem{font-size:28px;color:#d8b96d;margin:20px auto 6px;text-shadow:0 0 25px #bd934b66}.media-hero h1{font-size:clamp(36px,7vw,62px);margin:8px 0 12px;color:#f5e7c5}.media-hero h1 em{font-style:normal;color:#d8b96d}.media-hero p{max-width:620px;margin:0 auto;color:#b9ad98;line-height:2;font-size:14px}.media-rule{display:block;width:86px;height:1px;background:#b99753;margin:24px auto 0}
