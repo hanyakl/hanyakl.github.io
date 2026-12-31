@@ -39,6 +39,7 @@ export default function MoviesPage(){
  useEffect(()=>{let live=true;fetch("/api/media/library",{cache:"no-store"}).then(r=>r.json()).then(data=>{if(!live)return;const items:Work[]=(data.items??[]).map((x:any)=>({id:"ia-"+x.id,title:x.title,description:x.description||"مادة مرئية من مصدر مفتوح.",source:x.source||"Internet Archive",detailUrl:x.detailUrl,posterUrl:x.posterUrl,streamUrl:x.streamUrl,category:x.category||classify(x.title),license:x.license,year:x.year}));setWorks([...featured,...items]);}).catch(()=>{}).finally(()=>{if(live)setLoading(false)});return()=>{live=false}},[]);
  const visible=useMemo(()=>works.filter(w=>w.category===active&&[w.title,w.description,w.source].join(" ").toLowerCase().includes(query.toLowerCase())),[works,active,query]);
  function choose(w:Work){setSelected(w);setPlaying(false);setStarted(false);setNotice("المادة جاهزة. اضغط تشغيل.");if(videoRef.current){videoRef.current.pause();videoRef.current.removeAttribute("src");videoRef.current.load();}}
+ function moveSelection(direction:-1|1){if(!visible.length)return;const index=selected?visible.findIndex(w=>w.id===selected.id):-1;const nextIndex=index<0?(direction===1?0:visible.length-1):(index+direction+visible.length)%visible.length;choose(visible[nextIndex]);}
  function play(){if(!selected)return;if(selected.streamUrl){const v=videoRef.current;if(v){if(v.paused)void v.play().then(()=>setPlaying(true)).catch(()=>setNotice("تعذر التشغيل من المصدر حاليًا."));else v.pause();}return;}if(youtubeId(selected.detailUrl)||youtubePlaylistId(selected.detailUrl)){if(!started){setStarted(true);setPlaying(true);setNotice("جارٍ فتح العرض داخل المشغل.");}else{const next=!playing;frameRef.current?.contentWindow?.postMessage(JSON.stringify({event:"command",func:next?"playVideo":"pauseVideo",args:[]}),"*");setPlaying(next);}}}
  async function fullscreen(){try{if(screenRef.current&&!document.fullscreenElement)await screenRef.current.requestFullscreen();else if(document.fullscreenElement)await document.exitFullscreen()}catch{setNotice("ملء الشاشة غير مدعوم في هذا المتصفح.")}}
  return <main className="rk-media" dir="rtl">
@@ -53,7 +54,7 @@ export default function MoviesPage(){
      <div className="placeholder"><span>✦</span><b>اختر محتوى إسلاميًا</b><small>اختر عملاً من القائمة أسفل الشاشة</small></div>}
    </div>
    <div className="now"><b>{selected?.title??"لم يتم اختيار محتوى"}</b><small>{notice}</small></div>
-   <div className="controls"><button onClick={play} disabled={!selected}>{playing?"Ⅱ إيقاف مؤقت":"▶ تشغيل"}</button><button onClick={fullscreen}>⛶ ملء الشاشة</button></div>
+   <div className="controls"><button onClick={()=>moveSelection(-1)} disabled={!visible.length}>⏮ السابق</button><button onClick={play} disabled={!selected}>{playing?"Ⅱ إيقاف مؤقت":"▶ تشغيل"}</button><button onClick={()=>moveSelection(1)} disabled={!visible.length}>التالي ⏭</button><button onClick={fullscreen}>⛶ ملء الشاشة</button></div>
    {selected&&<a className="source" href={selected.detailUrl} target="_blank" rel="noopener noreferrer">المصدر الأصلي ↗</a>}
   </section>
   <section className="catalog"><div className="catalog-title"><div><small>ISLAMIC COLLECTION</small><h2>{active}</h2></div><span>{visible.length} مادة</span></div>
