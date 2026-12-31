@@ -9,17 +9,17 @@ type Work = {
   category: "فيلم" | "مسلسل" | "وثائقي"; license?: string; year?: string;
 };
 
-type Library = { id: string; title: string; description: string; url: string; tag: string; kind: "iframe" | "hls" };
+type Library = { id: string; title: string; description: string; url: string; externalUrl?: string; tag: string; kind: "iframe" | "hls" };
 
 const libraries: Library[] = [
   { id: "qabas", title: "قبس – مكتبة الدروس العلمية", description: "سلاسل ودروس شرعية مرتبة حسب الموضوع والمحاضر، مع مسارات تعليمية.", url: "https://qabas.tv/", tag: "مكتبة تعليمية مجانية", kind: "iframe" },
-  { id: "yaqeen", title: "يقين – مكتبة المشاهدة", description: "محتوى مرئي إسلامي من معهد يقين؛ الإتاحة داخل الإطار تعتمد على سياسة الموقع.", url: "https://yaqeeninstitute.org/watch", tag: "محتوى مجاني", kind: "iframe" },
+  { id: "yaqeen", title: "يقين – مكتبة المشاهدة", description: "أحدث مكتبة فيديوهات معهد يقين الرسمية داخل المشغل، مع رابط للمكتبة الكاملة.", url: "https://www.youtube.com/embed/videoseries?list=UU3vHW2h22WE-pNi5WJtRIjg", externalUrl: "https://yaqeeninstitute.org/watch", tag: "محتوى مجاني", kind: "iframe" },
   { id: "islam-channel", title: "Islam Channel – البث المباشر", description: "البث الإنجليزي لقناة إسلام تشانل داخل شاشة المشغل.", url: "https://live.islamchannel.tv/live7/islamtv_english/bitrate1.isml/live.m3u8", tag: "بث مباشر", kind: "hls" },
 ];
 
 const featured: Work[] = [
   { id: "hijra", title: "هجرة الرسول ﷺ", description: "الفيلم التاريخي المصري المنشور على يوتيوب.", source: "IMedia Movies · YouTube", detailUrl: "https://www.youtube.com/watch?v=kokK9C6cNI0", posterUrl: "https://i.ytimg.com/vi/kokK9C6cNI0/hqdefault.jpg", category: "فيلم", year: "1964" },
-  { id: "sultan", title: "السلطان والقديس", description: "وثائقي تاريخي من الجهة المنتجة.", source: "Unity Productions Foundation", detailUrl: "https://www.upf.tv/films/sultan-and-the-saint/", posterUrl: "https://i.ytimg.com/vi/53h52Vp0pus/hqdefault.jpg", category: "وثائقي", year: "2025" },
+  { id: "sultan", title: "السلطان والقديس", description: "وثائقي تاريخي من الجهة المنتجة.", source: "Unity Productions Foundation · YouTube الرسمي", detailUrl: "https://www.youtube.com/watch?v=53h52Vp0pus", posterUrl: "https://i.ytimg.com/vi/53h52Vp0pus/hqdefault.jpg", category: "وثائقي", year: "2025" },
 ];
 
 function youtubeId(url: string) {
@@ -55,7 +55,8 @@ export default function MoviesPage() {
   const [youtubeStarted, setYoutubeStarted] = useState(false);
   const screenRef = useRef<HTMLDivElement>(null);
   const youtubeFrameRef = useRef<HTMLIFrameElement>(null);
-  const [selectedLibrary, setSelectedLibrary] = useState<Library | null>(null);\n  const libraryVideoRef = useRef<HTMLVideoElement>(null);
+  const [selectedLibrary, setSelectedLibrary] = useState<Library | null>(null);
+  const libraryVideoRef = useRef<HTMLVideoElement>(null);
   const canControl = Boolean(selected?.streamUrl);
 
   useEffect(() => {
@@ -72,7 +73,9 @@ export default function MoviesPage() {
     return () => { active = false; };
   }, []);
 
-  const visible = useMemo(() => works.filter(w => (filter === "الكل" || (filter === "أفلام" ? w.category === "فيلم" : filter === "مسلسلات" ? w.category === "مسلسل" : w.category === "وثائقي")) && [w.title,w.description,w.source].join(" ").toLowerCase().includes(query.toLowerCase())), [works,filter,query]);\n\n  useEffect(() => {
+  const visible = useMemo(() => works.filter(w => (filter === "الكل" || (filter === "أفلام" ? w.category === "فيلم" : filter === "مسلسلات" ? w.category === "مسلسل" : w.category === "وثائقي")) && [w.title,w.description,w.source].join(" ").toLowerCase().includes(query.toLowerCase())), [works,filter,query]);
+
+  useEffect(() => {
     if (!selectedLibrary || selectedLibrary.kind !== "hls") return;
     const video = libraryVideoRef.current;
     if (!video) return;
@@ -161,7 +164,7 @@ export default function MoviesPage() {
         </div>
       </div>
       <p role="status" aria-live="polite" className="rk-tv-status">{notice}</p>
-      {selectedLibrary && <a className="source-link" href={selectedLibrary.url} target="_blank" rel="noopener noreferrer">فتح المصدر الرسمي عند تعذر التضمين ↗</a>}{selected && <a className="source-link" href={selected.detailUrl} target="_blank" rel="noopener noreferrer">فتح العمل لدى المصدر الأصلي ↗</a>}
+      {selectedLibrary && <a className="source-link" href={selectedLibrary.externalUrl ?? selectedLibrary.url} target="_blank" rel="noopener noreferrer">فتح المصدر الرسمي عند تعذر التضمين ↗</a>}{selected && <a className="source-link" href={selected.detailUrl} target="_blank" rel="noopener noreferrer">فتح العمل لدى المصدر الأصلي ↗</a>}
     </section>
     <section className="catalog-section"><div className="heading"><div><small>UNIFIED LIBRARY</small><h2>المكتبة الموحدة للأفلام والمسلسلات</h2></div><span>{works.length} عملًا</span></div>
       <div className="search"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="ابحث عن فيلم أو مسلسل…" aria-label="بحث"/><div>{["الكل","أفلام","مسلسلات","وثائقيات"].map(x=><button key={x} className={filter===x?"active":""} onClick={()=>setFilter(x)}>{x}</button>)}</div></div>
