@@ -106,14 +106,23 @@ export default function QuranReader(){
  async function playAyah(ayahNumber:number){
   savePosition(ayahNumber);
   setAudioLoading(ayahNumber);setAudioUrl("");setAudioVerse(null);setError("");
+  let playableUrl="";
   try{
    const response=await fetch(API+"/ayah/"+ayahNumber+"/"+reciterId);
    if(!response.ok)throw new Error("audio");
    const json=await response.json();
-   if(json.code===200&&json.data?.audio){setAudioUrl(json.data.audio);setAudioVerse(ayahNumber);if(window.AndroidRadio){window.AndroidRadio.postMessage(JSON.stringify({action:"play",url:json.data.audio,title:"القرآن الكريم — "+(surah?.name||"تلاوة")+"، "+(RECITERS.find(r=>r.id===reciterId)?.name||"القارئ")+"، الآية "+ayahNumber}));setNativeAvailable(true);setIsPlaying(true);}}
+   if(json.code===200&&json.data?.audio)playableUrl=String(json.data.audio);
    else throw new Error("audio");
-  }catch{setError("تعذر جلب التلاوة الصوتية لهذه الآية الآن.");}
-  finally{setAudioLoading(null);}
+  }catch{
+   // Use the direct audio CDN if the metadata API is temporarily unavailable.
+   playableUrl="https://cdn.islamic.network/quran/audio/128/"+reciterId+"/"+ayahNumber+".mp3";
+  }
+  setAudioUrl(playableUrl);setAudioVerse(ayahNumber);
+  if(window.AndroidRadio){
+   window.AndroidRadio.postMessage(JSON.stringify({action:"play",url:playableUrl,title:"القرآن الكريم — "+(surah?.name||"تلاوة")+"، "+(RECITERS.find(r=>r.id===reciterId)?.name||"القارئ")+"، الآية "+ayahNumber}));
+   setNativeAvailable(true);setIsPlaying(true);
+  }
+  setAudioLoading(null);
  }
 
 
@@ -176,7 +185,7 @@ export default function QuranReader(){
    <section className="quran-internal-player" aria-label="مشغل القرآن الكريم">
     <div className="quran-player-art"><img src="https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=500&q=85" alt="مصحف شريف مزخرف"/><span>القرآن الكريم</span></div>
     <div className="quran-player-main"><div className="quran-player-track"><small>تلاوة {RECITERS.find(r=>r.id===reciterId)?.name}</small><strong>{audioVerse!==null?"سورة "+(surah?.name||"")+" · الآية "+(surah?.ayahs.find(a=>a.number===audioVerse)?.numberInSurah||""):"اختر آية من المصحف لبدء التلاوة"}</strong></div>
-     <div className="quran-player-controls"><button type="button" onClick={()=>moveAudio(-1)} aria-label="الآية السابقة" disabled={!surah||surah.ayahs.findIndex(a=>a.number===audioVerse)<=0}>⏮</button><button type="button" className="quran-player-play" onClick={toggleAudio} aria-label={isPlaying?"إيقاف مؤقت":"تشغيل"} disabled={!audioUrl}>{isPlaying?"Ⅱ":"▶"}</button><button type="button" onClick={()=>moveAudio(1)} aria-label="الآية التالية" disabled={!surah||surah.ayahs.findIndex(a=>a.number===audioVerse)>=((surah?.ayahs.length||1)-1)}>⏭</button></div>
+     <div className="quran-player-controls"><button type="button" onClick={()=>moveAudio(-1)} aria-label="الآية السابقة" disabled={!surah||surah.ayahs.findIndex(a=>a.number===audioVerse)<=0}>⏮</button><button type="button" className="quran-player-play" onClick={()=>{if(audioUrl)void toggleAudio();else if(surah?.ayahs[0])void playAyah(surah.ayahs[0].number);}} aria-label={isPlaying?"إيقاف مؤقت":"تشغيل المصحف"} disabled={!surah||loading||audioLoading!==null}>{audioLoading!==null?"…":isPlaying?"Ⅱ":"▶"}</button><button type="button" onClick={()=>moveAudio(1)} aria-label="الآية التالية" disabled={!surah||surah.ayahs.findIndex(a=>a.number===audioVerse)>=((surah?.ayahs.length||1)-1)}>⏭</button></div>
      {!nativeAvailable&&<div className="quran-player-progress"><span>{formatTime(currentTime)}</span><input type="range" min="0" max={duration||0} step="0.1" value={Math.min(currentTime,duration||0)} onChange={e=>seekAudio(Number(e.target.value))} aria-label="تقديم وتأخير التلاوة"/><span>{formatTime(duration)}</span></div>}
     </div><audio ref={audioRef} src={nativeAvailable?"":audioUrl} preload="metadata" onTimeUpdate={e=>setCurrentTime(e.currentTarget.currentTime)} onLoadedMetadata={e=>setDuration(e.currentTarget.duration)} onPlay={()=>setIsPlaying(true)} onPause={()=>setIsPlaying(false)} onEnded={()=>moveAudio(1)}/>
    </section>
