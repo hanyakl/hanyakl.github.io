@@ -39,22 +39,33 @@ function classify(title:string):Category{
 }
 
 export default function MoviesPage(){
- const [works,setWorks]=useState<Work[]>(featured),[active,setActive]=useState<Category>("أفلام إسلامية"),[query,setQuery]=useState(""),[loading,setLoading]=useState(true),[selected,setSelected]=useState<Work|null>(featured.find(w=>w.category==="أفلام إسلامية")??null),[playing,setPlaying]=useState(false),[started,setStarted]=useState(false),[volume,setVolume]=useState(.85),[notice,setNotice]=useState("اختر مادة إسلامية من التصنيفات لعرضها هنا.");
+ const [works,setWorks]=useState<Work[]>(featured),[active,setActive]=useState<Category>("أفلام إسلامية"),[query,setQuery]=useState(""),[loading,setLoading]=useState(true),[selected,setSelected]=useState<Work|null>(featured.find(w=>w.category==="أفلام إسلامية")??null),[playing,setPlaying]=useState(false),[started,setStarted]=useState(false),[autoAdvance,setAutoAdvance]=useState(false),[notice,setNotice]=useState("اختر مادة إسلامية من التصنيفات لعرضها هنا.");
  const videoRef=useRef<HTMLVideoElement>(null),frameRef=useRef<HTMLIFrameElement>(null),screenRef=useRef<HTMLDivElement>(null);
+ useEffect(()=>{
+  if(!autoAdvance||!selected)return;
+  setAutoAdvance(false);
+  if(selected.streamUrl){
+   const video=videoRef.current;
+   if(video) void video.play().then(()=>{setPlaying(true);setNotice("انتقلت تلقائيًا إلى المادة التالية.");}).catch(()=>{setPlaying(false);setNotice("تعذر التشغيل التلقائي للمادة التالية؛ اضغط تشغيل.");});
+  }else if(youtubeId(selected.detailUrl)||youtubePlaylistId(selected.detailUrl)){
+   setStarted(true);setPlaying(true);setNotice("جارٍ تشغيل المادة التالية داخل المشغل.");
+  }
+ },[selected,autoAdvance]);
+
  useEffect(()=>{let live=true;fetch("/api/media/library",{cache:"no-store"}).then(r=>r.json()).then(data=>{if(!live)return;const items:Work[]=(data.items??[]).map((x:any)=>({id:"ia-"+x.id,title:x.title,description:x.description||"مادة مرئية من مصدر مفتوح.",source:x.source||"Internet Archive",detailUrl:x.detailUrl,posterUrl:x.posterUrl,streamUrl:x.streamUrl,category:x.category||classify(x.title),license:x.license,year:x.year}));setWorks([...featured,...items]);}).catch(()=>{}).finally(()=>{if(live)setLoading(false)});return()=>{live=false}},[]);
  const visible=useMemo(()=>works.filter(w=>w.category===active&&[w.title,w.description,w.source].join(" ").toLowerCase().includes(query.toLowerCase())),[works,active,query]);
- function choose(w:Work){setSelected(w);setPlaying(false);setStarted(false);setNotice("المادة جاهزة. اضغط تشغيل.");if(videoRef.current){videoRef.current.pause();videoRef.current.removeAttribute("src");videoRef.current.load();}}
+ function choose(w:Work){setAutoAdvance(false);setSelected(w);setPlaying(false);setStarted(false);setNotice("المادة جاهزة. اضغط تشغيل.");if(videoRef.current){videoRef.current.pause();videoRef.current.removeAttribute("src");videoRef.current.load();}}
  function moveSelection(direction:-1|1){if(!visible.length)return;const index=selected?visible.findIndex(w=>w.id===selected.id):-1;const nextIndex=index<0?(direction===1?0:visible.length-1):(index+direction+visible.length)%visible.length;choose(visible[nextIndex]);}
  function play(){if(!selected)return;if(selected.streamUrl){const v=videoRef.current;if(v){if(v.paused)void v.play().then(()=>setPlaying(true)).catch(()=>setNotice("تعذر التشغيل من المصدر حاليًا."));else v.pause();}return;}if(youtubeId(selected.detailUrl)||youtubePlaylistId(selected.detailUrl)){if(!started){setStarted(true);setPlaying(true);setNotice("جارٍ فتح العرض داخل المشغل.");}else{const next=!playing;frameRef.current?.contentWindow?.postMessage(JSON.stringify({event:"command",func:next?"playVideo":"pauseVideo",args:[]}),"*");setPlaying(next);}}}
  async function fullscreen(){try{if(screenRef.current&&!document.fullscreenElement)await screenRef.current.requestFullscreen();else if(document.fullscreenElement)await document.exitFullscreen()}catch{setNotice("ملء الشاشة غير مدعوم في هذا المتصفح.")}}
  return <main className="rk-media" dir="rtl">
   <nav><Link href="/media">← مركز الميديا</Link><Link href="/">الرئيسية</Link></nav>
   <header className="intro"><span>RESALAT KHAIR · ISLAMIC MEDIA</span><h1>المشاهدة الهادفة</h1><p>محتوى إسلامي نافع للأسرة: أفلام، مسلسلات، خطب، دروس، وبرامج أطفال.</p></header>
-  <section className="categories">{categories.map(c=><button key={c.name} className={active===c.name?"category active":"category"} onClick={()=>{setActive(c.name);setSelected(works.find(w=>w.category===c.name)??null);setPlaying(false);setStarted(false);setNotice("اختر مادة من هذا القسم لبدء المشاهدة.");}}><span>{c.icon}</span><b>{c.name}</b><small>{c.description}</small></button>)}</section>
+  <section className="categories">{categories.map(c=><button key={c.name} className={active===c.name?"category active":"category"} onClick={()=>{setAutoAdvance(false);setActive(c.name);setSelected(works.find(w=>w.category===c.name)??null);setPlaying(false);setStarted(false);setNotice("اختر مادة من هذا القسم لبدء المشاهدة.");}}><span>{c.icon}</span><b>{c.name}</b><small>{c.description}</small></button>)}</section>
   <section className="theater">
    <div className="screen-head"><span>● شاشة رسالة خير</span><small>{active}</small></div>
    <div className="screen" ref={screenRef}>
-    {selected?.streamUrl?<video ref={videoRef} key={selected.id} src={selected.streamUrl} controls playsInline preload="metadata" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onError={()=>setNotice("تعذر تشغيل الملف من المصدر حاليًا.")}/>:
+    {selected?.streamUrl?<video ref={videoRef} key={selected.id} src={selected.streamUrl} controls playsInline preload="metadata" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onEnded={()=>{setNotice("انتهت الحلقة؛ جارٍ الانتقال إلى التالية.");setAutoAdvance(true);moveSelection(1);}} onError={()=>setNotice("تعذر تشغيل الملف من المصدر حاليًا.")}/>:
      selected&&(youtubeId(selected.detailUrl)||youtubePlaylistId(selected.detailUrl))?started?<iframe ref={frameRef} key={selected.id} src={youtubePlaylistId(selected.detailUrl)?"https://www.youtube.com/embed/videoseries?list="+youtubePlaylistId(selected.detailUrl)+"&autoplay=1&controls=1&playsinline=1&enablejsapi=1":"https://www.youtube.com/embed/"+youtubeId(selected.detailUrl)+"?autoplay=1&controls=1&playsinline=1&rel=0&enablejsapi=1"} title={selected.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen/>:<div className="placeholder"><span>▶</span><b>{selected.title}</b><small>اضغط تشغيل لعرض الحلقات داخل المنصة</small></div>:
      <div className="placeholder"><span>✦</span><b>اختر محتوى إسلاميًا</b><small>اختر عملاً من القائمة أسفل الشاشة</small></div>}
    </div>
