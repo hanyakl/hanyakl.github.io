@@ -11,7 +11,6 @@ const sections = [
   { title: "السيرة النبوية", href: "/library/seerah", image: "https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=700&q=85", icon: "🕌" },
   { title: "قصص الأنبياء", href: "/library/prophets", image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=85", icon: "🌳" },
   { title: "أكاديمية رسالة خير", href: "/academy", image: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=700&q=85", icon: "🎓" },
-  { title: "المكتبة الإسلامية", href: "/library", image: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=700&q=85", icon: "📖" },
   { title: "الفتاوى والاستشارات", href: "/library/fatawa", image: "https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=700&q=85", icon: "✒️" },
   { title: "الأذكار والدعاء", href: "/library/adhkar", image: "https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=700&q=85", icon: "🪔" }
 ];
