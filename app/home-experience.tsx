@@ -99,7 +99,6 @@ export default function HomeExperience() {
 
       <section className="luxury-bottom">
         <div className="luxury-card radio-card">
-          <h2>راديو رسالة خير</h2>
           <ReliableRadioPlayer />
         </div>
         <a href="/daily-articles" className="luxury-card article-card">
