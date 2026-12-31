@@ -103,17 +103,6 @@ export default function HomeExperience() {
         </a>
       </section>
 
-      <nav className="luxury-nav">
-        <a href="/media"><span>🎬</span>الميديا</a>
-        <a href="/studio"><span>✦</span>الاستوديو</a>
-        <a href="/settings"><span>⚙️</span>الإعدادات</a>
-        <a href="/projects"><span>⊞</span>المزيد</a>
-        <a href="/favorites"><span>❤️</span>المفضلة</a>
-        <a href="/" className="active"><span>🏠</span>الرئيسية</a>
-        <a href="/downloads"><span>⬇️</span>التنزيلات</a>
-        <a href="/library"><span>🔖</span>المتابعة</a>
-        <a href="/search"><span>🔍</span>بحث</a>
-      </nav>
     </main>
   );
 }
