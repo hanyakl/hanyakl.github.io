@@ -79,6 +79,16 @@ export default function HomeExperience() {
         ))}
       </section>
 
+      <a href="/studio" className="luxury-card studio-entry" aria-label="افتح استوديو رسالة خير">
+        <div className="studio-entry-icon">✦</div>
+        <div className="studio-entry-copy">
+          <span className="article-badge">مساحة الإبداع</span>
+          <h2>استوديو رسالة خير</h2>
+          <p>أنشئ منشورات ونصوصًا إيمانية جاهزة للنشر بهوية رسالة خير.</p>
+        </div>
+        <span className="gold-btn">افتح الاستوديو ←</span>
+      </a>
+
       <section className="luxury-bottom">
         <div className="luxury-card radio-card">
           <h2>راديو رسالة خير</h2>
@@ -93,7 +103,7 @@ export default function HomeExperience() {
       </section>
 
       <nav className="luxury-nav">
-        <a href="/settings"><span>⚙️</span>الإعدادات</a>
+        <a href="/studio"><span>✦</span>الاستوديو</a>\n        <a href="/settings"><span>⚙️</span>الإعدادات</a>
         <a href="/projects"><span>⊞</span>المزيد</a>
         <a href="/favorites"><span>❤️</span>المفضلة</a>
         <a href="/" className="active"><span>🏠</span>الرئيسية</a>
