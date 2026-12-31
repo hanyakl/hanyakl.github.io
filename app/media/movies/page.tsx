@@ -1,118 +1,119 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 type Work = {
-  id: string;
-  title: string;
-  description: string;
-  source: string;
-  detailUrl: string;
-  posterUrl?: string;
-  category: "فيلم" | "مسلسل" | "وثائقي";
-  license?: string;
-  year?: string;
+  id: string; title: string; description: string; source: string;
+  detailUrl: string; posterUrl?: string; streamUrl?: string;
+  category: "فيلم" | "مسلسل" | "وثائقي"; license?: string; year?: string;
 };
 
-const officialLibraries = [
-  { title: "قبس – أفلام قصص الأنبياء", description: "أفلام وحلقات رسوم إسلامية من الناشر.", url: "https://myqabas.com/episodes", tag: "أفلام وحلقات" },
+const libraries = [
+  { title: "قبس – أفلام قصص الأنبياء", description: "أفلام وحلقات ورسوم إسلامية من مكتبة قبس.", url: "https://myqabas.com/episodes", tag: "أفلام وحلقات" },
   { title: "يقين – مكتبة المشاهدة", description: "سلاسل مرئية في السيرة والصحابة والقرآن.", url: "https://yaqeeninstitute.org/watch", tag: "سلاسل ودروس" },
-  { title: "إسلام تشانل – الدراما", description: "أعمال درامية وسلاسل تاريخية من القناة.", url: "https://watch.islamchannel.tv/series/playlist/76", tag: "دراما تاريخية" },
-  { title: "إسلام تشانل", description: "تصفح مكتبة البرامج والأعمال المنشورة رسميًا.", url: "https://watch.islamchannel.tv/", tag: "مكتبة مرئية" },
+  { title: "إسلام تشانل – الدراما", description: "أعمال درامية وسلاسل تاريخية من الناشر.", url: "https://watch.islamchannel.tv/series/playlist/76", tag: "دراما تاريخية" },
+  { title: "مكتبة إسلام تشانل", description: "برامج وأعمال منشورة رسميًا.", url: "https://watch.islamchannel.tv/", tag: "مكتبة مرئية" },
 ];
 
-const featuredWorks: Work[] = [
-  { id: "official-hijra", title: "هجرة الرسول ﷺ", description: "الفيلم التاريخي المصري (1964)، منشور على القناة الرسمية الموثقة لأي ميديا موفيز.", source: "IMedia Movies · قناة رسمية موثقة", detailUrl: "https://www.youtube.com/watch?v=kokK9C6cNI0", posterUrl: "https://i.ytimg.com/vi/kokK9C6cNI0/hqdefault.jpg", category: "فيلم", year: "1964", license: "مشاهدة لدى الناشر الرسمي" },
-  { id: "official-sultan-saint", title: "السلطان والقديس", description: "وثائقي تاريخي عن لقاء السلطان الكامل الأيوبي وفرانسيس الأسيزي سنة 1219، باللغة الإنجليزية.", source: "Unity Productions Foundation · الناشر الأصلي", detailUrl: "https://www.upf.tv/films/sultan-and-the-saint/", posterUrl: "https://i.ytimg.com/vi/53h52Vp0pus/hqdefault.jpg", category: "وثائقي", year: "2025", license: "قد تتطلب بعض خيارات المشاهدة اشتراكًا" },
-  { id: "official-omar-1", title: "عمر – الحلقة الأولى", description: "صفحة الحلقة الأولى من المسلسل التاريخي على Apple TV؛ قد يتطلب التشغيل اشتراكًا وتختلف الإتاحة حسب البلد.", source: "Apple TV · صفحة العمل الرسمية", detailUrl: "https://tv.apple.com/jo/episode/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-1/umc.cmc.329vgo2hk3zxhi7unxchr0k6j?l=ar&showId=umc.cmc.4dfdqr387gqcaw9sbft0e34ct", category: "مسلسل", year: "2020", license: "قد يتطلب اشتراكًا لدى الناشر" },
+const featured: Work[] = [
+  { id: "hijra", title: "هجرة الرسول ﷺ", description: "الفيلم التاريخي المصري المنشور على يوتيوب.", source: "IMedia Movies · YouTube", detailUrl: "https://www.youtube.com/watch?v=kokK9C6cNI0", posterUrl: "https://i.ytimg.com/vi/kokK9C6cNI0/hqdefault.jpg", category: "فيلم", year: "1964" },
+  { id: "sultan", title: "السلطان والقديس", description: "وثائقي تاريخي من الجهة المنتجة.", source: "Unity Productions Foundation", detailUrl: "https://www.upf.tv/films/sultan-and-the-saint/", posterUrl: "https://i.ytimg.com/vi/53h52Vp0pus/hqdefault.jpg", category: "وثائقي", year: "2025" },
+  { id: "omar", title: "عمر – الحلقة الأولى", description: "صفحة الحلقة لدى الناشر الرسمي؛ قد تتطلب اشتراكًا.", source: "Apple TV", detailUrl: "https://tv.apple.com/jo/episode/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-1/umc.cmc.329vgo2hk3zxhi7unxchr0k6j?l=ar&showId=umc.cmc.4dfdqr387gqcaw9sbft0e34ct", category: "مسلسل", year: "2020" },
 ];
 
-function classify(title: string): Work["category"] {
+function youtubeId(url: string) {
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname.includes("youtu.be")) return parsed.pathname.slice(1).split("/")[0];
+    if (parsed.hostname.includes("youtube.com")) {
+      if (parsed.pathname === "/watch") return parsed.searchParams.get("v") ?? "";
+      const parts = parsed.pathname.split("/").filter(Boolean);
+      if (["embed", "shorts", "live"].includes(parts[0])) return parts[1] ?? "";
+    }
+  } catch {}
+  return "";
+}
+
+function category(title: string): Work["category"] {
   if (/episode|series|season|الحلقة|مسلسل|سلسلة/i.test(title)) return "مسلسل";
   if (/documentary|وثائقي/i.test(title)) return "وثائقي";
   return "فيلم";
 }
 
 export default function MoviesPage() {
-  const [works, setWorks] = useState<Work[]>(featuredWorks);
+  const [works, setWorks] = useState<Work[]>(featured);
   const [filter, setFilter] = useState("الكل");
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(true);
+  const [selected, setSelected] = useState<Work | null>(featured[0]);
+  const [youtubeUrl, setYoutubeUrl] = useState("");
+  const [youtubeError, setYoutubeError] = useState("");
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const embedId = selected && !selected.streamUrl ? youtubeId(selected.detailUrl) : "";
 
   useEffect(() => {
     let active = true;
-    fetch("/api/media/library", { cache: "no-store" })
-      .then((response) => response.json())
-      .then((data) => {
-        if (!active) return;
-        const archiveItems: Work[] = (data.items ?? []).map((item: any) => ({
-          id: `ia-${item.id}`,
-          title: item.title,
-          description: item.description || "عمل مرئي من مصدر مفتوح.",
-          source: item.source || "Internet Archive",
-          detailUrl: item.detailUrl,
-          posterUrl: item.posterUrl,
-          category: classify(item.title),
-          license: item.license,
-          year: item.year,
-        }));
-        setWorks([...featuredWorks, ...archiveItems]);
-      })
-      .catch(() => {
-        if (active) setWorks(featuredWorks);
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
+    fetch("/api/media/library", { cache: "no-store" }).then(r => r.json()).then(data => {
+      if (!active) return;
+      const items: Work[] = (data.items ?? []).map((item: any) => ({
+        id: "ia-" + item.id, title: item.title, description: item.description || "عمل مرئي من مصدر مفتوح.",
+        source: item.source || "Internet Archive", detailUrl: item.detailUrl, posterUrl: item.posterUrl,
+        streamUrl: item.streamUrl, category: category(item.title), license: item.license, year: item.year,
+      }));
+      setWorks([...featured, ...items]);
+    }).catch(() => { if (active) setWorks(featured); }).finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, []);
 
-  const visible = useMemo(() => works.filter((work) => {
-    const matchesFilter = filter === "الكل" || (filter === "أفلام" ? work.category === "فيلم" : filter === "مسلسلات" ? work.category === "مسلسل" : work.category === "وثائقي");
-    return matchesFilter && [work.title, work.description, work.source].join(" ").toLowerCase().includes(query.toLowerCase());
-  }), [works, filter, query]);
+  const visible = useMemo(() => works.filter(w => (filter === "الكل" || (filter === "أفلام" ? w.category === "فيلم" : filter === "مسلسلات" ? w.category === "مسلسل" : w.category === "وثائقي")) && [w.title,w.description,w.source].join(" ").toLowerCase().includes(query.toLowerCase())), [works,filter,query]);
 
-  return (
-    <main dir="rtl" className="cinema">
-      <Link href="/media" className="back">← العودة إلى مركز الميديا</Link>
-      <header className="hero">
-        <span className="eyebrow">RESALAT KHAIR · CINEMA</span>
-        <h1>أفلام ومسلسلات هادفة</h1>
-        <p>دليل للمحتوى الديني والتاريخي والوثائقي من مصادره وناشريه الرسميين. اختر العمل لفتح صفحة المشاهدة لدى الناشر.</p>
-        <div className="hero-meta"><span>روابط الناشرين الرسميين</span><span>مصادر موثقة</span><span>واجهة سوداء وذهبية</span></div>
-      </header>
+  function playYouTube() {
+    const id = youtubeId(youtubeUrl.trim());
+    if (!id) { setYoutubeError("أدخل رابط فيديو YouTube صحيحًا."); return; }
+    const work: Work = { id: "youtube-" + id, title: "فيديو YouTube", description: "تشغيل داخل مشغل رسالة خير", source: "YouTube", detailUrl: "https://www.youtube.com/watch?v=" + id, category: "فيلم" };
+    setSelected(work); setYoutubeError("");
+  }
 
-      <section className="catalog-section">
-        <div className="section-head"><div><span className="eyebrow">VIDEO LIBRARY</span><h2>مكتبة المشاهدة</h2></div><span className="count">{works.length} عملًا في الفهرس</span></div>
-        <div className="search-row">
-          <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="ابحث عن فيلم أو مسلسل أو وثائقي…" aria-label="بحث في مكتبة الفيديو" />
-          <div className="filters">{["الكل", "أفلام", "مسلسلات", "وثائقيات"].map((name) => <button key={name} className={filter === name ? "active" : ""} onClick={() => setFilter(name)}>{name}</button>)}</div>
-        </div>
-        {loading ? <p className="empty-state">جارٍ تحميل فهرس الأعمال…</p> : visible.length ? (
-          <div className="catalog">{visible.map((work) => (
-            <a key={work.id} href={work.detailUrl} target="_blank" rel="noopener noreferrer" className="work">
-              <span className="poster" style={work.posterUrl ? { backgroundImage: `linear-gradient(0deg,#080705d9,#08070522),url(${work.posterUrl})` } : undefined}><span>↗</span></span>
-              <span className="work-copy"><b>{work.title}</b><small>{work.category}{work.year ? ` · ${work.year}` : ""}</small><em>{work.source}</em><em>{work.license || "صفحة الناشر"}</em></span>
-              <span className="arrow">↗</span>
-            </a>
-          ))}</div>
-        ) : <p className="empty-state">لا توجد نتائج في هذا التصنيف حاليًا.</p>}
-      </section>
+  function selectWork(work: Work) {
+    setSelected(work);
+    if (videoRef.current) { videoRef.current.pause(); videoRef.current.removeAttribute("src"); videoRef.current.load(); }
+  }
 
-      <section className="official-section">
-        <div className="section-head"><div><span className="eyebrow">OFFICIAL PUBLISHERS</span><h2>مكتبات الناشرين الرسميين</h2></div><span className="count">مصادر إضافية</span></div>
-        <p className="official-intro">هذه روابط لمكتبات الناشرين. تفتح المشاهدة لدى الجهة المالكة للمحتوى، وقد تختلف الإتاحة أو تتطلب اشتراكًا.</p>
-        <div className="official-grid">{officialLibraries.map((library) => <a className="official-card" href={library.url} target="_blank" rel="noopener noreferrer" key={library.title}><span>{library.tag}</span><b>{library.title}</b><p>{library.description}</p><strong>تصفح المكتبة ↗</strong></a>)}</div>
-      </section>
-      <footer><Link href="/">الرئيسية</Link><Link href="/media">مركز الميديا</Link></footer>
-      <style jsx>{`
-        .cinema{max-width:1120px;margin:auto;padding:24px;color:#f4ead4;min-height:100vh;background:#090908}.back,footer a{color:#d7b96d;text-decoration:none}.hero{padding:42px 6px 26px}.eyebrow{color:#c8a45e;letter-spacing:.15em;font-size:10px}h1{font-size:clamp(32px,6vw,48px);color:#e7c77b;margin:10px 0}.hero p,.official-intro{color:#b8ad9a;line-height:1.9}.hero-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.hero-meta span{border:1px solid #69532f;border-radius:30px;padding:7px 11px;color:#d8c18c;font-size:11px}
-        .catalog-section,.official-section{margin-top:30px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 2px 12px}.section-head h2{font-size:23px;color:#e7c77b;margin:5px 0}.count{color:#a99c83;font-size:11px}.search-row{display:grid;gap:12px;margin:14px 0}.search-row>input{width:100%;background:#11100d;border:1px solid #594729;border-radius:10px;color:#f4ead4;padding:12px;font-size:13px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters button{border:1px solid #5a482a;border-radius:30px;padding:9px 17px;color:#d9c79d;background:#17140f;cursor:pointer}.filters button.active{border-color:#d7b96d;background:#342817;color:#fff0c5}
-        .catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:11px}.work{display:flex;align-items:center;gap:12px;text-align:right;padding:12px;border:1px solid #493b25;border-radius:14px;background:#15120e;color:inherit;text-decoration:none}.work:hover,.work:focus-visible{border-color:#d7b96d;background:#2a2113;outline:none}.poster{display:grid;place-items:center;flex:none;width:78px;height:88px;border:1px solid #98753c;border-radius:10px;background:linear-gradient(145deg,#322714,#090908);background-size:cover;background-position:center;color:#f3d58e;font-size:21px;text-shadow:0 2px 8px #000}.work-copy{display:grid;gap:6px;flex:1;min-width:0}.work-copy b{font-size:13px;color:#f0d99f}.work-copy small{color:#c8a45e;font-size:11px}.work-copy em{font-style:normal;color:#9e927b;font-size:10px;line-height:1.5}.arrow{color:#d7b96d}.empty-state{padding:25px;border:1px dashed #67512e;border-radius:12px;color:#b8ad9a;text-align:center;line-height:1.8}
-        .official-intro{font-size:13px;margin:8px 2px 16px}.official-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.official-card{display:flex;flex-direction:column;gap:9px;padding:17px;border:1px solid #514126;border-radius:14px;background:linear-gradient(145deg,#1d180f,#10100e);text-decoration:none;color:inherit;min-height:160px}.official-card span{align-self:flex-start;border:1px solid #765e34;border-radius:30px;padding:5px 9px;color:#d7b96d;font-size:10px}.official-card b{color:#f0d99f;font-size:15px}.official-card p{color:#b8ad9a;font-size:12px;line-height:1.8;margin:0;flex:1}.official-card strong{color:#d7b96d;font-size:12px}footer{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin:40px 0 10px;font-size:12px}
-        @media(max-width:640px){.cinema{padding:18px}.hero{padding:34px 4px 22px}.section-head{align-items:flex-start;flex-direction:column;gap:4px}.catalog{grid-template-columns:1fr}.poster{width:70px;height:80px}}
-      `}</style>
-    </main>
-  );
+  return <main className="sony" dir="rtl">
+    <nav><Link href="/media">← مركز الميديا</Link><Link href="/">الرئيسية</Link></nav>
+    <header className="hero"><span>RESALAT KHAIR · SONY THEATER</span><h1>مشغل رسالة خير</h1><p>سينما منزلية للأفلام والمسلسلات والمكتبات المرئية، بتجربة تشغيل موحدة داخل المنصة.</p></header>
+    <section className="theater">
+      <div className="screen">
+        {selected?.streamUrl ? <video ref={videoRef} key={selected.id} src={selected.streamUrl} controls playsInline preload="metadata" /> :
+          embedId ? <iframe key={embedId} src={`https://www.youtube-nocookie.com/embed/${embedId}?autoplay=0&rel=0`} title={selected?.title ?? "YouTube"} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen /> :
+          <div className="screen-empty"><b>رسالة خير</b><span>اختر عملًا من المكتبة أو الصق رابط YouTube</span></div>}
+      </div>
+      <div className="now"><b>{selected?.title ?? "اختر فيلمًا أو مسلسلًا"}</b><small>{selected?.source ?? "مشغل رسالة خير"}</small></div>
+      <div className="youtube"><input value={youtubeUrl} onChange={e=>setYoutubeUrl(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")playYouTube();}} placeholder="الصق رابط فيديو YouTube هنا…" aria-label="رابط يوتيوب"/><button onClick={playYouTube}>تشغيل YouTube داخل المشغل</button></div>
+      {youtubeError && <p className="error">{youtubeError}</p>}
+      <p className="hint">يعمل التشغيل الداخلي مع فيديوهات YouTube التي تسمح بالتضمين، ومع ملفات MP4/WebM المتاحة قانونيًا. بعض المكتبات تمنع التضمين؛ افتحها من زر المكتبة.</p>
+    </section>
+    <section className="catalog-section"><div className="heading"><div><small>UNIFIED LIBRARY</small><h2>المكتبة الموحدة للأفلام والمسلسلات</h2></div><span>{works.length} عملًا</span></div>
+      <div className="search"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="ابحث عن فيلم أو مسلسل…" aria-label="بحث"/><div>{["الكل","أفلام","مسلسلات","وثائقيات"].map(x=><button key={x} className={filter===x?"active":""} onClick={()=>setFilter(x)}>{x}</button>)}</div></div>
+      {loading ? <p className="empty">جارٍ تحميل المكتبة…</p> : <div className="grid">{visible.map(w=><button className={selected?.id===w.id?"work active":"work"} key={w.id} onClick={()=>selectWork(w)}><span className="poster" style={w.posterUrl?{backgroundImage:`linear-gradient(0deg,#000b,#0002),url(${w.posterUrl})`}:undefined}>▶</span><span className="copy"><b>{w.title}</b><small>{w.category}{w.year?" · "+w.year:""}</small><em>{w.source}</em><em>{w.streamUrl?"تشغيل مباشر داخل المشغل":youtubeId(w.detailUrl)?"YouTube · تشغيل داخلي":"فتح لدى الناشر الرسمي"}</em></span></button>)}</div>}
+      {!loading && !visible.length && <p className="empty">لا توجد نتائج مطابقة.</p>}
+    </section>
+    <section className="libraries"><div className="heading"><div><small>OFFICIAL LIBRARIES</small><h2>المكتبات الموحدة</h2></div></div><div className="library-grid">{libraries.map(l=><a key={l.title} href={l.url} target="_blank" rel="noopener noreferrer"><small>{l.tag}</small><b>{l.title}</b><p>{l.description}</p><strong>فتح المكتبة ↗</strong></a>)}</div></section>
+    <footer><Link href="/media">مركز الميديا</Link><Link href="/">رسالة خير</Link></footer>
+    <style jsx>{`
+      .sony{min-height:100vh;max-width:1200px;margin:auto;padding:20px clamp(14px,4vw,42px);background:#090908;color:#f4ead4}
+      nav,footer{display:flex;justify-content:space-between;gap:16px}nav a,footer a{color:#d8b96d;text-decoration:none;font-size:13px}
+      .hero{text-align:center;padding:38px 8px 25px}.hero>span,.heading small{font-size:10px;letter-spacing:.16em;color:#c8a45e}.hero h1{font-size:clamp(30px,5vw,48px);color:#e8ca80;margin:10px 0}.hero p{color:#b8ad9a;line-height:1.9;font-size:14px}
+      .theater{padding:14px;border:1px solid #6b532c;border-radius:18px;background:linear-gradient(145deg,#211a10,#100f0c);box-shadow:0 18px 55px #0008}
+      .screen{width:100%;aspect-ratio:16/9;background:#000;border:5px solid #342918;border-radius:12px;overflow:hidden;display:grid;place-items:center}.screen video,.screen iframe{width:100%;height:100%;border:0;object-fit:contain;background:#000}.screen-empty{display:grid;gap:10px;text-align:center;color:#d7bd7e}.screen-empty b{font-size:clamp(24px,5vw,42px)}.screen-empty span{font-size:13px;color:#9d927d}
+      .now{display:flex;flex-direction:column;align-items:center;gap:5px;padding:13px}.now b{color:#f0d99f}.now small,.hint{color:#a99c83;font-size:11px;text-align:center;line-height:1.8}
+      .youtube{display:flex;gap:9px;max-width:760px;margin:8px auto}.youtube input,.search input{min-width:0;flex:1;background:#0c0b09;border:1px solid #65502c;border-radius:9px;padding:12px;color:#fff;font-size:13px}.youtube button{border:0;border-radius:9px;padding:11px 16px;background:linear-gradient(135deg,#efd58f,#b88a3c);color:#17130b;font-weight:800;cursor:pointer}.error{color:#ffb2a6;text-align:center;font-size:12px}.hint{margin:7px 0 0}
+      .catalog-section,.libraries{margin-top:34px}.heading{display:flex;justify-content:space-between;align-items:end;gap:12px}.heading h2{font-size:22px;color:#e8ca80;margin:6px 0}.heading>span{color:#a99c83;font-size:11px}.search{display:grid;gap:10px;margin:14px 0}.search>div{display:flex;gap:7px;flex-wrap:wrap}.search button{border:1px solid #5d4929;background:#17130d;color:#ddc994;padding:8px 15px;border-radius:30px;cursor:pointer}.search button.active{background:#d6b66d;color:#17130b}
+      .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:11px}.work{display:flex;align-items:center;gap:11px;text-align:right;padding:10px;border:1px solid #493b25;border-radius:13px;background:#14110d;color:inherit;cursor:pointer}.work.active,.work:hover{border-color:#d7b96d;background:#241c11}.poster{flex:none;width:76px;height:82px;border-radius:9px;border:1px solid #735b31;background:linear-gradient(145deg,#342714,#090908);background-size:cover;background-position:center;display:grid;place-items:center;color:#e8ca80;font-size:23px}.copy{display:grid;gap:5px;min-width:0}.copy b{font-size:13px;color:#f0d99f}.copy small{font-size:11px;color:#c8a45e}.copy em{font-size:10px;color:#a99c83;font-style:normal}
+      .library-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}.library-grid a{display:flex;flex-direction:column;gap:9px;padding:17px;border:1px solid #514126;border-radius:13px;background:#17130e;color:inherit;text-decoration:none;min-height:150px}.library-grid small,.library-grid strong{color:#d7b96d;font-size:11px}.library-grid b{color:#f0d99f}.library-grid p{font-size:12px;line-height:1.8;color:#b8ad9a;margin:0;flex:1}footer{justify-content:center;margin:36px 0 8px}
+      .empty{padding:20px;text-align:center;color:#b8ad9a;border:1px dashed #67512e;border-radius:12px}
+      @media(max-width:600px){.youtube{flex-direction:column}.youtube button{width:100%}.heading{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}}
+    `}</style>
+  </main>;
 }
