@@ -215,8 +215,11 @@ export default function TVPage() {
         .rk-tv-volume input{width:90px;accent-color:#d2ad67;cursor:pointer}
         .rk-tv-bezel:fullscreen{display:flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:0;background:#000}
         .rk-tv-bezel:fullscreen .rk-tv-screen{width:100vw;height:100vh;aspect-ratio:auto;border-radius:0}
-        @media(orientation:portrait){.rk-tv-screen{aspect-ratio:9/16;max-height:72vh}.rk-tv-bezel{max-width:520px;margin-inline:auto}.rk-tv-screen iframe{object-fit:contain}}
-        @media(orientation:landscape){.rk-tv-screen{aspect-ratio:16/9;max-height:72vh}}
+        .rk-tv-bezel{width:100%;max-width:100%;margin-inline:auto;overflow:hidden}
+        .rk-tv-screen{position:relative;width:100%;height:auto;aspect-ratio:16/9;max-height:none;overflow:hidden;background:#000}
+        .rk-tv-screen video,.rk-tv-screen iframe{display:block;width:100%;height:100%;max-width:100%;border:0;object-fit:contain;background:#000}
+        @media(max-width:620px){.rk-tv-bezel{width:100%;max-width:100%;padding:5px}.rk-tv-screen{width:100%;aspect-ratio:16/9;height:auto;max-height:none}.rk-tv-screen video,.rk-tv-screen iframe{width:100%;height:100%;object-fit:contain}}
+        @media(orientation:landscape) and (max-height:520px){.rk-tv-screen{max-height:72vh;aspect-ratio:16/9}.rk-tv-screen video,.rk-tv-screen iframe{object-fit:contain}}
         @media(max-width:620px){.rk-tv-heading{align-items:flex-start;gap:12px}.rk-tv-brand-icon{width:57px;height:57px;border-radius:16px}.rk-tv-brand-icon svg{width:37px}.rk-tv-theater{padding:10px;border-radius:17px}.rk-tv-bezel{padding:6px;border-radius:12px}.rk-tv-screen{border-radius:6px}.rk-tv-controls{align-items:flex-start;flex-direction:column}.rk-tv-actions{width:100%}.rk-tv-actions button,.rk-tv-actions a{flex:1;text-align:center}.rk-tv-filters{grid-template-columns:1fr}.rk-tv-grid{grid-template-columns:1fr}}
         @media(prefers-reduced-motion:reduce){.rk-tv-card{transition:none}}
       `}</style>
