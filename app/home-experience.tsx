@@ -2,7 +2,6 @@
 
 import "./resalet-khair-design.css";
 import "./home-luxury.css";
-import PrayerTools from "./prayer-tools";
 import ReliableRadioPlayer from "./radio-player";
 import { useEffect, useState } from "react";
 
@@ -71,10 +70,6 @@ export default function HomeExperience() {
             <button onClick={() => setCount(0)} className="btn-reset">↺</button>
             <button onClick={() => setCount(v => v + 1)} className="btn-plus">+</button>
           </div>
-        </div>
-        <div className="luxury-card prayer-card">
-          <h2>مواقيت الصلاة · إربد</h2>
-          <PrayerTools />
         </div>
       </section>
 
