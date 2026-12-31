@@ -47,12 +47,19 @@ export default function CinemaPlayerPage() {
   const [currentId, setCurrentId] = useState(films[0].id);
   const [filter, setFilter] = useState<"الكل" | "أفلام" | "مسلسلات">("الكل");
   const [showLibrary, setShowLibrary] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
   const playerRef = useRef<HTMLDivElement>(null);
   const current = films.find((film) => film.id === currentId) ?? films[0];
   const visibleFilms = useMemo(
     () => films.filter((film) => filter === "الكل" || (filter === "أفلام" ? film.type === "فيلم" : film.type === "مسلسل")),
     [filter],
   );
+
+  const sendPlayerCommand = (command: "playVideo" | "pauseVideo") => {
+    iframeRef.current?.contentWindow?.postMessage(JSON.stringify({ event: "command", func: command, args: [] }), "https://www.youtube-nocookie.com");
+    setIsPlaying(command === "playVideo");
+  };
 
   const enterFullscreen = async () => {
     const target = playerRef.current;
@@ -90,7 +97,7 @@ export default function CinemaPlayerPage() {
         <section className="theater">
           <div className="theater-bar">
             <div className="now-playing"><span className="gold-dot" /><span>يعرض الآن</span><b>{current.title}</b></div>
-            <button type="button" className="screen-button" onClick={enterFullscreen}>⛶ ملء الشاشة</button>
+            <div className="cinema-player-actions"><button type="button" className="cinema-play-button" onClick={() => sendPlayerCommand(isPlaying ? "pauseVideo" : "playVideo")}>{isPlaying ? "Ⅱ إيقاف" : "▶ تشغيل"}</button><button type="button" className="screen-button" onClick={enterFullscreen}>⛶ ملء الشاشة</button></div>
           </div>
           <div className="player-frame" ref={playerRef}>
             <div className="screen-brand">
@@ -100,11 +107,12 @@ export default function CinemaPlayerPage() {
             </div>
             <iframe
               key={current.videoId}
-              src={`https://www.youtube-nocookie.com/embed/${current.videoId}?rel=0&modestbranding=1&playsinline=1`}
+              ref={iframeRef}
+              src={`https://www.youtube-nocookie.com/embed/${current.videoId}?enablejsapi=1&controls=0&fs=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3`}
               title={current.title}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
+              allowFullScreen={false}
             />
             <div className="corner-brand">رسالة خير <span>✦</span></div>
           </div>
@@ -112,7 +120,7 @@ export default function CinemaPlayerPage() {
             <div><span className="content-type">{current.type}</span><h2>{current.title}</h2><p>{current.summary}</p></div>
             <div className="source-info"><small>الناشر</small><b>{current.publisher}</b><small>{current.duration}</small></div>
           </div>
-          <div className="player-note">المشاهدة من مصدر الناشر الأصلي داخل شاشة رسالة خير. قد تختلف إمكانية التشغيل بحسب بلد المشاهدة وإعدادات الناشر.</div>
+          <div className="player-note">يعمل الفيديو داخل إطار سينما رسالة خير مع أزرار تحكم مخصصة. يبقى مصدر الفيديو مستضافًا لدى الناشر، وقد تظهر علامة YouTube أو قيود تشغيل يفرضها الناشر؛ لا يمكن تحويل رابط YouTube إلى بث MP4 مستقل دون مصدر مباشر يتيحه الناشر.</div>
         </section>
 
         <section className="library">
@@ -160,9 +168,9 @@ export default function CinemaPlayerPage() {
         .live-label{display:flex;align-items:center;gap:8px;color:#d7bd80;font-size:11px;border:1px solid #5c4828;border-radius:30px;padding:7px 12px}.live-label i,.gold-dot{width:7px;height:7px;border-radius:50%;background:#c9a45d;display:inline-block;box-shadow:0 0 10px #c9a45d}
         .cinema-heading{text-align:center;padding:48px 10px 30px}.overline{font:10px Arial;letter-spacing:2.8px;color:#c8a45e}.cinema-heading h1{font-size:clamp(34px,6vw,55px);margin:10px 0;color:#f0e5cc}.cinema-heading h1 em{font-style:normal;color:#d8b66d}.cinema-heading p{font-size:13px;color:#aaa08e;margin:0}
         .theater{border:1px solid rgba(202,165,94,.45);border-radius:18px;padding:14px;background:linear-gradient(145deg,#1d1911,#11100e);box-shadow:0 24px 75px #0009}
-        .theater-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 3px 13px}.now-playing{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:11px;color:#b6aa93}.now-playing b{color:#ead29a;font-size:12px}
+        .theater-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 3px 13px;flex-wrap:wrap}.now-playing{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:11px;color:#b6aa93}.now-playing b{color:#ead29a;font-size:12px}
         .screen-button,.library-toggle{border:1px solid #8d6d39;border-radius:30px;background:#211a10;color:#e6c985;padding:8px 14px;font:inherit;font-size:11px;cursor:pointer}.screen-button:hover,.library-toggle:hover{background:#352817}
-        .player-frame{position:relative;aspect-ratio:16/9;min-height:230px;background:#000;border-radius:11px;overflow:hidden;isolation:isolate}.player-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2}
+        .player-frame{position:relative;width:100%;height:0!important;padding:0 0 56.25%!important;aspect-ratio:auto!important;min-height:0!important;background:#000;border-radius:11px;overflow:hidden;isolation:isolate}.player-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2}.cinema-player-actions{display:flex;align-items:center;gap:8px}.cinema-play-button{border:1px solid #d8b66d;border-radius:30px;background:linear-gradient(135deg,#e6c77f,#b88b3d);color:#17130b;padding:8px 14px;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
         .screen-brand{position:absolute;z-index:1;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,#292116,#080807 70%);color:#d9b76f}.screen-mark{font-size:40px}.screen-brand b{font-size:25px}.screen-brand small{font-size:10px;color:#a99a7b}
         .corner-brand{position:absolute;z-index:3;bottom:12px;right:15px;color:#f0d28b;text-shadow:0 2px 8px #000;font-size:11px;pointer-events:none}.corner-brand span{color:#fff0c5}
         .playing-details{display:flex;justify-content:space-between;gap:18px;padding:17px 4px 5px}.content-type{font-size:10px;color:#d5b66f;border:1px solid #69522e;padding:4px 9px;border-radius:20px}.playing-details h2{font-size:19px;color:#eed69c;margin:8px 0 3px}.playing-details p{font-size:12px;color:#aaa08e;margin:0;line-height:1.8}.source-info{min-width:120px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;color:#c6b28b;font-size:11px}.source-info small{color:#92856e;font-size:10px}
@@ -176,7 +184,7 @@ export default function CinemaPlayerPage() {
         .cinema-footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-top:38px;padding-top:18px;border-top:1px solid #332b1e;color:#948873;font-size:10px}.cinema-footer span:first-child{color:#d7b66d}.cinema-footer a{color:#c9a45d;text-decoration:none}
         :global(.cinema-app) button:focus-visible,:global(.cinema-app) a:focus-visible{outline:2px solid #e6c77f;outline-offset:3px}
         @media(max-width:760px){.nav-links{gap:12px}.nav-links a{font-size:10px}.film-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.poster{flex-basis:85px}.playing-details{flex-direction:column}.source-info{flex-direction:row;align-items:center;gap:9px}.cinema-heading{padding:36px 8px 24px}}
-        @media(max-width:520px){.cinema-shell{width:94%}.top-nav{height:auto;min-height:72px;flex-wrap:wrap;padding:12px 0}.nav-links{order:3;width:100%;justify-content:center;padding-bottom:5px}.live-label{font-size:10px}.theater{padding:8px}.player-frame{min-height:195px}.theater-bar{align-items:flex-start}.now-playing{max-width:68%}.screen-button{white-space:nowrap;padding:7px 10px}.film-grid{grid-template-columns:1fr}.film-card{min-height:88px}.poster{flex-basis:112px;height:68px}.library-heading{align-items:flex-start}.library-heading h2,.more-sources h2{font-size:20px}.source-grid{grid-template-columns:1fr}.cinema-footer{justify-content:center;text-align:center}}
+        @media(max-width:520px){.cinema-shell{width:94%}.player-frame{width:100%;padding-bottom:56.25%!important;min-height:0!important}.cinema-player-actions{gap:6px}.cinema-play-button,.screen-button{padding:7px 10px;font-size:10px}.top-nav{height:auto;min-height:72px;flex-wrap:wrap;padding:12px 0}.nav-links{order:3;width:100%;justify-content:center;padding-bottom:5px}.live-label{font-size:10px}.theater{padding:8px}.player-frame{min-height:195px}.theater-bar{align-items:flex-start}.now-playing{max-width:68%}.screen-button{white-space:nowrap;padding:7px 10px}.film-grid{grid-template-columns:1fr}.film-card{min-height:88px}.poster{flex-basis:112px;height:68px}.library-heading{align-items:flex-start}.library-heading h2,.more-sources h2{font-size:20px}.source-grid{grid-template-columns:1fr}.cinema-footer{justify-content:center;text-align:center}}
         @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
       `}</style>
     </main>
