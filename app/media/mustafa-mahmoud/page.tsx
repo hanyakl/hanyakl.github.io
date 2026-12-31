@@ -7,8 +7,8 @@ type Episode = { id: string; title: string; platform: "youtube" | "pending"; sou
 const episodes: Episode[] = [
   {id:"W-SIS-0rUWY",title:"لغة التخاطب في الحيوان",platform:"youtube",source:"القناة الرسمية للدكتور مصطفى محمود · YouTube"},
   {id:"_R7m05CKHIM",title:"الطب الهندي",platform:"youtube",source:"القناة الرسمية للدكتور مصطفى محمود · YouTube"},
-  {id:"x2jb4pg",title:"الصراع من أجل البقاء – 2",platform:"pending",source:"مصدر مجاني بديل قيد التجهيز"},
-  {id:"x2jb4pf",title:"كاموفلاج",platform:"pending",source:"مصدر مجاني بديل قيد التجهيز"},
+  {id:"x2jb4pg",title:"الصراع من أجل البقاء – 2",platform:"pending",source:"الرابط سيُضاف عند توفره"},
+  {id:"x2jb4pf",title:"كاموفلاج",platform:"pending",source:"الرابط سيُضاف عند توفره"},
   {id:"x2jb4rf",title:"الطفل المشاكس",platform:"pending",source:"مصدر مجاني بديل قيد التجهيز"},
   {id:"x2jb4pj",title:"فك طلاسم الكون",platform:"pending",source:"مصدر مجاني بديل قيد التجهيز"},
   {id:"x2jb4q8",title:"الشمس السوداء",platform:"pending",source:"مصدر مجاني بديل قيد التجهيز"},
@@ -66,15 +66,15 @@ export default function MostafaMahmoudPage() {
       <header><span className="eyebrow">RESALAT KHAIR · SCIENCE & FAITH</span><div className="symbol">🌌</div><h1>د. مصطفى محمود</h1><h2>العلم والإيمان</h2><p>أرشيف حلقات برنامج العلم والإيمان. نعمل على توفير مصادر مجانية موثوقة تسمح بالتشغيل داخل رسالة خير.</p></header>
       <section className="player">
         <div className="player-label"><span>● مشغل رسالة خير</span><small>{selected+1} / {episodes.length}</small></div>
-        <div className="mm-frame">{current.platform==="youtube"&&started?<iframe key={current.id} src={`https://www.youtube.com/embed/${current.id}?autoplay=1&enablejsapi=1&origin=${typeof window!=="undefined"?window.location.origin:""}`} title={current.title} referrerPolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; web-share" allowFullScreen/>:<div className="placeholder"><span>{current.platform==="youtube"?"▶":"◇"}</span><b>{current.title}</b><small>{current.platform==="youtube"?"اضغط تشغيل للمشاهدة داخل رسالة خير":"مصدر مجاني بديل قيد التجهيز — لم تعد هذه الحلقة مرتبطة بـ Dailymotion"}</small></div>}</div>
+        <div className="mm-frame">{current.platform==="youtube"&&started?<iframe key={current.id} src={`https://www.youtube.com/embed/${current.id}?autoplay=1&enablejsapi=1&origin=${typeof window!=="undefined"?window.location.origin:""}`} title={current.title} referrerPolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; web-share" allowFullScreen/>:<div className="placeholder"><span>{current.platform==="youtube"?"▶":"◇"}</span><b>{current.title}</b><small>{current.platform==="youtube"?"اضغط تشغيل للمشاهدة داخل رسالة خير":"الرابط سيُضاف عند توفره"}</small></div>}</div>
         <div className="now"><b>{current.title}</b><small>{notice}</small></div>
-        <div className="controls"><button onClick={()=>move(-1)}>⏮ السابق</button><button className="main-control" onClick={play}>{current.platform==="youtube"&&playing?"Ⅱ إيقاف مؤقت":current.platform==="youtube"?"▶ تشغيل":"المصدر قيد التجهيز"} </button><button onClick={()=>move(1)}>التالي ⏭</button><button onClick={fullscreen}>⛶ ملء الشاشة</button></div>
+        <div className="controls"><button onClick={()=>move(-1)}>⏮ السابق</button><button className="main-control" onClick={play}>{current.platform==="youtube"&&playing?"Ⅱ إيقاف مؤقت":current.platform==="youtube"?"▶ تشغيل":"الرابط سيُضاف عند توفره"} </button><button onClick={()=>move(1)}>التالي ⏭</button><button onClick={fullscreen}>⛶ ملء الشاشة</button></div>
         <p className="hint">أزلنا الاعتماد على Dailymotion. الحلقات التي لم يتوفر لها حتى الآن مصدر مجاني قابل للتضمين باقية في الأرشيف دون روابط معطّلة.</p>
         {current.platform==="youtube"&&<a className="original" href={`https://www.youtube.com/watch?v=${current.id}`} target="_blank" rel="noreferrer">فتح الحلقة في مصدرها الأصلي ↗</a>}
       </section>
       <section className="episodes"><div className="section-head"><div><span>THE EPISODE COLLECTION</span><h2>أرشيف الحلقات</h2></div><b>{visible.length} حلقة متاحة</b></div>
         <input className="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="ابحث باسم الحلقة…"/>
-        <div className="episode-grid">{visible.map(({episode,index})=><button className={selected===index?"episode active":"episode"} onClick={()=>choose(index)} key={episode.id}><span className="number">الحلقة {String(index+1).padStart(2,"0")}</span><span className="play">▶</span><b>{episode.title}</b><small>{episode.source}</small><em>{selected===index?"الحلقة المحددة":episode.platform==="youtube"?"تشغيل داخل المشغل ←":"مصدر بديل قيد التجهيز"}</em></button>)}</div>
+        <div className="episode-grid">{visible.map(({episode,index})=><button className={selected===index?"episode active":"episode"} onClick={()=>choose(index)} key={episode.id}><span className="number">الحلقة {String(index+1).padStart(2,"0")}</span><span className="play">▶</span><b>{episode.title}</b><small>{episode.source}</small><em>{selected===index?"الحلقة المحددة":episode.platform==="youtube"?"تشغيل داخل المشغل ←":"الرابط سيُضاف عند توفره"}</em></button>)}</div>
         {!visible.length&&<p className="empty">لا توجد حلقة بهذا الاسم في القائمة.</p>}
       </section>
       <section className="sources"><h2>المصادر والأرشيفات</h2><a href="https://vimeo.com/channels/198014" target="_blank" rel="noreferrer">أرشيف قناة الدكتور على Vimeo ↗</a><a href="https://www.youtube.com/@Science21Faith" target="_blank" rel="noreferrer">قناة Science21Faith على YouTube ↗</a><a href="https://play.anghami.com/podcast/1048656631" target="_blank" rel="noreferrer">أرشيف صوتي للبرنامج على أنغامي ↗</a></section>
