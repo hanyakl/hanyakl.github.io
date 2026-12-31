@@ -1,0 +1,13 @@
+{
+  "name": "رسالة خير",
+  "short_name": "رسالة خير",
+  "description": "منصة إيمانية تعليمية مع مواقيت الصلاة وتنبيهات الأذان",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#171326",
+  "theme_color": "#D4AF37",
+  "orientation": "portrait",
+  "lang": "ar",
+  "dir": "rtl"
+}
