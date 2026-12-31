@@ -12,7 +12,7 @@ const sections = [
   { title: "قصص الأنبياء", href: "/library/prophets", image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=85", icon: "🌳" },
   { title: "قصص الصحابة", href: "/library/companions", image: "https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=700&q=85", icon: "⭐" },
   { title: "أكاديمية رسالة خير", href: "/academy", image: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=700&q=85", icon: "🎓" },
-  { title: "الفتاوى والاستشارات", href: "/library/fatawa", image: "https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=700&q=85", icon: "✒️" },
+  { title: "الفتاوى والاستشارات", href: "/library/fatawa", image: "https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=700&q=85", icon: "✒️", comingSoon: true },
   { title: "الأذكار والدعاء", href: "/library/adhkar", image: "https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=700&q=85", icon: "🪔" }
 ];
 
@@ -75,9 +75,10 @@ export default function HomeExperience() {
 
       <section className="luxury-grid">
         {sections.map(item => (
-          <a key={item.href} href={item.href} className="luxury-category" style={{backgroundImage: `linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0.2)), url(${item.image})`}}>
+          <a key={item.href} href={item.comingSoon ? "#" : item.href} aria-disabled={item.comingSoon || undefined} onClick={item.comingSoon ? event => event.preventDefault() : undefined} className={`luxury-category${item.comingSoon ? " is-coming-soon" : ""}`} style={{backgroundImage: `linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0.2)), url(${item.image})`}}>
             <span className="cat-icon">{item.icon}</span>
             <span className="cat-title">{item.title}</span>
+            {item.comingSoon && <span className="coming-soon-label">قريباً</span>}
           </a>
         ))}
       </section>
