@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./navigation-pages.css";
+import BottomNavigation from "./bottom-navigation";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://hany-akl-platform.hany73akl.workers.dev"),
@@ -52,6 +54,7 @@ export default function RootLayout({
     <html lang="ar" dir="rtl">
       <body>
         {children}
+        <BottomNavigation />
         <script
           type="module"
           src="https://static.cloudflareinsights.com/beacon.min.js"
