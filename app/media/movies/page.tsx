@@ -30,7 +30,8 @@ const categories: {name:Category; icon:string; description:string}[] = [
 ];
 
 function youtubeId(url:string){try{const u=new URL(url);if(u.hostname.includes("youtu.be"))return u.pathname.slice(1).split("/")[0];if(u.hostname.includes("youtube.com")){if(u.pathname==="/watch")return u.searchParams.get("v")??"";const p=u.pathname.split("/").filter(Boolean);if(["embed","shorts","live"].includes(p[0]))return p[1]??"";}}catch{}return "";}
-function youtubePlaylistId(url:string){try{return new URL(url).searchParams.get("list")??""}catch{return ""}}\nfunction classify(title:string):Category{
+function youtubePlaylistId(url:string){try{return new URL(url).searchParams.get("list")??""}catch{return ""}}
+function classify(title:string):Category{
   if(/طفل|أطفال|كرتون|انيميشن|animation|cartoon|kids|children|قصة.*صغير/i.test(title))return "أطفال وكرتون";
   if(/خطبة|خطب|درس|دروس|محاضرة|محاضرات|موعظة|lecture|sermon|khutbah|lesson/i.test(title))return "خطب ودروس";
   if(/مسلسل|حلقات|الحلقة|series|episode|season/i.test(title))return "مسلسلات إسلامية";
