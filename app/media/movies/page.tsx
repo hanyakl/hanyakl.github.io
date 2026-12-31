@@ -47,10 +47,7 @@ export default function MoviesPage() {
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(true);
   const [selected, setSelected] = useState<Work | null>(featured[0]);
-  const [youtubeUrl, setYoutubeUrl] = useState("");
-  const [youtubeError, setYoutubeError] = useState("");
   const videoRef = useRef<HTMLVideoElement>(null);
-  const embedId = selected && !selected.streamUrl ? youtubeId(selected.detailUrl) : "";
 
   useEffect(() => {
     let active = true;
@@ -68,13 +65,6 @@ export default function MoviesPage() {
 
   const visible = useMemo(() => works.filter(w => (filter === "الكل" || (filter === "أفلام" ? w.category === "فيلم" : filter === "مسلسلات" ? w.category === "مسلسل" : w.category === "وثائقي")) && [w.title,w.description,w.source].join(" ").toLowerCase().includes(query.toLowerCase())), [works,filter,query]);
 
-  function playYouTube() {
-    const id = youtubeId(youtubeUrl.trim());
-    if (!id) { setYoutubeError("أدخل رابط فيديو YouTube صحيحًا."); return; }
-    const work: Work = { id: "youtube-" + id, title: "فيديو YouTube", description: "تشغيل داخل مشغل رسالة خير", source: "YouTube", detailUrl: "https://www.youtube.com/watch?v=" + id, category: "فيلم" };
-    setSelected(work); setYoutubeError("");
-  }
-
   function selectWork(work: Work) {
     setSelected(work);
     if (videoRef.current) { videoRef.current.pause(); videoRef.current.removeAttribute("src"); videoRef.current.load(); }
@@ -86,17 +76,20 @@ export default function MoviesPage() {
     <section className="theater">
       <div className="screen">
         {selected?.streamUrl ? <video ref={videoRef} key={selected.id} src={selected.streamUrl} controls playsInline preload="metadata" /> :
-          embedId ? <iframe key={embedId} src={`https://www.youtube-nocookie.com/embed/${embedId}?autoplay=0&rel=0`} title={selected?.title ?? "YouTube"} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen /> :
-          <div className="screen-empty"><b>رسالة خير</b><span>اختر عملًا من المكتبة أو الصق رابط YouTube</span></div>}
+          <div className="screen-empty"><b>رسالة خير</b><span>اختر عملًا متاحًا للتشغيل المباشر من المكتبة</span></div>}
       </div>
       <div className="now"><b>{selected?.title ?? "اختر فيلمًا أو مسلسلًا"}</b><small>{selected?.source ?? "مشغل رسالة خير"}</small></div>
-      <div className="youtube"><input value={youtubeUrl} onChange={e=>setYoutubeUrl(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")playYouTube();}} placeholder="الصق رابط فيديو YouTube هنا…" aria-label="رابط يوتيوب"/><button onClick={playYouTube}>تشغيل YouTube داخل المشغل</button></div>
-      {youtubeError && <p className="error">{youtubeError}</p>}
-      <p className="hint">يعمل التشغيل الداخلي مع فيديوهات YouTube التي تسمح بالتضمين، ومع ملفات MP4/WebM المتاحة قانونيًا. بعض المكتبات تمنع التضمين؛ افتحها من زر المكتبة.</p>
+      <div className="player-controls">
+        <button aria-label="السابق" onClick={() => { const i=visible.findIndex(w=>w.id===selected?.id); if(i>0) selectWork(visible[i-1]); }}>السابق</button>
+        <button className="play" aria-label="تشغيل أو إيقاف" onClick={() => { if(videoRef.current){ if(videoRef.current.paused) void videoRef.current.play(); else videoRef.current.pause(); } }}>▶ / إيقاف</button>
+        <button aria-label="التالي" onClick={() => { const i=visible.findIndex(w=>w.id===selected?.id); if(i>=0 && i<visible.length-1) selectWork(visible[i+1]); }}>التالي</button>
+        <button aria-label="الصوت" onClick={() => { if(videoRef.current) videoRef.current.muted=!videoRef.current.muted; }}>الصوت</button>
+      </div>
+      <p className="hint">يعرض المشغل الأعمال التي توفر رابط بث مباشر متوافقًا. لا يمكن تشغيل صفحات المكتبات الخارجية داخل المشغل ما لم تسمح بالتضمين وتوفر رابط تشغيل صالحًا.</p>
     </section>
     <section className="catalog-section"><div className="heading"><div><small>UNIFIED LIBRARY</small><h2>المكتبة الموحدة للأفلام والمسلسلات</h2></div><span>{works.length} عملًا</span></div>
       <div className="search"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="ابحث عن فيلم أو مسلسل…" aria-label="بحث"/><div>{["الكل","أفلام","مسلسلات","وثائقيات"].map(x=><button key={x} className={filter===x?"active":""} onClick={()=>setFilter(x)}>{x}</button>)}</div></div>
-      {loading ? <p className="empty">جارٍ تحميل المكتبة…</p> : <div className="grid">{visible.map(w=><button className={selected?.id===w.id?"work active":"work"} key={w.id} onClick={()=>selectWork(w)}><span className="poster" style={w.posterUrl?{backgroundImage:`linear-gradient(0deg,#000b,#0002),url(${w.posterUrl})`}:undefined}>▶</span><span className="copy"><b>{w.title}</b><small>{w.category}{w.year?" · "+w.year:""}</small><em>{w.source}</em><em>{w.streamUrl?"تشغيل مباشر داخل المشغل":youtubeId(w.detailUrl)?"YouTube · تشغيل داخلي":"فتح لدى الناشر الرسمي"}</em></span></button>)}</div>}
+      {loading ? <p className="empty">جارٍ تحميل المكتبة…</p> : <div className="grid">{visible.map(w=><button className={selected?.id===w.id?"work active":"work"} key={w.id} onClick={()=>selectWork(w)}><span className="poster" style={w.posterUrl?{backgroundImage:`linear-gradient(0deg,#000b,#0002),url(${w.posterUrl})`}:undefined}>▶</span><span className="copy"><b>{w.title}</b><small>{w.category}{w.year?" · "+w.year:""}</small><em>{w.source}</em><em>{w.streamUrl?"تشغيل مباشر داخل المشغل":w.streamUrl?"تشغيل مباشر داخل المشغل":"لا يتوفر بث مباشر داخل المشغل"}</em></span></button>)}</div>}
       {!loading && !visible.length && <p className="empty">لا توجد نتائج مطابقة.</p>}
     </section>
     <section className="libraries"><div className="heading"><div><small>OFFICIAL LIBRARIES</small><h2>المكتبات الموحدة</h2></div></div><div className="library-grid">{libraries.map(l=><a key={l.title} href={l.url} target="_blank" rel="noopener noreferrer"><small>{l.tag}</small><b>{l.title}</b><p>{l.description}</p><strong>فتح المكتبة ↗</strong></a>)}</div></section>
@@ -108,12 +101,12 @@ export default function MoviesPage() {
       .theater{padding:14px;border:1px solid #6b532c;border-radius:18px;background:linear-gradient(145deg,#211a10,#100f0c);box-shadow:0 18px 55px #0008}
       .screen{width:100%;aspect-ratio:16/9;background:#000;border:5px solid #342918;border-radius:12px;overflow:hidden;display:grid;place-items:center}.screen video,.screen iframe{width:100%;height:100%;border:0;object-fit:contain;background:#000}.screen-empty{display:grid;gap:10px;text-align:center;color:#d7bd7e}.screen-empty b{font-size:clamp(24px,5vw,42px)}.screen-empty span{font-size:13px;color:#9d927d}
       .now{display:flex;flex-direction:column;align-items:center;gap:5px;padding:13px}.now b{color:#f0d99f}.now small,.hint{color:#a99c83;font-size:11px;text-align:center;line-height:1.8}
-      .youtube{display:flex;gap:9px;max-width:760px;margin:8px auto}.youtube input,.search input{min-width:0;flex:1;background:#0c0b09;border:1px solid #65502c;border-radius:9px;padding:12px;color:#fff;font-size:13px}.youtube button{border:0;border-radius:9px;padding:11px 16px;background:linear-gradient(135deg,#efd58f,#b88a3c);color:#17130b;font-weight:800;cursor:pointer}.error{color:#ffb2a6;text-align:center;font-size:12px}.hint{margin:7px 0 0}
+      .player-controls{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;margin:10px auto}.player-controls button{border:1px solid #806638;border-radius:30px;padding:10px 18px;background:#17130d;color:#e8ca80;font-weight:700;cursor:pointer}.player-controls .play{background:linear-gradient(135deg,#efd58f,#b88a3c);color:#17130b;min-width:120px}.search input{min-width:0;flex:1;background:#0c0b09;border:1px solid #65502c;border-radius:9px;padding:12px;color:#fff;font-size:13px}.hint{margin:7px 0 0}
       .catalog-section,.libraries{margin-top:34px}.heading{display:flex;justify-content:space-between;align-items:end;gap:12px}.heading h2{font-size:22px;color:#e8ca80;margin:6px 0}.heading>span{color:#a99c83;font-size:11px}.search{display:grid;gap:10px;margin:14px 0}.search>div{display:flex;gap:7px;flex-wrap:wrap}.search button{border:1px solid #5d4929;background:#17130d;color:#ddc994;padding:8px 15px;border-radius:30px;cursor:pointer}.search button.active{background:#d6b66d;color:#17130b}
       .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:11px}.work{display:flex;align-items:center;gap:11px;text-align:right;padding:10px;border:1px solid #493b25;border-radius:13px;background:#14110d;color:inherit;cursor:pointer}.work.active,.work:hover{border-color:#d7b96d;background:#241c11}.poster{flex:none;width:76px;height:82px;border-radius:9px;border:1px solid #735b31;background:linear-gradient(145deg,#342714,#090908);background-size:cover;background-position:center;display:grid;place-items:center;color:#e8ca80;font-size:23px}.copy{display:grid;gap:5px;min-width:0}.copy b{font-size:13px;color:#f0d99f}.copy small{font-size:11px;color:#c8a45e}.copy em{font-size:10px;color:#a99c83;font-style:normal}
       .library-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}.library-grid a{display:flex;flex-direction:column;gap:9px;padding:17px;border:1px solid #514126;border-radius:13px;background:#17130e;color:inherit;text-decoration:none;min-height:150px}.library-grid small,.library-grid strong{color:#d7b96d;font-size:11px}.library-grid b{color:#f0d99f}.library-grid p{font-size:12px;line-height:1.8;color:#b8ad9a;margin:0;flex:1}footer{justify-content:center;margin:36px 0 8px}
       .empty{padding:20px;text-align:center;color:#b8ad9a;border:1px dashed #67512e;border-radius:12px}
-      @media(max-width:600px){.youtube{flex-direction:column}.youtube button{width:100%}.heading{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}}
+      @media(max-width:600px){.player-controls{gap:6px}.player-controls button{padding:9px 13px}.heading{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}}
     `}</style>
   </main>;
 }
