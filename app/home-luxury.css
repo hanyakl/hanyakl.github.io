@@ -124,3 +124,5 @@
 @media (prefers-reduced-motion: reduce) {
   .luxury-category, .article-card, .luxury-nav a { transition: none; }
 }
+
+/* Production build includes the complete luxury homepage. */
