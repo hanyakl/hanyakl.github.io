@@ -26,13 +26,13 @@ export default function HomeReference() {
     ["academy","/academy","أكاديمية رسالة خير"],
     ["radio","/radio","راديو رسالة خير"],
     ["article","/daily-articles","مقال اليوم"],
-    ["settings","/about","الإعدادات"],
+    ["settings","/about","عن المنصة"],
     ["more","/projects","المزيد"],
-    ["favorites","/library","المفضلة"],
+    ["favorites","/library","استكشف المكتبة"],
     ["home","/","الرئيسية"],
-    ["downloads","/library/quran","التنزيلات"],
+    ["downloads","/library/quran","القرآن الكريم"],
     ["journey","/journey","المتابعة"],
-    ["search","/library","بحث"]
+    ["search","/library","البحث في المكتبة"]
   ] as const;
 
   return <main className="rh-exact" dir="rtl" aria-label="الصفحة الرئيسية لرسالة خير">
