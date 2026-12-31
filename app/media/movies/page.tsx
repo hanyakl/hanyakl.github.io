@@ -7,6 +7,8 @@ type Category = "أفلام إسلامية" | "مسلسلات إسلامية" | 
 type Work = { id:string; title:string; description:string; source:string; detailUrl:string; posterUrl?:string; streamUrl?:string; category:Category; license?:string; year?:string };
 
 const featured: Work[] = [
+  { id:"kids-islamweb", title:"بنين وبنات – كرتون إسلامي وقصص الأنبياء", description:"القناة الرسمية لموقع إسلام ويب: قصص الأنبياء، حياة النبي ﷺ، القرآن، الأخلاق وعظماء الإسلام.", source:"قناة بنين وبنات الرسمية · Islamweb", detailUrl:"https://www.youtube.com/playlist?list=UU pnXhjyFQL5JJMBqN215skg".replace(" ",""), category:"أطفال وكرتون" },
+  { id:"kids-alam", title:"عالم الأطفال – عمر وإخوته وعائشة وصديقاتها", description:"رسوم متحركة إسلامية وقصص تربوية للأطفال عن الآداب والعبادات والسيرة والقيم.", source:"قناة عالم الأطفال · مركز الدعوة الإسلامية", detailUrl:"https://www.youtube.com/playlist?list=UU F_3yXu5rVcWPrRggtlocJw".replace(" ",""), category:"أطفال وكرتون" },
   { id:"hijra", title:"هجرة الرسول ﷺ", description:"عمل تاريخي عن الهجرة النبوية.", source:"YouTube", detailUrl:"https://www.youtube.com/watch?v=kokK9C6cNI0", posterUrl:"https://i.ytimg.com/vi/kokK9C6cNI0/hqdefault.jpg", category:"أفلام إسلامية", year:"1964" },
   { id:"sultan", title:"السلطان والقديس", description:"وثائقي تاريخي عن صلاح الدين الأيوبي والقديس فرنسيس.", source:"Unity Productions Foundation", detailUrl:"https://www.youtube.com/watch?v=53h52Vp0pus", posterUrl:"https://i.ytimg.com/vi/53h52Vp0pus/hqdefault.jpg", category:"أفلام إسلامية", year:"2025" },
 ];
@@ -19,7 +21,7 @@ const categories: {name:Category; icon:string; description:string}[] = [
 ];
 
 function youtubeId(url:string){try{const u=new URL(url);if(u.hostname.includes("youtu.be"))return u.pathname.slice(1).split("/")[0];if(u.hostname.includes("youtube.com")){if(u.pathname==="/watch")return u.searchParams.get("v")??"";const p=u.pathname.split("/").filter(Boolean);if(["embed","shorts","live"].includes(p[0]))return p[1]??"";}}catch{}return "";}
-function classify(title:string):Category{
+function youtubePlaylistId(url:string){try{return new URL(url).searchParams.get("list")??""}catch{return ""}}\nfunction classify(title:string):Category{
   if(/طفل|أطفال|كرتون|انيميشن|animation|cartoon|kids|children|قصة.*صغير/i.test(title))return "أطفال وكرتون";
   if(/خطبة|خطب|درس|دروس|محاضرة|محاضرات|موعظة|lecture|sermon|khutbah|lesson/i.test(title))return "خطب ودروس";
   if(/مسلسل|حلقات|الحلقة|series|episode|season/i.test(title))return "مسلسلات إسلامية";
@@ -32,7 +34,7 @@ export default function MoviesPage(){
  useEffect(()=>{let live=true;fetch("/api/media/library",{cache:"no-store"}).then(r=>r.json()).then(data=>{if(!live)return;const items:Work[]=(data.items??[]).map((x:any)=>({id:"ia-"+x.id,title:x.title,description:x.description||"مادة مرئية من مصدر مفتوح.",source:x.source||"Internet Archive",detailUrl:x.detailUrl,posterUrl:x.posterUrl,streamUrl:x.streamUrl,category:x.category||classify(x.title),license:x.license,year:x.year}));setWorks([...featured,...items]);}).catch(()=>{}).finally(()=>{if(live)setLoading(false)});return()=>{live=false}},[]);
  const visible=useMemo(()=>works.filter(w=>w.category===active&&[w.title,w.description,w.source].join(" ").toLowerCase().includes(query.toLowerCase())),[works,active,query]);
  function choose(w:Work){setSelected(w);setPlaying(false);setStarted(false);setNotice("المادة جاهزة. اضغط تشغيل.");if(videoRef.current){videoRef.current.pause();videoRef.current.removeAttribute("src");videoRef.current.load();}}
- function play(){if(!selected)return;if(selected.streamUrl){const v=videoRef.current;if(v){if(v.paused)void v.play().then(()=>setPlaying(true)).catch(()=>setNotice("تعذر التشغيل من المصدر حاليًا."));else v.pause();}return;}if(youtubeId(selected.detailUrl)){if(!started){setStarted(true);setPlaying(true);setNotice("جارٍ فتح العرض داخل المشغل.");}else{const next=!playing;frameRef.current?.contentWindow?.postMessage(JSON.stringify({event:"command",func:next?"playVideo":"pauseVideo",args:[]}),"*");setPlaying(next);}}}
+ function play(){if(!selected)return;if(selected.streamUrl){const v=videoRef.current;if(v){if(v.paused)void v.play().then(()=>setPlaying(true)).catch(()=>setNotice("تعذر التشغيل من المصدر حاليًا."));else v.pause();}return;}if(youtubeId(selected.detailUrl)||youtubePlaylistId(selected.detailUrl)){if(!started){setStarted(true);setPlaying(true);setNotice("جارٍ فتح العرض داخل المشغل.");}else{const next=!playing;frameRef.current?.contentWindow?.postMessage(JSON.stringify({event:"command",func:next?"playVideo":"pauseVideo",args:[]}),"*");setPlaying(next);}}}
  async function fullscreen(){try{if(screenRef.current&&!document.fullscreenElement)await screenRef.current.requestFullscreen();else if(document.fullscreenElement)await document.exitFullscreen()}catch{setNotice("ملء الشاشة غير مدعوم في هذا المتصفح.")}}
  return <main className="rk-media" dir="rtl">
   <nav><Link href="/media">← مركز الميديا</Link><Link href="/">الرئيسية</Link></nav>
@@ -42,7 +44,7 @@ export default function MoviesPage(){
    <div className="screen-head"><span>● شاشة رسالة خير</span><small>{active}</small></div>
    <div className="screen" ref={screenRef}>
     {selected?.streamUrl?<video ref={videoRef} key={selected.id} src={selected.streamUrl} controls playsInline preload="metadata" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onError={()=>setNotice("تعذر تشغيل الملف من المصدر حاليًا.")}/>:
-     selected&&youtubeId(selected.detailUrl)?started?<iframe ref={frameRef} key={selected.id} src={"https://www.youtube.com/embed/"+youtubeId(selected.detailUrl)+"?autoplay=1&controls=1&playsinline=1&rel=0&enablejsapi=1"} title={selected.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen/>:<div className="placeholder"><span>▶</span><b>{selected.title}</b><small>اضغط تشغيل لبدء العرض داخل المنصة</small></div>:
+     selected&&(youtubeId(selected.detailUrl)||youtubePlaylistId(selected.detailUrl))?started?<iframe ref={frameRef} key={selected.id} src={youtubePlaylistId(selected.detailUrl)?"https://www.youtube.com/embed/videoseries?list="+youtubePlaylistId(selected.detailUrl)+"&autoplay=1&controls=1&playsinline=1":"https://www.youtube.com/embed/"+youtubeId(selected.detailUrl)+"?autoplay=1&controls=1&playsinline=1&rel=0&enablejsapi=1"} title={selected.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen/>:<div className="placeholder"><span>▶</span><b>{selected.title}</b><small>اضغط تشغيل لعرض الحلقات داخل المنصة</small></div>:
      <div className="placeholder"><span>✦</span><b>اختر محتوى إسلاميًا</b><small>اختر عملاً من القائمة أسفل الشاشة</small></div>}
    </div>
    <div className="now"><b>{selected?.title??"لم يتم اختيار محتوى"}</b><small>{notice}</small></div>
