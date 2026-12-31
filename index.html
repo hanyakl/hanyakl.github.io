@@ -207,7 +207,7 @@ function tickPrayerClock(){
  if(next){const diff=Math.max(0,next.dt-now);const hh=String(Math.floor(diff/3600000)).padStart(2,"0"),mm=String(Math.floor(diff%3600000/60000)).padStart(2,"0"),ss=String(Math.floor(diff%60000/1000)).padStart(2,"0");$("nextPrayerTitle").textContent=names[next.p]+(next.key.includes("tomorrow")?" غدًا":"");$("nextPrayerCountdown").textContent=hh+":"+mm+":"+ss;
  document.querySelectorAll(".prayer-time-row").forEach(e=>e.classList.remove("active"));const active=$("rk-prayer-"+next.p);if(active)active.classList.add("active");
  }
- if(alertEnabled){["Fajr","Dhuhr","Asr","Maghrib","Isha"].forEach(p=>{const tm=cleanTime(prayerData.timings[p]);if(!/^\\d\\d:\\d\\d$/.test(tm))return;const [ph,pm]=tm.split(":").map(Number);const at=new Date();at.setHours(ph,pm,0,0);const key=localDate()+"-"+p;if(now>=at&&now-at<60000&&!notified.has(key)){notified.add(key);notifyPrayer(p,tm);playPrayerAdhan();}})}
+ if(alertEnabled){["Fajr","Dhuhr","Asr","Maghrib","Isha"].forEach(p=>{const tm=cleanTime(prayerData.timings[p]);if(!/^\d\d:\d\d$/.test(tm))return;const [ph,pm]=tm.split(":").map(Number);const at=new Date();at.setHours(ph,pm,0,0);const key=localDate()+"-"+p;if(now>=at&&now-at<60000&&!notified.has(key)){notified.add(key);notifyPrayer(p,tm);playPrayerAdhan();}})}
 }
 async function enableAlerts(){
  if(!("Notification"in window)){status("هذا المتصفح لا يدعم التنبيهات.");return}
