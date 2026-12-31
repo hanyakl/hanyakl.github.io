@@ -35,10 +35,10 @@ const categories: {name:Category; icon:string; description:string}[] = [
 
 function youtubeId(url:string){try{const u=new URL(url);if(u.hostname.includes("youtu.be"))return u.pathname.slice(1).split("/")[0];if(u.hostname.includes("youtube.com")){if(u.pathname==="/watch")return u.searchParams.get("v")??"";const p=u.pathname.split("/").filter(Boolean);if(["embed","shorts","live"].includes(p[0]))return p[1]??"";}}catch{}return "";}
 function youtubePlaylistId(url:string){try{return new URL(url).searchParams.get("list")??""}catch{return ""}}
+// IDs verified against the official YouTube channel pages.
 const channelIds:Record<string,string>={
  "@AlHuwayni":"UC43bHWI3eZwfxOONWdQBi-w",
  "@ibnothaimeentv":"UCtF3YygTiodnYSw8vD3UJtQ",
- "@Nabulsi1":"UCvwDvEh9i7Ge8bs_tw6nrrA",
 };
 function youtubeChannelUploads(url:string){
  try{
@@ -91,7 +91,7 @@ export default function MoviesPage(){
    <div className="screen-head"><span>● شاشة رسالة خير</span><small>{active}</small></div>
    <div className="screen" ref={screenRef}>
     {selected?.streamUrl?<video ref={videoRef} key={selected.id} src={selected.streamUrl} controls playsInline preload="metadata" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onEnded={()=>{setNotice("انتهت الحلقة؛ جارٍ الانتقال إلى التالية.");setAutoAdvance(true);moveSelection(1);}} onError={()=>setNotice("تعذر تشغيل الملف من المصدر حاليًا.")}/>:
-     selected&&(youtubeId(selected.detailUrl)||youtubePlaylistId(selected.detailUrl))?started?<iframe ref={frameRef} key={selected.id} src={youtubeEmbedUrl(selected.detailUrl)} title={selected.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen/>:<div className="placeholder"><span>▶</span><b>{selected.title}</b><small>اضغط تشغيل لعرض الحلقات داخل المنصة</small></div>:
+     selected&&canPlayInside(selected.detailUrl)?started?<iframe ref={frameRef} key={selected.id} src={youtubeEmbedUrl(selected.detailUrl)} title={selected.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen/>:<div className="placeholder"><span>▶</span><b>{selected.title}</b><small>اضغط تشغيل لعرض الحلقات داخل المنصة</small></div>:
      <div className="placeholder"><span>✦</span><b>اختر محتوى إسلاميًا</b><small>اختر عملاً من القائمة أسفل الشاشة</small></div>}
    </div>
    <div className="now"><b>{selected?.title??"لم يتم اختيار محتوى"}</b><small>{notice}</small></div>
