@@ -10,16 +10,12 @@ type Work = {
 };
 
 const libraries = [
-  { title: "قبس – أفلام قصص الأنبياء", description: "أفلام وحلقات ورسوم إسلامية من مكتبة قبس.", url: "https://myqabas.com/episodes", tag: "أفلام وحلقات" },
-  { title: "يقين – مكتبة المشاهدة", description: "سلاسل مرئية في السيرة والصحابة والقرآن.", url: "https://yaqeeninstitute.org/watch", tag: "سلاسل ودروس" },
-  { title: "إسلام تشانل – الدراما", description: "أعمال درامية وسلاسل تاريخية من الناشر.", url: "https://watch.islamchannel.tv/series/playlist/76", tag: "دراما تاريخية" },
-  { title: "مكتبة إسلام تشانل", description: "برامج وأعمال منشورة رسميًا.", url: "https://watch.islamchannel.tv/", tag: "مكتبة مرئية" },
+  { title: "يقين – مكتبة المشاهدة المجانية", description: "أكثر من 2000 فيديو وسلسلة إسلامية مجانية بالكامل، دون اشتراك أو دفع.", url: "https://yaqeeninstitute.org/watch", tag: "مجانية بالكامل" },
 ];
 
 const featured: Work[] = [
   { id: "hijra", title: "هجرة الرسول ﷺ", description: "الفيلم التاريخي المصري المنشور على يوتيوب.", source: "IMedia Movies · YouTube", detailUrl: "https://www.youtube.com/watch?v=kokK9C6cNI0", posterUrl: "https://i.ytimg.com/vi/kokK9C6cNI0/hqdefault.jpg", category: "فيلم", year: "1964" },
   { id: "sultan", title: "السلطان والقديس", description: "وثائقي تاريخي من الجهة المنتجة.", source: "Unity Productions Foundation", detailUrl: "https://www.upf.tv/films/sultan-and-the-saint/", posterUrl: "https://i.ytimg.com/vi/53h52Vp0pus/hqdefault.jpg", category: "وثائقي", year: "2025" },
-  { id: "omar", title: "عمر – الحلقة الأولى", description: "صفحة الحلقة لدى الناشر الرسمي؛ قد تتطلب اشتراكًا.", source: "Apple TV", detailUrl: "https://tv.apple.com/jo/episode/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-1/umc.cmc.329vgo2hk3zxhi7unxchr0k6j?l=ar&showId=umc.cmc.4dfdqr387gqcaw9sbft0e34ct", category: "مسلسل", year: "2020" },
 ];
 
 function youtubeId(url: string) {
@@ -102,7 +98,7 @@ export default function MoviesPage() {
     </section>
     <section className="catalog-section"><div className="heading"><div><small>UNIFIED LIBRARY</small><h2>المكتبة الموحدة للأفلام والمسلسلات</h2></div><span>{works.length} عملًا</span></div>
       <div className="search"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="ابحث عن فيلم أو مسلسل…" aria-label="بحث"/><div>{["الكل","أفلام","مسلسلات","وثائقيات"].map(x=><button key={x} className={filter===x?"active":""} onClick={()=>setFilter(x)}>{x}</button>)}</div></div>
-      {loading ? <p className="empty">جارٍ تحميل المكتبة…</p> : <div className="grid">{visible.map(w=><button className={selected?.id===w.id?"work active":"work"} key={w.id} onClick={()=>selectWork(w)}><span className="poster" style={w.posterUrl?{backgroundImage:`linear-gradient(0deg,#000b,#0002),url(${w.posterUrl})`}:undefined}>▶</span><span className="copy"><b>{w.title}</b><small>{w.category}{w.year?" · "+w.year:""}</small><em>{w.source}</em><em>{w.streamUrl?"تشغيل مباشر داخل المشغل":w.streamUrl?"تشغيل مباشر داخل المشغل":"لا يتوفر بث مباشر داخل المشغل"}</em></span></button>)}</div>}
+      {loading ? <p className="empty">جارٍ تحميل المكتبة…</p> : <div className="grid">{visible.map(w=><button className={selected?.id===w.id?"work active":"work"} key={w.id} onClick={()=>selectWork(w)}><span className="poster" style={w.posterUrl?{backgroundImage:`linear-gradient(0deg,#000b,#0002),url(${w.posterUrl})`}:undefined}>▶</span><span className="copy"><b>{w.title}</b><small>{w.category}{w.year?" · "+w.year:""}</small><em>{w.source}</em><em>{w.streamUrl?"تشغيل مباشر داخل المشغل":"لا يتوفر بث مباشر داخل المشغل"}</em></span></button>)}</div>}
       {!loading && !visible.length && <p className="empty">لا توجد نتائج مطابقة.</p>}
     </section>
     <section className="libraries"><div className="heading"><div><small>OFFICIAL LIBRARIES</small><h2>المكتبات الموحدة</h2></div></div><div className="library-grid">{libraries.map(l=><button type="button" key={l.title} className={selectedLibrary?.url===l.url?"library-card active":"library-card"} onClick={()=>openLibrary(l)}><small>{l.tag}</small><b>{l.title}</b><p>{l.description}</p><strong>عرض داخل المشغل ←</strong></button>)}</div></section>
