@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 
 export const runtime = "edge";
 
-type MediaCategory = "أفلام إسلامية" | "مسلسلات إسلامية" | "خطب ودروس" | "أطفال وكرتون";
+type MediaCategory = "أفلام إسلامية" | "مسلسلات إسلامية" | "خطب ودروس" | "أطفال وكرتون" | "قصص الأنبياء" | "السيرة النبوية" | "قصص الصحابة";
 type ArchiveDoc = { identifier?: string; title?: string; year?: string | number };
 type ArchiveFile = { name?: string; format?: string; size?: string };
 type ArchiveMetadata = {
@@ -18,10 +18,13 @@ const searches: { category: MediaCategory; query: string }[] = [
   { category: "مسلسلات إسلامية", query: `mediatype:movies AND (title:(series OR episode OR مسلسل OR حلقات OR السيرة OR الأنبياء) OR subject:(series OR episode OR مسلسل OR سيرة OR أنبياء))` },
   { category: "خطب ودروس", query: `(mediatype:audio OR mediatype:movies) AND (title:(khutbah OR lecture OR sermon OR درس OR دروس OR خطبة OR محاضرة OR تفسير OR موعظة) OR subject:(lecture OR sermon OR khutbah OR تفسير OR دروس OR خطب))` },
   { category: "أطفال وكرتون", query: `mediatype:movies AND (title:(kids OR children OR cartoon OR animation OR أطفال OR كرتون OR قصص الأنبياء) OR subject:(kids OR children OR cartoon OR أطفال OR كرتون OR تعليم))` },
+  { category: "قصص الأنبياء", query: `(mediatype:movies OR mediatype:audio) AND (title:("قصص الأنبياء" OR prophets OR prophet OR Moses OR Ibrahim OR Yusuf OR Jesus OR Noah OR الأنبياء OR موسى OR إبراهيم OR يوسف OR نوح OR عيسى) OR subject:(prophets OR قصص الأنبياء OR أنبياء))` },
+  { category: "السيرة النبوية", query: `(mediatype:movies OR mediatype:audio) AND (title:("Prophet Muhammad" OR seerah OR sirah OR biography OR السيرة OR "محمد رسول الله" OR غزوات) OR subject:(seerah OR sirah OR السيرة OR السيرة النبوية))` },
+  { category: "قصص الصحابة", query: `(mediatype:movies OR mediatype:audio) AND (title:(companions OR sahaba OR sahabah OR صحابة OR الصحابة OR الخلفاء OR "Abu Bakr" OR "Umar ibn") OR subject:(companions OR sahaba OR صحابة OR الصحابة))` },
 ];
 
 function clean(value: string) {
-  return value.replace(/<[^>]*>/g, " ").replace(/\\s+/g, " ").trim().slice(0, 420);
+  return value.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 420);
 }
 
 async function readItem(item: ArchiveDoc, category: MediaCategory) {
@@ -36,13 +39,13 @@ async function readItem(item: ArchiveDoc, category: MediaCategory) {
     const metadata = data.metadata ?? {};
     const file = (data.files ?? []).find((entry) => {
       const name = entry.name ?? "";
-      return /\\.(mp4|m4v|webm|ogv|mp3|m4a|ogg|oga|wav)$/i.test(name)
-        && !/(thumb|sample|preview|_meta\\.xml|_files\\.xml)/i.test(name);
+      return /\.(mp4|m4v|webm|ogv|mp3|m4a|ogg|oga|wav)$/i.test(name)
+        && !/(thumb|sample|preview|_meta\.xml|_files\.xml)/i.test(name);
     });
     if (!file?.name) return null;
     const description = Array.isArray(metadata.description) ? metadata.description.join(" ") : metadata.description ?? "";
     const creator = Array.isArray(metadata.creator) ? metadata.creator.join(", ") : metadata.creator ?? "";
-    const isAudio = /\\.(mp3|m4a|ogg|oga|wav)$/i.test(file.name);
+    const isAudio = /\.(mp3|m4a|ogg|oga|wav)$/i.test(file.name);
     return {
       id: item.identifier,
       title: metadata.title ?? item.title ?? item.identifier,
