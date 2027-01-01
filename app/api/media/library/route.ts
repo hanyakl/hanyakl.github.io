@@ -2,16 +2,8 @@ import { NextResponse } from "next/server";
 
 export const runtime = "edge";
 
-type ArchiveDoc = { identifier?: string; title?: string; year?: string | number };
 type MediaCategory = "أفلام إسلامية" | "مسلسلات إسلامية" | "خطب ودروس" | "أطفال وكرتون";
-
-function classify(title: string, description: string): MediaCategory {
-  const text = (title + " " + description).toLowerCase();
-  if (/طفل|أطفال|كرتون|انيميشن|animation|cartoon|kids|children/.test(text)) return "أطفال وكرتون";
-  if (/خطبة|خطب|درس|دروس|محاضرة|محاضرات|موعظة|lecture|sermon|khutbah|lesson/.test(text)) return "خطب ودروس";
-  if (/مسلسل|حلقات|الحلقة|series|episode|season/.test(text)) return "مسلسلات إسلامية";
-  return "أفلام إسلامية";
-}
+type ArchiveDoc = { identifier?: string; title?: string; year?: string | number };
 type ArchiveFile = { name?: string; format?: string; size?: string };
 type ArchiveMetadata = {
   metadata?: { title?: string; description?: string | string[]; creator?: string | string[]; year?: string };
@@ -19,70 +11,95 @@ type ArchiveMetadata = {
 };
 
 const SEARCH = "https://archive.org/advancedsearch.php?q=";
-const query = 'mediatype:movies AND (title:(Islam OR Quran OR Muslim OR Prophet OR Seerah OR Hadith OR khutbah OR lecture OR sermon OR children OR kids OR cartoon OR animation OR الإسلام OR إسلامي OR القرآن OR السيرة OR المسلمون OR الأنبياء OR خطبة OR محاضرة OR درس OR أطفال OR كرتون OR صحابة OR تاريخ) OR subject:(Islam OR Quran OR Muslim OR Prophet OR Seerah OR Hadith OR Islamic OR children OR cartoon OR الإسلام OR القرآن OR السيرة OR خطب OR دروس OR أطفال OR كرتون))';
-const fields = "identifier,title,year";
+const terms = '(title:(Islam OR Islamic OR Quran OR Muslim OR Prophet OR Seerah OR Hadith OR khutbah OR lecture OR sermon OR children OR kids OR cartoon OR animation OR الإسلام OR إسلامي OR القرآن OR السيرة OR المسلمون OR الأنبياء OR خطبة OR محاضرة OR درس OR أطفال OR كرتون OR صحابة OR تاريخ) OR subject:(Islam OR Islamic OR Quran OR Muslim OR Prophet OR Seerah OR Hadith OR children OR cartoon OR الإسلام OR القرآن OR السيرة OR خطب OR دروس OR أطفال OR كرتون) OR description:(Islamic OR Quran OR Muslim OR Prophet OR lecture OR sermon OR children OR الإسلام OR القرآن OR محاضرة OR خطبة OR أطفال))';
 
-async function readItem(item: ArchiveDoc) {
+const searches: { category: MediaCategory; query: string }[] = [
+  { category: "أفلام إسلامية", query: `mediatype:movies AND ${terms}` },
+  { category: "مسلسلات إسلامية", query: `mediatype:movies AND (title:(series OR episode OR مسلسل OR حلقات OR السيرة OR الأنبياء) OR subject:(series OR episode OR مسلسل OR سيرة OR أنبياء))` },
+  { category: "خطب ودروس", query: `(mediatype:audio OR mediatype:movies) AND (title:(khutbah OR lecture OR sermon OR درس OR دروس OR خطبة OR محاضرة OR تفسير OR موعظة) OR subject:(lecture OR sermon OR khutbah OR تفسير OR دروس OR خطب))` },
+  { category: "أطفال وكرتون", query: `mediatype:movies AND (title:(kids OR children OR cartoon OR animation OR أطفال OR كرتون OR قصص الأنبياء) OR subject:(kids OR children OR cartoon OR أطفال OR كرتون OR تعليم))` },
+];
+
+function clean(value: string) {
+  return value.replace(/<[^>]*>/g, " ").replace(/\\s+/g, " ").trim().slice(0, 420);
+}
+
+async function readItem(item: ArchiveDoc, category: MediaCategory) {
   if (!item.identifier) return null;
   try {
     const response = await fetch(`https://archive.org/metadata/${encodeURIComponent(item.identifier)}`, {
-      headers: { "Accept": "application/json" },
+      headers: { Accept: "application/json" },
       signal: AbortSignal.timeout(6500),
     });
     if (!response.ok) return null;
     const data = await response.json() as ArchiveMetadata;
     const metadata = data.metadata ?? {};
-    const license = metadata.licenseurl ?? metadata.rights ?? "";
-    if (!/creativecommons\.org\/licenses\/(by|by-sa)|public.?domain/i.test(license)) return null;
     const file = (data.files ?? []).find((entry) => {
       const name = entry.name ?? "";
-      return /\.(mp4|webm)$/i.test(name) && !/thumb|sample|preview/i.test(name);
+      return /\\.(mp4|m4v|webm|ogv|mp3|m4a|ogg|oga|wav)$/i.test(name)
+        && !/(thumb|sample|preview|_meta\\.xml|_files\\.xml)/i.test(name);
     });
     if (!file?.name) return null;
     const description = Array.isArray(metadata.description) ? metadata.description.join(" ") : metadata.description ?? "";
     const creator = Array.isArray(metadata.creator) ? metadata.creator.join(", ") : metadata.creator ?? "";
+    const isAudio = /\\.(mp3|m4a|ogg|oga|wav)$/i.test(file.name);
     return {
       id: item.identifier,
       title: metadata.title ?? item.title ?? item.identifier,
       year: metadata.year ?? String(item.year ?? ""),
       creator,
-      description: String(description).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").slice(0, 420),
-      category: classify(String(metadata.title ?? item.title ?? ""), String(description)),
+      description: clean(String(description)) || "مادة من أرشيف الوسائط.",
+      category,
       source: "Internet Archive",
+      mediaType: isAudio ? "audio" : "video",
       streamUrl: `https://archive.org/download/${encodeURIComponent(item.identifier)}/${file.name.split("/").map(encodeURIComponent).join("/")}`,
       detailUrl: `https://archive.org/details/${encodeURIComponent(item.identifier)}`,
       posterUrl: `https://archive.org/services/img/${encodeURIComponent(item.identifier)}`,
-      format: file.name.toLowerCase().endsWith(".webm") ? "WebM" : "MP4",
+      format: isAudio ? file.name.split(".").pop()?.toUpperCase() : "Video",
     };
   } catch {
     return null;
   }
 }
 
+async function searchCategory(category: MediaCategory, query: string) {
+  const fields = ["identifier", "title", "year"];
+  const url = `${SEARCH}${encodeURIComponent(query)}&${fields.map((field) => `fl[]=${field}`).join("&")}&rows=45&page=1&output=json&sort[]=downloads+desc`;
+  const response = await fetch(url, {
+    headers: { Accept: "application/json" },
+    signal: AbortSignal.timeout(10000),
+  });
+  if (!response.ok) throw new Error("Archive search unavailable");
+  const payload = await response.json() as { response?: { docs?: ArchiveDoc[] } };
+  const docs = payload.response?.docs ?? [];
+  const results = [];
+  for (let index = 0; index < docs.length; index += 8) {
+    const batch = await Promise.all(docs.slice(index, index + 8).map((item) => readItem(item, category)));
+    results.push(...batch.filter((entry): entry is NonNullable<typeof entry> => Boolean(entry)));
+    if (results.length >= 18) break;
+  }
+  return results;
+}
+
 export async function GET() {
   try {
-    const url = `${SEARCH}${encodeURIComponent(query)}&fl[]=${fields.split(",").join("&fl[]=")}&rows=60&page=1&output=json`;
-    const response = await fetch(url, {
-      headers: { "Accept": "application/json" },
-      signal: AbortSignal.timeout(9000),
-      next: { revalidate: 1800 },
+    const groups = await Promise.all(searches.map(async ({ category, query }) => {
+      try { return await searchCategory(category, query); }
+      catch { return []; }
+    }));
+    const seen = new Set<string>();
+    const items = groups.flat().filter((item) => {
+      if (seen.has(item.id)) return false;
+      seen.add(item.id);
+      return true;
     });
-    if (!response.ok) throw new Error("Archive search unavailable");
-    const payload = await response.json() as { response?: { docs?: ArchiveDoc[] } };
-    const docs = payload.response?.docs ?? [];
-    const results: NonNullable<Awaited<ReturnType<typeof readItem>>>[] = [];
-    for (let index = 0; index < docs.length; index += 8) {
-      const batch = await Promise.all(docs.slice(index, index + 8).map(readItem));
-      results.push(...batch.filter((entry): entry is NonNullable<typeof entry> => Boolean(entry)));
-      if (results.length >= 24) break;
-    }
     return NextResponse.json(
-      { items: results.slice(0, 24), source: "Internet Archive", rightsFiltered: false },
+      { items, source: "Internet Archive", categories: searches.map((entry) => entry.category), total: items.length },
       { headers: { "Cache-Control": "public, s-maxage=1800, stale-while-revalidate=3600" } },
     );
   } catch {
     return NextResponse.json(
-      { items: [], source: "Internet Archive", rightsFiltered: false, message: "تعذر تحميل فهرس المواد الآن." },
+      { items: [], source: "Internet Archive", message: "تعذر تحميل فهرس المواد الآن." },
       { status: 200, headers: { "Cache-Control": "no-store" } },
     );
   }
