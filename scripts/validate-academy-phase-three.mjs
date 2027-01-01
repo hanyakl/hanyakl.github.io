@@ -46,8 +46,8 @@ for (const { key, body } of contentBlocks) {
 }
 
 for (const { key, body } of materialBlocks) {
-  const headings = (body.match(/heading\s*:/g) ?? []).length;
-  const activities = (body.match(/activity\s*:/g) ?? []).length;
+  const headings = (body.match(/["\']?heading["\']?\s*:/g) ?? []).length;
+  const activities = (body.match(/["\']?activity["\']?\s*:/g) ?? []).length;
   assert.ok(headings >= 2, `Lesson ${key} needs at least two teaching sections`);
   assert.ok(activities >= 2, `Lesson ${key} needs at least two learning activities`);
   assert.ok(!/(TODO|TBD|يُستكمل قبل الاعتماد|مرجع غير محدد)/.test(body), `Teaching material for ${key} contains an unresolved placeholder`);
