@@ -13,3 +13,21 @@
 .reviewStatus{margin:16px 0 0;padding:10px 12px;border-right:2px solid var(--gold);background:#211b12;color:#d7bd83;font-size:10px;line-height:1.9}
 .phaseTwoTitle{display:block;margin-top:16px;color:var(--gold);font-size:11px}
 @media(max-width:440px){.studyGuide{padding:14px}.studyGuideHead{align-items:flex-start;flex-direction:column;gap:4px}}
+
+.selfAssessment{margin-top:16px;padding:17px;border:1px solid #55452d;background:#11100d}
+.assessmentHead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.assessmentHead b,.assessmentHead small{display:block}
+.assessmentHead b{font-size:13px;color:var(--soft)}
+.assessmentHead small{font-size:10px;color:var(--muted);margin-top:4px}
+.assessmentHead>span{font-size:11px;color:var(--gold);white-space:nowrap}
+.assessmentMeter{height:4px;background:#393329;margin:13px 0 7px;overflow:hidden}
+.assessmentMeter i{display:block;height:100%;background:var(--gold);transition:width .2s}
+.assessmentItem{padding:12px 0;border-top:1px solid #302b23}
+.assessmentItem p{font-size:11px;line-height:1.9;color:#d2cabb;margin:0 0 9px}
+.assessmentItem>div{display:flex;flex-wrap:wrap;gap:7px}
+.assessmentChoice,.masteredChoice,.reviewChoiceActive{padding:7px 11px;border:1px solid #55452d;background:#191713;color:#c8c0b3;font:600 10px "Cairo",sans-serif;cursor:pointer}
+.masteredChoice{border-color:#8b7545;background:#282316;color:#e8d39e}
+.reviewChoiceActive{border-color:#8d6650;background:#2a1c16;color:#e5b69a}
+.assessmentChoice:focus-visible,.masteredChoice:focus-visible,.reviewChoiceActive:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.assessmentFoot{font-size:10px;line-height:1.9;color:var(--muted);margin:12px 0 0}
+@media(max-width:440px){.selfAssessment{padding:13px}.assessmentHead{align-items:flex-start;flex-direction:column}.assessmentItem>div{display:grid;grid-template-columns:1fr 1fr}}
