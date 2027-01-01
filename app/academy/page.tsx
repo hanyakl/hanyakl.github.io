@@ -29,13 +29,15 @@ export default function AcademyPage() {
   const [completed, setCompleted] = useState<string[]>([]);
   const [progressReady, setProgressReady] = useState(false);
   const [savedNotice, setSavedNotice] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const track = tracks.find(item => item.id === trackId)!;
   const course = track.courses[selected];
   const currentLesson = lessonContent[course.lessons[lessonIndex]];
   const courseKey = (track: string, title: string, index: number) => track + "::" + title + "::" + index;
   const progress = useMemo(() => course.lessons.filter((_, i) => completed.includes(courseKey(trackId, course.title, i))).length, [course, trackId, completed]);
   const totalLessons = tracks.reduce((sum, item) => sum + item.courses.reduce((n, entry) => n + entry.lessons.length, 0), 0);
-  const totalCompleted = completed.length;
+  const totalCompleted = tracks.reduce((sum, item) => sum + item.courses.reduce((courseSum, entry) => courseSum + entry.lessons.filter((_, index) => completed.includes(courseKey(item.id, entry.title, index))).length, 0), 0);
+  const visibleCourses = track.courses.map((item, index) => ({ item, index })).filter(({ item }) => item.title.toLocaleLowerCase("ar").includes(searchQuery.trim().toLocaleLowerCase("ar")) || item.lessons.some(lesson => lesson.toLocaleLowerCase("ar").includes(searchQuery.trim().toLocaleLowerCase("ar"))));
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem("resalet-khair-academy-progress-v1");
@@ -77,8 +79,9 @@ export default function AcademyPage() {
       <div className={styles.tracks}>{tracks.map((item, i) => <button key={item.id} onClick={() => chooseTrack(item.id)} className={trackId === item.id ? styles.trackActive : styles.track}><span className={styles.trackNo}>0{i+1}</span><b>{item.title}</b><small>{item.eyebrow}</small><span className={styles.trackArrow}>←</span></button>)}</div>
     </section>
     <section className={styles.study}>
-      <div className={styles.courseList}><div className={styles.sectionHead}><div><span className={styles.kicker}>{track.eyebrow}</span><h2>الدورات والمسارات</h2></div></div>
-        {track.courses.map((item, i) => <button key={item.title} onClick={() => chooseCourse(i)} className={selected === i ? styles.courseActive : styles.course}><span className={styles.courseNo}>0{i+1}</span><span className={styles.courseInfo}><b>{item.title}</b><small>{item.level} <i>·</i> {item.lessons.length} دروس</small><span className={styles.courseProgress}><i style={{width: (item.lessons.filter((_, lessonNo) => completed.includes(courseKey(trackId, item.title, lessonNo))).length / item.lessons.length * 100) + "%"}} /></span></span><span className={styles.courseArrow}>←</span></button>)}
+      <div className={styles.courseList}><div className={styles.sectionHead}><div><span className={styles.kicker}>{track.eyebrow}</span><h2>الدورات والمسارات</h2></div><span className={styles.count}>{visibleCourses.length} دورة</span></div>
+        <label className={styles.courseSearch}><span>ابحث في الدورات والدروس</span><input type="search" value={searchQuery} onChange={event => setSearchQuery(event.target.value)} placeholder="اكتب اسم دورة أو درس..." /></label>
+        {visibleCourses.length ? visibleCourses.map(({ item, index: i }) => <button key={item.title} onClick={() => chooseCourse(i)} className={selected === i ? styles.courseActive : styles.course}><span className={styles.courseNo}>0{i+1}</span><span className={styles.courseInfo}><b>{item.title}</b><small>{item.level} <i>·</i> {item.lessons.length} دروس</small><span className={styles.courseProgress}><i style={{width: (item.lessons.filter((_, lessonNo) => completed.includes(courseKey(trackId, item.title, lessonNo))).length / item.lessons.length * 100) + "%"}} /></span></span><span className={styles.courseArrow}>←</span></button>) : <p className={styles.emptySearch}>لا توجد نتائج مطابقة في هذا المجال. جرّب كلمة أخرى.</p>}
       </div>
       <article className={styles.detail}>
         <div className={styles.detailTop}><span className={styles.kicker}>تفاصيل الدورة</span><span className={styles.level}>{course.level}</span></div>
