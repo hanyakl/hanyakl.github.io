@@ -6,6 +6,7 @@ import { courseEditorialChecks, lessonContent } from "./academy-content";
 import { academyPhaseTwoStandards, buildLessonStudyGuide } from "./academy-study-guide";
 import { academyPhaseThreeStandards, getLessonAssessmentSummary, objectiveAssessmentKey, type ObjectiveAssessment, type ObjectiveStatus } from "./academy-assessment";
 import { academyPhaseFourStandards, buildReviewQueue } from "./academy-learning-dashboard";
+import { academyPhaseFifteenStandards, academyWeekDays, buildWeeklyPlan } from "./academy-weekly-plan";
 
 const tracks = [
   { id: "quran", title: "القرآن وتفسيره", eyebrow: "تلاوة وفهم وتدبّر", courses: [
@@ -35,12 +36,16 @@ export default function AcademyPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [objectiveAssessment, setObjectiveAssessment] = useState<ObjectiveAssessment>({});
   const [assessmentReady, setAssessmentReady] = useState(false);
+  const [weeklyPlanDone, setWeeklyPlanDone] = useState<string[]>([]);
+  const [weeklyPlanReady, setWeeklyPlanReady] = useState(false);
   const track = tracks.find(item => item.id === trackId)!;
   const course = track.courses[selected];
   const currentLesson = lessonContent[course.lessons[lessonIndex]];
   const studyGuide = currentLesson ? buildLessonStudyGuide(currentLesson) : null;
   const assessmentSummary = currentLesson ? getLessonAssessmentSummary(currentLesson.objectives, objectiveAssessment, trackId, course.title, lessonIndex) : null;
   const reviewQueue = useMemo(() => buildReviewQueue(tracks, lessonContent, objectiveAssessment), [objectiveAssessment]);
+  const weeklyPlan = useMemo(() => buildWeeklyPlan(tracks, completed, reviewQueue), [completed, reviewQueue]);
+  const weeklyPlanCompleted = weeklyPlan.filter(task => weeklyPlanDone.includes(task.id)).length;
   const courseKey = (track: string, title: string, index: number) => track + "::" + title + "::" + index;
   const progress = useMemo(() => course.lessons.filter((_, i) => completed.includes(courseKey(trackId, course.title, i))).length, [course, trackId, completed]);
   const totalLessons = tracks.reduce((sum, item) => sum + item.courses.reduce((n, entry) => n + entry.lessons.length, 0), 0);
@@ -65,6 +70,14 @@ export default function AcademyPage() {
         }
       }
     } catch { /* Assessment remains available when storage is unavailable. */ }
+    try {
+      const savedWeeklyPlan = window.localStorage.getItem("resalet-khair-academy-weekly-plan-v1");
+      if (savedWeeklyPlan) {
+        const parsedWeeklyPlan = JSON.parse(savedWeeklyPlan);
+        if (Array.isArray(parsedWeeklyPlan)) setWeeklyPlanDone(parsedWeeklyPlan.filter((item): item is string => typeof item === "string"));
+      }
+    } catch { /* Weekly plan remains usable in memory if storage is unavailable. */ }
+    setWeeklyPlanReady(true);
     setAssessmentReady(true);
     setProgressReady(true);
   }, []);
@@ -80,6 +93,19 @@ export default function AcademyPage() {
     try { window.localStorage.setItem("resalet-khair-academy-assessment-v1", JSON.stringify(objectiveAssessment)); }
     catch { /* Keep the current assessment in memory if storage is unavailable. */ }
   }, [objectiveAssessment, assessmentReady]);
+  useEffect(() => {
+    if (!weeklyPlanReady) return;
+    try { window.localStorage.setItem("resalet-khair-academy-weekly-plan-v1", JSON.stringify(weeklyPlanDone)); }
+    catch { /* Keep the plan usable in memory if storage is unavailable. */ }
+  }, [weeklyPlanDone, weeklyPlanReady]);
+  function toggleWeeklyTask(taskId: string) {
+    setWeeklyPlanDone(old => old.includes(taskId) ? old.filter(item => item !== taskId) : [...old, taskId]);
+  }
+  function openWeeklyTask(task: { trackId: string; courseIndex: number; lessonIndex: number }) {
+    setTrackId(task.trackId);
+    setSelected(task.courseIndex);
+    setLessonIndex(task.lessonIndex);
+  }
   function setObjectiveStatus(index: number, status: ObjectiveStatus) {
     const key = objectiveAssessmentKey(trackId, course.title, lessonIndex, index);
     setObjectiveAssessment(old => {
@@ -126,6 +152,19 @@ export default function AcademyPage() {
         {reviewQueue.length ? <div className={styles.reviewQueueList}>{reviewQueue.slice(0, 6).map(item => <div className={styles.reviewQueueItem} key={item.trackId + "::" + item.courseTitle + "::" + item.lessonIndex + "::" + item.objectiveIndex}><div><b>{item.objective}</b><small>{item.trackTitle} · {item.courseTitle} · {item.lessonTitle}</small></div><button type="button" onClick={() => openReviewItem(item)}>اذهب إلى الدرس ←</button></div>)}</div> : <p className={styles.reviewEmpty}>لا توجد أهداف محددة للمراجعة حاليًا. عند اختيار «أحتاج مراجعة» داخل أي درس، سيظهر الهدف هنا تلقائيًا.</p>}
         {reviewQueue.length > 6 ? <p className={styles.reviewMore}>تظهر أول 6 أهداف هنا من أصل {reviewQueue.length} هدفًا يحتاج إلى مراجعة.</p> : null}
       </div>
+    </section>
+    <section className={styles.weeklyPlan} aria-label="خطة التعلم الأسبوعية">
+      <div className={styles.weeklyPlanHeading}>
+        <div><span className={styles.kicker}>خطوة ثابتة كل يوم</span><h2>خطة تعلّمك لهذا الأسبوع</h2><p>خطة مرنة تجمع المراجعة والدروس المتبقية في سبع مهام واضحة.</p></div>
+        <span className={styles.weeklyPlanCount}>{weeklyPlanCompleted} / {weeklyPlan.length} مهام منجزة</span>
+      </div>
+      <div className={styles.weeklyPlanMeter}><i style={{ width: (weeklyPlan.length ? weeklyPlanCompleted / weeklyPlan.length * 100 : 0) + "%" }} /></div>
+      {weeklyPlan.length ? <div className={styles.weeklyDays}>{weeklyPlan.map((task, index) => <article className={weeklyPlanDone.includes(task.id) ? styles.weeklyTaskDone : styles.weeklyTask} key={task.id}>
+        <div className={styles.weeklyDayLabel}><span>{String(index + 1).padStart(2, "0")}</span><b>{academyWeekDays[index]}</b></div>
+        <div className={styles.weeklyTaskBody}><span className={styles.weeklyTaskType}>{task.kind === "review" ? "مراجعة وتثبيت" : "درس جديد"}</span><b>{task.lessonTitle}</b><small>{task.trackTitle} · {task.courseTitle}</small><p>{task.description}</p></div>
+        <div className={styles.weeklyTaskActions}><button type="button" onClick={() => openWeeklyTask(task)}>فتح الدرس</button><button type="button" aria-pressed={weeklyPlanDone.includes(task.id)} onClick={() => toggleWeeklyTask(task.id)}>{weeklyPlanDone.includes(task.id) ? "تمت المهمة ✓" : "تحديد كمنجزة"}</button></div>
+      </article>)}</div> : <p className={styles.weeklyPlanEmpty}>أحسنت! لا توجد دروس متبقية أو أهداف مراجعة في خطتك الحالية. يمكنك متابعة المراجعة الدورية للمحافظة على ما تعلمته.</p>}
+      <p className={styles.weeklyPlanNote}>{weeklyPlanReady ? "يُحفظ إنجاز مهام الخطة على هذا الجهاز تلقائيًا." : "جارٍ استعادة خطتك…"} الخطة تنظيم شخصي مرن وليست جدولًا ملزمًا أو تقييمًا علميًا.</p>
     </section>
     <section className={styles.trackSection}>
       <div className={styles.sectionHead}><div><span className={styles.kicker}>اختر مجال التعلّم</span><h2>ابدأ من الباب الذي يناسبك</h2></div><span className={styles.count}>03 مجالات · {totalCompleted} من {totalLessons} درسًا مكتملًا</span></div>
@@ -183,7 +222,7 @@ export default function AcademyPage() {
         <p className={styles.saveStatus} aria-live="polite">{progressReady ? (savedNotice ? "يُحفظ تقدمك على هذا الجهاز تلقائيًا." : "تقدمك محفوظ محليًا عند توفر التخزين.") : "جارٍ استعادة تقدمك…"}</p>
       </article>
     </section>
-    <section className={styles.editorial}><b>معايير المراجعة العلمية والتحريرية</b><ul>{courseEditorialChecks.map((item, i) => <li key={i}>{item}</li>)}</ul><b className={styles.phaseTwoTitle}>معايير المرحلة الثانية — بناء تجربة التعلّم</b><ul>{academyPhaseTwoStandards.map((item, i) => <li key={i}>{item}</li>)}</ul><b className={styles.phaseTwoTitle}>معايير المرحلة الثالثة — التقييم الذاتي والمتابعة</b><ul>{academyPhaseThreeStandards.map((item, i) => <li key={i}>{item}</li>)}</ul><b className={styles.phaseTwoTitle}>معايير المرحلة الرابعة — لوحة المتعلم وخطة المراجعة</b><ul>{academyPhaseFourStandards.map((item, i) => <li key={i}>{item}</li>)}</ul></section>
+    <section className={styles.editorial}><b>معايير المراجعة العلمية والتحريرية</b><ul>{courseEditorialChecks.map((item, i) => <li key={i}>{item}</li>)}</ul><b className={styles.phaseTwoTitle}>معايير المرحلة الثانية — بناء تجربة التعلّم</b><ul>{academyPhaseTwoStandards.map((item, i) => <li key={i}>{item}</li>)}</ul><b className={styles.phaseTwoTitle}>معايير المرحلة الثالثة — التقييم الذاتي والمتابعة</b><ul>{academyPhaseThreeStandards.map((item, i) => <li key={i}>{item}</li>)}</ul><b className={styles.phaseTwoTitle}>معايير المرحلة الرابعة — لوحة المتعلم وخطة المراجعة</b><ul>{academyPhaseFourStandards.map((item, i) => <li key={i}>{item}</li>)}</ul><b className={styles.phaseTwoTitle}>معايير المرحلة الخامسة عشرة — الخطة الأسبوعية الشخصية</b><ul>{academyPhaseFifteenStandards.map((item, i) => <li key={i}>{item}</li>)}</ul></section>
     <footer className={styles.footer}><img src="/feather-gold.svg" alt="" /><span>رسالة خير</span><small>نورٌ يُهدى… وأثرٌ يبقى</small></footer>
   </main>;
 }
