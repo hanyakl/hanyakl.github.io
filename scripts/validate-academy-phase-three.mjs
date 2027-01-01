@@ -19,8 +19,15 @@ function blocks(source, keyPattern, objectEnd = /^\};?$/m) {
 }
 
 const contentBlocks = blocks(content, /^  "([^"]+)": \{$/gm, /^\};/m);
+const contentKeys = new Set(contentBlocks.map((entry) => entry.key));
+const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\const contentBlocks = blocks(content, /^  "([^"]+)": \{$/gm, /^\};/m);
 const materialBlocks = blocks(material, /^"([^"]+)": \[$/gm, /^\};/m);
 const assessmentBlocks = blocks(assessments, /^  "([^"]+)": \[$/gm, /^\};/m);
+
+const expectedCount = 38;");
+const lessonKeyPattern = new RegExp(`^\\s*"(\\${[...contentKeys].map(escapeRegex).join("|")})": \\\\\[`, "gm");
+const materialBlocks = blocks(material, lessonKeyPattern, /^\};/m);
+const assessmentBlocks = blocks(assessments, lessonKeyPattern, /^\};/m);
 
 const expectedCount = 38;
 for (const [name, entries] of [
