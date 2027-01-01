@@ -65,9 +65,10 @@ function youtubeChannelUploads(url:string){
 function canPlayInside(url:string){return Boolean(youtubeId(url)||youtubePlaylistId(url)||youtubeChannelUploads(url));}
 function youtubeEmbedUrl(url:string){
  const video=youtubeId(url),playlist=youtubePlaylistId(url),uploads=youtubeChannelUploads(url);
- if(video)return "https://www.youtube-nocookie.com/embed/"+video+"?autoplay=1&controls=1&playsinline=1&rel=0&enablejsapi=1";
- if(playlist)return "https://www.youtube-nocookie.com/embed/videoseries?list="+playlist+"&autoplay=1&controls=1&playsinline=1&enablejsapi=1";
- if(uploads)return "https://www.youtube-nocookie.com/embed/videoseries?list="+uploads+"&autoplay=1&controls=1&playsinline=1&enablejsapi=1";
+ const origin=typeof window!=="undefined"?"&origin="+encodeURIComponent(window.location.origin):"";
+ if(video)return "https://www.youtube-nocookie.com/embed/"+video+"?autoplay=1&controls=1&playsinline=1&rel=0&enablejsapi=1"+origin;
+ if(playlist)return "https://www.youtube-nocookie.com/embed/videoseries?list="+playlist+"&autoplay=1&controls=1&playsinline=1&enablejsapi=1"+origin;
+ if(uploads)return "https://www.youtube-nocookie.com/embed/videoseries?list="+uploads+"&autoplay=1&controls=1&playsinline=1&enablejsapi=1"+origin;
  return "";
 }
 function classify(title:string):Category{
