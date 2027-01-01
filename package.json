@@ -8,7 +8,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "validate": "node scripts/validate-content.mjs",
-    "check": "npm run typecheck && npm run validate && npm run build"
+    "check": "npm run typecheck && npm run validate && npm run validate:academy && npm run build",
+    "validate:academy": "node scripts/validate-academy-phase-three.mjs"
   },
   "dependencies": {
     "next": "16.5.1",
