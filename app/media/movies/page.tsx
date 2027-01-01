@@ -92,13 +92,13 @@ function classify(title:string):Category{
 
 export default function MoviesPage(){
  const [works,setWorks]=useState<Work[]>(featured),[active,setActive]=useState<Category>("أفلام إسلامية"),[query,setQuery]=useState(""),[loading,setLoading]=useState(true),[selected,setSelected]=useState<Work|null>(featured.find(w=>w.category==="أفلام إسلامية")??null),[playing,setPlaying]=useState(false),[started,setStarted]=useState(false),[autoAdvance,setAutoAdvance]=useState(false),[notice,setNotice]=useState("اختر مادة إسلامية من التصنيفات لعرضها هنا.");
- const videoRef=useRef<HTMLVideoElement>(null),frameRef=useRef<HTMLIFrameElement>(null),screenRef=useRef<HTMLDivElement>(null);
+ const videoRef=useRef<HTMLVideoElement>(null),audioRef=useRef<HTMLAudioElement>(null),frameRef=useRef<HTMLIFrameElement>(null),screenRef=useRef<HTMLDivElement>(null);
  useEffect(()=>{
   if(!autoAdvance||!selected)return;
   setAutoAdvance(false);
   if(selected.streamUrl){
-   const video=videoRef.current;
-   if(video) void video.play().then(()=>{setPlaying(true);setNotice("انتقلت تلقائيًا إلى المادة التالية.");}).catch(()=>{setPlaying(false);setNotice("تعذر التشغيل التلقائي للمادة التالية؛ اضغط تشغيل.");});
+   const media=selected.mediaType==="audio"?audioRef.current:videoRef.current;
+   if(media) void media.play().then(()=>{setPlaying(true);setNotice("انتقلت تلقائيًا إلى المادة التالية.");}).catch(()=>{setPlaying(false);setNotice("تعذر التشغيل التلقائي للمادة التالية؛ اضغط تشغيل.");});
   }else if(canPlayInside(selected.detailUrl)){
    setStarted(true);setPlaying(true);setNotice("جارٍ تشغيل المادة التالية داخل المشغل.");
   }
@@ -106,9 +106,9 @@ export default function MoviesPage(){
 
  useEffect(()=>{let live=true;fetch("/api/media/library",{cache:"no-store"}).then(r=>r.json()).then(data=>{if(!live)return;const items:Work[]=(data.items??[]).map((x:any)=>({id:"ia-"+x.id,title:x.title,description:x.description||"مادة مرئية من مصدر مفتوح.",source:x.source||"Internet Archive",detailUrl:x.detailUrl,posterUrl:x.posterUrl,streamUrl:x.streamUrl,mediaType:x.mediaType,category:x.category||classify(x.title),license:x.license,year:x.year}));const merged=[...featured,...items];const seenIds=new Set<string>();const seenUrls=new Set<string>();const unique=merged.filter(w=>{const id=w.id.trim().toLowerCase();const url=w.detailUrl.trim().toLowerCase();if(seenIds.has(id)||seenUrls.has(url))return false;seenIds.add(id);seenUrls.add(url);return true;});setWorks(unique);}).catch(()=>{}).finally(()=>{if(live)setLoading(false)});return()=>{live=false}},[]);
  const visible=useMemo(()=>works.filter(w=>w.category===active&&[w.title,w.description,w.source].join(" ").toLowerCase().includes(query.toLowerCase())),[works,active,query]);
- function choose(w:Work){setAutoAdvance(false);setSelected(w);setPlaying(false);setStarted(false);setNotice("المادة جاهزة. اضغط تشغيل.");if(videoRef.current){videoRef.current.pause();videoRef.current.removeAttribute("src");videoRef.current.load();}}
+ function choose(w:Work){setAutoAdvance(false);setSelected(w);setPlaying(false);setStarted(false);setNotice("المادة جاهزة. اضغط تشغيل.");[videoRef.current,audioRef.current].forEach(media=>{if(media){media.pause();media.removeAttribute("src");media.load();}});}
  function moveSelection(direction:-1|1){if(!visible.length)return;const index=selected?visible.findIndex(w=>w.id===selected.id):-1;const nextIndex=index<0?(direction===1?0:visible.length-1):(index+direction+visible.length)%visible.length;choose(visible[nextIndex]);}
- function play(){if(!selected)return;if(selected.streamUrl){const v=videoRef.current;if(v){if(v.paused)void v.play().then(()=>setPlaying(true)).catch(()=>setNotice("تعذر التشغيل من المصدر حاليًا."));else v.pause();}return;}if(canPlayInside(selected.detailUrl)){if(!started){setStarted(true);setPlaying(true);setNotice("جارٍ فتح العرض داخل المشغل.");}else{const next=!playing;frameRef.current?.contentWindow?.postMessage(JSON.stringify({event:"command",func:next?"playVideo":"pauseVideo",args:[]}),"*");setPlaying(next);}}}
+ function play(){if(!selected)return;if(selected.streamUrl){const media=selected.mediaType==="audio"?audioRef.current:videoRef.current;if(media){if(media.paused)void media.play().then(()=>{setPlaying(true);setNotice("يعمل المحتوى الآن.");}).catch(()=>{setPlaying(false);setNotice("تعذر التشغيل من المصدر حاليًا؛ جرّب فتح المصدر الأصلي.");});else media.pause();}return;}if(canPlayInside(selected.detailUrl)){if(!started){setStarted(true);setPlaying(true);setNotice("جارٍ فتح العرض داخل المشغل.");}else{const next=!playing;frameRef.current?.contentWindow?.postMessage(JSON.stringify({event:"command",func:next?"playVideo":"pauseVideo",args:[]}),"*");setPlaying(next);}}}
  async function fullscreen(){try{if(screenRef.current&&!document.fullscreenElement)await screenRef.current.requestFullscreen();else if(document.fullscreenElement)await document.exitFullscreen()}catch{setNotice("ملء الشاشة غير مدعوم في هذا المتصفح.")}}
  return <main className="rk-media" dir="rtl">
   <nav><Link href="/media">← مركز الميديا</Link><Link href="/">الرئيسية</Link></nav>
@@ -117,7 +117,7 @@ export default function MoviesPage(){
   <section className="theater">
    <div className="screen-head"><span>● شاشة رسالة خير</span><small>{active}</small></div>
    <div className="screen" ref={screenRef}>
-    {selected?.streamUrl?(selected.mediaType==="audio"?<audio key={selected.id} src={selected.streamUrl} controls preload="metadata" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onEnded={()=>{moveSelection(1);}} onError={()=>{setPlaying(false);setNotice("تعذر تحميل الصوت من المصدر؛ افتح صفحة المصدر الرسمية.");}}/>:<video ref={videoRef} key={selected.id} src={selected.streamUrl} controls playsInline preload="metadata" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onEnded={()=>{moveSelection(1);}} onError={()=>setNotice("تعذر تشغيل الملف من المصدر حاليًا.")}/>):
+    {selected?.streamUrl?(selected.mediaType==="audio"?<audio ref={audioRef} key={selected.id} src={selected.streamUrl} controls preload="metadata" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onEnded={()=>{moveSelection(1);}} onError={()=>{setPlaying(false);setNotice("تعذر تحميل الصوت من المصدر؛ افتح صفحة المصدر الرسمية.");}}/>:<video ref={videoRef} key={selected.id} src={selected.streamUrl} controls playsInline preload="metadata" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onEnded={()=>{moveSelection(1);}} onError={()=>setNotice("تعذر تشغيل الملف من المصدر حاليًا.")}/>):
      selected&&canPlayInside(selected.detailUrl)?started?<iframe ref={frameRef} key={selected.id} src={youtubeEmbedUrl(selected.detailUrl)} title={selected.title} referrerPolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write" allowFullScreen onError={()=>{setPlaying(false);setNotice("تعذر تضمين هذا الفيديو من YouTube. استخدم زر المصدر الأصلي للمشاهدة.");}}/>:<div className="placeholder"><span>▶</span><b>{selected.title}</b><small>اضغط تشغيل لعرض الحلقات داخل المنصة</small></div>:
      <div className="placeholder"><span>✦</span><b>اختر محتوى إسلاميًا</b><small>اختر عملاً من القائمة أسفل الشاشة</small></div>}
    </div>
