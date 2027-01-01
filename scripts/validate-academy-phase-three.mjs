@@ -10,17 +10,22 @@ const audit = read("../app/academy/academy-phase-three-audit.md");
 const lessonKeys = [...content.matchAll(/^  "([^"]+)": \{$/gm)].map((match) => match[1]);
 
 function blocksForKeys(source, keys, suffix) {
-  const found = keys
-    .map((key) => ({ key, index: source.indexOf(`"${key}"${suffix}`) }))
-    .filter((entry) => entry.index >= 0)
-    .sort((a, b) => a.index - b.index);
+  const openToken = suffix.includes("[") ? "[" : "{";
+  const found = keys.map((key) => {
+    const keyIndex = source.indexOf(`"${key}"`);
+    if (keyIndex < 0) return null;
+    const colonIndex = source.indexOf(":", keyIndex + key.length + 2);
+    if (colonIndex < 0) return null;
+    const openIndex = source.indexOf(openToken, colonIndex + 1);
+    if (openIndex < 0 || openIndex - colonIndex > 8) return null;
+    return { key, index: openIndex + 1 };
+  }).filter(Boolean);
 
   return found.map((entry, index) => {
-    const start = entry.index + entry.key.length + suffix.length + 2;
     const nextKey = found[index + 1]?.index ?? source.length;
-    const objectClose = source.indexOf("\n};", start);
+    const objectClose = source.indexOf("\n};", entry.index);
     const end = objectClose >= 0 ? Math.min(nextKey, objectClose) : nextKey;
-    return { key: entry.key, body: source.slice(start, end) };
+    return { key: entry.key, body: source.slice(entry.index, end) };
   });
 }
 
