@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import styles from "./academy.module.css";
+import { courseEditorialChecks, lessonContent } from "./academy-content";
 
 const tracks = [
   { id: "quran", title: "القرآن وتفسيره", eyebrow: "تلاوة وفهم وتدبّر", courses: [
@@ -30,6 +31,7 @@ export default function AcademyPage() {
   const [savedNotice, setSavedNotice] = useState(false);
   const track = tracks.find(item => item.id === trackId)!;
   const course = track.courses[selected];
+  const currentLesson = lessonContent[course.lessons[lessonIndex]];
   const courseKey = (track: string, title: string, index: number) => track + "::" + title + "::" + index;
   const progress = useMemo(() => course.lessons.filter((_, i) => completed.includes(courseKey(trackId, course.title, i))).length, [course, trackId, completed]);
   const totalLessons = tracks.reduce((sum, item) => sum + item.courses.reduce((n, entry) => n + entry.lessons.length, 0), 0);
@@ -76,16 +78,29 @@ export default function AcademyPage() {
     </section>
     <section className={styles.study}>
       <div className={styles.courseList}><div className={styles.sectionHead}><div><span className={styles.kicker}>{track.eyebrow}</span><h2>الدورات والمسارات</h2></div></div>
-        {track.courses.map((item, i) => <button key={item.title} onClick={() => chooseCourse(i)} className={selected === i ? styles.courseActive : styles.course}><span className={styles.courseNo}>0{i+1}</span><span className={styles.courseInfo}><b>{item.title}</b><small>{item.level} <i>·</i> {item.duration}</small><span className={styles.courseProgress}><i style={{width: (item.lessons.filter((_, lessonNo) => completed.includes(courseKey(trackId, item.title, lessonNo))).length / item.lessons.length * 100) + "%"}} /></span></span><span className={styles.courseArrow}>←</span></button>)}
+        {track.courses.map((item, i) => <button key={item.title} onClick={() => chooseCourse(i)} className={selected === i ? styles.courseActive : styles.course}><span className={styles.courseNo}>0{i+1}</span><span className={styles.courseInfo}><b>{item.title}</b><small>{item.level} <i>·</i> {item.lessons.length} دروس</small><span className={styles.courseProgress}><i style={{width: (item.lessons.filter((_, lessonNo) => completed.includes(courseKey(trackId, item.title, lessonNo))).length / item.lessons.length * 100) + "%"}} /></span></span><span className={styles.courseArrow}>←</span></button>)}
       </div>
       <article className={styles.detail}>
         <div className={styles.detailTop}><span className={styles.kicker}>تفاصيل الدورة</span><span className={styles.level}>{course.level}</span></div>
         <h2>{course.title}</h2><p className={styles.teacher}>إعداد وتقديم: {course.teacher}</p>
-        <div className={styles.stats}><span><b>{course.lessons.length}</b><small>دروس</small></span><span><b>{course.duration}</b><small>المدة</small></span><span><b>{progress}/{course.lessons.length}</b><small>مكتمل</small></span></div>
+        <div className={styles.stats}><span><b>{course.lessons.length}</b><small>درسًا فعليًا</small></span><span><b>{course.level}</b><small>المستوى</small></span><span><b>{progress}/{course.lessons.length}</b><small>مكتمل</small></span></div>
         <div className={styles.progress}><span style={{width: (progress / course.lessons.length * 100) + "%"}}/></div>
         <div className={styles.lessonHeading}><b>محتويات الدورة</b><small>اختر درسًا للمتابعة</small></div>
         <div className={styles.lessons}>{course.lessons.map((item, i) => <button key={item} onClick={() => setLessonIndex(i)} className={lessonIndex === i ? styles.lessonActive : styles.lesson}><span className={styles.play}>{completed.includes(courseKey(trackId, course.title, i)) ? "✓" : "▶"}</span><span>{item}</span><small>{String(i+1).padStart(2,"0")}</small></button>)}</div>
         <div className={styles.lessonPreview}><span className={styles.previewIcon}>▶</span><div><b>{course.lessons[lessonIndex]}</b><small>درس ضمن المسار التعليمي. اختر «إكمال الدرس» لحفظ تقدمك والانتقال للدرس التالي.</small></div></div>
+        <section className={styles.lessonContent} aria-live="polite">
+          <div className={styles.lessonContentHead}><span className={styles.kicker}>مادة الدرس</span><h3>{course.lessons[lessonIndex]}</h3></div>
+          {currentLesson ? <>
+            <p className={styles.lessonSummary}>{currentLesson.summary}</p>
+            <div className={styles.lessonSubhead}>ماذا ستتعلم؟</div>
+            <ul className={styles.objectives}>{currentLesson.objectives.map((item, i) => <li key={i}>{item}</li>)}</ul>
+            <div className={styles.lessonSubhead}>تطبيق عملي</div>
+            <p className={styles.lessonPractice}>{currentLesson.practice}</p>
+            <div className={styles.lessonSubhead}>المراجع</div>
+            <ul className={styles.references}>{currentLesson.references.map((item, i) => <li key={i}>{item}</li>)}</ul>
+            {currentLesson.note ? <p className={styles.editorialNote}>{currentLesson.note}</p> : null}
+          </> : <p className={styles.editorialNote}>هذا الدرس يحتاج استكمال مادته ومراجعته قبل اعتباره مكتملًا.</p>}
+        </section>
         <div className={styles.lessonActions}>
           <button className={styles.lessonStep} onClick={() => goLesson(-1)} disabled={lessonIndex === 0}>الدرس السابق</button>
           <button className={styles.complete} onClick={markComplete}>{completed.includes(courseKey(trackId, course.title, lessonIndex)) ? "تم إكمال هذا الدرس ✓" : "تحديد الدرس كمكتمل"}</button>
@@ -94,6 +109,7 @@ export default function AcademyPage() {
         <p className={styles.saveStatus} aria-live="polite">{progressReady ? (savedNotice ? "يُحفظ تقدمك على هذا الجهاز تلقائيًا." : "تقدمك محفوظ محليًا عند توفر التخزين.") : "جارٍ استعادة تقدمك…"}</p>
       </article>
     </section>
+    <section className={styles.editorial}><b>معايير المراجعة العلمية والتحريرية</b><ul>{courseEditorialChecks.map((item, i) => <li key={i}>{item}</li>)}</ul></section>
     <footer className={styles.footer}><img src="/feather-gold.svg" alt="" /><span>رسالة خير</span><small>نورٌ يُهدى… وأثرٌ يبقى</small></footer>
   </main>;
 }
