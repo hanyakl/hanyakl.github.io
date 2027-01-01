@@ -31,3 +31,28 @@
 .assessmentChoice:focus-visible,.masteredChoice:focus-visible,.reviewChoiceActive:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .assessmentFoot{font-size:10px;line-height:1.9;color:var(--muted);margin:12px 0 0}
 @media(max-width:440px){.selfAssessment{padding:13px}.assessmentHead{align-items:flex-start;flex-direction:column}.assessmentItem>div{display:grid;grid-template-columns:1fr 1fr}}
+
+.learnerDashboard{max-width:1180px;margin:0 auto 34px;padding:22px;border:1px solid #4a3d29;background:linear-gradient(145deg,#1d1912,#11100d)}
+.dashboardHeading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:17px}
+.dashboardHeading h2{font-size:21px;color:var(--soft);margin:5px 0 0}
+.dashboardPercent{font-size:11px;color:var(--gold);white-space:nowrap}
+.dashboardStats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.dashboardStat{display:flex;flex-direction:column;gap:4px;padding:14px;border:1px solid #393329;background:#12110e}
+.dashboardStat b{font:600 22px Arial;color:var(--soft)}
+.dashboardStat span{font-size:10px;color:var(--muted)}
+.dashboardProgress{height:5px;margin:13px 0 18px;background:#393329;overflow:hidden}
+.dashboardProgress i{display:block;height:100%;background:var(--gold);transition:width .2s}
+.reviewQueue{border-top:1px solid #393329;padding-top:15px}
+.reviewQueueHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.reviewQueueHead b{font-size:13px;color:var(--soft)}
+.reviewQueueHead small{font-size:10px;color:var(--muted)}
+.reviewQueueList{display:grid;gap:6px}
+.reviewQueueItem{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;background:#15130f;border:1px solid #302b23}
+.reviewQueueItem>div{min-width:0}
+.reviewQueueItem b,.reviewQueueItem small{display:block}
+.reviewQueueItem b{font-size:11px;line-height:1.8;color:#e1d7c5}
+.reviewQueueItem small{font-size:9px;line-height:1.8;color:var(--muted);margin-top:3px}
+.reviewQueueItem button{flex:none;padding:8px 10px;border:1px solid #705a35;background:#211b12;color:var(--soft);font:600 10px "Cairo",sans-serif;cursor:pointer}
+.reviewEmpty,.reviewMore{font-size:11px;line-height:1.9;color:var(--muted);margin:9px 0 0}
+.reviewMore{color:var(--gold)}
+@media(max-width:600px){.learnerDashboard{padding:16px}.dashboardHeading{align-items:flex-start;flex-direction:column;gap:6px}.dashboardStats{gap:6px}.dashboardStat{padding:10px 8px}.dashboardStat b{font-size:19px}.dashboardStat span{font-size:9px}.reviewQueueHead{align-items:flex-start;flex-direction:column;gap:3px}.reviewQueueItem{align-items:flex-start;flex-direction:column}.reviewQueueItem button{align-self:flex-start}}
