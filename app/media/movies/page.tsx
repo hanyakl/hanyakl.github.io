@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-type Category = "أفلام إسلامية" | "مسلسلات إسلامية" | "خطب ودروس" | "أطفال وكرتون";
+type Category = "أفلام إسلامية" | "مسلسلات إسلامية" | "خطب ودروس" | "أطفال وكرتون" | "قصص الأنبياء" | "السيرة النبوية" | "قصص الصحابة";
 type Work = { id:string; title:string; description:string; source:string; detailUrl:string; posterUrl?:string; streamUrl?:string; mediaType?:"audio"|"video"; category:Category; license?:string; year?:string };
 
 const featured: Work[] = [
@@ -42,7 +42,10 @@ const categories: {name:Category; icon:string; description:string}[] = [
   {name:"أفلام إسلامية",icon:"🎬",description:"أفلام هادفة وسير وشخصيات إسلامية"},
   {name:"مسلسلات إسلامية",icon:"📺",description:"مسلسلات تاريخية وسير إسلامية"},
   {name:"خطب ودروس",icon:"🎙️",description:"خطب ومحاضرات ودروس علمية"},
-  {name:"أطفال وكرتون",icon:"🧒",description:"قصص الأنبياء وقيم إسلامية للصغار"},
+  {name:"أطفال وكرتون",icon:"🧒",description:"قصص تربوية وقيم إسلامية للصغار"},
+  {name:"قصص الأنبياء",icon:"🕊️",description:"قصص الأنبياء من القرآن والسنة"},
+  {name:"السيرة النبوية",icon:"🕌",description:"مواقف السيرة والغزوات والهجرة"},
+  {name:"قصص الصحابة",icon:"⭐",description:"سير الصحابة والخلفاء الراشدين"},
 ];
 
 function youtubeId(url:string){try{const u=new URL(url);if(u.hostname.includes("youtu.be"))return u.pathname.slice(1).split("/")[0];if(u.hostname.includes("youtube.com")){if(u.pathname==="/watch")return u.searchParams.get("v")??"";const p=u.pathname.split("/").filter(Boolean);if(["embed","shorts","live"].includes(p[0]))return p[1]??"";}}catch{}return "";}
@@ -72,6 +75,9 @@ function youtubeEmbedUrl(url:string){
  return "";
 }
 function classify(title:string):Category{
+  if(/صحابي|صحابة|الصحابة|الخلفاء|companions|sahaba|abu bakr|umar ibn/i.test(title))return "قصص الصحابة";
+  if(/سيرة|السيرة|غزوة|غزوات|هجرة|seerah|sirah|biography|prophet muhammad/i.test(title))return "السيرة النبوية";
+  if(/نبي|الأنبياء|أنبياء|موسى|إبراهيم|يوسف|نوح|عيسى|prophet|prophets|moses|ibrahim|yusuf/i.test(title))return "قصص الأنبياء";
   if(/طفل|أطفال|كرتون|انيميشن|animation|cartoon|kids|children|قصة.*صغير/i.test(title))return "أطفال وكرتون";
   if(/خطبة|خطب|درس|دروس|محاضرة|محاضرات|موعظة|lecture|sermon|khutbah|lesson/i.test(title))return "خطب ودروس";
   if(/مسلسل|حلقات|الحلقة|series|episode|season/i.test(title))return "مسلسلات إسلامية";
