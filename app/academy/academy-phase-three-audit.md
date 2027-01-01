@@ -494,7 +494,7 @@
 
 ### تصحيح سجل التجويد والحديث في هذه المراجعة
 - ثبتت أرقام الأبيات بعد الرجوع إلى متن الجزرية: الميم 62–64، النون الساكنة 65–68، المد 69–72، الوقف 73–78.
-- الحديث 11 من الأربعين: الترمذي 2520 بحسب Sunnah.com (توجد أرقام أخرى في بعض الفهارس)، ووصف الترمذي الحديث بأنه حسن صحيح.
+- الحديث 11 من الأربعين: الترمذي 2518 والنسائي 5711 عند مقابلة نص المصدر الأصلي؛ صفحة مجموعة الأربعين على Sunnah.com تعرض إحالة 2520، لكن هذا الرقم في فهرس الترمذي الأصلي يحيل إلى حديث آخر، لذا اعتمدنا رقم المصدر الأصلي بعد المطابقة.
 - الحديث 32: نص النووي يحيل إلى ابن ماجه 2341، والدارقطني 4/228، والموطأ 2/746 مرسلًا؛ ابن ماجه 2340 طريق عبادة بن الصامت، و2341 طريق ابن عباس، وكلا الإسنادين المفردين ضعيف عند حكم دار السلام. النووي وصف أصل الحديث بالحسن بمجموع الطرق.
 - الحديث 33: إحالة النووي إلى البيهقي، السنن الكبرى 10/252، وذكر أن بعضه في الصحيحين.
 - الحديث 39: ابن ماجه 2045 والبيهقي، السنن الكبرى 7؛ وتفصيل فهرس طبعة Ridawi: البيهقي 20013، ابن حبان 7219، المستدرك 2/198. وصفه النووي بالحسن.
@@ -609,7 +609,7 @@
 - الحديث 8: https://sunnah.com/bukhari:25 ؛ https://sunnah.com/muslim:22
 - الحديث 9: https://sunnah.com/bukhari:7288 ؛ https://sunnah.com/muslim:1337
 - الحديث 10: https://sunnah.com/muslim:1015
-- الحديث 11: https://sunnah.com/forty/1 (موضع الحديث 11 في متن المجموعة، مع إحالة الترمذي 2520 والنسائي 5711)
+- الحديث 11: https://sunnah.com/tirmidhi:2518 ؛ https://sunnah.com/nasai:5711 (مع التنبيه إلى اختلاف رقم الإحالة المعروض في صفحة مجموعة الأربعين).
 - الحديث 12: https://sunnah.com/tirmidhi:2317 ؛ https://sunnah.com/tirmidhi:2318 ؛ https://islamhouse.com/ar/books/5271
 - الحديث 13: https://sunnah.com/bukhari:13 ؛ https://sunnah.com/muslim:45
 - الحديث 14: https://sunnah.com/bukhari:6878 ؛ https://sunnah.com/muslim:1676a
@@ -656,7 +656,7 @@
 
 ### المراجع
 - الحديث 19: https://sunnah.com/tirmidhi:2516 ؛ https://ihadis.com/ar/40-hadith/hadith/19
-- الحديث 20: https://sunnah.com/bukhari:3483
+- الحديث 20: https://sunnah.com/bukhari:6120 ؛ https://sunnah.com/bukhari:3483
 - الحديث 21: https://sunnah.com/muslim:38
 - الحديث 22: https://sunnah.com/muslim:15
 - الحديث 23: https://sunnah.com/muslim:223
@@ -710,8 +710,8 @@
 - الحديث 32: https://sunnah.com/ibnmajah:2341 ؛ https://app.turath.io/book/ مالك، الموطأ، 2/746؛ الدارقطني، السنن 4/228.
 - الحديث 33: البيهقي، السنن الكبرى 10/252؛ متن النووي في https://islamhouse.com/ar/books/5271
 - الحديث 34: https://sunnah.com/muslim:49
-- الحديث 35: https://sunnah.com/muslim:2564
-- الحديث 36: https://sunnah.com/muslim:2699
+- الحديث 35: https://sunnah.com/muslim:2564a
+- الحديث 36: https://sunnah.com/muslim:2699a
 - الحديث 37: https://sunnah.com/bukhari:6491 ؛ https://sunnah.com/muslim:131a ؛ https://sunnah.com/muslim:130
 - الحديث 38: https://sunnah.com/bukhari:6502
 - الحديث 39: https://sunnah.com/ibnmajah:2045 ؛ البيهقي، السنن الكبرى، ج7.
