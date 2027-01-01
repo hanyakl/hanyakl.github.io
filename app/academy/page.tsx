@@ -41,11 +41,11 @@ export default function AcademyPage() {
   const studyGuide = currentLesson ? buildLessonStudyGuide(currentLesson) : null;
   const assessmentSummary = currentLesson ? getLessonAssessmentSummary(currentLesson.objectives, objectiveAssessment, trackId, course.title, lessonIndex) : null;
   const reviewQueue = useMemo(() => buildReviewQueue(tracks, lessonContent, objectiveAssessment), [objectiveAssessment]);
-  const completionPercent = totalLessons ? Math.round((totalCompleted / totalLessons) * 100) : 0;
   const courseKey = (track: string, title: string, index: number) => track + "::" + title + "::" + index;
   const progress = useMemo(() => course.lessons.filter((_, i) => completed.includes(courseKey(trackId, course.title, i))).length, [course, trackId, completed]);
   const totalLessons = tracks.reduce((sum, item) => sum + item.courses.reduce((n, entry) => n + entry.lessons.length, 0), 0);
   const totalCompleted = tracks.reduce((sum, item) => sum + item.courses.reduce((courseSum, entry) => courseSum + entry.lessons.filter((_, index) => completed.includes(courseKey(item.id, entry.title, index))).length, 0), 0);
+  const completionPercent = totalLessons ? Math.round((totalCompleted / totalLessons) * 100) : 0;
   const visibleCourses = track.courses.map((item, index) => ({ item, index })).filter(({ item }) => item.title.toLocaleLowerCase("ar").includes(searchQuery.trim().toLocaleLowerCase("ar")) || item.lessons.some(lesson => lesson.toLocaleLowerCase("ar").includes(searchQuery.trim().toLocaleLowerCase("ar"))));
   useEffect(() => {
     try {
