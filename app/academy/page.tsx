@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import styles from "./academy.module.css";
 import { courseEditorialChecks, lessonContent } from "./academy-content";
 import { lessonTeachingMaterial } from "./academy-phase-two-material";
+import { lessonAssessmentCoverage, lessonModelAnswers } from "./academy-phase-two-assessments";
 import { academyPhaseTwoStandards, buildLessonStudyGuide } from "./academy-study-guide";
 import { academyPhaseThreeStandards, getLessonAssessmentSummary, objectiveAssessmentKey, type ObjectiveAssessment, type ObjectiveStatus } from "./academy-assessment";
 import { academyPhaseFourStandards, buildReviewQueue } from "./academy-learning-dashboard";
@@ -45,6 +46,7 @@ export default function AcademyPage() {
   const track = tracks.find(item => item.id === trackId)!;
   const course = track.courses[selected];
   const currentLesson = lessonContent[course.lessons[lessonIndex]];
+  const currentLessonAnswers = lessonModelAnswers[course.lessons[lessonIndex]] ?? [];
   const studyGuide = currentLesson ? buildLessonStudyGuide(currentLesson) : null;
   const assessmentSummary = currentLesson ? getLessonAssessmentSummary(currentLesson.objectives, objectiveAssessment, trackId, course.title, lessonIndex) : null;
   const reviewQueue = useMemo(() => buildReviewQueue(tracks, lessonContent, objectiveAssessment), [objectiveAssessment]);
@@ -224,6 +226,15 @@ export default function AcademyPage() {
             <p className={styles.lessonPractice}>{currentLesson.practice}</p>
             <div className={styles.lessonSubhead}>المراجع</div>
             <ul className={styles.references}>{currentLesson.references.map((item, i) => <li key={i}>{item}</li>)}</ul>
+            <section className={styles.studyGuide} aria-label="أسئلة التقويم والإجابات المعيارية">
+              <div className={styles.studyGuideHead}><b>تقويم الفهم — إجابات استرشادية</b><span>{currentLessonAnswers.length} سؤالان معياريان</span></div>
+              {currentLessonAnswers.map((item, index) => <div className={styles.studyGuideBlock} key={item.question}>
+                <b>السؤال {index + 1}: {item.question}</b>
+                <p><strong>الإجابة المعيارية:</strong> {item.answer}</p>
+                <p><strong>مرجع المراجعة:</strong> {item.evidence}</p>
+              </div>)}
+              {!currentLessonAnswers.length ? <p className={styles.editorialNote}>لم تُضف إجابات معيارية لهذا الدرس بعد.</p> : null}
+            </section>
             {currentLesson.note ? <p className={styles.editorialNote}>{currentLesson.note}</p> : null}
             {studyGuide ? <section className={styles.studyGuide} aria-label="دليل دراسة الدرس">
               <div className={styles.studyGuideHead}><b>دليل دراسة الدرس</b><span>مسار تعلم وتحقق ذاتي</span></div>
@@ -267,7 +278,7 @@ export default function AcademyPage() {
         <p className={styles.saveStatus} aria-live="polite">{progressReady ? (savedNotice ? "يُحفظ تقدمك على هذا الجهاز تلقائيًا." : "تقدمك محفوظ محليًا عند توفر التخزين.") : "جارٍ استعادة تقدمك…"}</p>
       </article>
     </section>
-    <section className={styles.editorial}><b>معايير المراجعة العلمية والتحريرية</b><ul>{courseEditorialChecks.map((item, i) => <li key={i}>{item}</li>)}</ul><b className={styles.phaseTwoTitle}>معايير المرحلة الثانية — بناء تجربة التعلّم</b><ul>{academyPhaseTwoStandards.map((item, i) => <li key={i}>{item}</li>)}</ul><b className={styles.phaseTwoTitle}>معايير المرحلة الثالثة — التقييم الذاتي والمتابعة</b><ul>{academyPhaseThreeStandards.map((item, i) => <li key={i}>{item}</li>)}</ul><b className={styles.phaseTwoTitle}>معايير المرحلة الرابعة — لوحة المتعلم وخطة المراجعة</b><ul>{academyPhaseFourStandards.map((item, i) => <li key={i}>{item}</li>)}</ul><b className={styles.phaseTwoTitle}>معايير المرحلة الخامسة عشرة — الخطة الأسبوعية الشخصية</b><ul>{academyPhaseFifteenStandards.map((item, i) => <li key={i}>{item}</li>)}</ul></section>
+    <section className={styles.editorial}><b>معايير المراجعة العلمية والتحريرية</b><ul>{courseEditorialChecks.map((item, i) => <li key={i}>{item}</li>)}</ul><b className={styles.phaseTwoTitle}>معايير المرحلة الثانية — بناء تجربة التعلّم</b><p>تغطية الإجابات المعيارية: {lessonAssessmentCoverage} درسًا.</p><ul>{academyPhaseTwoStandards.map((item, i) => <li key={i}>{item}</li>)}</ul><b className={styles.phaseTwoTitle}>معايير المرحلة الثالثة — التقييم الذاتي والمتابعة</b><ul>{academyPhaseThreeStandards.map((item, i) => <li key={i}>{item}</li>)}</ul><b className={styles.phaseTwoTitle}>معايير المرحلة الرابعة — لوحة المتعلم وخطة المراجعة</b><ul>{academyPhaseFourStandards.map((item, i) => <li key={i}>{item}</li>)}</ul><b className={styles.phaseTwoTitle}>معايير المرحلة الخامسة عشرة — الخطة الأسبوعية الشخصية</b><ul>{academyPhaseFifteenStandards.map((item, i) => <li key={i}>{item}</li>)}</ul></section>
     <footer className={styles.footer}><img src="/feather-gold.svg" alt="" /><span>رسالة خير</span><small>نورٌ يُهدى… وأثرٌ يبقى</small></footer>
   </main>;
 }
