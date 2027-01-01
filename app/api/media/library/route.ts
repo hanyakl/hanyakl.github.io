@@ -38,7 +38,7 @@ function resolveCategory(title: string, fallback: MediaCategory): MediaCategory 
     ["خطب ودروس", /خطبة|خطب|درس|دروس|محاضرة|محاضرات|موعظة|lecture|sermon|khutbah|lesson/i],
     ["مسلسلات إسلامية", /مسلسل|حلقات|الحلقة|series|episode|season/i],
   ];
-  return rules.find(([category, pattern]) => category !== fallback && pattern.test(title))?.[0] ?? fallback;
+  return rules.find(([, pattern]) => pattern.test(title))?.[0] ?? fallback;
 }
 
 function clean(value: string) {
@@ -55,6 +55,10 @@ async function readItem(item: ArchiveDoc, category: MediaCategory) {
     if (!response.ok) return null;
     const data = await response.json() as ArchiveMetadata;
     const metadata = data.metadata ?? {};
+    const resolvedTitle = String(metadata.title ?? item.title ?? item.identifier);
+    // Keep the specifically removed title out of search results even when the archive returns it again.
+    if (/^(?:فيلم\\s*)?هجرة الرسول(?:\\s*\\(.*\\))?$/i.test(resolvedTitle.trim())
+      || /^the migration of (?:the )?prophet(?: muhammad)?$/i.test(resolvedTitle.trim())) return null;
     const candidates = (data.files ?? [])
       .filter((entry) => {
         const name = entry.name ?? "";
@@ -137,9 +141,8 @@ export async function GET() {
         byId.set(item.id, item);
         continue;
       }
-      const preferred = item.category !== existing.category
-        && resolveCategory(item.title, item.category) === item.category;
-      if (preferred) byId.set(item.id, item);
+      // Category resolution is title-first and deterministic; retain the first copy on ties.
+      // This prevents the same archive item from moving between sections based on search order.
     }
     const items = [...byId.values()];
     return NextResponse.json(
