@@ -11,7 +11,7 @@ const lessonKeys = [...content.matchAll(/^  "([^"]+)": \{$/gm)].map((match) => m
 
 function blocksForKeys(source, keys, suffix) {
   const found = keys
-    .map((key) => ({ key, index: source.indexOf(`"${key}"${suffix}) }))
+    .map((key) => ({ key, index: source.indexOf(`"${key}"${suffix}`) }))
     .filter((entry) => entry.index >= 0)
     .sort((a, b) => a.index - b.index);
 
