@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import styles from "./academy.module.css";
 import { courseEditorialChecks, lessonContent } from "./academy-content";
 import { academyPhaseTwoStandards, buildLessonStudyGuide } from "./academy-study-guide";
+import { academyPhaseThreeStandards, getLessonAssessmentSummary, objectiveAssessmentKey, type ObjectiveAssessment, type ObjectiveStatus } from "./academy-assessment";
 
 const tracks = [
   { id: "quran", title: "القرآن وتفسيره", eyebrow: "تلاوة وفهم وتدبّر", courses: [
@@ -31,10 +32,13 @@ export default function AcademyPage() {
   const [progressReady, setProgressReady] = useState(false);
   const [savedNotice, setSavedNotice] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [objectiveAssessment, setObjectiveAssessment] = useState<ObjectiveAssessment>({});
+  const [assessmentReady, setAssessmentReady] = useState(false);
   const track = tracks.find(item => item.id === trackId)!;
   const course = track.courses[selected];
   const currentLesson = lessonContent[course.lessons[lessonIndex]];
   const studyGuide = currentLesson ? buildLessonStudyGuide(currentLesson) : null;
+  const assessmentSummary = currentLesson ? getLessonAssessmentSummary(currentLesson.objectives, objectiveAssessment, trackId, course.title, lessonIndex) : null;
   const courseKey = (track: string, title: string, index: number) => track + "::" + title + "::" + index;
   const progress = useMemo(() => course.lessons.filter((_, i) => completed.includes(courseKey(trackId, course.title, i))).length, [course, trackId, completed]);
   const totalLessons = tracks.reduce((sum, item) => sum + item.courses.reduce((n, entry) => n + entry.lessons.length, 0), 0);
@@ -48,6 +52,17 @@ export default function AcademyPage() {
         if (Array.isArray(parsed)) setCompleted(parsed.filter((item): item is string => typeof item === "string"));
       }
     } catch { /* Keep learning available when browser storage is unavailable. */ }
+    try {
+      const savedAssessment = window.localStorage.getItem("resalet-khair-academy-assessment-v1");
+      if (savedAssessment) {
+        const parsedAssessment = JSON.parse(savedAssessment);
+        if (parsedAssessment && typeof parsedAssessment === "object" && !Array.isArray(parsedAssessment)) {
+          const validEntries = Object.entries(parsedAssessment).filter((entry): entry is [string, ObjectiveStatus] => entry[1] === "mastered" || entry[1] === "review");
+          setObjectiveAssessment(Object.fromEntries(validEntries));
+        }
+      }
+    } catch { /* Assessment remains available when storage is unavailable. */ }
+    setAssessmentReady(true);
     setProgressReady(true);
   }, []);
   useEffect(() => {
@@ -57,6 +72,20 @@ export default function AcademyPage() {
       setSavedNotice(true);
     } catch { setSavedNotice(false); }
   }, [completed, progressReady]);
+  useEffect(() => {
+    if (!assessmentReady) return;
+    try { window.localStorage.setItem("resalet-khair-academy-assessment-v1", JSON.stringify(objectiveAssessment)); }
+    catch { /* Keep the current assessment in memory if storage is unavailable. */ }
+  }, [objectiveAssessment, assessmentReady]);
+  function setObjectiveStatus(index: number, status: ObjectiveStatus) {
+    const key = objectiveAssessmentKey(trackId, course.title, lessonIndex, index);
+    setObjectiveAssessment(old => {
+      const next = { ...old };
+      if (next[key] === status) delete next[key];
+      else next[key] = status;
+      return next;
+    });
+  }
   function chooseTrack(id: string) { setTrackId(id); setSelected(0); setLessonIndex(0); }
   function chooseCourse(index: number) { setSelected(index); setLessonIndex(0); }
   function markComplete() {
@@ -110,7 +139,17 @@ export default function AcademyPage() {
               <div className={styles.studyGuideBlock}><b>خطوات التعلّم</b><ol>{studyGuide.learningSteps.map((step, i) => <li key={i}>{step}</li>)}</ol></div>
               <div className={styles.studyGuideBlock}><b>اختبر فهمك</b><ul>{studyGuide.selfCheck.map((question, i) => <li key={i}>{question}</li>)}</ul></div>
               <div className={styles.studyGuideBlock}><b>تطبيق ومراجعة</b><p>{studyGuide.reflection}</p></div>
-              <p className={styles.reviewStatus}>حالة المادة: قيد المراجعة العلمية والتحريرية — لا تمثل اعتمادًا شرعيًا نهائيًا.</p>
+              <section className={styles.selfAssessment} aria-label="التقييم الذاتي لأهداف الدرس">
+                <div className={styles.assessmentHead}><div><b>قيّم فهمك للدرس</b><small>اختر حالة كل هدف بعد المذاكرة</small></div><span>{assessmentSummary?.mastered ?? 0}/{assessmentSummary?.total ?? 0} متقن</span></div>
+                <div className={styles.assessmentMeter}><i style={{ width: ((assessmentSummary?.total ?? 0) ? ((assessmentSummary?.mastered ?? 0) / (assessmentSummary?.total ?? 1)) * 100 : 0) + "%" }} /></div>
+                {currentLesson.objectives.map((objective, index) => {
+                  const key = objectiveAssessmentKey(trackId, course.title, lessonIndex, index);
+                  const status = objectiveAssessment[key];
+                  return <div className={styles.assessmentItem} key={key}><p>{objective}</p><div><button type="button" aria-pressed={status === "mastered"} className={status === "mastered" ? styles.masteredChoice : styles.assessmentChoice} onClick={() => setObjectiveStatus(index, "mastered")}>أتقنت الهدف</button><button type="button" aria-pressed={status === "review"} className={status === "review" ? styles.reviewChoiceActive : styles.assessmentChoice} onClick={() => setObjectiveStatus(index, "review")}>أحتاج مراجعة</button></div></div>;
+                })}
+                <p className={styles.assessmentFoot}>{assessmentReady ? "يُحفظ تقييمك الذاتي على هذا الجهاز تلقائيًا." : "جارٍ استعادة تقييمك…" } — هذا التقييم لمتابعة التعلم وليس اختبارًا أو شهادة اعتماد.</p>
+              </section>
+              <p className={styles.reviewStatus}>حالة المادة: تُراجع داخليًا قبل النشر، والتقييم الذاتي لا يُعد اعتمادًا علميًا أو شرعيًا.</p>
             </section> : null}
           </> : <p className={styles.editorialNote}>هذا الدرس يحتاج استكمال مادته ومراجعته قبل اعتباره مكتملًا.</p>}
         </section>
@@ -122,7 +161,7 @@ export default function AcademyPage() {
         <p className={styles.saveStatus} aria-live="polite">{progressReady ? (savedNotice ? "يُحفظ تقدمك على هذا الجهاز تلقائيًا." : "تقدمك محفوظ محليًا عند توفر التخزين.") : "جارٍ استعادة تقدمك…"}</p>
       </article>
     </section>
-    <section className={styles.editorial}><b>معايير المراجعة العلمية والتحريرية</b><ul>{courseEditorialChecks.map((item, i) => <li key={i}>{item}</li>)}</ul><b className={styles.phaseTwoTitle}>معايير المرحلة الثانية — بناء تجربة التعلّم</b><ul>{academyPhaseTwoStandards.map((item, i) => <li key={i}>{item}</li>)}</ul></section>
+    <section className={styles.editorial}><b>معايير المراجعة العلمية والتحريرية</b><ul>{courseEditorialChecks.map((item, i) => <li key={i}>{item}</li>)}</ul><b className={styles.phaseTwoTitle}>معايير المرحلة الثانية — بناء تجربة التعلّم</b><ul>{academyPhaseTwoStandards.map((item, i) => <li key={i}>{item}</li>)}</ul><b className={styles.phaseTwoTitle}>معايير المرحلة الثالثة — التقييم الذاتي والمتابعة</b><ul>{academyPhaseThreeStandards.map((item, i) => <li key={i}>{item}</li>)}</ul></section>
     <footer className={styles.footer}><img src="/feather-gold.svg" alt="" /><span>رسالة خير</span><small>نورٌ يُهدى… وأثرٌ يبقى</small></footer>
   </main>;
 }
