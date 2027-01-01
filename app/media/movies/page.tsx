@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-type Category = "أفلام إسلامية" | "مسلسلات إسلامية" | "خطب ودروس" | "أطفال وكرتون" | "قصص الأنبياء" | "السيرة النبوية" | "قصص الصحابة";
+type Category = "أفلام إسلامية" | "مسلسلات إسلامية" | "خطب ودروس" | "أطفال وكرتون" | "قصص الأنبياء" | "السيرة النبوية" | "قصص الصحابة" | "تفسير القرآن" | "الحديث النبوي" | "فقه وعبادات";
 type Work = { id:string; title:string; description:string; source:string; detailUrl:string; posterUrl?:string; streamUrl?:string; mediaType?:"audio"|"video"; category:Category; license?:string; year?:string };
 
 const featured: Work[] = [
@@ -46,6 +46,9 @@ const categories: {name:Category; icon:string; description:string}[] = [
   {name:"قصص الأنبياء",icon:"🕊️",description:"قصص الأنبياء من القرآن والسنة"},
   {name:"السيرة النبوية",icon:"🕌",description:"مواقف السيرة والغزوات والهجرة"},
   {name:"قصص الصحابة",icon:"⭐",description:"سير الصحابة والخلفاء الراشدين"},
+  {name:"تفسير القرآن",icon:"📖",description:"تفسير الآيات وعلوم القرآن"},
+  {name:"الحديث النبوي",icon:"📜",description:"شرح الأحاديث والسنة النبوية"},
+  {name:"فقه وعبادات",icon:"🤲",description:"الصلاة والصيام والفقه والفتاوى"},
 ];
 
 function youtubeId(url:string){try{const u=new URL(url);if(u.hostname.includes("youtu.be"))return u.pathname.slice(1).split("/")[0];if(u.hostname.includes("youtube.com")){if(u.pathname==="/watch")return u.searchParams.get("v")??"";const p=u.pathname.split("/").filter(Boolean);if(["embed","shorts","live"].includes(p[0]))return p[1]??"";}}catch{}return "";}
@@ -76,6 +79,9 @@ function youtubeEmbedUrl(url:string){
 }
 function classify(title:string):Category{
   if(/صحابي|صحابة|الصحابة|الخلفاء|companions|sahaba|abu bakr|umar ibn/i.test(title))return "قصص الصحابة";
+  if(/تفسير|tafsir|tafseer|quran commentary|الشعراوي|السعدي/i.test(title))return "تفسير القرآن";
+  if(/حديث|الحديث|السنة|hadith|hadeeth|sunnah|البخاري|مسلم/i.test(title))return "الحديث النبوي";
+  if(/فقه|عبادات|فتاوى|صلاة|الصيام|زكاة|fiqh|worship|prayer|fasting|zakat/i.test(title))return "فقه وعبادات";
   if(/سيرة|السيرة|غزوة|غزوات|هجرة|seerah|sirah|biography|prophet muhammad/i.test(title))return "السيرة النبوية";
   if(/نبي|الأنبياء|أنبياء|موسى|إبراهيم|يوسف|نوح|عيسى|prophet|prophets|moses|ibrahim|yusuf/i.test(title))return "قصص الأنبياء";
   if(/طفل|أطفال|كرتون|انيميشن|animation|cartoon|kids|children|قصة.*صغير/i.test(title))return "أطفال وكرتون";
