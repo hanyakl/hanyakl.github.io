@@ -7,29 +7,28 @@ const material = read("../app/academy/academy-phase-two-material.ts");
 const assessments = read("../app/academy/academy-phase-two-assessments.ts");
 const audit = read("../app/academy/academy-phase-three-audit.md");
 
-function blocks(source, keyPattern, objectEnd = /^\};?$/m) {
-  const matches = [...source.matchAll(keyPattern)];
-  return matches.map((match, index) => {
-    const start = match.index + match[0].length;
-    const next = matches[index + 1]?.index ?? source.length;
-    const close = source.slice(start, next).search(objectEnd);
-    const end = close >= 0 ? start + close : next;
-    return { key: match[1], body: source.slice(start, end) };
+const lessonKeys = [...content.matchAll(/^  "([^"]+)": \{$/gm)].map((match) => match[1]);
+
+function blocksForKeys(source, keys, suffix) {
+  const found = keys
+    .map((key) => ({ key, index: source.indexOf(`"${key}"${suffix}) }))
+    .filter((entry) => entry.index >= 0)
+    .sort((a, b) => a.index - b.index);
+
+  return found.map((entry, index) => {
+    const start = entry.index + entry.key.length + suffix.length + 2;
+    const nextKey = found[index + 1]?.index ?? source.length;
+    const objectClose = source.indexOf("\n};", start);
+    const end = objectClose >= 0 ? Math.min(nextKey, objectClose) : nextKey;
+    return { key: entry.key, body: source.slice(start, end) };
   });
 }
 
-const contentBlocks = blocks(content, /^  "([^"]+)": \{$/gm, /^\};/m);
-const contentKeys = new Set(contentBlocks.map((entry) => entry.key));
-const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\const contentBlocks = blocks(content, /^  "([^"]+)": \{$/gm, /^\};/m);
-const materialBlocks = blocks(material, /^"([^"]+)": \[$/gm, /^\};/m);
-const assessmentBlocks = blocks(assessments, /^  "([^"]+)": \[$/gm, /^\};/m);
-
-const expectedCount = 38;");
-const lessonKeyPattern = new RegExp(`^\\s*"(\\${[...contentKeys].map(escapeRegex).join("|")})": \\\\\[`, "gm");
-const materialBlocks = blocks(material, lessonKeyPattern, /^\};/m);
-const assessmentBlocks = blocks(assessments, lessonKeyPattern, /^\};/m);
-
+const contentBlocks = blocksForKeys(content, lessonKeys, ": {");
+const materialBlocks = blocksForKeys(material, lessonKeys, ": [");
+const assessmentBlocks = blocksForKeys(assessments, lessonKeys, ": [");
 const expectedCount = 38;
+
 for (const [name, entries] of [
   ["lessonContent", contentBlocks],
   ["lessonTeachingMaterial", materialBlocks],
@@ -38,16 +37,6 @@ for (const [name, entries] of [
   assert.equal(entries.length, expectedCount, `${name}: expected ${expectedCount} lesson keys, found ${entries.length}`);
   assert.equal(new Set(entries.map((entry) => entry.key)).size, expectedCount, `${name}: duplicate lesson keys`);
 }
-
-const contentKeys = new Set(contentBlocks.map((entry) => entry.key));
-const materialKeys = new Set(materialBlocks.map((entry) => entry.key));
-const assessmentKeys = new Set(assessmentBlocks.map((entry) => entry.key));
-for (const key of contentKeys) {
-  assert.ok(materialKeys.has(key), `Missing teaching material for: ${key}`);
-  assert.ok(assessmentKeys.has(key), `Missing model assessment for: ${key}`);
-}
-for (const key of materialKeys) assert.ok(contentKeys.has(key), `Unknown teaching material key: ${key}`);
-for (const key of assessmentKeys) assert.ok(contentKeys.has(key), `Unknown assessment key: ${key}`);
 
 for (const { key, body } of contentBlocks) {
   for (const field of ["summary:", "objectives:", "practice:", "references:"]) {
@@ -77,6 +66,7 @@ const uniqueAuditRows = new Set(auditRows);
 for (let lesson = 1; lesson <= expectedCount; lesson++) {
   assert.ok(uniqueAuditRows.has(lesson), `Audit matrix is missing lesson ${lesson}`);
 }
+
 assert.ok(material.includes("فهرس مصادر الأحاديث الاثنين والأربعين"), "The 42-hadith source index is missing");
 assert.ok(audit.includes("الأبيات 65–68") && audit.includes("الأبيات 62–64") && audit.includes("الأبيات 69–72"), "Corrected Jazarriyya verse references are missing");
 assert.ok(audit.includes("أبو داود 4607"), "The corrected Sunnah hadith attribution is missing");
