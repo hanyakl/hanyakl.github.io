@@ -5,6 +5,7 @@ import styles from "./academy.module.css";
 import { courseEditorialChecks, lessonContent } from "./academy-content";
 import { academyPhaseTwoStandards, buildLessonStudyGuide } from "./academy-study-guide";
 import { academyPhaseThreeStandards, getLessonAssessmentSummary, objectiveAssessmentKey, type ObjectiveAssessment, type ObjectiveStatus } from "./academy-assessment";
+import { academyPhaseFourStandards, buildReviewQueue } from "./academy-learning-dashboard";
 
 const tracks = [
   { id: "quran", title: "القرآن وتفسيره", eyebrow: "تلاوة وفهم وتدبّر", courses: [
@@ -39,6 +40,8 @@ export default function AcademyPage() {
   const currentLesson = lessonContent[course.lessons[lessonIndex]];
   const studyGuide = currentLesson ? buildLessonStudyGuide(currentLesson) : null;
   const assessmentSummary = currentLesson ? getLessonAssessmentSummary(currentLesson.objectives, objectiveAssessment, trackId, course.title, lessonIndex) : null;
+  const reviewQueue = useMemo(() => buildReviewQueue(tracks, lessonContent, objectiveAssessment), [objectiveAssessment]);
+  const completionPercent = totalLessons ? Math.round((totalCompleted / totalLessons) * 100) : 0;
   const courseKey = (track: string, title: string, index: number) => track + "::" + title + "::" + index;
   const progress = useMemo(() => course.lessons.filter((_, i) => completed.includes(courseKey(trackId, course.title, i))).length, [course, trackId, completed]);
   const totalLessons = tracks.reduce((sum, item) => sum + item.courses.reduce((n, entry) => n + entry.lessons.length, 0), 0);
@@ -86,6 +89,11 @@ export default function AcademyPage() {
       return next;
     });
   }
+  function openReviewItem(item: { trackId: string; courseIndex: number; lessonIndex: number }) {
+    setTrackId(item.trackId);
+    setSelected(item.courseIndex);
+    setLessonIndex(item.lessonIndex);
+  }
   function chooseTrack(id: string) { setTrackId(id); setSelected(0); setLessonIndex(0); }
   function chooseCourse(index: number) { setSelected(index); setLessonIndex(0); }
   function markComplete() {
@@ -104,6 +112,20 @@ export default function AcademyPage() {
     <section className={styles.hero}>
       <div className={styles.heroCopy}><span className={styles.kicker}>LEARN · REFLECT · GROW</span><h1>أكاديمية <em>رسالة خير</em></h1><p>علمٌ تتعلّمه، وفهمٌ ينمو، وخطواتٌ تقرّبك من الخير.</p><div className={styles.heroMeta}><span>مسارات تعليمية</span><i/><span>دروس مرتّبة</span><i/><span>تعلّم على مهل</span></div></div>
       <div className={styles.heroSeal}><span>✦</span><b>طلب<br/>العلم</b><small>رسالة خير</small></div>
+    </section>
+    <section className={styles.learnerDashboard} aria-label="لوحة متابعة المتعلم">
+      <div className={styles.dashboardHeading}><div><span className={styles.kicker}>مسيرتك التعليمية</span><h2>لوحة متابعة التعلّم</h2></div><span className={styles.dashboardPercent}>{completionPercent}% إنجاز الدروس</span></div>
+      <div className={styles.dashboardStats}>
+        <div className={styles.dashboardStat}><b>{totalCompleted}</b><span>دروس مكتملة</span></div>
+        <div className={styles.dashboardStat}><b>{totalLessons - totalCompleted}</b><span>دروس متبقية</span></div>
+        <div className={styles.dashboardStat}><b>{reviewQueue.length}</b><span>أهداف تحتاج مراجعة</span></div>
+      </div>
+      <div className={styles.dashboardProgress}><i style={{ width: completionPercent + "%" }} /></div>
+      <div className={styles.reviewQueue}>
+        <div className={styles.reviewQueueHead}><b>قائمة المراجعة</b><small>الأهداف التي وضعتها للمراجعة في المرحلة السابقة</small></div>
+        {reviewQueue.length ? <div className={styles.reviewQueueList}>{reviewQueue.slice(0, 6).map(item => <div className={styles.reviewQueueItem} key={item.trackId + "::" + item.courseTitle + "::" + item.lessonIndex + "::" + item.objectiveIndex}><div><b>{item.objective}</b><small>{item.trackTitle} · {item.courseTitle} · {item.lessonTitle}</small></div><button type="button" onClick={() => openReviewItem(item)}>اذهب إلى الدرس ←</button></div>)}</div> : <p className={styles.reviewEmpty}>لا توجد أهداف محددة للمراجعة حاليًا. عند اختيار «أحتاج مراجعة» داخل أي درس، سيظهر الهدف هنا تلقائيًا.</p>}
+        {reviewQueue.length > 6 ? <p className={styles.reviewMore}>تظهر أول 6 أهداف هنا من أصل {reviewQueue.length} هدفًا يحتاج إلى مراجعة.</p> : null}
+      </div>
     </section>
     <section className={styles.trackSection}>
       <div className={styles.sectionHead}><div><span className={styles.kicker}>اختر مجال التعلّم</span><h2>ابدأ من الباب الذي يناسبك</h2></div><span className={styles.count}>03 مجالات · {totalCompleted} من {totalLessons} درسًا مكتملًا</span></div>
@@ -161,7 +183,7 @@ export default function AcademyPage() {
         <p className={styles.saveStatus} aria-live="polite">{progressReady ? (savedNotice ? "يُحفظ تقدمك على هذا الجهاز تلقائيًا." : "تقدمك محفوظ محليًا عند توفر التخزين.") : "جارٍ استعادة تقدمك…"}</p>
       </article>
     </section>
-    <section className={styles.editorial}><b>معايير المراجعة العلمية والتحريرية</b><ul>{courseEditorialChecks.map((item, i) => <li key={i}>{item}</li>)}</ul><b className={styles.phaseTwoTitle}>معايير المرحلة الثانية — بناء تجربة التعلّم</b><ul>{academyPhaseTwoStandards.map((item, i) => <li key={i}>{item}</li>)}</ul><b className={styles.phaseTwoTitle}>معايير المرحلة الثالثة — التقييم الذاتي والمتابعة</b><ul>{academyPhaseThreeStandards.map((item, i) => <li key={i}>{item}</li>)}</ul></section>
+    <section className={styles.editorial}><b>معايير المراجعة العلمية والتحريرية</b><ul>{courseEditorialChecks.map((item, i) => <li key={i}>{item}</li>)}</ul><b className={styles.phaseTwoTitle}>معايير المرحلة الثانية — بناء تجربة التعلّم</b><ul>{academyPhaseTwoStandards.map((item, i) => <li key={i}>{item}</li>)}</ul><b className={styles.phaseTwoTitle}>معايير المرحلة الثالثة — التقييم الذاتي والمتابعة</b><ul>{academyPhaseThreeStandards.map((item, i) => <li key={i}>{item}</li>)}</ul><b className={styles.phaseTwoTitle}>معايير المرحلة الرابعة — لوحة المتعلم وخطة المراجعة</b><ul>{academyPhaseFourStandards.map((item, i) => <li key={i}>{item}</li>)}</ul></section>
     <footer className={styles.footer}><img src="/feather-gold.svg" alt="" /><span>رسالة خير</span><small>نورٌ يُهدى… وأثرٌ يبقى</small></footer>
   </main>;
 }
