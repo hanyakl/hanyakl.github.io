@@ -7,6 +7,7 @@ import { academyPhaseTwoStandards, buildLessonStudyGuide } from "./academy-study
 import { academyPhaseThreeStandards, getLessonAssessmentSummary, objectiveAssessmentKey, type ObjectiveAssessment, type ObjectiveStatus } from "./academy-assessment";
 import { academyPhaseFourStandards, buildReviewQueue } from "./academy-learning-dashboard";
 import { academyPhaseFifteenStandards, academyWeekDays, buildWeeklyPlan } from "./academy-weekly-plan";
+import { academyPhaseFiveStandards, lessonReflectionKey, type LessonReflectionNotes } from "./academy-study-notes";
 
 const tracks = [
   { id: "quran", title: "القرآن وتفسيره", eyebrow: "تلاوة وفهم وتدبّر", courses: [
@@ -38,6 +39,8 @@ export default function AcademyPage() {
   const [assessmentReady, setAssessmentReady] = useState(false);
   const [weeklyPlanDone, setWeeklyPlanDone] = useState<string[]>([]);
   const [weeklyPlanReady, setWeeklyPlanReady] = useState(false);
+  const [reflectionNotes, setReflectionNotes] = useState<LessonReflectionNotes>({});
+  const [reflectionReady, setReflectionReady] = useState(false);
   const track = tracks.find(item => item.id === trackId)!;
   const course = track.courses[selected];
   const currentLesson = lessonContent[course.lessons[lessonIndex]];
@@ -77,6 +80,16 @@ export default function AcademyPage() {
         if (Array.isArray(parsedWeeklyPlan)) setWeeklyPlanDone(parsedWeeklyPlan.filter((item): item is string => typeof item === "string"));
       }
     } catch { /* Weekly plan remains usable in memory if storage is unavailable. */ }
+    try {
+      const savedNotes = window.localStorage.getItem("resalet-khair-academy-study-notes-v1");
+      if (savedNotes) {
+        const parsedNotes = JSON.parse(savedNotes);
+        if (parsedNotes && typeof parsedNotes === "object" && !Array.isArray(parsedNotes)) {
+          setReflectionNotes(Object.fromEntries(Object.entries(parsedNotes).filter((entry): entry is [string, string] => typeof entry[1] === "string")));
+        }
+      }
+    } catch { /* Notes remain editable in memory when storage is unavailable. */ }
+    setReflectionReady(true);
     setWeeklyPlanReady(true);
     setAssessmentReady(true);
     setProgressReady(true);
@@ -98,6 +111,14 @@ export default function AcademyPage() {
     try { window.localStorage.setItem("resalet-khair-academy-weekly-plan-v1", JSON.stringify(weeklyPlanDone)); }
     catch { /* Keep the plan usable in memory if storage is unavailable. */ }
   }, [weeklyPlanDone, weeklyPlanReady]);
+  useEffect(() => {
+    if (!reflectionReady) return;
+    try { window.localStorage.setItem("resalet-khair-academy-study-notes-v1", JSON.stringify(reflectionNotes)); }
+    catch { /* Keep notes available in memory if storage is unavailable. */ }
+  }, [reflectionNotes, reflectionReady]);
+  function updateReflectionNote(key: string, value: string) {
+    setReflectionNotes(old => ({ ...old, [key]: value }));
+  }
   function toggleWeeklyTask(taskId: string) {
     setWeeklyPlanDone(old => old.includes(taskId) ? old.filter(item => item !== taskId) : [...old, taskId]);
   }
@@ -209,6 +230,20 @@ export default function AcademyPage() {
                   return <div className={styles.assessmentItem} key={key}><p>{objective}</p><div><button type="button" aria-pressed={status === "mastered"} className={status === "mastered" ? styles.masteredChoice : styles.assessmentChoice} onClick={() => setObjectiveStatus(index, "mastered")}>أتقنت الهدف</button><button type="button" aria-pressed={status === "review"} className={status === "review" ? styles.reviewChoiceActive : styles.assessmentChoice} onClick={() => setObjectiveStatus(index, "review")}>أحتاج مراجعة</button></div></div>;
                 })}
                 <p className={styles.assessmentFoot}>{assessmentReady ? "يُحفظ تقييمك الذاتي على هذا الجهاز تلقائيًا." : "جارٍ استعادة تقييمك…" } — هذا التقييم لمتابعة التعلم وليس اختبارًا أو شهادة اعتماد.</p>
+              </section>
+              <section className={styles.studyNotebook} aria-label="دفتر المذاكرة والإجابات">
+                <div className={styles.notebookHeading}><div><b>دفتر المذاكرة</b><small>اكتب إجابتك وتأملك لكل سؤال، وستُحفظ تلقائيًا على جهازك.</small></div><span>مساحة خاصة بك</span></div>
+                {studyGuide.selfCheck.map((prompt, index) => {
+                  const noteKey = lessonReflectionKey(trackId, course.title, lessonIndex, index);
+                  return <label className={styles.notebookEntry} key={noteKey}>
+                    <span><b>سؤال {index + 1}</b>{prompt}</span>
+                    <textarea value={reflectionNotes[noteKey] ?? ""} onChange={event => updateReflectionNote(noteKey, event.target.value)} rows={3} placeholder="اكتب إجابتك أو النقاط التي تريد مراجعتها..." />
+                  </label>;
+                })}
+                <label className={styles.notebookEntry}><span><b>خلاصة الدرس</b>ما أهم فائدة خرجت بها من هذا الدرس؟</span>
+                  <textarea value={reflectionNotes[lessonReflectionKey(trackId, course.title, lessonIndex, "summary")] ?? ""} onChange={event => updateReflectionNote(lessonReflectionKey(trackId, course.title, lessonIndex, "summary"), event.target.value)} rows={3} placeholder="دوّن خلاصة فهمك..." />
+                </label>
+                <p className={styles.notebookStatus}>{reflectionReady ? "تُحفظ إجاباتك تلقائيًا على هذا الجهاز." : "جارٍ استعادة ملاحظاتك…"}</p>
               </section>
               <p className={styles.reviewStatus}>حالة المادة: تُراجع داخليًا قبل النشر، والتقييم الذاتي لا يُعد اعتمادًا علميًا أو شرعيًا.</p>
             </section> : null}
