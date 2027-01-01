@@ -26,6 +26,21 @@ const searches: { category: MediaCategory; query: string }[] = [
   { category: "فقه وعبادات", query: `(mediatype:audio OR mediatype:movies) AND (title:(fiqh OR worship OR prayer OR fasting OR zakat OR الحج OR الصلاة OR الصيام OR الزكاة OR فقه OR عبادات OR فتاوى) OR subject:(fiqh OR worship OR فقه OR عبادات OR فتاوى))` },
 ];
 
+function resolveCategory(title: string, fallback: MediaCategory): MediaCategory {
+  const rules: [MediaCategory, RegExp][] = [
+    ["قصص الصحابة", /صحابي|صحابة|الصحابة|الخلفاء|companions|sahaba|sahabah|abu bakr|umar ibn/i],
+    ["تفسير القرآن", /تفسير|tafsir|tafseer|quran commentary|الشعراوي|السعدي/i],
+    ["الحديث النبوي", /حديث|الحديث|السنة|hadith|hadeeth|sunnah|البخاري|مسلم/i],
+    ["فقه وعبادات", /فقه|عبادات|فتاوى|صلاة|الصيام|زكاة|fiqh|worship|prayer|fasting|zakat/i],
+    ["السيرة النبوية", /سيرة|السيرة|غزوة|غزوات|هجرة|seerah|sirah|biography|prophet muhammad/i],
+    ["قصص الأنبياء", /الأنبياء|أنبياء|موسى|إبراهيم|يوسف|نوح|عيسى|prophets|moses|ibrahim|yusuf|noah/i],
+    ["أطفال وكرتون", /طفل|أطفال|كرتون|انيميشن|animation|cartoon|kids|children/i],
+    ["خطب ودروس", /خطبة|خطب|درس|دروس|محاضرة|محاضرات|موعظة|lecture|sermon|khutbah|lesson/i],
+    ["مسلسلات إسلامية", /مسلسل|حلقات|الحلقة|series|episode|season/i],
+  ];
+  return rules.find(([category, pattern]) => category !== fallback && pattern.test(title))?.[0] ?? fallback;
+}
+
 function clean(value: string) {
   return value.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 420);
 }
@@ -77,7 +92,7 @@ async function readItem(item: ArchiveDoc, category: MediaCategory) {
       year: metadata.year ?? String(item.year ?? ""),
       creator,
       description: clean(String(description)) || "مادة من أرشيف الوسائط.",
-      category,
+      category: resolveCategory(String(metadata.title ?? item.title ?? ""), category),
       source: "Internet Archive",
       mediaType: isAudio ? "audio" : "video",
       streamUrl: `https://archive.org/download/${encodeURIComponent(item.identifier)}/${file.name.split("/").map(encodeURIComponent).join("/")}`,
@@ -115,12 +130,18 @@ export async function GET() {
       try { return await searchCategory(category, query); }
       catch { return []; }
     }));
-    const seen = new Set<string>();
-    const items = groups.flat().filter((item) => {
-      if (seen.has(item.id)) return false;
-      seen.add(item.id);
-      return true;
-    });
+    const byId = new Map<string, (typeof groups)[number][number]>();
+    for (const item of groups.flat()) {
+      const existing = byId.get(item.id);
+      if (!existing) {
+        byId.set(item.id, item);
+        continue;
+      }
+      const preferred = item.category !== existing.category
+        && resolveCategory(item.title, item.category) === item.category;
+      if (preferred) byId.set(item.id, item);
+    }
+    const items = [...byId.values()];
     return NextResponse.json(
       { items, source: "Internet Archive", categories: searches.map((entry) => entry.category), total: items.length },
       { headers: { "Cache-Control": "public, s-maxage=1800, stale-while-revalidate=3600" } },
