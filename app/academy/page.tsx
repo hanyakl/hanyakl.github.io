@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import styles from "./academy.module.css";
 import { courseEditorialChecks, lessonContent } from "./academy-content";
+import { lessonTeachingMaterial } from "./academy-phase-two-material";
 import { academyPhaseTwoStandards, buildLessonStudyGuide } from "./academy-study-guide";
 import { academyPhaseThreeStandards, getLessonAssessmentSummary, objectiveAssessmentKey, type ObjectiveAssessment, type ObjectiveStatus } from "./academy-assessment";
 import { academyPhaseFourStandards, buildReviewQueue } from "./academy-learning-dashboard";
@@ -12,18 +13,18 @@ import { academyPhaseFiveStandards, lessonReflectionKey, type LessonReflectionNo
 const tracks = [
   { id: "quran", title: "القرآن وتفسيره", eyebrow: "تلاوة وفهم وتدبّر", courses: [
     { title: "رحلة تعلّم القرآن الكريم", level: "مبتدئ", duration: "5 دروس", teacher: "أكاديمية رسالة خير", lessons: ["مدخل إلى تعلّم القرآن","مخارج الحروف وصفاتها","أحكام التجويد الأساسية","التلاوة والتطبيق","مراجعة وتثبيت"] },
-    { title: "مدخل إلى تفسير القرآن", level: "متوسط", duration: "8 دروس", teacher: "أكاديمية رسالة خير", lessons: ["ما هو التفسير؟","مصادر التفسير","فهم سياق الآيات","تدبّر سورة قصيرة"] },
-    { title: "أساسيات التجويد", level: "مبتدئ", duration: "6 دروس", teacher: "أكاديمية رسالة خير", lessons: ["أحكام النون الساكنة","أحكام الميم الساكنة","المدود","التطبيق العملي"] }
+    { title: "مدخل إلى تفسير القرآن", level: "متوسط", duration: "4 دروس", teacher: "أكاديمية رسالة خير", lessons: ["ما هو التفسير؟","مصادر التفسير","فهم سياق الآيات","تدبّر سورة قصيرة"] },
+    { title: "أساسيات التجويد", level: "مبتدئ", duration: "4 دروس", teacher: "أكاديمية رسالة خير", lessons: ["أحكام النون الساكنة","أحكام الميم الساكنة","المدود","التطبيق العملي"] }
   ]},
   { id: "sunnah", title: "السنة والسيرة", eyebrow: "هدي النبي ﷺ", courses: [
     { title: "مدخل إلى السنة النبوية", level: "مبتدئ", duration: "6 دروس", teacher: "أكاديمية رسالة خير", lessons: ["مكانة السنة","أنواع الحديث","كيف نفهم الحديث","نماذج من السنة"] },
-    { title: "السيرة النبوية", level: "مبتدئ", duration: "10 دروس", teacher: "أكاديمية رسالة خير", lessons: ["العالم قبل البعثة","مولد النبي ﷺ ونشأته","بداية الوحي","العهد المكي","الهجرة والعهد المدني"] },
+    { title: "السيرة النبوية", level: "مبتدئ", duration: "5 دروس", teacher: "أكاديمية رسالة خير", lessons: ["العالم قبل البعثة","مولد النبي ﷺ ونشأته","بداية الوحي","العهد المكي","الهجرة والعهد المدني"] },
     { title: "الأربعون النووية", level: "متوسط", duration: "8 دروس", teacher: "أكاديمية رسالة خير", lessons: ["مقدمة في الأربعين","إنما الأعمال بالنيات","مراتب الدين","جوامع الكلم"] }
   ]},
   { id: "learning", title: "التعليم والمسارات", eyebrow: "تعلّم خطوة بخطوة", courses: [
-    { title: "أساسيات اللغة العربية", level: "مبتدئ", duration: "7 دروس", teacher: "أكاديمية رسالة خير", lessons: ["الحروف والكلمات","بناء الجملة","الأسماء والأفعال","تطبيقات لغوية"] },
+    { title: "أساسيات اللغة العربية", level: "مبتدئ", duration: "4 دروس", teacher: "أكاديمية رسالة خير", lessons: ["الحروف والكلمات","بناء الجملة","الأسماء والأفعال","تطبيقات لغوية"] },
     { title: "مدخل إلى العقيدة", level: "مبتدئ", duration: "6 دروس", teacher: "أكاديمية رسالة خير", lessons: ["معنى العقيدة","أركان الإيمان","التوحيد","ثمار الإيمان"] },
-    { title: "فقه العبادات", level: "مبتدئ", duration: "9 دروس", teacher: "أكاديمية رسالة خير", lessons: ["الطهارة","الصلاة","الصيام","الزكاة"] }
+    { title: "فقه العبادات", level: "مبتدئ", duration: "4 دروس", teacher: "أكاديمية رسالة خير", lessons: ["الطهارة","الصلاة","الصيام","الزكاة"] }
   ]}
 ];
 
@@ -208,6 +209,15 @@ export default function AcademyPage() {
           <div className={styles.lessonContentHead}><span className={styles.kicker}>مادة الدرس</span><h3>{course.lessons[lessonIndex]}</h3></div>
           {currentLesson ? <>
             <p className={styles.lessonSummary}>{currentLesson.summary}</p>
+            <section className={styles.studyGuide} aria-label="الشرح العلمي التفصيلي للدرس">
+              <div className={styles.studyGuideHead}><b>الشرح العلمي التفصيلي</b><span>مادة المرحلة الثانية</span></div>
+              {(lessonTeachingMaterial[course.lessons[lessonIndex]] ?? []).map((section, sectionIndex) => <div className={styles.studyGuideBlock} key={section.heading}>
+                <b>{section.heading}</b>
+                {section.paragraphs.map((paragraph, paragraphIndex) => <p key={paragraphIndex}>{paragraph}</p>)}
+                <p><strong>نشاط تطبيقي:</strong> {section.activity}</p>
+              </div>)}
+              {!lessonTeachingMaterial[course.lessons[lessonIndex]] ? <p className={styles.editorialNote}>المادة التفصيلية لهذا الدرس لم تُستكمل بعد.</p> : null}
+            </section>
             <div className={styles.lessonSubhead}>ماذا ستتعلم؟</div>
             <ul className={styles.objectives}>{currentLesson.objectives.map((item, i) => <li key={i}>{item}</li>)}</ul>
             <div className={styles.lessonSubhead}>تطبيق عملي</div>
