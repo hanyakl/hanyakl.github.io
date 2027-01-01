@@ -69,6 +69,6 @@ for (let lesson = 1; lesson <= expectedCount; lesson++) {
 
 assert.ok(material.includes("فهرس مصادر الأحاديث الاثنين والأربعين"), "The 42-hadith source index is missing");
 assert.ok(audit.includes("الأبيات 65–68") && audit.includes("الأبيات 62–64") && audit.includes("الأبيات 69–72"), "Corrected Jazarriyya verse references are missing");
-assert.ok(audit.includes("أبو داود 4607"), "The corrected Sunnah hadith attribution is missing");
+assert.ok(audit.includes("أبي داود 4607"), "The corrected Sunnah hadith attribution is missing");
 
 console.log("Academy phase-three structure check passed: 38 lessons, 38 teaching sections, 76 model answers, and 38 audit rows.");
