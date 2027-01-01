@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import styles from "./academy.module.css";
 
 const tracks = [
@@ -26,12 +26,41 @@ export default function AcademyPage() {
   const [selected, setSelected] = useState(0);
   const [lessonIndex, setLessonIndex] = useState(0);
   const [completed, setCompleted] = useState<string[]>([]);
+  const [progressReady, setProgressReady] = useState(false);
+  const [savedNotice, setSavedNotice] = useState(false);
   const track = tracks.find(item => item.id === trackId)!;
   const course = track.courses[selected];
-  const progress = useMemo(() => course.lessons.filter((_, i) => completed.includes(course.title + i)).length, [course, completed]);
+  const courseKey = (track: string, title: string, index: number) => track + "::" + title + "::" + index;
+  const progress = useMemo(() => course.lessons.filter((_, i) => completed.includes(courseKey(trackId, course.title, i))).length, [course, trackId, completed]);
+  const totalLessons = tracks.reduce((sum, item) => sum + item.courses.reduce((n, entry) => n + entry.lessons.length, 0), 0);
+  const totalCompleted = completed.length;
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem("resalet-khair-academy-progress-v1");
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) setCompleted(parsed.filter((item): item is string => typeof item === "string"));
+      }
+    } catch { /* Keep learning available when browser storage is unavailable. */ }
+    setProgressReady(true);
+  }, []);
+  useEffect(() => {
+    if (!progressReady) return;
+    try {
+      window.localStorage.setItem("resalet-khair-academy-progress-v1", JSON.stringify(completed));
+      setSavedNotice(true);
+    } catch { setSavedNotice(false); }
+  }, [completed, progressReady]);
   function chooseTrack(id: string) { setTrackId(id); setSelected(0); setLessonIndex(0); }
   function chooseCourse(index: number) { setSelected(index); setLessonIndex(0); }
-  function markComplete() { const key = course.title + lessonIndex; setCompleted(old => old.includes(key) ? old : [...old, key]); }
+  function markComplete() {
+    const key = courseKey(trackId, course.title, lessonIndex);
+    setCompleted(old => old.includes(key) ? old : [...old, key]);
+  }
+  function goLesson(direction: -1 | 1) {
+    if (direction < 0 && lessonIndex > 0) setLessonIndex(lessonIndex - 1);
+    if (direction > 0 && lessonIndex < course.lessons.length - 1) setLessonIndex(lessonIndex + 1);
+  }
   return <main className={styles.page} dir="rtl">
     <header className={styles.header}>
       <a href="/" className={styles.brand}><img src="/feather-gold.svg" alt="" /><span><b>رسالة خير</b><small>منصة إسلامية شاملة</small></span></a>
@@ -42,12 +71,12 @@ export default function AcademyPage() {
       <div className={styles.heroSeal}><span>✦</span><b>طلب<br/>العلم</b><small>رسالة خير</small></div>
     </section>
     <section className={styles.trackSection}>
-      <div className={styles.sectionHead}><div><span className={styles.kicker}>اختر مجال التعلّم</span><h2>ابدأ من الباب الذي يناسبك</h2></div><span className={styles.count}>03 مجالات</span></div>
+      <div className={styles.sectionHead}><div><span className={styles.kicker}>اختر مجال التعلّم</span><h2>ابدأ من الباب الذي يناسبك</h2></div><span className={styles.count}>03 مجالات · {totalCompleted} من {totalLessons} درسًا مكتملًا</span></div>
       <div className={styles.tracks}>{tracks.map((item, i) => <button key={item.id} onClick={() => chooseTrack(item.id)} className={trackId === item.id ? styles.trackActive : styles.track}><span className={styles.trackNo}>0{i+1}</span><b>{item.title}</b><small>{item.eyebrow}</small><span className={styles.trackArrow}>←</span></button>)}</div>
     </section>
     <section className={styles.study}>
       <div className={styles.courseList}><div className={styles.sectionHead}><div><span className={styles.kicker}>{track.eyebrow}</span><h2>الدورات والمسارات</h2></div></div>
-        {track.courses.map((item, i) => <button key={item.title} onClick={() => chooseCourse(i)} className={selected === i ? styles.courseActive : styles.course}><span className={styles.courseNo}>0{i+1}</span><span className={styles.courseInfo}><b>{item.title}</b><small>{item.level} <i>·</i> {item.duration}</small></span><span className={styles.courseArrow}>←</span></button>)}
+        {track.courses.map((item, i) => <button key={item.title} onClick={() => chooseCourse(i)} className={selected === i ? styles.courseActive : styles.course}><span className={styles.courseNo}>0{i+1}</span><span className={styles.courseInfo}><b>{item.title}</b><small>{item.level} <i>·</i> {item.duration}</small><span className={styles.courseProgress}><i style={{width: (item.lessons.filter((_, lessonNo) => completed.includes(courseKey(trackId, item.title, lessonNo))).length / item.lessons.length * 100) + "%"}} /></span></span><span className={styles.courseArrow}>←</span></button>)}
       </div>
       <article className={styles.detail}>
         <div className={styles.detailTop}><span className={styles.kicker}>تفاصيل الدورة</span><span className={styles.level}>{course.level}</span></div>
@@ -55,9 +84,14 @@ export default function AcademyPage() {
         <div className={styles.stats}><span><b>{course.lessons.length}</b><small>دروس</small></span><span><b>{course.duration}</b><small>المدة</small></span><span><b>{progress}/{course.lessons.length}</b><small>مكتمل</small></span></div>
         <div className={styles.progress}><span style={{width: (progress / course.lessons.length * 100) + "%"}}/></div>
         <div className={styles.lessonHeading}><b>محتويات الدورة</b><small>اختر درسًا للمتابعة</small></div>
-        <div className={styles.lessons}>{course.lessons.map((item, i) => <button key={item} onClick={() => setLessonIndex(i)} className={lessonIndex === i ? styles.lessonActive : styles.lesson}><span className={styles.play}>{completed.includes(course.title + i) ? "✓" : "▶"}</span><span>{item}</span><small>{String(i+1).padStart(2,"0")}</small></button>)}</div>
-        <div className={styles.lessonPreview}><span className={styles.previewIcon}>▶</span><div><b>{course.lessons[lessonIndex]}</b><small>معاينة هيكل الدرس — يُضاف المحتوى التعليمي عند تجهيز الدورة</small></div></div>
-        <button className={styles.complete} onClick={markComplete}>{completed.includes(course.title + lessonIndex) ? "تم تسجيل إكمال الدرس ✓" : "تحديد الدرس كمكتمل"}</button>
+        <div className={styles.lessons}>{course.lessons.map((item, i) => <button key={item} onClick={() => setLessonIndex(i)} className={lessonIndex === i ? styles.lessonActive : styles.lesson}><span className={styles.play}>{completed.includes(courseKey(trackId, course.title, i)) ? "✓" : "▶"}</span><span>{item}</span><small>{String(i+1).padStart(2,"0")}</small></button>)}</div>
+        <div className={styles.lessonPreview}><span className={styles.previewIcon}>▶</span><div><b>{course.lessons[lessonIndex]}</b><small>درس ضمن المسار التعليمي. اختر «إكمال الدرس» لحفظ تقدمك والانتقال للدرس التالي.</small></div></div>
+        <div className={styles.lessonActions}>
+          <button className={styles.lessonStep} onClick={() => goLesson(-1)} disabled={lessonIndex === 0}>الدرس السابق</button>
+          <button className={styles.complete} onClick={markComplete}>{completed.includes(courseKey(trackId, course.title, lessonIndex)) ? "تم إكمال هذا الدرس ✓" : "تحديد الدرس كمكتمل"}</button>
+          <button className={styles.lessonStep} onClick={() => goLesson(1)} disabled={lessonIndex === course.lessons.length - 1}>الدرس التالي</button>
+        </div>
+        <p className={styles.saveStatus} aria-live="polite">{progressReady ? (savedNotice ? "يُحفظ تقدمك على هذا الجهاز تلقائيًا." : "تقدمك محفوظ محليًا عند توفر التخزين.") : "جارٍ استعادة تقدمك…"}</p>
       </article>
     </section>
     <footer className={styles.footer}><img src="/feather-gold.svg" alt="" /><span>رسالة خير</span><small>نورٌ يُهدى… وأثرٌ يبقى</small></footer>
