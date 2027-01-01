@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import styles from "./academy.module.css";
 import { courseEditorialChecks, lessonContent } from "./academy-content";
+import { academyPhaseTwoStandards, buildLessonStudyGuide } from "./academy-study-guide";
 
 const tracks = [
   { id: "quran", title: "القرآن وتفسيره", eyebrow: "تلاوة وفهم وتدبّر", courses: [
@@ -33,6 +34,7 @@ export default function AcademyPage() {
   const track = tracks.find(item => item.id === trackId)!;
   const course = track.courses[selected];
   const currentLesson = lessonContent[course.lessons[lessonIndex]];
+  const studyGuide = currentLesson ? buildLessonStudyGuide(currentLesson) : null;
   const courseKey = (track: string, title: string, index: number) => track + "::" + title + "::" + index;
   const progress = useMemo(() => course.lessons.filter((_, i) => completed.includes(courseKey(trackId, course.title, i))).length, [course, trackId, completed]);
   const totalLessons = tracks.reduce((sum, item) => sum + item.courses.reduce((n, entry) => n + entry.lessons.length, 0), 0);
@@ -102,6 +104,14 @@ export default function AcademyPage() {
             <div className={styles.lessonSubhead}>المراجع</div>
             <ul className={styles.references}>{currentLesson.references.map((item, i) => <li key={i}>{item}</li>)}</ul>
             {currentLesson.note ? <p className={styles.editorialNote}>{currentLesson.note}</p> : null}
+            {studyGuide ? <section className={styles.studyGuide} aria-label="دليل دراسة الدرس">
+              <div className={styles.studyGuideHead}><b>دليل دراسة الدرس</b><span>مسار تعلم وتحقق ذاتي</span></div>
+              <div className={styles.studyGuideBlock}><b>قبل البدء</b><p>{studyGuide.preparation}</p></div>
+              <div className={styles.studyGuideBlock}><b>خطوات التعلّم</b><ol>{studyGuide.learningSteps.map((step, i) => <li key={i}>{step}</li>)}</ol></div>
+              <div className={styles.studyGuideBlock}><b>اختبر فهمك</b><ul>{studyGuide.selfCheck.map((question, i) => <li key={i}>{question}</li>)}</ul></div>
+              <div className={styles.studyGuideBlock}><b>تطبيق ومراجعة</b><p>{studyGuide.reflection}</p></div>
+              <p className={styles.reviewStatus}>حالة المادة: قيد المراجعة العلمية والتحريرية — لا تمثل اعتمادًا شرعيًا نهائيًا.</p>
+            </section> : null}
           </> : <p className={styles.editorialNote}>هذا الدرس يحتاج استكمال مادته ومراجعته قبل اعتباره مكتملًا.</p>}
         </section>
         <div className={styles.lessonActions}>
@@ -112,7 +122,7 @@ export default function AcademyPage() {
         <p className={styles.saveStatus} aria-live="polite">{progressReady ? (savedNotice ? "يُحفظ تقدمك على هذا الجهاز تلقائيًا." : "تقدمك محفوظ محليًا عند توفر التخزين.") : "جارٍ استعادة تقدمك…"}</p>
       </article>
     </section>
-    <section className={styles.editorial}><b>معايير المراجعة العلمية والتحريرية</b><ul>{courseEditorialChecks.map((item, i) => <li key={i}>{item}</li>)}</ul></section>
+    <section className={styles.editorial}><b>معايير المراجعة العلمية والتحريرية</b><ul>{courseEditorialChecks.map((item, i) => <li key={i}>{item}</li>)}</ul><b className={styles.phaseTwoTitle}>معايير المرحلة الثانية — بناء تجربة التعلّم</b><ul>{academyPhaseTwoStandards.map((item, i) => <li key={i}>{item}</li>)}</ul></section>
     <footer className={styles.footer}><img src="/feather-gold.svg" alt="" /><span>رسالة خير</span><small>نورٌ يُهدى… وأثرٌ يبقى</small></footer>
   </main>;
 }
