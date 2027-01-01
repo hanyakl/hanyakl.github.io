@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 
 export const runtime = "edge";
 
-type MediaCategory = "أفلام إسلامية" | "مسلسلات إسلامية" | "خطب ودروس" | "أطفال وكرتون" | "قصص الأنبياء" | "السيرة النبوية" | "قصص الصحابة";
+type MediaCategory = "أفلام إسلامية" | "مسلسلات إسلامية" | "خطب ودروس" | "أطفال وكرتون" | "قصص الأنبياء" | "السيرة النبوية" | "قصص الصحابة" | "تفسير القرآن" | "الحديث النبوي" | "فقه وعبادات";
 type ArchiveDoc = { identifier?: string; title?: string; year?: string | number };
 type ArchiveFile = { name?: string; format?: string; size?: string };
 type ArchiveMetadata = {
@@ -21,6 +21,9 @@ const searches: { category: MediaCategory; query: string }[] = [
   { category: "قصص الأنبياء", query: `(mediatype:movies OR mediatype:audio) AND (title:("قصص الأنبياء" OR prophets OR prophet OR Moses OR Ibrahim OR Yusuf OR Jesus OR Noah OR الأنبياء OR موسى OR إبراهيم OR يوسف OR نوح OR عيسى) OR subject:(prophets OR قصص الأنبياء OR أنبياء))` },
   { category: "السيرة النبوية", query: `(mediatype:movies OR mediatype:audio) AND (title:("Prophet Muhammad" OR seerah OR sirah OR biography OR السيرة OR "محمد رسول الله" OR غزوات) OR subject:(seerah OR sirah OR السيرة OR السيرة النبوية))` },
   { category: "قصص الصحابة", query: `(mediatype:movies OR mediatype:audio) AND (title:(companions OR sahaba OR sahabah OR صحابة OR الصحابة OR الخلفاء OR "Abu Bakr" OR "Umar ibn") OR subject:(companions OR sahaba OR صحابة OR الصحابة))` },
+  { category: "تفسير القرآن", query: `(mediatype:audio OR mediatype:movies) AND (title:(tafsir OR tafseer OR Quran commentary OR تفسير OR تفسير القرآن OR خواطر قرآنية OR الشعراوي OR السعدي) OR subject:(tafsir OR tafseer OR تفسير OR القرآن))` },
+  { category: "الحديث النبوي", query: `(mediatype:audio OR mediatype:movies) AND (title:(hadith OR hadeeth OR sunnah OR صحيح البخاري OR صحيح مسلم OR شرح الحديث OR الأربعين النووية OR حديث) OR subject:(hadith OR sunnah OR الحديث OR السنة النبوية))` },
+  { category: "فقه وعبادات", query: `(mediatype:audio OR mediatype:movies) AND (title:(fiqh OR worship OR prayer OR fasting OR zakat OR الحج OR الصلاة OR الصيام OR الزكاة OR فقه OR عبادات OR فتاوى) OR subject:(fiqh OR worship OR فقه OR عبادات OR فتاوى))` },
 ];
 
 function clean(value: string) {
