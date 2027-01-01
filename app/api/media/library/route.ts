@@ -14,7 +14,7 @@ function classify(title: string, description: string): MediaCategory {
 }
 type ArchiveFile = { name?: string; format?: string; size?: string };
 type ArchiveMetadata = {
-  metadata?: { title?: string; description?: string | string[]; creator?: string | string[]; year?: string; licenseurl?: string; rights?: string };
+  metadata?: { title?: string; description?: string | string[]; creator?: string | string[]; year?: string };
   files?: ArchiveFile[];
 };
 
@@ -48,8 +48,7 @@ async function readItem(item: ArchiveDoc) {
       creator,
       description: String(description).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").slice(0, 420),
       category: classify(String(metadata.title ?? item.title ?? ""), String(description)),
-      license,
-      source: "Internet Archive · ترخيص مفتوح",
+      source: "Internet Archive",
       streamUrl: `https://archive.org/download/${encodeURIComponent(item.identifier)}/${file.name.split("/").map(encodeURIComponent).join("/")}`,
       detailUrl: `https://archive.org/details/${encodeURIComponent(item.identifier)}`,
       posterUrl: `https://archive.org/services/img/${encodeURIComponent(item.identifier)}`,
@@ -78,12 +77,12 @@ export async function GET() {
       if (results.length >= 24) break;
     }
     return NextResponse.json(
-      { items: results.slice(0, 24), source: "Internet Archive", rightsFiltered: true },
+      { items: results.slice(0, 24), source: "Internet Archive", rightsFiltered: false },
       { headers: { "Cache-Control": "public, s-maxage=1800, stale-while-revalidate=3600" } },
     );
   } catch {
     return NextResponse.json(
-      { items: [], source: "Internet Archive", rightsFiltered: true, message: "تعذر تحميل الفهرس المفتوح الآن." },
+      { items: [], source: "Internet Archive", rightsFiltered: false, message: "تعذر تحميل فهرس المواد الآن." },
       { status: 200, headers: { "Cache-Control": "no-store" } },
     );
   }
