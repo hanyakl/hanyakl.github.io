@@ -40,11 +40,33 @@ async function readItem(item: ArchiveDoc, category: MediaCategory) {
     if (!response.ok) return null;
     const data = await response.json() as ArchiveMetadata;
     const metadata = data.metadata ?? {};
-    const file = (data.files ?? []).find((entry) => {
-      const name = entry.name ?? "";
-      return /\.(mp4|m4v|webm|ogv|mp3|m4a|ogg|oga|wav)$/i.test(name)
-        && !/(thumb|sample|preview|_meta\.xml|_files\.xml)/i.test(name);
-    });
+    const candidates = (data.files ?? [])
+      .filter((entry) => {
+        const name = entry.name ?? "";
+        const size = Number(entry.size ?? 0);
+        return /\.(mp4|m4v|webm|ogv|mp3|m4a|ogg|oga|wav)$/i.test(name)
+          && !/(thumb|sample|preview|trailer|teaser|_meta\.xml|_files\.xml|\.torrent$)/i.test(name)
+          && !/(^|\/)(\.|__)/.test(name)
+          && size >= 100_000;
+      })
+      .sort((left, right) => {
+        const rank = (name: string) => {
+          const lower = name.toLowerCase();
+          if (/\.mp4$/.test(lower)) return 0;
+          if (/\.m4v$/.test(lower)) return 1;
+          if (/\.webm$/.test(lower)) return 2;
+          if (/\.ogv$/.test(lower)) return 3;
+          if (/\.mp3$/.test(lower)) return 4;
+          if (/\.m4a$/.test(lower)) return 5;
+          if (/\.ogg$/.test(lower)) return 6;
+          if (/\.oga$/.test(lower)) return 7;
+          return 8;
+        };
+        const typeDifference = rank(left.name ?? "") - rank(right.name ?? "");
+        if (typeDifference !== 0) return typeDifference;
+        return Number(right.size ?? 0) - Number(left.size ?? 0);
+      });
+    const file = candidates[0];
     if (!file?.name) return null;
     const description = Array.isArray(metadata.description) ? metadata.description.join(" ") : metadata.description ?? "";
     const creator = Array.isArray(metadata.creator) ? metadata.creator.join(", ") : metadata.creator ?? "";
