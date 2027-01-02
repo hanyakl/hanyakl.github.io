@@ -81,7 +81,7 @@ assert.ok(hadithIndexStart >= 0, "The forty-two-hadith source index heading is m
 const hadithIndexEnd = material.indexOf("],activity:", hadithIndexStart);
 assert.ok(hadithIndexEnd > hadithIndexStart, "The forty-two-hadith source index block is incomplete");
 const hadithIndexBlock = material.slice(hadithIndexStart, hadithIndexEnd);
-const indexedHadithNumbers = [...hadithIndexBlock.matchAll(/(?:^|[|"' ])(\\d{1,2})\\.\\s+(?=[\\p{L}])/gu)].map((match) => Number(match[1]));
+const indexedHadithNumbers = [...hadithIndexBlock.matchAll(/(?:^|[|"' ])(\d{1,2})\.\s+(?=[\p{L}])/gu)].map((match) => Number(match[1]));
 assert.equal(indexedHadithNumbers.length, 42, `Hadith source index must contain exactly 42 numbered entries, found ${indexedHadithNumbers.length}`);
 assert.equal(new Set(indexedHadithNumbers).size, 42, "Hadith source index contains duplicate numbered entries");
 for (let hadith = 1; hadith <= 42; hadith++) {
