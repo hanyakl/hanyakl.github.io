@@ -61,8 +61,8 @@ for (const { key, body } of materialBlocks) {
 for (const { key, body } of assessmentBlocks) {
   const questions = (body.match(/\{\s*question\s*:/g) ?? []).length;
   const evidence = (body.match(/evidence\s*:/g) ?? []).length;
-  assert.equal(questions, 2, `Lesson ${key}: expected exactly 2 model questions, found ${questions}`);
-  assert.equal(evidence, 2, `Lesson ${key}: each question must have evidence`);
+  assert.ok(questions >= 2, `Lesson ${key}: expected at least 2 model questions, found ${questions}`);
+  assert.equal(evidence, questions, `Lesson ${key}: every model question must have evidence`);
   assert.ok(!/(TODO|TBD|مرجع غير محدد|يُستكمل قبل الاعتماد)/.test(body), `Assessment for ${key} contains an unresolved placeholder`);
 }
 
