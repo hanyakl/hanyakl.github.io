@@ -1914,4 +1914,4 @@
 - الستر لا يعني تعطيل حقوق المتضررين أو حماية المعتدي المتكرر أو إخفاء ما يجب رفعه إلى جهة الاختصاص. يشرع ستر الزلة الخاصة مع النصح والإصلاح، ويجب منع استمرار الضرر وصيانة حقوق الناس.
 - إعانة المسلم تشمل المال والبدن والعلم والدعاء والمشورة. وطلب العلم يشمل الطريق الحسي والمعنوي كالحفظ والمذاكرة والمطالعة والفهم والعمل. ومدارسة القرآن في بيوت الله سبب للسكينة والرحمة وحفوف الملائكة وذكر الله للمتدارسين.
 - «ومن بطأ به عمله لم يسرع به نسبه» ينفي أن يكون الحسب أو الانتساب بديلًا عن العمل الصالح أو ضمانًا للنجاة؛ ولا ينفي فضل النسب الصالح من حيث هو.
-- المصادر: https://sunnah.com/muslim:2699 ؛ https://sunnah.com/tirmidhi:1930 ؛ https://dorar.net/h/VpKtETqs/osoul ؛ https://dorar.net/l1radxfd?osoul=1 ؛ https://hadeethenc.com/ar/browse/hadith/4801 ؛ https://d1.islamhouse.com/data/ar/ih_books/single_02/ar-sharah-alarbaein-alnawawia.pdf#page=99.
+- المصادر: https://sunnah.com/muslim:2699 ؛ https://sunnah.com/tirmidhi:1930 ؛ https://dorar.net/h/VpKtETqs/osoul ؛ https://dorar.net/h/l1radxfd?osoul=1 ؛ https://hadeethenc.com/ar/browse/hadith/4801 ؛ https://d1.islamhouse.com/data/ar/ih_books/single_02/ar-sharah-alarbaein-alnawawia.pdf#page=99.
