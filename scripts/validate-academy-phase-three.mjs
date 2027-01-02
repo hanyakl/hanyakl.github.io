@@ -76,4 +76,15 @@ assert.ok(material.includes("فهرس مصادر الأحاديث الاثنين
 assert.ok(audit.includes("الأبيات 65–68") && audit.includes("الأبيات 62–64") && audit.includes("الأبيات 69–72"), "Corrected Jazarriyya verse references are missing");
 assert.ok(audit.includes("أبي داود 4607"), "The corrected Sunnah hadith attribution is missing");
 
-console.log("Academy phase-three structure check passed: 38 lessons, 38 teaching sections, 76 model answers, and 38 audit rows.");
+const hadithIndexStart = material.indexOf('heading:"فهرس مصادر الأحاديث الاثنين والأربعين"');
+assert.ok(hadithIndexStart >= 0, "The forty-two-hadith source index heading is missing");
+const hadithIndexEnd = material.indexOf("],activity:", hadithIndexStart);
+assert.ok(hadithIndexEnd > hadithIndexStart, "The forty-two-hadith source index block is incomplete");
+const hadithIndexBlock = material.slice(hadithIndexStart, hadithIndexEnd);
+const indexedHadithNumbers = [...hadithIndexBlock.matchAll(/(?:^|[|"' ])(\\d{1,2})\\.\\s+(?=[\\p{L}])/gu)].map((match) => Number(match[1]));
+assert.equal(indexedHadithNumbers.length, 42, `Hadith source index must contain exactly 42 numbered entries, found ${indexedHadithNumbers.length}`);
+assert.equal(new Set(indexedHadithNumbers).size, 42, "Hadith source index contains duplicate numbered entries");
+for (let hadith = 1; hadith <= 42; hadith++) {
+  assert.ok(indexedHadithNumbers.includes(hadith), `Hadith source index is missing entry ${hadith}`);
+}
+console.log("Academy phase-three structure check passed: 38 lessons, 38 teaching sections and a 42-hadith source index, 76 model answers, and 38 audit rows.");
